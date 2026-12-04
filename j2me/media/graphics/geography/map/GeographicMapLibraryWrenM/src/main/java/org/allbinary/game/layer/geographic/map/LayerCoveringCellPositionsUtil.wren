@@ -1,77 +1,76 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geographic.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.geographic.map
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local CellPositionsUtil = require("org.allbinary.media.graphics.geography.map.CellPositionsUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LayerCoveringCellPositionsUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = LayerCoveringCellPositionsUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  cellPositionsUtil { _cellPositionsUtil }
+  cellPositionsUtil=(value) { _cellPositionsUtil = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LayerCoveringCellPositionsUtil() {
+    _cellPositionsUtil = null
+        _cellPositionsUtil = CellPositionsUtil.getInstance()
+  }
 
-local LayerCoveringCellPositionsUtil = {}
-LayerCoveringCellPositionsUtil.__index = LayerCoveringCellPositionsUtil
-LayerCoveringCellPositionsUtil.className = "LayerCoveringCellPositionsUtil"
+  construct new() {
+    super()
+    initFields_LayerCoveringCellPositionsUtil()
+  }
+    
 
-function LayerCoveringCellPositionsUtil:_init_fields()
-    self.cellPositionsUtil = CellPositionsUtil.getInstance()
-end
-
-function LayerCoveringCellPositionsUtil.new()
-    local self = setmetatable({}, LayerCoveringCellPositionsUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function LayerCoveringCellPositionsUtil.getInstance()
+    static getInstance() {
         return LayerCoveringCellPositionsUtil.instance
-end
+    }
+    
 
+    getAllXY(geographicMapInterface, layerInterface, x, y, reusableList) {
+        var topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y)
+        return this.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
+    }
+    
 
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAllXY(geographicMapInterface, layerInterface, x, y, reusableList)
-        local topLeftGeographicMapCellPosition = geographicMapInterface:getCellPositionAtXY(x, y)
-        return self:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-end
-
-
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-        reusableList:clear()
-        local columns = layerInterface:getWidth() / geographicMapInterface:getAllBinaryTiledLayer():getCellWidth()
-        local rows = layerInterface:getHeight() / geographicMapInterface:getAllBinaryTiledLayer():getCellHeight()
-        if columns == 0 then
+    getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList) {
+        reusableList.clear()
+        var columns = (layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth())
+        var rows = (layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight())
+        if ((columns == 0)) {
             columns = 1
-        end
-        if rows == 0 then
+        }
+        if ((rows == 0)) {
             rows = 1
-        end
-        return self.cellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
-end
+        }
+        return _cellPositionsUtil.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
+    }
+}
 
-LayerCoveringCellPositionsUtil.instance = LayerCoveringCellPositionsUtil.new()
-
-return LayerCoveringCellPositionsUtil
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../../org/allbinary/media/graphics/geography/map/CellPositionsUtil" for CellPositionsUtil
+import "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
 

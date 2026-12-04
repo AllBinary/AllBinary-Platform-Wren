@@ -1,116 +1,133 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.item
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.item
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local CostLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.CostLayerInterfaceFactoryInterface")
-local TechEventListenerInterface = require("org.allbinary.game.rts.technology.event.TechEventListenerInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Animation = require("org.allbinary.animation.Animation")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local PrimitiveLongUtil = require("org.allbinary.logic.math.PrimitiveLongUtil")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/animation/Animation" for Animation
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSLayerCostAnimation is Animation {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  primitiveLongUtil { _primitiveLongUtil }
+  primitiveLongUtil=(value) { _primitiveLongUtil = value }
+  DOLLAR { _DOLLAR }
+  DOLLAR=(value) { _DOLLAR = value }
+  image { _image }
+  image=(value) { _image = value }
+  layerInterfaceFactoryInterface { _layerInterfaceFactoryInterface }
+  layerInterfaceFactoryInterface=(value) { _layerInterfaceFactoryInterface = value }
+  myFontProcessor { _myFontProcessor }
+  myFontProcessor=(value) { _myFontProcessor = value }
+  costString { _costString }
+  costString=(value) { _costString = value }
+  len { _len }
+  len=(value) { _len = value }
+  adjustedCostX { _adjustedCostX }
+  adjustedCostX=(value) { _adjustedCostX = value }
+  fontHeight { _fontHeight }
+  fontHeight=(value) { _fontHeight = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSLayerCostAnimation() {
+    _logUtil = null
+    _primitiveLongUtil = null
+    _DOLLAR = null
+    _image = null
+    _layerInterfaceFactoryInterface = null
+    _myFontProcessor = null
+    _costString = null
+    _len = 0
+    _adjustedCostX = 0
+    _fontHeight = 0
+        _logUtil = LogUtil.getInstance()
+        _primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
+        _DOLLAR = "$"
+        
+        
+        _myFontProcessor = UpdateMyFontProcessor.new(this)
+        _costString = NullUtil.getInstance().NULL_CHAR_ARRAY
+        _len = 0
+        _adjustedCostX = 0
+        _fontHeight = 0
+  }
+    
 
-local RTSLayerCostAnimation = {}
-RTSLayerCostAnimation.__index = RTSLayerCostAnimation
-RTSLayerCostAnimation.className = "RTSLayerCostAnimation"
-setmetatable(RTSLayerCostAnimation, {__index = Animation})
+    construct new(image, layerInterfaceFactoryInterface) {
+    super()
+    initFields_RTSLayerCostAnimation()
+        _image = image
+        _layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
+        this.update()
+    }
+    
 
-function RTSLayerCostAnimation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-    self.DOLLAR = "$"
-    self.image = nil
-    self.layerInterfaceFactoryInterface = nil
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.costString = NullUtil.getInstance().NULL_CHAR_ARRAY
-    self.len = 0
-    self.adjustedCostX = 0
-    self.fontHeight = 0
-end
+    updateMeasurement(graphics) {
+        var font = graphics.getFont()
+        _fontHeight = font.getHeight()
+        _adjustedCostX = font.stringWidth(_DOLLAR)
+        _myFontProcessor = MyFontProcessor.getInstance()
+    }
+    
 
+    onEvent(event) {
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+    }
+    
 
-function RTSLayerCostAnimation.new(image, layerInterfaceFactoryInterface)
-    local self = setmetatable(Animation.new(), RTSLayerCostAnimation)
-    self:_init_fields()
-        self.image = image
-        self.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
-        self:update()
-    return self
-end
+    onTechEvent(event) {
+        var jerror0 = Fiber.new {
+            this.update()
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            var commonStrings = CommonStrings.getInstance()
+            _logUtil.put(commonStrings.EXCEPTION, this, "onTechEvent", e)
+        }
+    }
+    
 
+    update() {
+        _len = 0
+        _costString = _primitiveLongUtil.getCharArray(_layerInterfaceFactoryInterface.getCost())
+        _len = _primitiveLongUtil.getCurrentTotalDigits()
+    }
+    
 
-function RTSLayerCostAnimation:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.adjustedCostX = font:stringWidth(self.DOLLAR)
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
+    paintXY(graphics, x, y) {
+        _myFontProcessor.process(graphics)
+        super.paintXY(graphics, x, y)
+        var adjustedCostY = (_image.getHeight() - _fontHeight)
+        var xa = JR.i32(x + 2)
+        graphics.drawString(_DOLLAR, xa, JR.i32(y + adjustedCostY), 0)
+        graphics.drawChars(_costString, 0, _len, JR.i32(x + _adjustedCostX), JR.i32(y + adjustedCostY), 0)
+    }
+}
 
-
-function RTSLayerCostAnimation:onEvent(event)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
-
-
-function RTSLayerCostAnimation:onTechEvent(event)
-        local try_ok, try_error = pcall(function()
-            self:update()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "onTechEvent", e)
-        end
-end
-
-
--- throws Exception
-function RTSLayerCostAnimation:update()
-        self.len = 0
-        self.costString = self.primitiveLongUtil:getCharArray(self.layerInterfaceFactoryInterface:getCost())
-        self.len = self.primitiveLongUtil:getCurrentTotalDigits()
-end
-
-
-function RTSLayerCostAnimation:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        Animation.paintXY(self, graphics, x, y)
-        local adjustedCostY = self.image:getHeight() - self.fontHeight
-        local xa = x + 2
-        graphics:drawString(self.DOLLAR, xa, y + adjustedCostY, 0)
-        graphics:drawChars(self.costString, 0, self.len, x + self.adjustedCostX, y + adjustedCostY, 0)
-end
-
-return RTSLayerCostAnimation
+import "../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../../org/allbinary/game/layer/CostLayerInterfaceFactoryInterface" for CostLayerInterfaceFactoryInterface
+import "../../../../../org/allbinary/game/rts/technology/event/TechEventListenerInterface" for TechEventListenerInterface
+import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
+import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
+import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
+import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
+import "../../../../../org/allbinary/logic/math/PrimitiveLongUtil" for PrimitiveLongUtil
+import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 

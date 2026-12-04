@@ -1,166 +1,172 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local WaypointLogHelper = require("org.allbinary.game.layer.waypoint.WaypointLogHelper")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "./WaypointLogHelper" for WaypointLogHelper
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointSelectedLogHelper is WaypointLogHelper {
+    static instanceC {
+    if (__instanceC_set == null) {
+      __instanceC_set = true
+      __instanceC = WaypointSelectedLogHelper.new()
+    }
+    return __instanceC
+  }
+  static instanceC=(value) {
+    __instanceC_set = true
+    __instanceC = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  commonSeps { _commonSeps }
+  commonSeps=(value) { _commonSeps = value }
+  stringUtil { _stringUtil }
+  stringUtil=(value) { _stringUtil = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointSelectedLogHelper() {
+    _logUtil = null
+    _commonSeps = null
+    _stringUtil = null
+        _logUtil = LogUtil.getInstance()
+        _commonSeps = CommonSeps.getInstance()
+        _stringUtil = StringUtil.getInstance()
+  }
 
-local WaypointSelectedLogHelper = {}
-WaypointSelectedLogHelper.__index = WaypointSelectedLogHelper
-WaypointSelectedLogHelper.className = "WaypointSelectedLogHelper"
-setmetatable(WaypointSelectedLogHelper, {__index = WaypointLogHelper})
+  construct new() {
+    super()
+    initFields_WaypointSelectedLogHelper()
+  }
+    
 
-function WaypointSelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-end
-
-function WaypointSelectedLogHelper.new()
-    local self = setmetatable(WaypointLogHelper.new(), WaypointSelectedLogHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function WaypointSelectedLogHelper.getInstance()
+    static getInstance() {
         return WaypointSelectedLogHelper.instanceC
-end
+    }
+    
 
+    onWaypointEvent(associatedAdvancedRTSGameLayer, advancedRTSGameLayer) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(" onWaypointEvent: ")
+        stringBuffer.append(advancedRTSGameLayer.getName())
+        if ((advancedRTSGameLayer.getParentLayer() != null)) {
+            stringBuffer.append(" With Parent: ")
+            stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName())
+        }
+        _logUtil.putF(stringBuffer.toString(), this, "onWaypointEvent")
+    }
+    
 
-function WaypointSelectedLogHelper:onWaypointEvent(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" onWaypointEvent: ")
-        stringBuffer:append(advancedRTSGameLayer:getName())
-        if advancedRTSGameLayer:getParentLayer() ~= nil then
-            stringBuffer:append(" With Parent: ")
-            stringBuffer:append(advancedRTSGameLayer:getParentLayer():getName())
-        end
-        self.logUtil:putF(tostring(stringBuffer), self, "onWaypointEvent")
-end
+    addWaypointFromBuilding(associatedAdvancedRTSGameLayer, advancedRTSGameLayer) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(" Adding Waypoint: ")
+        stringBuffer.append(advancedRTSGameLayer.getName())
+        if ((advancedRTSGameLayer.getParentLayer() != null)) {
+            stringBuffer.append(" With Parent: ")
+            stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName())
+        }
+        _logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent")
+    }
+    
 
+    addWaypointFromBuildingList(associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(" Waypoints: ")
+        stringBuffer.append(_stringUtil.toString(list))
+        _logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent")
+    }
+    
 
-function WaypointSelectedLogHelper:addWaypointFromBuilding(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Adding Waypoint: ")
-        stringBuffer:append(advancedRTSGameLayer:getName())
-        if advancedRTSGameLayer:getParentLayer() ~= nil then
-            stringBuffer:append(" With Parent: ")
-            stringBuffer:append(advancedRTSGameLayer:getParentLayer():getName())
-        end
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: onWaypointEvent")
-end
+    insertWaypoint(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(_commonSeps.SPACE)
+        stringBuffer.append(waypointName)
+        stringBuffer.append(" Insert: ")
+        stringBuffer.append(rtsLayer.getName())
+        stringBuffer.append(" for Waypoint: ")
+        _logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint")
+    }
+    
 
+    insertWaypointList(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(_commonSeps.SPACE)
+        stringBuffer.append(waypointName)
+        stringBuffer.append(" Insert: ")
+        stringBuffer.append(rtsLayer.getName())
+        stringBuffer.append(" Waypoints: ")
+        stringBuffer.append(_stringUtil.toString(list))
+        _logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint")
+    }
+    
 
-function WaypointSelectedLogHelper:addWaypointFromBuildingList(associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Waypoints: ")
-        stringBuffer:append(self.stringUtil:toString(list))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: onWaypointEvent")
-end
+    setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer, pathsList) {
+        var size = pathsList.size()
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
+        stringBuffer.append(_commonSeps.SPACE)
+        stringBuffer.append(CommonLabels.getInstance().START)
+        stringBuffer.appendint(size)
+        stringBuffer.append(" -> ")
+        stringBuffer.append(_stringUtil.toString(pathsList))
+        _logUtil.putF(stringBuffer.toString(), this, "selected: setRandomGeographicMapCellHistory")
+    }
+    
 
+    moveAwayFromBuilding(associatedAdvancedRTSGameLayer) {
+        _logUtil.putF(StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").toString(), this, "selected: moveAwayFromBuilding")
+    }
+    
 
-function WaypointSelectedLogHelper:insertWaypoint(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(waypointName)
-        stringBuffer:append(" Insert: ")
-        stringBuffer:append(rtsLayer:getName())
-        stringBuffer:append(" for Waypoint: ")
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: insertWaypoint")
-end
+    needToMove(associatedAdvancedRTSGameLayer, unitWaypointBehavior) {
+        _logUtil.putF(StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).toString(), this, "needToMove")
+    }
+    
 
+    setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer) {
+        _logUtil.putF(StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").toString(), this, "setRandomGeographicMapCellHistory")
+    }
+    
 
-function WaypointSelectedLogHelper:insertWaypointList(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(waypointName)
-        stringBuffer:append(" Insert: ")
-        stringBuffer:append(rtsLayer:getName())
-        stringBuffer:append(" Waypoints: ")
-        stringBuffer:append(self.stringUtil:toString(list))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: insertWaypoint")
-end
+    setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition) {
+        if ((existingCurrentPathGeographicMapCellPosition == null)) {
+            _logUtil.putF(StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(_stringUtil.toString(currentPathGeographicMapCellPosition)).toString(), this, "setCurrentPathGeographicMapCellPosition")
+        }
+    }
+    
 
+    setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition) {
+        if ((existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition)) {
+            _logUtil.putF(StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(_stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).toString(), this, "setNextUnvisitedPathGeographicMapCellPosition")
+        }
+    }
+}
 
-function WaypointSelectedLogHelper:setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer, pathsList)
-        local size = pathsList:size()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(CommonLabels.getInstance().START)
-        stringBuffer:appendint(size)
-        stringBuffer:append(" -> ")
-        stringBuffer:append(self.stringUtil:toString(pathsList))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: setRandomGeographicMapCellHistory")
-end
-
-
-function WaypointSelectedLogHelper:moveAwayFromBuilding(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" Trying to move away from building")), self, "selected: moveAwayFromBuilding")
-end
-
-
-function WaypointSelectedLogHelper:needToMove(associatedAdvancedRTSGameLayer, unitWaypointBehavior)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(unitWaypointBehavior:getMovementLogicAsString())), self, "needToMove")
-end
-
-
-function WaypointSelectedLogHelper:setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" pathsList is null")), self, "setRandomGeographicMapCellHistory")
-end
-
-
-function WaypointSelectedLogHelper:setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition)
-        if existingCurrentPathGeographicMapCellPosition == nil then
-            self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" currentPathGeographicMapCellPosition: "):append(self.stringUtil:toString(currentPathGeographicMapCellPosition))), self, "setCurrentPathGeographicMapCellPosition")
-        end
-end
-
-
-function WaypointSelectedLogHelper:setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition)
-        if existingNextUnvisitedPathGeographicMapCellPosition ~= nextUnvisitedPathGeographicMapCellPosition then
-            self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" nextUnvisitedPathGeographicMapCellPosition: "):append(self.stringUtil:toString(nextUnvisitedPathGeographicMapCellPosition))), self, "setNextUnvisitedPathGeographicMapCellPosition")
-        end
-end
-
-WaypointSelectedLogHelper.instanceC = WaypointSelectedLogHelper.new()
-
-return WaypointSelectedLogHelper
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/WaypointBehaviorBase" for WaypointBehaviorBase
+import "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
+import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
+import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

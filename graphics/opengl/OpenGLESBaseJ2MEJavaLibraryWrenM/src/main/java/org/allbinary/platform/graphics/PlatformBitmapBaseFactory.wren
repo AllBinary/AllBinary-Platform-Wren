@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.platform.graphics
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 class PlatformBitmapBaseFactory is JObject {
     static NULL_PLATFORM_BITMAP_BASE_FACTORY {

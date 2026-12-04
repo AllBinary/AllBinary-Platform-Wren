@@ -1,173 +1,228 @@
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+// Generated Code Do Not Modify
+// package org.allbinary.animation
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+import "../../../allbinary_java" for JObject, JException, JR
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class PathParser is JObject {
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_PathParser() {
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  construct new() {
+    super()
+    initFields_PathParser()
+  }
+    
 
-local PathParser = {}
-PathParser.__index = PathParser
-PathParser.className = "PathParser"
-
-function PathParser.new()
-    local self = setmetatable({}, PathParser)
-    return self
-end
-
-
-function PathParser.tokenize(d)
-        local tokens = BasicArrayListD.new()
-        local sb = StringBuffer.new()
-        for i = 0, #d - 1 do
-            local c = string.sub(d, (i) + 1, (i) + 1)
-            if c == " " or c == "," or c == "\t" or c == "\n" or c == "\r" then
-                if sb:length() > 0 then
-                    tokens:add(tostring(sb))
-                    sb:setLength(0)
-                end
-            elseif c == "M" or c == "m" or c == "L" or c == "l" or c == "V" or c == "v" or c == "C" or c == "c" or c == "Z" or c == "z" then
-                if sb:length() > 0 then
-                    tokens:add(tostring(sb))
-                    sb:setLength(0)
-                end
-                tokens:add(tostring(c))
-            else
-                sb:append(c)
-            end
-        end
-        if sb:length() > 0 then
-            tokens:add(tostring(sb))
-        end
-        local res = java_new_array(nil, tokens:size())
-        tokens:toArrayType(res)
+    static tokenize(d) {
+        var tokens = BasicArrayListD.new()
+        var sb = StringBuffer.new()
+        if (true) {
+            var i = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    i = JR.i32(i + 1)
+                }
+                jfirst = false
+                if (!((i < JR.length(d)))) break
+            var c = JR.charAt(d, i)
+            if ((((((c == " ".bytes[0]) || (c == ",".bytes[0])) || (c == "\t".bytes[0])) || (c == "\n".bytes[0])) || (c == "\r".bytes[0]))) {
+                if ((sb.length() > 0)) {
+                    tokens.add(sb.toString())
+                    sb.setLength(0)
+                }
+            } else if (((((((((((c == "M".bytes[0]) || (c == "m".bytes[0])) || (c == "L".bytes[0])) || (c == "l".bytes[0])) || (c == "V".bytes[0])) || (c == "v".bytes[0])) || (c == "C".bytes[0])) || (c == "c".bytes[0])) || (c == "Z".bytes[0])) || (c == "z".bytes[0]))) {
+                if ((sb.length() > 0)) {
+                    tokens.add(sb.toString())
+                    sb.setLength(0)
+                }
+                tokens.add(JR.chr(c))
+            } else {
+                sb.append(c)
+            }
+            }
+        }
+        if ((sb.length() > 0)) {
+            tokens.add(sb.toString())
+        }
+        var res = List.filled(tokens.size(), null)
+        tokens.toArrayType(res)
         return res
-end
+    }
+    
 
-
-function PathParser.parsePath(d, outX, outY, maxPoints)
-        local tokens = PathParser.tokenize(d)
-        local count = {0}
-        local fixedPoint = FixedPoint.getInstance()
-        local curX = 0
-        local curY = 0
-        local startX = 0
-        local startY = 0
-        local idx = 0
-        while idx < (tokens.n or #tokens) do
-            local tok = tokens[(function() local value = idx idx = value + 1 return value end)() + 1]
-            local cmd = string.sub(tok, (0) + 1, (0) + 1)
-            if cmd == "M" or cmd == "m" then
-                local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "m" then
-                    x = x + (curX)
-                    y = y + (curY)
-                end
+    static parsePath(d, outX, outY, maxPoints) {
+        var tokens = PathParser.tokenize(d)
+        var count = [0]
+        var fixedPoint = FixedPoint.getInstance()
+        var curX = 0
+        var curY = 0
+        var startX = 0
+        var startY = 0
+        var idx = 0
+        while ((idx < tokens.count)) {
+            var tok = tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]
+            var cmd = JR.charAt(tok, 0)
+            if (((cmd == "M".bytes[0]) || (cmd == "m".bytes[0]))) {
+                var x = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var y = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                if ((cmd == "m".bytes[0])) {
+                    x = JR.i32(x + curX)
+                    y = JR.i32(y + curY)
+                }
                 curX = x
                 curY = y
                 startX = x
                 startY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "L" or cmd == "l" then
-                local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "l" then
-                    x = x + (curX)
-                    y = y + (curY)
-                end
+                outX[count[0]] = curX
+                outY[count[0]] = curY
+                count[0] = JR.i32(count[0] + 1)
+            } else if (((cmd == "L".bytes[0]) || (cmd == "l".bytes[0]))) {
+                var x = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var y = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                if ((cmd == "l".bytes[0])) {
+                    x = JR.i32(x + curX)
+                    y = JR.i32(y + curY)
+                }
                 curX = x
                 curY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "V" or cmd == "v" then
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "v" then
-                    y = y + (curY)
-                end
+                outX[count[0]] = curX
+                outY[count[0]] = curY
+                count[0] = JR.i32(count[0] + 1)
+            } else if (((cmd == "V".bytes[0]) || (cmd == "v".bytes[0]))) {
+                var y = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                if ((cmd == "v".bytes[0])) {
+                    y = JR.i32(y + curY)
+                }
                 curY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "C" or cmd == "c" then
-                local x1 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y1 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local x2 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y2 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local x3 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y3 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "c" then
-                    x1 = x1 + (curX)
-                    y1 = y1 + (curY)
-                    x2 = x2 + (curX)
-                    y2 = y2 + (curY)
-                    x3 = x3 + (curX)
-                    y3 = y3 + (curY)
-                end
-                PGUtil.getInstance():flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
+                outX[count[0]] = curX
+                outY[count[0]] = curY
+                count[0] = JR.i32(count[0] + 1)
+            } else if (((cmd == "C".bytes[0]) || (cmd == "c".bytes[0]))) {
+                var x1 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var y1 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var x2 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var y2 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var x3 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                var y3 = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                if ((cmd == "c".bytes[0])) {
+                    x1 = JR.i32(x1 + curX)
+                    y1 = JR.i32(y1 + curY)
+                    x2 = JR.i32(x2 + curX)
+                    y2 = JR.i32(y2 + curY)
+                    x3 = JR.i32(x3 + curX)
+                    y3 = JR.i32(y3 + curY)
+                }
+                PGUtil.getInstance().flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
                 curX = x3
                 curY = y3
-            elseif cmd == "Z" or cmd == "z" then
+            } else if (((cmd == "Z".bytes[0]) || (cmd == "z".bytes[0]))) {
                 curX = startX
                 curY = startY
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            end
-            while idx < (tokens.n or #tokens) and not PathParser.isCommand(tokens[idx + 1]) do
-                if cmd == "M" or cmd == "m" or cmd == "L" or cmd == "l" then
-                    local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    if cmd == "m" or cmd == "l" then
-                        x = x + (curX)
-                        y = y + (curY)
-                    end
+                outX[count[0]] = curX
+                outY[count[0]] = curY
+                count[0] = JR.i32(count[0] + 1)
+            }
+            while (((idx < tokens.count) && !PathParser.isCommand(tokens[idx]))) {
+                if (((((cmd == "M".bytes[0]) || (cmd == "m".bytes[0])) || (cmd == "L".bytes[0])) || (cmd == "l".bytes[0]))) {
+                    var x = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                    var y = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                    if (((cmd == "m".bytes[0]) || (cmd == "l".bytes[0]))) {
+                        x = JR.i32(x + curX)
+                        y = JR.i32(y + curY)
+                    }
                     curX = x
                     curY = y
-                    outX[count[1] + 1] = curX
-                    outY[count[1] + 1] = curY
-                    count[1] = count[1] + 1
-                elseif cmd == "V" or cmd == "v" then
-                    local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    if cmd == "v" then
-                        y = y + (curY)
-                    end
+                    outX[count[0]] = curX
+                    outY[count[0]] = curY
+                    count[0] = JR.i32(count[0] + 1)
+                } else if (((cmd == "V".bytes[0]) || (cmd == "v".bytes[0]))) {
+                    var y = fixedPoint.toFixed(Num.fromString(tokens[Fn.new {
+var jold = idx
+idx = JR.i32(jold + 1)
+return jold
+}.call()]))
+                    if ((cmd == "v".bytes[0])) {
+                        y = JR.i32(y + curY)
+                    }
                     curY = y
-                    outX[count[1] + 1] = curX
-                    outY[count[1] + 1] = curY
-                    count[1] = count[1] + 1
-                end
-            end
-        end
-        return count[1]
-end
+                    outX[count[0]] = curX
+                    outY[count[0]] = curY
+                    count[0] = JR.i32(count[0] + 1)
+                }
+            }
+        }
+        return count[0]
+    }
+    
 
+    static isCommand(tok) {
+        var c = JR.charAt(tok, 0)
+        return (JR.indexOf("MmLlVvCcZz", c) >= 0)
+    }
+}
 
-function PathParser.isCommand(tok)
-        local c = string.sub(tok, (0) + 1, (0) + 1)
-        return ((string.find("MmLlVvCcZz", c, 1, true) or 0) - 1) >= 0
-end
-
-return PathParser
+import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../java/lang/Double" for Double
+import "../../../java/lang/StringBuffer" for StringBuffer
+import "./FixedPoint" for FixedPoint
+import "./PGUtil" for PGUtil
 

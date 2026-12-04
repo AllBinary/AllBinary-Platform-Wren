@@ -1,53 +1,63 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.shader
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class ShaderStrings is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ShaderStrings.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  NO_PROGRAM_HANDLE { _NO_PROGRAM_HANDLE }
+  NO_PROGRAM_HANDLE=(value) { _NO_PROGRAM_HANDLE = value }
+  UNIFORM_BLOCK_HANDLE { _UNIFORM_BLOCK_HANDLE }
+  UNIFORM_BLOCK_HANDLE=(value) { _UNIFORM_BLOCK_HANDLE = value }
+  UNIFORM_HANDLE { _UNIFORM_HANDLE }
+  UNIFORM_HANDLE=(value) { _UNIFORM_HANDLE = value }
+  UNIFORM_ATTRIBUTE_HANDLE { _UNIFORM_ATTRIBUTE_HANDLE }
+  UNIFORM_ATTRIBUTE_HANDLE=(value) { _UNIFORM_ATTRIBUTE_HANDLE = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_ShaderStrings() {
+    _NO_PROGRAM_HANDLE = null
+    _UNIFORM_BLOCK_HANDLE = null
+    _UNIFORM_HANDLE = null
+    _UNIFORM_ATTRIBUTE_HANDLE = null
+        _NO_PROGRAM_HANDLE = "No program handle"
+        _UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: "
+        _UNIFORM_HANDLE = "Uniform Handle: "
+        _UNIFORM_ATTRIBUTE_HANDLE = "Uniform Attribute Handle: "
+  }
 
-local ShaderStrings = {}
-ShaderStrings.__index = ShaderStrings
-ShaderStrings.className = "ShaderStrings"
+  construct new() {
+    super()
+    initFields_ShaderStrings()
+  }
+    
 
-function ShaderStrings:_init_fields()
-    self.NO_PROGRAM_HANDLE = "No program handle"
-    self.UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: "
-    self.UNIFORM_HANDLE = "Uniform Handle: "
-    self.UNIFORM_ATTRIBUTE_HANDLE = "Uniform Attribute Handle: "
-end
-
-function ShaderStrings.new()
-    local self = setmetatable({}, ShaderStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function ShaderStrings.getInstance()
+    static getInstance() {
         return ShaderStrings.instance
-end
+    }
+}
 
-ShaderStrings.instance = ShaderStrings.new()
-
-return ShaderStrings
 

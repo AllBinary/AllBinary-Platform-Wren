@@ -1,56 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.displayable.canvas
 
-local ItemPaintable = require("org.allbinary.graphics.form.ItemPaintable")
-local ItemPaintableFactory = require("org.allbinary.graphics.form.ItemPaintableFactory")
-local PaintableForm = require("org.allbinary.graphics.form.PaintableForm")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/graphics/form/ItemPaintableFactory" for ItemPaintableFactory
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PreGameLockableFormPaintableFactory is ItemPaintableFactory {
+  lockedIndex { _lockedIndex }
+  lockedIndex=(value) { _lockedIndex = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PreGameLockableFormPaintableFactory() {
+    _lockedIndex = 0
+        
+  }
+    
 
-local PreGameLockableFormPaintableFactory = {}
-PreGameLockableFormPaintableFactory.__index = PreGameLockableFormPaintableFactory
-PreGameLockableFormPaintableFactory.className = "PreGameLockableFormPaintableFactory"
-setmetatable(PreGameLockableFormPaintableFactory, {__index = ItemPaintableFactory})
+    construct new(lockedIndex) {
+    super()
+    initFields_PreGameLockableFormPaintableFactory()
+        _lockedIndex = lockedIndex
+    }
+    
 
-function PreGameLockableFormPaintableFactory:_init_fields()
-    self.lockedIndex = nil
-end
+    getInstanceItemPaintable(paintableForm) {
+        return PreGameLockablePaintable.new(paintableForm, _lockedIndex)
+    }
+}
 
-
-function PreGameLockableFormPaintableFactory.new(lockedIndex)
-    local self = setmetatable(ItemPaintableFactory.new(), PreGameLockableFormPaintableFactory)
-    self:_init_fields()
-        self.lockedIndex = lockedIndex
-    return self
-end
-
-
--- throws Exception
-function PreGameLockableFormPaintableFactory:getInstanceItemPaintable(paintableForm)
-        return PreGameLockablePaintable.new(paintableForm, self.lockedIndex)
-end
-
-return PreGameLockableFormPaintableFactory
+import "../../../../../org/allbinary/graphics/form/ItemPaintable" for ItemPaintable
+import "../../../../../org/allbinary/graphics/form/PaintableForm" for PaintableForm
+import "../../../../../org/allbinary/graphics/form/ScrollCurrentSelectionForm" for ScrollCurrentSelectionForm
+import "./PreGameLockablePaintable" for PreGameLockablePaintable
 

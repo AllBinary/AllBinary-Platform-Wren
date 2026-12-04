@@ -1,104 +1,92 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.image.opengles
 
--- local GL = require("javax.microedition.khronos.opengles.GL")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local GL11 = require("javax.microedition.khronos.opengles.GL11")
--- local GL11Ext = require("javax.microedition.khronos.opengles.GL11Ext")
--- local Image = require("javax.microedition.lcdui.Image")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local DisplayChangeEvent = require("org.allbinary.graphics.displayable.event.DisplayChangeEvent")
-local OpenGLLogUtil = require("org.allbinary.graphics.opengles.OpenGLLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./OpenGLESImage" for OpenGLESImage
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+//Many devices don't support this even though it is supposed to
+class OpenGLESGL11ExtImage is OpenGLESImage {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  a { _a }
+  a=(value) { _a = value }
+  rectangle { _rectangle }
+  rectangle=(value) { _rectangle = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_OpenGLESGL11ExtImage() {
+    _logUtil = null
+    _a = 0
+    _rectangle = null
+        _logUtil = LogUtil.getInstance()
+        _a = 0
+        
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new(image, bitmapFactory, textureFactory) {
+        super(image, bitmapFactory, textureFactory)
+        initFields_OpenGLESGL11ExtImage()
+        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
+        _rectangle = [0, this.getHeight(), this.getWidth(), -this.getHeight()]
+    }
+    
 
---Many devices don't support this even though it is supposed to
-local OpenGLESGL11ExtImage = {}
-OpenGLESGL11ExtImage.__index = OpenGLESGL11ExtImage
-OpenGLESGL11ExtImage.className = "OpenGLESGL11ExtImage"
-setmetatable(OpenGLESGL11ExtImage, {__index = OpenGLESImage})
+    onDisplayChangeEvent(displayChangeEvent) {
+        var jerror0 = Fiber.new {
+            _logUtil.putF(this.commonStrings.START, this, "onResize")
+            _a = (DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight())
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            _logUtil.put(this.commonStrings.EXCEPTION, this, "onResize", e)
+        }
+    }
+    
 
-function OpenGLESGL11ExtImage:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.a = 0
-    self.rectangle = nil
-end
+    set(gl) {
+        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
+        var gl11 = gl
+        if (super.initTexture(gl11)) {
+            this.textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true)
+            gl11.glTexParameteriv(GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, _rectangle, 0)
+            gl11.glDisable(GL10.GL_TEXTURE_2D)
+            OpenGLLogUtil.getInstance().logError(gl11, this)
+        }
+    }
+    
 
+    draw(gl, x, y, z) {
+        gl.glEnable(GL10.GL_TEXTURE_2D)
+        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID)
+        var gl11Ext = gl
+        gl11Ext.glDrawTexfOES(x, (JR.i32(_a - y)), z, this.getWidth(), this.getHeight())
+        gl.glDisable(GL10.GL_TEXTURE_2D)
+    }
+}
 
-function OpenGLESGL11ExtImage.new(image, bitmapFactory, textureFactory)
-    local self = setmetatable(OpenGLESImage.new(image, bitmapFactory, textureFactory), OpenGLESGL11ExtImage)
-    self:_init_fields()
-        -- super(...) made self above
-        self:onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        self.rectangle = {0, self:getHeight(), self:getWidth(), -self:getHeight()}
-    return self
-end
-
-
-function OpenGLESGL11ExtImage:onDisplayChangeEvent(displayChangeEvent)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "onResize")
-            self.a = DisplayInfoSingleton.getInstance():getLastHeight() - self:getHeight()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "onResize", e)
-        end
-end
-
-
-function OpenGLESGL11ExtImage:set(gl)
-        self:onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        local gl11 = gl
-        if OpenGLESImage.initTexture(self, gl11) then
-            self.textureFactory:load(gl11, self.GL10.GL_TEXTURE_2D, 0, self, 0, true)
-            gl11:glTexParameteriv(self.GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, self.rectangle, 0)
-            gl11:glDisable(self.GL10.GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance():logError(gl11, self)
-        end
-end
-
-
-function OpenGLESGL11ExtImage:draw(gl, x, y, z)
-        gl:glEnable(self.GL10.GL_TEXTURE_2D)
-        gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        local gl11Ext = gl
-        gl11Ext:glDrawTexfOES((x + 0.0), ((self.a - y) + 0.0), (z + 0.0), (self:getWidth() + 0.0), (self:getHeight() + 0.0))
-        gl:glDisable(self.GL10.GL_TEXTURE_2D)
-end
-
-return OpenGLESGL11ExtImage
+import "../../../../javax/microedition/khronos/opengles/GL" for GL
+import "../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../javax/microedition/khronos/opengles/GL11" for GL11
+import "../../../../javax/microedition/khronos/opengles/GL11Ext" for GL11Ext
+import "../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent" for DisplayChangeEvent
+import "../../../../org/allbinary/graphics/opengles/OpenGLLogUtil" for OpenGLLogUtil
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/platform/graphics/PlatformBitmapBaseFactory" for PlatformBitmapBaseFactory
+import "../../../../org/allbinary/platform/opengles/PlatformTextureBaseFactory" for PlatformTextureBaseFactory
 

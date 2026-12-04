@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class MotionGestureRecognizer is JObject {
   logUtil { _logUtil }
@@ -213,6 +213,7 @@ import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUti
 import "../../../../../org/allbinary/logic/math/J2SEMath" for J2SEMath
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../java/lang/Math" for Math
 import "./TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "./MotionGestureInput" for MotionGestureInput
 

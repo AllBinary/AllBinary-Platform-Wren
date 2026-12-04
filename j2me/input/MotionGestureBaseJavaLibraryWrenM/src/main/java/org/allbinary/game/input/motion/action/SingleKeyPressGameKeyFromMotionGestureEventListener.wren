@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.motion.action
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListener" for CompleteMotionGestureInputEventListener
 
 class SingleKeyPressGameKeyFromMotionGestureEventListener is CompleteMotionGestureInputEventListener {

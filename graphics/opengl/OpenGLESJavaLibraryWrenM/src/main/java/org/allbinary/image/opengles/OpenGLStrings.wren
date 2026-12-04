@@ -1,39 +1,41 @@
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+// Generated Code Do Not Modify
+// package org.allbinary.image.opengles
 
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class OpenGLStrings is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OpenGLStrings.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  GL_ERROR_LABEL { _GL_ERROR_LABEL }
+  GL_ERROR_LABEL=(value) { _GL_ERROR_LABEL = value }
+  SET { _SET }
+  SET=(value) { _SET = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_OpenGLStrings() {
+    _GL_ERROR_LABEL = null
+    _SET = null
+        _GL_ERROR_LABEL = "GLError: "
+        _SET = "set(GL10)"
+  }
 
-local OpenGLStrings = {}
-OpenGLStrings.__index = OpenGLStrings
-OpenGLStrings.className = "OpenGLStrings"
+  construct new() {
+    super()
+    initFields_OpenGLStrings()
+  }
+    
 
-function OpenGLStrings:_init_fields()
-    self.GL_ERROR_LABEL = "GLError: "
-    self.SET = "set(GL10)"
-end
-
-function OpenGLStrings.new()
-    local self = setmetatable({}, OpenGLStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLStrings.getInstance()
+    static getInstance() {
         return OpenGLStrings.instance
-end
+    }
+}
 
-OpenGLStrings.instance = OpenGLStrings.new()
-
-return OpenGLStrings
 

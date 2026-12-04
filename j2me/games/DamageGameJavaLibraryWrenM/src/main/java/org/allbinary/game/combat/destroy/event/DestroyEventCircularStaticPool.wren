@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.combat.destroy.event
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DestroyEventCircularStaticPool is JObject {
     static instance {

@@ -1,135 +1,174 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.behavior.topview.placement
 
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TileLayer = require("org.mapeditor.core.TileLayer")
-local TiledMap = require("org.mapeditor.core.TiledMap")
-local TileMapPlacementVisitor = require("org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
+import "../../../../../../allbinary_java" for JObject, JException, JR
+import "./TileMapPlacementVisitor" for TileMapPlacementVisitor
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PropsTileMapPlacementVisitor is TileMapPlacementVisitor {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  randomFactory { _randomFactory }
+  randomFactory=(value) { _randomFactory = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PropsTileMapPlacementVisitor() {
+    _logUtil = null
+    _randomFactory = null
+        _logUtil = LogUtil.getInstance()
+        _randomFactory = MyRandomFactory.getInstance()
+  }
 
-local PropsTileMapPlacementVisitor = {}
-PropsTileMapPlacementVisitor.__index = PropsTileMapPlacementVisitor
-PropsTileMapPlacementVisitor.className = "PropsTileMapPlacementVisitor"
-setmetatable(PropsTileMapPlacementVisitor, {__index = TileMapPlacementVisitor})
+  construct new() {
+    super()
+    initFields_PropsTileMapPlacementVisitor()
+  }
+    
 
-function PropsTileMapPlacementVisitor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.randomFactory = MyRandomFactory.getInstance()
-end
+    visit(lastMap, mapData) {
+        var layerIndex = 0
+        var tileLayer = (lastMap.getLayer(layerIndex))
+        var mapArray = tileLayer.getMapArray()
+        var size = mapData.count
+        var size2 = mapData[0].count
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            if (true) {
+                var index2 = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index2 = JR.i32(index2 + 1)
+                    }
+                    jfirst = false
+                    if (!((index2 < size2))) break
+                if ((mapArray[index][index2] == 14)) {
+                } else {
+                    this.visit2(mapArray, mapData, index, index2)
+                }
+                if (((index % 7) == 0)) {
+                    if ((mapArray[index][index2] == 19)) {
+                        var randomInt = _randomFactory.getAbsoluteNextIntAllowZero(3)
+                        if ((randomInt == 0)) {
+                            mapData[index][index2] = 1
+                        } else if ((randomInt == 1)) {
+                            mapData[index][index2] = 81
+                        } else if ((randomInt == 2)) {
+                            mapData[index][index2] = 97
+                        }
+                    } else if ((mapArray[index][index2] == 17)) {
+                        var randomInt = _randomFactory.getAbsoluteNextIntAllowZero(3)
+                        if ((randomInt == 0)) {
+                            mapData[index][index2] = 17
+                        } else if ((randomInt == 1)) {
+                            mapData[index][index2] = 81
+                        } else if ((randomInt == 2)) {
+                            mapData[index][index2] = 97
+                        }
+                    }
+                }
+                if (((index2 % 7) == 0)) {
+                    if ((mapArray[index][index2] == 34)) {
+                        var randomInt = _randomFactory.getAbsoluteNextIntAllowZero(4)
+                        if ((randomInt == 0)) {
+                            mapData[index][index2] = 33
+                        } else if ((randomInt == 1)) {
+                            mapData[index][index2] = 65
+                        } else if ((randomInt == 2)) {
+                            mapData[index][index2] = 81
+                        } else if ((randomInt == 3)) {
+                            mapData[index][index2] = 97
+                        }
+                    }
+                }
+                }
+            }
+            }
+        }
+    }
+    
 
-function PropsTileMapPlacementVisitor.new()
-    local self = setmetatable(TileMapPlacementVisitor.new(), PropsTileMapPlacementVisitor)
-    self:_init_fields()
-    return self
-end
-
-
-function PropsTileMapPlacementVisitor:visit(lastMap, mapData)
-        local layerIndex = 0
-        local tileLayer = (lastMap:getLayer(layerIndex))
-        local mapArray = tileLayer:getMapArray()
-        local size = (mapData.n or #mapData)
-        local size2 = (mapData[1].n or #mapData[1])
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1 do
-                if mapArray[index + 1][index2 + 1] == 14 then
-                else
-                    self:visit2(mapArray, mapData, index, index2)
-                end
-                if math.fmod(index, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 19 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 1
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    elseif mapArray[index + 1][index2 + 1] == 17 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 17
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-                if math.fmod(index2, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 34 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(4)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 33
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 65
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 3 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-            end
-        end
-end
-
-
-function PropsTileMapPlacementVisitor:visit2(mapArray, mapData, index, index2)
-        local commonStrings = CommonStrings.getInstance()
-        local countX = 0
-        local countY = 0
-        local index3 = index - 1
-        for index4 = index2 - 1, 0 + 1, -1 do
-            index3 = index3 - 1
-            if index3 < 0 or index4 < 0 then
+    visit2(mapArray, mapData, index, index2) {
+        var commonStrings = CommonStrings.getInstance()
+        var countX = 0
+        var countY = 0
+        var index3 = JR.i32(index - 1)
+        if (true) {
+            var index4 = JR.i32(index2 - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index4 = JR.i32(index4 - 1)
+                }
+                jfirst = false
+                if (!((index4 > 0))) break
+            index3 = JR.i32(index3 - 1)
+            if (((index3 < 0) || (index4 < 0))) {
                 return
-            end
-            if mapArray[index3 + 1][index4 + 1] ~= 14 or mapData[index3 + 1][index4 + 1] ~= 0 then
-                if countX > 10 and countY > 10 then
-                    for index5 = index3 + 1, index - 1 - 1 do
-                        for index6 = index4 + 1, index2 - 1 - 1 do
-                            if mapArray[index5 + 1][index6 + 1] ~= 14 or mapData[index5 + 1][index6 + 1] ~= 0 then
+            }
+            if (((mapArray[index3][index4] != 14) || (mapData[index3][index4] != 0))) {
+                if (((countX > 10) && (countY > 10))) {
+                    if (true) {
+                        var index5 = JR.i32(index3 + 1)
+                        var jfirst = true
+                        while (true) {
+                            if (!jfirst) {
+                                index5 = JR.i32(index5 + 1)
+                            }
+                            jfirst = false
+                            if (!((index5 < JR.i32(index - 1)))) break
+                        if (true) {
+                            var index6 = JR.i32(index4 + 1)
+                            var jfirst = true
+                            while (true) {
+                                if (!jfirst) {
+                                    index6 = JR.i32(index6 + 1)
+                                }
+                                jfirst = false
+                                if (!((index6 < JR.i32(index2 - 1)))) break
+                            if (((mapArray[index5][index6] != 14) || (mapData[index5][index6] != 0))) {
                                 return
-                            end
-                        end
-                    end
-                    local x = index - (java_idiv(countX, 2))
-                    local y = index2 - (java_idiv(countY, 2))
-                    if x >= 0 and y >= 0 and x < (mapData.n or #mapData) and y < (mapData[1].n or #mapData[1]) then
-                    end
-                end
+                            }
+                            }
+                        }
+                        }
+                    }
+                    var x = JR.i32(index - (JR.idiv(countX, 2)))
+                    var y = JR.i32(index2 - (JR.idiv(countY, 2)))
+                    if (((((x >= 0) && (y >= 0)) && (x < mapData.count)) && (y < mapData[0].count))) {
+                    }
+                }
                 return
-            end
-            countY = countY + 1
-            countX = countX + 1
-        end
-end
+            }
+            countY = JR.i32(countY + 1)
+            countX = JR.i32(countX + 1)
+            }
+        }
+    }
+}
 
-return PropsTileMapPlacementVisitor
+import "../../../../../../org/allbinary/game/rand/MyRandomFactory" for MyRandomFactory
+import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../../org/mapeditor/core/TileLayer" for TileLayer
+import "../../../../../../org/mapeditor/core/TiledMap" for TiledMap
 

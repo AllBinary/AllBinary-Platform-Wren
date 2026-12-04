@@ -1,94 +1,100 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local AllBinaryGameLayer = require("org.allbinary.game.layer.AllBinaryGameLayer")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeographicMapEventHandler is BasicEventHandler {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = GeographicMapEventHandler.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  list { _list }
+  list=(value) { _list = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GeographicMapEventHandler() {
+    _list = null
+        _list = BasicArrayListD.new()
+  }
+    
 
-local GeographicMapEventHandler = {}
-GeographicMapEventHandler.__index = GeographicMapEventHandler
-GeographicMapEventHandler.className = "GeographicMapEventHandler"
-setmetatable(GeographicMapEventHandler, {__index = BasicEventHandler})
-
-function GeographicMapEventHandler:_init_fields()
-    self.list = BasicArrayListD.new()
-end
-
-
-function GeographicMapEventHandler.getInstance()
+    static getInstance() {
         return GeographicMapEventHandler.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_GeographicMapEventHandler()
+    }
+    
 
-function GeographicMapEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), GeographicMapEventHandler)
-    self:_init_fields()
-    return self
-end
+    addListener(gameLayer) {
+        if (!_list.contains(gameLayer)) {
+            _list.add(gameLayer)
+        }
+    }
+    
 
+    removeAllListeners() {
+        _list.clear()
+        super.removeAllListeners()
+    }
+    
 
-function GeographicMapEventHandler:addListener(gameLayer)
-        if not self.list:contains(gameLayer) then
-            self.list:add(gameLayer)
-        end
-end
+    removeListener(eventListenerInterface) {
+        _list.remove(eventListenerInterface)
+        super.removeListener(eventListenerInterface)
+    }
+    
 
+    fireEvent() {
+        if (true) {
+            var index = _list.size()
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            var jerror0 = Fiber.new {
+                var gameLayer = _list.get(index)
+                gameLayer.move()
+            }.try()
+            if (jerror0 != null) {
+                var e = jerror0
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
+            }
+            }
+        }
+    }
+}
 
-function GeographicMapEventHandler:removeAllListeners()
-        self.list:clear()
-        BasicEventHandler.removeAllListeners(self)
-end
-
-
-function GeographicMapEventHandler:removeListener(eventListenerInterface)
-        self.list:remove(eventListenerInterface)
-        BasicEventHandler.removeListener(self, eventListenerInterface)
-end
-
-
-function GeographicMapEventHandler:fireEvent()
-        do
-            local index = self.list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local try_ok, try_error = pcall(function()
-                local gameLayer = self.list:get(index)
-                gameLayer:move()
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-            end
-        end
-end
-
-GeographicMapEventHandler.instance = GeographicMapEventHandler.new()
-
-return GeographicMapEventHandler
+import "../../../../../../org/allbinary/game/layer/AllBinaryGameLayer" for AllBinaryGameLayer
+import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
+import "../../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

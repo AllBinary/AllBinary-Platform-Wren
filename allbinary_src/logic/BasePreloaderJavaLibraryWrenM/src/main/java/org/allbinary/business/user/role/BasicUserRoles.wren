@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.role
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicUserRoles is JObject {
     static instance {

@@ -1,174 +1,171 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local Layer = require("org.allbinary.layer.Layer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class BasicGeographicMapUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = BasicGeographicMapUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_BasicGeographicMapUtil() {
+    _logUtil = null
+        _logUtil = LogUtil.getInstance()
+  }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  construct new() {
+    super()
+    initFields_BasicGeographicMapUtil()
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicGeographicMapUtil = {}
-BasicGeographicMapUtil.__index = BasicGeographicMapUtil
-BasicGeographicMapUtil.className = "BasicGeographicMapUtil"
-
-function BasicGeographicMapUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function BasicGeographicMapUtil.new()
-    local self = setmetatable({}, BasicGeographicMapUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicGeographicMapUtil.getInstance()
+    static getInstance() {
         return BasicGeographicMapUtil.instance
-end
+    }
+    
 
+    getBorderingRow(direction, oldGeographicMapCellPosition) {
+        var LOCATION_CHANGE = 1
+        var jswitch0 = direction
+        if (jswitch0 == 0) {
+                return oldGeographicMapCellPosition.getRow()
+        } else if (jswitch0 == 1) {
+                return oldGeographicMapCellPosition.getRow()
+        } else if (jswitch0 == 2) {
+                return (oldGeographicMapCellPosition.getRow() + LOCATION_CHANGE)
+        } else if (jswitch0 == 3) {
+                return (oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE)
+        } else {
+                Fiber.abort(JR.exception("Exception", "Only Four Directions"))
+        }
+    }
+    
 
--- throws Exception
-function BasicGeographicMapUtil:getBorderingRow(direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE = 1
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                return oldGeographicMapCellPosition:getRow()
-            elseif switch_value == 1 then
-                return oldGeographicMapCellPosition:getRow()
-            elseif switch_value == 2 then
-                return oldGeographicMapCellPosition:getRow() + LOCATION_CHANGE
-            elseif switch_value == 3 then
-                return oldGeographicMapCellPosition:getRow() - LOCATION_CHANGE
-            else
-                error(java_exception("Exception", "Only Four Directions"), 0)
-            end
-        end
-end
+    getBorderingColumn(direction, oldGeographicMapCellPosition) {
+        var LOCATION_CHANGE = 1
+        var jswitch1 = direction
+        if (jswitch1 == 0) {
+                return (oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE)
+        } else if (jswitch1 == 1) {
+                return (oldGeographicMapCellPosition.getColumn() + LOCATION_CHANGE)
+        } else if (jswitch1 == 2) {
+                return oldGeographicMapCellPosition.getColumn()
+        } else if (jswitch1 == 3) {
+                return oldGeographicMapCellPosition.getColumn()
+        } else {
+                Fiber.abort(JR.exception("Exception", "Only Four Directions"))
+        }
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMapUtil:getBorderingColumn(direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE = 1
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                return oldGeographicMapCellPosition:getColumn() - LOCATION_CHANGE
-            elseif switch_value == 1 then
-                return oldGeographicMapCellPosition:getColumn() + LOCATION_CHANGE
-            elseif switch_value == 2 then
-                return oldGeographicMapCellPosition:getColumn()
-            elseif switch_value == 3 then
-                return oldGeographicMapCellPosition:getColumn()
-            else
-                error(java_exception("Exception", "Only Four Directions"), 0)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapUtil:isSameCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        if fromColumn == goColumn and fromRow == goRow then
+    isSameCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition) {
+        var fromColumn = fromGeographicMapCellPosition.getColumn()
+        var fromRow = fromGeographicMapCellPosition.getRow()
+        var goColumn = toGeographicMapCellPosition.getColumn()
+        var goRow = toGeographicMapCellPosition.getRow()
+        if (((fromColumn == goColumn) && (fromRow == goRow))) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    createAllBinaryTiledLayerArray(geographicMapInterfaceArray) {
+        var tiledLayerArray = List.filled(geographicMapInterfaceArray.count, null)
+        return this.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
+    }
+    
 
-function BasicGeographicMapUtil:createAllBinaryTiledLayerArray(geographicMapInterfaceArray)
-        local tiledLayerArray = java_new_array(nil, (geographicMapInterfaceArray.n or #geographicMapInterfaceArray))
-        return self:getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
-end
-
-
-function BasicGeographicMapUtil:getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, startIndex)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        local count = 0
-        do
-            local index = size + startIndex
-            while (function() index = index - 1 return index end)() >= startIndex do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            tiledLayerArray[(function() local value = count count = value + 1 return value end)() + 1] = geographicMapInterface:getAllBinaryTiledLayer()
-            end
-        end
+    getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, startIndex) {
+        var geographicMapInterface = null
+        var size = geographicMapInterfaceArray.count
+        var count = 0
+        if (true) {
+            var index = JR.i32(size + startIndex)
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= startIndex))) break
+            geographicMapInterface = geographicMapInterfaceArray[index]
+            tiledLayerArray[Fn.new {
+var jold = count
+count = JR.i32(jold + 1)
+return jold
+}.call()] = geographicMapInterface.getAllBinaryTiledLayer()
+            }
+        }
         return tiledLayerArray
-end
+    }
+    
 
+    move(geographicMapInterfaceArray, dx, dy) {
+        var geographicMapInterface = null
+        var size = geographicMapInterfaceArray.count
+        if (true) {
+            var index = size
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            geographicMapInterface = geographicMapInterfaceArray[index]
+            geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
+            }
+        }
+    }
+    
 
-function BasicGeographicMapUtil:move(geographicMapInterfaceArray, dx, dy)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            geographicMapInterface:getAllBinaryTiledLayer():moveDXY(dx, dy)
-            end
-        end
-end
+    setPosition(geographicMapInterfaceArray, x, y) {
+        var geographicMapInterface = null
+        var size = geographicMapInterfaceArray.count
+        if (true) {
+            var index = size
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            geographicMapInterface = geographicMapInterfaceArray[index]
+            geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
+            }
+        }
+    }
+}
 
-
-function BasicGeographicMapUtil:setPosition(geographicMapInterfaceArray, x, y)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            geographicMapInterface:getAllBinaryTiledLayer():setPosition(x, y, geographicMapInterface:getAllBinaryTiledLayer():getZP())
-            end
-        end
-end
-
-BasicGeographicMapUtil.instance = BasicGeographicMapUtil.new()
-
-return BasicGeographicMapUtil
+import "../../../../../../org/allbinary/layer/Layer" for Layer
+import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./BasicGeographicMap" for BasicGeographicMap
 

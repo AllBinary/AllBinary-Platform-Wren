@@ -1,66 +1,55 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.capital.event
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class CapitalEvent is AllBinaryEventObject {
+  value { _value }
+  value=(value) { _value = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_CapitalEvent() {
+    _value = 0
+        _value = 0
+  }
+    
 
-local CapitalEvent = {}
-CapitalEvent.__index = CapitalEvent
-CapitalEvent.className = "CapitalEvent"
-setmetatable(CapitalEvent, {__index = AllBinaryEventObject})
+    construct new(anyType) {
+        super(anyType)
+        initFields_CapitalEvent()
+    }
+    
 
-function CapitalEvent:_init_fields()
-    self.value = 0
-end
+    toString() {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append("CapitalEvent: Value: \n")
+        stringBuffer.appendint(this.getValue())
+        return stringBuffer.toString()
+    }
+    
 
+    getValue() {
+        return _value
+    }
+    
 
-function CapitalEvent.new(anyType)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), CapitalEvent)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+    setValue(value) {
+        _value = value
+    }
+}
 
-
-function CapitalEvent:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CapitalEvent: Value: \n")
-        stringBuffer:appendint(self:getValue())
-        return tostring(stringBuffer)
-end
-CapitalEvent.__tostring = function(self) return self:toString() end
-
-
-function CapitalEvent:getValue()
-        return self.value
-end
-
-
-function CapitalEvent:setValue(value)
-        self.value = value
-end
-
-return CapitalEvent
+import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 

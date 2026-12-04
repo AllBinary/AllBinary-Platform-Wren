@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.thread
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception, InterruptedException
 import "../../../java/lang/Thread" for Thread
 
 class PooledThread is Thread {

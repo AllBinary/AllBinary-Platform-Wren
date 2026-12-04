@@ -1,74 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local CanvasDrawLineString = require("org.allbinary.graphics.draw.CanvasDrawLineString")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PreGameSelectorPaintable is InitUpdatePaintable {
+  title { _title }
+  title=(value) { _title = value }
+  canvasDrawLineString { _canvasDrawLineString }
+  canvasDrawLineString=(value) { _canvasDrawLineString = value }
+  preGameScrollSelectionForm { _preGameScrollSelectionForm }
+  preGameScrollSelectionForm=(value) { _preGameScrollSelectionForm = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PreGameSelectorPaintable() {
+    _title = null
+    _canvasDrawLineString = null
+    _preGameScrollSelectionForm = null
+        
+        
+        
+  }
+    
 
-local PreGameSelectorPaintable = {}
-PreGameSelectorPaintable.__index = PreGameSelectorPaintable
-PreGameSelectorPaintable.className = "PreGameSelectorPaintable"
-setmetatable(PreGameSelectorPaintable, {__index = InitUpdatePaintable})
+    construct new(title, preGameScrollSelectionForm) {
+    super()
+    initFields_PreGameSelectorPaintable()
+        _title = title
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        _canvasDrawLineString = CanvasDrawLineString.new(displayInfo.getLastHalfWidth(), 0)
+        _preGameScrollSelectionForm = preGameScrollSelectionForm
+    }
+    
 
-function PreGameSelectorPaintable:_init_fields()
-    self.title = nil
-    self.canvasDrawLineString = nil
-    self.preGameScrollSelectionForm = nil
-end
+    update() {
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        _canvasDrawLineString = CanvasDrawLineString.new(displayInfo.getLastHalfWidth(), 0)
+    }
+    
 
+    paint(graphics) {
+        graphics.setColor(BasicColorFactory.getInstance().WHITE.intValue())
+        _canvasDrawLineString.paint(graphics, _title, 0)
+        this.getPreGameSelectionForm().paint(graphics)
+    }
+    
 
-function PreGameSelectorPaintable.new(title, preGameScrollSelectionForm)
-    local self = setmetatable(InitUpdatePaintable.new(), PreGameSelectorPaintable)
-    self:_init_fields()
-        self.title = title
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-        self.preGameScrollSelectionForm = preGameScrollSelectionForm
-    return self
-end
+    getPreGameSelectionForm() {
+        return _preGameScrollSelectionForm
+    }
+}
 
-
-function PreGameSelectorPaintable:update()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-end
-
-
-function PreGameSelectorPaintable:paint(graphics)
-        graphics:setColor(math.tointeger(BasicColorFactory.getInstance().WHITE // 1))
-        self.canvasDrawLineString:paint(graphics, self.title, 0)
-        self:getPreGameSelectionForm():paint(graphics)
-end
-
-
-function PreGameSelectorPaintable:getPreGameSelectionForm()
-        return self.preGameScrollSelectionForm
-end
-
-return PreGameSelectorPaintable
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
+import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../../org/allbinary/graphics/draw/CanvasDrawLineString" for CanvasDrawLineString
+import "./PreGameScrollSelectionForm" for PreGameScrollSelectionForm
 

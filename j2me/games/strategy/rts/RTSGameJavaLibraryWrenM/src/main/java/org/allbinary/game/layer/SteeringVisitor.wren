@@ -1,52 +1,43 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class SteeringVisitor is Visitor {
+  list { _list }
+  list=(value) { _list = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_SteeringVisitor() {
+    _list = null
+        _list = BasicArrayListD.new()
+  }
 
-local SteeringVisitor = {}
-SteeringVisitor.__index = SteeringVisitor
-SteeringVisitor.className = "SteeringVisitor"
-setmetatable(SteeringVisitor, {__index = Visitor})
+  construct new() {
+    super()
+    initFields_SteeringVisitor()
+  }
+    
 
-function SteeringVisitor:_init_fields()
-    self.list = BasicArrayListD.new()
-end
+    getList() {
+        return _list
+    }
+}
 
-function SteeringVisitor.new()
-    local self = setmetatable(Visitor.new(), SteeringVisitor)
-    self:_init_fields()
-    return self
-end
-
-
-function SteeringVisitor:getList()
-        return self.list
-end
-
-return SteeringVisitor
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

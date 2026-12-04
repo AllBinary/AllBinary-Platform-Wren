@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.text
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 import "./TextAnimation" for TextAnimation
 
 class CustomTextAnimation is TextAnimation {

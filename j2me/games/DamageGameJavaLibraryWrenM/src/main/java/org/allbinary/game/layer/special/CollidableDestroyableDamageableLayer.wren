@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.special
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 import "../../../../../org/allbinary/game/layer/CollidableCompositeLayer" for CollidableCompositeLayer
 
 class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {

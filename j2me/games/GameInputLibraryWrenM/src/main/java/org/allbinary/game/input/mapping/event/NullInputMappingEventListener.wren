@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.mapping.event
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NullInputMappingEventListener is JObject {
     static NULL_INPUT_MAPPING_EVENT_LISTENER {

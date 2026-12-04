@@ -1,76 +1,77 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input
 
-local AssignWaypointsUtil = require("org.allbinary.game.input.form.AssignWaypointsUtil")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local BuildingLayer = require("org.allbinary.game.layer.building.BuildingLayer")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class SelectAdvancedRTSLayerVisitor is Visitor {
+  selectedRTSLayersPlayerGameInput { _selectedRTSLayersPlayerGameInput }
+  selectedRTSLayersPlayerGameInput=(value) { _selectedRTSLayersPlayerGameInput = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_SelectAdvancedRTSLayerVisitor() {
+    _selectedRTSLayersPlayerGameInput = null
+        
+  }
+    
 
-local SelectAdvancedRTSLayerVisitor = {}
-SelectAdvancedRTSLayerVisitor.__index = SelectAdvancedRTSLayerVisitor
-SelectAdvancedRTSLayerVisitor.className = "SelectAdvancedRTSLayerVisitor"
-setmetatable(SelectAdvancedRTSLayerVisitor, {__index = Visitor})
+    construct new(selectedRTSLayersPlayerGameInput) {
+    super()
+    initFields_SelectAdvancedRTSLayerVisitor()
+        _selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
+    }
+    
 
-function SelectAdvancedRTSLayerVisitor:_init_fields()
-    self.selectedRTSLayersPlayerGameInput = nil
-end
-
-
-function SelectAdvancedRTSLayerVisitor.new(selectedRTSLayersPlayerGameInput)
-    local self = setmetatable(Visitor.new(), SelectAdvancedRTSLayerVisitor)
-    self:_init_fields()
-        self.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
-    return self
-end
-
-
-function SelectAdvancedRTSLayerVisitor:visit(anyType)
-        local selectedLayer = anyType
-        if selectedLayer ~= CollidableDestroyableDamageableLayer.getNullInstance() and selectedLayer:getType() == BuildingLayer.getStaticType() then
-            local rtsGameLayer = selectedLayer
-            local assignWaypointsUtil = AssignWaypointsUtil.getInstance()
-            local list = self.selectedRTSLayersPlayerGameInput:getSelectedBasicArrayList()
-            local currentRTSLayer = nil
-            local unitLayer = nil
-            for index = list:size() - 1, 0, -1 do
-                currentRTSLayer = list:get(index)
-                if currentRTSLayer:getType() == UnitLayer.getStaticType() then
+    visit(anyType) {
+        var selectedLayer = anyType
+        if (((selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance()) && (selectedLayer.getType() == BuildingLayer.getStaticType()))) {
+            var rtsGameLayer = selectedLayer
+            var assignWaypointsUtil = AssignWaypointsUtil.getInstance()
+            var list = _selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList()
+            var currentRTSLayer = null
+            var unitLayer = null
+            if (true) {
+                var index = JR.i32(list.size() - 1)
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index - 1)
+                    }
+                    jfirst = false
+                    if (!((index >= 0))) break
+                currentRTSLayer = list.get(index)
+                if ((currentRTSLayer.getType() == UnitLayer.getStaticType())) {
                     unitLayer = currentRTSLayer
-                    unitLayer:setParentLayer(rtsGameLayer)
-                    assignWaypointsUtil:set(unitLayer, rtsGameLayer)
-                end
-            end
-        end
+                    unitLayer.setParentLayer(rtsGameLayer)
+                    assignWaypointsUtil.set(unitLayer, rtsGameLayer)
+                }
+                }
+            }
+        }
         return NullUtil.getInstance().NULL_OBJECT
-end
+    }
+}
 
-return SelectAdvancedRTSLayerVisitor
+import "../../../../org/allbinary/game/input/form/AssignWaypointsUtil" for AssignWaypointsUtil
+import "../../../../org/allbinary/game/layer/AdvancedRTSGameLayer" for AdvancedRTSGameLayer
+import "../../../../org/allbinary/game/layer/RTSLayer" for RTSLayer
+import "../../../../org/allbinary/game/layer/building/BuildingLayer" for BuildingLayer
+import "../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
+import "../../../../org/allbinary/game/layer/unit/UnitLayer" for UnitLayer
+import "../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "./SelectedRTSLayersPlayerGameInput" for SelectedRTSLayersPlayerGameInput
 

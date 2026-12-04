@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item.validation
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, NumberFormatException
 import "../../../../../../org/allbinary/logic/control/validate/ValidatorBase" for ValidatorBase
 
 class NumberTextFieldItemValidator is ValidatorBase {

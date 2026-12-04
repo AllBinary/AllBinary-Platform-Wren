@@ -109,6 +109,8 @@ class GL11Ext is JObject {
     
 
     glMatrixIndexPointerOES(jp1, jp2, jp3, jp4) {
+        if ((jp1 is Num) && (jp2 is Num) && (jp3 is Num) && (jp4 is Num)) return this.glMatrixIndexPointerOES_jo2(jp1, jp2, jp3, jp4)
+        return this.glMatrixIndexPointerOES_jo1(jp1, jp2, jp3, jp4)
     }
 
     glMatrixIndexPointerOES_jo1(size, type, stride, pointer) {
@@ -122,6 +124,8 @@ class GL11Ext is JObject {
     
 
     glWeightPointerOES(jp1, jp2, jp3, jp4) {
+        if ((jp1 is Num) && (jp2 is Num) && (jp3 is Num) && (jp4 is Num)) return this.glWeightPointerOES_jo2(jp1, jp2, jp3, jp4)
+        return this.glWeightPointerOES_jo1(jp1, jp2, jp3, jp4)
     }
 
     glWeightPointerOES_jo1(size, type, stride, pointer) {

@@ -1,53 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class MultiGeographicMapBehavior is JObject {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_MultiGeographicMapBehavior() {
+  }
 
-local MultiGeographicMapBehavior = {}
-MultiGeographicMapBehavior.__index = MultiGeographicMapBehavior
-MultiGeographicMapBehavior.className = "MultiGeographicMapBehavior"
+  construct new() {
+    super()
+    initFields_MultiGeographicMapBehavior()
+  }
+    
 
-function MultiGeographicMapBehavior.new()
-    local self = setmetatable({}, MultiGeographicMapBehavior)
-    return self
-end
-
-
--- throws Exception
-function MultiGeographicMapBehavior:getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        local cellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            cellType = geographicMapInterfaceArray[index + 1]:getCellTypeAt(geographicMapCellPosition)
-            geographicMapCellTypeArray[index + 1] = cellType
-            end
-        end
+    getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition) {
+        var size = geographicMapInterfaceArray.count
+        var cellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+        if (true) {
+            var index = size
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            cellType = geographicMapInterfaceArray[index].getCellTypeAt(geographicMapCellPosition)
+            geographicMapCellTypeArray[index] = cellType
+            }
+        }
         return geographicMapCellTypeArray
-end
+    }
+}
 
-return MultiGeographicMapBehavior
+import "./GeographicMapCellType" for GeographicMapCellType
+import "./BasicGeographicMap" for BasicGeographicMap
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
 

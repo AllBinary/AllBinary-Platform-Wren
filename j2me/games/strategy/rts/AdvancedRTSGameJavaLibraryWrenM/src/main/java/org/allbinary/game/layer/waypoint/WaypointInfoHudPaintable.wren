@@ -1,87 +1,84 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local KeyValueDrawString = require("org.allbinary.graphics.draw.KeyValueDrawString")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../org/allbinary/game/layer/SelectionHudPaintable" for SelectionHudPaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointInfoHudPaintable is SelectionHudPaintable {
+  keyvalueDrawString { _keyvalueDrawString }
+  keyvalueDrawString=(value) { _keyvalueDrawString = value }
+  rtsLayerP { _rtsLayerP }
+  rtsLayerP=(value) { _rtsLayerP = value }
+  textLine2Y { _textLine2Y }
+  textLine2Y=(value) { _textLine2Y = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointInfoHudPaintable() {
+    _keyvalueDrawString = null
+    _rtsLayerP = null
+    _textLine2Y = 0
+        
+        _rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        _textLine2Y = 0
+  }
+    
 
-local WaypointInfoHudPaintable = {}
-WaypointInfoHudPaintable.__index = WaypointInfoHudPaintable
-WaypointInfoHudPaintable.className = "WaypointInfoHudPaintable"
-setmetatable(WaypointInfoHudPaintable, {__index = SelectionHudPaintable})
+    construct new() {
+    super()
+    initFields_WaypointInfoHudPaintable()
+        _keyvalueDrawString = KeyValueDrawString.new("Owner: ", this.textX)
+    }
+    
 
-function WaypointInfoHudPaintable:_init_fields()
-    self.keyvalueDrawString = nil
-    self.rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.textLine2Y = 0
-end
+    updateMeasurement(graphics) {
+        super.updateMeasurement(graphics)
+        var font = graphics.getFont()
+        _textLine2Y = ((this.y + font.getHeight()))
+    }
+    
 
+    updateSelectionInfo() {
+        var rtsLayer = _rtsLayerP
+        this.setName(rtsLayer.getName())
+        this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
+        _keyvalueDrawString.update(rtsLayer.getParentLayer().getName())
+    }
+    
 
-function WaypointInfoHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), WaypointInfoHudPaintable)
-    self:_init_fields()
-        self.keyvalueDrawString = KeyValueDrawString.new("Owner: ", self.textX)
-    return self
-end
+    setRtsLayer(rtsLayer) {
+        _rtsLayerP = rtsLayer
+    }
+    
 
+    getRtsLayer() {
+        return _rtsLayerP
+    }
+    
 
-function WaypointInfoHudPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.textLine2Y = (self.y + font:getHeight())
-end
+    paint(graphics) {
+        super.paint(graphics)
+        _keyvalueDrawString.paint(graphics, _textLine2Y)
+        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
+    }
+}
 
-
-function WaypointInfoHudPaintable:updateSelectionInfo()
-        local rtsLayer = self.rtsLayerP
-        self:setName(rtsLayer:getName())
-        self:setAnimationInterface(rtsLayer:getVerticleBuildAnimationInterface())
-        self.keyvalueDrawString:update(rtsLayer:getParentLayer():getName())
-end
-
-
-function WaypointInfoHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayerP = rtsLayer
-end
-
-
-function WaypointInfoHudPaintable:getRtsLayer()
-        return self.rtsLayerP
-end
-
-
-function WaypointInfoHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.keyvalueDrawString:paint(graphics, self.textLine2Y)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-return WaypointInfoHudPaintable
+import "../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/game/layer/NullPathFindingLayer" for NullPathFindingLayer
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/RTSLayer" for RTSLayer
+import "../../../../../org/allbinary/graphics/draw/KeyValueDrawString" for KeyValueDrawString
 

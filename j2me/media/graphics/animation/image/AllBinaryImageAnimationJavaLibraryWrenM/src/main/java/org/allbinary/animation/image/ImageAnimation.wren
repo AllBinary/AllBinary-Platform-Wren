@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Throwable, Exception
 import "../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
 
 class ImageAnimation is IndexedAnimation {

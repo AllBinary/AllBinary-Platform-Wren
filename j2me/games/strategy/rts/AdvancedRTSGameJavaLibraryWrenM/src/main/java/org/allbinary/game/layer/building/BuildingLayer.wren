@@ -1,405 +1,456 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.building
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local ExplosionBasicSound = require("org.allbinary.ag.weapon.media.audio.ExplosionBasicSound")
-local NullAnimationFactory = require("org.allbinary.animation.NullAnimationFactory")
-local NullIndexedAnimationFactory = require("org.allbinary.animation.NullIndexedAnimationFactory")
-local GroupFactory = require("org.allbinary.game.identification.GroupFactory")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local VisibleCellPositionsSingleton = require("org.allbinary.game.input.form.VisibleCellPositionsSingleton")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local AdvancedRTSPlayerLayerInterface = require("org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface")
-local AdvancedRTSProperties = require("org.allbinary.game.layer.AdvancedRTSProperties")
-local CollidableRTSBehavior = require("org.allbinary.game.layer.CollidableRTSBehavior")
-local RTSLayerUtil = require("org.allbinary.game.layer.RTSLayerUtil")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local Waypoint = require("org.allbinary.game.layer.waypoint.Waypoint")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local RectangleFactory = require("org.allbinary.graphics.RectangleFactory")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local RotationAnimationInterfaceCompositeInterface = require("org.allbinary.animation.RotationAnimationInterfaceCompositeInterface")
-local Direction = require("org.allbinary.direction.Direction")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local DamageFloaters = require("org.allbinary.game.combat.damage.DamageFloaters")
-local Health = require("org.allbinary.game.health.Health")
-local Group = require("org.allbinary.game.identification.Group")
-local GeographicMapCellPositionAreaBase = require("org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local TrackingEventListenerInterface = require("org.allbinary.game.tracking.TrackingEventListenerInterface")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local SecondaryPlayerQueueFactory = require("org.allbinary.media.audio.SecondaryPlayerQueueFactory")
-local SelectSound = require("org.allbinary.media.audio.SelectSound")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapDirectionUtil = require("org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/game/layer/AdvancedRTSGameLayer" for AdvancedRTSGameLayer
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class BuildingLayer is AdvancedRTSGameLayer {
+  buildingLevelCost { _buildingLevelCost }
+  buildingLevelCost=(value) { _buildingLevelCost = value }
+  productivity { _productivity }
+  productivity=(value) { _productivity = value }
+  efficiency { _efficiency }
+  efficiency=(value) { _efficiency = value }
+  efficiencyPerLevel { _efficiencyPerLevel }
+  efficiencyPerLevel=(value) { _efficiencyPerLevel = value }
+  trackingEvent { _trackingEvent }
+  trackingEvent=(value) { _trackingEvent = value }
+  damageFloaters { _damageFloaters }
+  damageFloaters=(value) { _damageFloaters = value }
+  damageFloatersPaintableInterface { _damageFloatersPaintableInterface }
+  damageFloatersPaintableInterface=(value) { _damageFloatersPaintableInterface = value }
+  healthBar { _healthBar }
+  healthBar=(value) { _healthBar = value }
+  pathsHashtable { _pathsHashtable }
+  pathsHashtable=(value) { _pathsHashtable = value }
+  local { _local }
+  local=(value) { _local = value }
+  timeDelayHelper { _timeDelayHelper }
+  timeDelayHelper=(value) { _timeDelayHelper = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_BuildingLayer() {
+    _buildingLevelCost = 0
+    _productivity = 0
+    _efficiency = 0
+    _efficiencyPerLevel = 0
+    _trackingEvent = null
+    _damageFloaters = null
+    _damageFloatersPaintableInterface = null
+    _healthBar = null
+    _pathsHashtable = null
+    _local = false
+    _timeDelayHelper = null
+        _buildingLevelCost = 0
+        _productivity = 0
+        
+        
+        
+        
+        
+        
+        
+        _local = false
+        _timeDelayHelper = TimeDelayHelper.new(3000)
+  }
+    
 
-local BuildingLayer = {}
-BuildingLayer.__index = BuildingLayer
-BuildingLayer.className = "BuildingLayer"
-setmetatable(BuildingLayer, {__index = AdvancedRTSGameLayer})
+    static createSimulated() {
+        var nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
+        var nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
+        return BuildingLayer.new([RemoteInfo.REMOTE_INFO, SimulatedBuildingPropertiesFactory.getInstance(), AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0])
+    }
+    
 
-function BuildingLayer:_init_fields()
-    self.buildingLevelCost = 0
-    self.productivity = 0
-    self.efficiency = nil
-    self.efficiencyPerLevel = nil
-    self.trackingEvent = nil
-    self.damageFloaters = nil
-    self.damageFloatersPaintableInterface = nil
-    self.healthBar = nil
-    self.pathsHashtable = nil
-    self.local_ = false
-    self.timeDelayHelper = TimeDelayHelper.new(3000)
-end
+    construct new(jargs) {
+    var remoteInfo = jargs[0]
+    var buildingPropertiesFactory = jargs[1]
+    var advancedRTSProperties = jargs[2]
+    var groupInterface = jargs[3]
+    var rootName = jargs[4]
+    var name = jargs[5]
+    var healthInterface = jargs[6]
+    var rtsFormInput = jargs[7]
+    var animationInterfaceFactoryInterface = jargs[8]
+    var emptyAnimationInterfaceFactoryInterface = jargs[9]
+    var baseAnimationInterfaceFactoryInterface = jargs[10]
+    var buildAnimationInterfaceFactoryInterface = jargs[11]
+    var verticleBuildAnimationInterfaceFactoryInterface = jargs[12]
+    var proceduralAnimationInterfaceFactoryInterface = jargs[13]
+    var rectangle = jargs[14]
+    var x = jargs[15]
+    var y = jargs[16]
+        super([remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new()])
+        initFields_BuildingLayer()
+        this.setCollidableInferface(CollidableRTSBehavior.new(true))
+        this.getWaypointBehavior().setWaypoint(Waypoint.new(this, SelectSound.getInstance()))
+        _damageFloaters = buildingPropertiesFactory.getDamageFloaters(this)
+        _damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface
+        _healthBar = buildingPropertiesFactory.getHealthBar(this)
+        _pathsHashtable = buildingPropertiesFactory.getHashtable()
+        this.setMaxLevel(30)
+        this.setProductivity(1)
+        this.setEfficiency(this.calculateEfficiency())
+        _efficiencyPerLevel = buildingPropertiesFactory.getEfficiencyPerLevel(this)
+        _efficiency = _efficiencyPerLevel
+        this.generateMoveOutOfBuildAreaPaths()
+        _trackingEvent = buildingPropertiesFactory.getTrackingEvent(this)
+    }
+    
 
+    initVisibility(rtsPlayerLayerInterface) {
+        var advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
+        if (advancedRTSPlayerLayerInterface.isLocalPlayer()) {
+            _local = true
+            this.addVisibility()
+        } else {
+            _local = false
+        }
+        super.initVisibility(rtsPlayerLayerInterface)
+    }
+    
 
--- throws Exception
-function BuildingLayer.createSimulated()
-        local nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        local nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
-        return BuildingLayer.new(RemoteInfo.REMOTE_INFO, SimulatedBuildingPropertiesFactory.getInstance(), AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0)
-end
+    construct_(rtsPlayerLayerInterface) {
+        super.construct_(rtsPlayerLayerInterface)
+        TrackingEventHandler.getInstance().addListenerInterface(this)
+    }
+    
 
+    onMovement(trackingEvent) {
+        var jerror0 = Fiber.new {
+            var layerInterface = trackingEvent.getLayerInterface()
+            if ((layerInterface.getGroupInterface()[0] != this.getGroupInterface()[0])) {
+                layerInterface.onMovementFound(_trackingEvent)
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onMovement", e)
+        }
+    }
+    
 
-function BuildingLayer.new(remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    local self = setmetatable(AdvancedRTSGameLayer.new(remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new()), BuildingLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setCollidableInferface(CollidableRTSBehavior.new(true))
-        self:getWaypointBehavior():setWaypoint(Waypoint.new(self, SelectSound.getInstance()))
-        self.damageFloaters = buildingPropertiesFactory:getDamageFloaters(self)
-        self.damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface
-        self.healthBar = buildingPropertiesFactory:getHealthBar(self)
-        self.pathsHashtable = buildingPropertiesFactory:getHashtable()
-        self:setMaxLevel(30)
-        self:setProductivity(1)
-        self:setEfficiency(self:calculateEfficiency())
-        self.efficiencyPerLevel = buildingPropertiesFactory:getEfficiencyPerLevel(self)
-        self.efficiency = self.efficiencyPerLevel
-        self:generateMoveOutOfBuildAreaPaths()
-        self.trackingEvent = buildingPropertiesFactory:getTrackingEvent(self)
-    return self
-end
+    processBuiltTick(allBinaryLayerManager) {
+        if (this.getHealthInterface().isDamaged()) {
+            this.setAnimationInterface(this.destroyAnimationInterface)
+        }
+        if (!this.getHealthInterface().isAlive()) {
+            if (this.isReadyForExplosion()) {
+                var currentFrame = this.destroyAnimationInterface.getFrame()
+                var size = (this.destroyAnimationInterface.getSize() - 1)
+                if (((currentFrame == size) && !_timeDelayHelper.isTimeTNT())) {
+                    if (!this.getHealthInterface().isAlive()) {
+                        this.setDestroyed(true)
+                    }
+                } else {
+                    this.destroyAnimationInterface.nextFrame()
+                }
+            } else {
+                this.setAnimationInterface(this.destroyAnimationInterface)
+                SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance())
+                this.shakeListener.onSmallShakeEvent()
+                this.vibration.vibrate(this.duration, 0, 0)
+                _timeDelayHelper.setStartTimeTNT()
+                this.setReadyForExplosion(true)
+            }
+        } else {
+            super.processBuiltTick(allBinaryLayerManager)
+        }
+        this.indexedButShouldBeRotationAnimationInterface.nextFrame()
+    }
+    
 
+    calculateEfficiency() {
+        return _efficiencyPerLevel
+    }
+    
 
-function BuildingLayer:initVisibility(rtsPlayerLayerInterface)
-        local advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        if advancedRTSPlayerLayerInterface:isLocalPlayer() then
-            self.local_ = true
-            self:addVisibility()
-        else
-            self.local_ = false
-        end
-        AdvancedRTSGameLayer.initVisibility(self, rtsPlayerLayerInterface)
-end
+    getCost() {
+        var total = RTSLayerUtil.getInstance().getCostExponential(((this.getLevel() * this.getBuildingLevelCost())))
+        return JR.i32(total)
+    }
+    
 
+    getDowngradeCost() {
+        var downgradeCost = RTSLayerUtil.getInstance().getCostExponential(((((this.getLevel() - 1)) * this.getBuildingLevelCost())))
+        this.logUtil.putF("Cost: " + JR.str(downgradeCost), this, "getDowngradeCost")
+        return JR.idiv(JR.i32(JR.i32(downgradeCost) * 9), 10)
+    }
+    
 
--- throws Exception
-function BuildingLayer:construct(rtsPlayerLayerInterface)
-        AdvancedRTSGameLayer.construct(self, rtsPlayerLayerInterface)
-        TrackingEventHandler.getInstance():addListenerInterface(self)
-end
+    getUpgradeCost() {
+        var upgradeCost = RTSLayerUtil.getInstance().getCostExponential(((((this.getLevel() + 1)) * this.getBuildingLevelCost())))
+        return JR.i32(upgradeCost)
+    }
+    
 
+    downgrade() {
+        super.downgrade()
+        this.setProductivity(JR.i32(this.getProductivity() - 1))
+        this.setEfficiency(JR.i32(this.getEfficiency() - this.calculateEfficiency()))
+        this.getHealthInterface().setMaxHealth((this.getHealthInterface().getMaxHealth() - ((((this.getLevel() + 1)) * 100))))
+    }
+    
 
-function BuildingLayer:onMovement(trackingEvent)
-        local try_ok, try_error = pcall(function()
-            local layerInterface = trackingEvent:getLayerInterface()
-            if layerInterface:getGroupInterface()[1] ~= self:getGroupInterface()[1] then
-                layerInterface:onMovementFound(self.trackingEvent)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "onMovement", e)
-        end
-end
+    upgrade() {
+        super.upgrade()
+        this.setProductivity(JR.i32(this.getProductivity() + 1))
+        this.setEfficiency(JR.i32(this.getEfficiency() + this.calculateEfficiency()))
+        this.getHealthInterface().setMaxHealth((this.getHealthInterface().getMaxHealth() + ((this.getLevel() * 100))))
+    }
+    
 
+    getBuildingLevelCost() {
+        return _buildingLevelCost
+    }
+    
 
--- throws Exception
-function BuildingLayer:processBuiltTick(allBinaryLayerManager)
-        if self:getHealthInterface():isDamaged() then
-            self:setAnimationInterface(self.destroyAnimationInterface)
-        end
-        if not self:getHealthInterface():isAlive() then
-            if self:isReadyForExplosion() then
-                local currentFrame = self.destroyAnimationInterface:getFrame()
-                local size = self.destroyAnimationInterface:getSize() - 1
-                if currentFrame == size and not self.timeDelayHelper:isTimeTNT() then
-                    if not self:getHealthInterface():isAlive() then
-                        self:setDestroyed(true)
-                    end
-                else
-                    self.destroyAnimationInterface:nextFrame()
-                end
-            else
-                self:setAnimationInterface(self.destroyAnimationInterface)
-                SecondaryPlayerQueueFactory.getInstance():add(ExplosionBasicSound.getInstance())
-                self.shakeListener:onSmallShakeEvent()
-                self.vibration:vibrate(self.duration, 0, 0)
-                self.timeDelayHelper:setStartTimeTNT()
-                self:setReadyForExplosion(true)
-            end
-        else
-            AdvancedRTSGameLayer.processBuiltTick(self, allBinaryLayerManager)
-        end
-        self.indexedButShouldBeRotationAnimationInterface:nextFrame()
-end
+    setBuildingLevelCost(buildingLevelCost) {
+        _buildingLevelCost = buildingLevelCost
+    }
+    
 
+    getProductivity() {
+        return _productivity
+    }
+    
 
-function BuildingLayer:calculateEfficiency()
-        return self.efficiencyPerLevel
-end
+    setProductivity(productivity) {
+        _productivity = productivity
+    }
+    
 
+    getEfficiency() {
+        return _efficiency
+    }
+    
 
-function BuildingLayer:getCost()
-        local total = RTSLayerUtil.getInstance():getCostExponential(java_int((self:getLevel() * self:getBuildingLevelCost())))
-        return total
-end
+    setEfficiency(efficiency) {
+        _efficiency = efficiency
+    }
+    
 
-
-function BuildingLayer:getDowngradeCost()
-        local downgradeCost = RTSLayerUtil.getInstance():getCostExponential(java_int(((self:getLevel() - 1) * self:getBuildingLevelCost())))
-        self.logUtil:putF("Cost: " .. tostring(downgradeCost), self, "getDowngradeCost")
-        return java_idiv(downgradeCost * 9, 10)
-end
-
-
-function BuildingLayer:getUpgradeCost()
-        local upgradeCost = RTSLayerUtil.getInstance():getCostExponential(java_int(((self:getLevel() + 1) * self:getBuildingLevelCost())))
-        return upgradeCost
-end
-
-
-function BuildingLayer:downgrade()
-        AdvancedRTSGameLayer.downgrade(self)
-        self:setProductivity(self:getProductivity() - 1)
-        self:setEfficiency(self:getEfficiency() - self:calculateEfficiency())
-        self:getHealthInterface():setMaxHealth(self:getHealthInterface():getMaxHealth() - ((self:getLevel() + 1) * 100))
-end
-
-
-function BuildingLayer:upgrade()
-        AdvancedRTSGameLayer.upgrade(self)
-        self:setProductivity(self:getProductivity() + 1)
-        self:setEfficiency(self:getEfficiency() + self:calculateEfficiency())
-        self:getHealthInterface():setMaxHealth(self:getHealthInterface():getMaxHealth() + (self:getLevel() * 100))
-end
-
-
-function BuildingLayer:getBuildingLevelCost()
-        return self.buildingLevelCost
-end
-
-
-function BuildingLayer:setBuildingLevelCost(buildingLevelCost)
-        self.buildingLevelCost = buildingLevelCost
-end
-
-
-function BuildingLayer:getProductivity()
-        return self.productivity
-end
-
-
-function BuildingLayer:setProductivity(productivity)
-        self.productivity = productivity
-end
-
-
-function BuildingLayer:getEfficiency()
-        return self.efficiency
-end
-
-
-function BuildingLayer:setEfficiency(efficiency)
-        self.efficiency = efficiency
-end
-
-
--- throws Exception
-function BuildingLayer:generateMoveOutOfBuildAreaPaths()
-        local occupyList = self.geographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-        local surroundList = self.geographicMapCellPositionAreaBase:getSurroundingGeographicMapCellPositionList()
-        local NO_DIRECTION = DirectionFactory.getInstance().NO_DIRECTION
-        local geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
-        local pathsList = nil
-        local occupyGeographicMapCellPosition = nil
-        local surroundGeographicMapCellPosition = nil
-        local list = nil
-        for index2 = occupyList:size() - 1, 0, -1 do
+    generateMoveOutOfBuildAreaPaths() {
+        var occupyList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        var surroundList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
+        var NO_DIRECTION = DirectionFactory.getInstance().NO_DIRECTION
+        var geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
+        var pathsList = null
+        var occupyGeographicMapCellPosition = null
+        var surroundGeographicMapCellPosition = null
+        var list = null
+        if (true) {
+            var index2 = JR.i32(occupyList.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index2 = JR.i32(index2 - 1)
+                }
+                jfirst = false
+                if (!((index2 >= 0))) break
             pathsList = BasicArrayListD.new()
-            occupyGeographicMapCellPosition = occupyList:get(index2)
-            for index = surroundList:size() - 1, 0, -1 do
-                surroundGeographicMapCellPosition = surroundList:get(index)
-                if geographicMapDirectionUtil:getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) ~= NO_DIRECTION then
+            occupyGeographicMapCellPosition = occupyList.get(index2)
+            if (true) {
+                var index = JR.i32(surroundList.size() - 1)
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index - 1)
+                    }
+                    jfirst = false
+                    if (!((index >= 0))) break
+                surroundGeographicMapCellPosition = surroundList.get(index)
+                if ((geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION)) {
                     list = BasicArrayListS.new(1)
-                    list:add(surroundGeographicMapCellPosition)
-                    pathsList:add(list)
-                end
-            end
-            self.pathsHashtable:put(occupyGeographicMapCellPosition, pathsList)
-        end
-end
+                    list.add(surroundGeographicMapCellPosition)
+                    pathsList.add(list)
+                }
+                }
+            }
+            _pathsHashtable.put(occupyGeographicMapCellPosition, pathsList)
+            }
+        }
+    }
+    
 
-
-function BuildingLayer:getMoveOutOfBuildAreaPath(geographicMapCellPosition)
-        local pathsList = self.pathsHashtable:get(geographicMapCellPosition)
+    getMoveOutOfBuildAreaPath(geographicMapCellPosition) {
+        var pathsList = _pathsHashtable.get(geographicMapCellPosition)
         return pathsList
-end
+    }
+    
 
+    getEndGeographicMapCellPositionList() {
+        return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
+    }
+    
 
-function BuildingLayer:getEndGeographicMapCellPositionList()
-        return self.geographicMapCellPositionAreaBase:getSurroundingGeographicMapCellPositionList()
-end
-
-
-function BuildingLayer:shouldHandleStartSameAsEnd()
+    shouldHandleStartSameAsEnd() {
         return false
-end
+    }
+    
 
+    paint(graphics) {
+        if (this.isVisible()) {
+            super.paint(graphics)
+            _damageFloatersPaintableInterface.paint(graphics)
+            _healthBar.paint(graphics)
+        }
+    }
+    
 
-function BuildingLayer:paint(graphics)
-        if self:isVisible() then
-            AdvancedRTSGameLayer.paint(self, graphics)
-            self.damageFloatersPaintableInterface:paint(graphics)
-            self.healthBar:paint(graphics)
-        end
-end
+    damage(damage, damageType) {
+        super.damage(damage, damageType)
+        _damageFloaters.add(damage)
+        if ((damage > 0)) {
+            this.getHealthInterface().damage(damage)
+        }
+    }
+    
 
-
--- throws Exception
-function BuildingLayer:damage(damage, damageType)
-        AdvancedRTSGameLayer.damage(self, damage, damageType)
-        self.damageFloaters:add(damage)
-        if damage > 0 then
-            self:getHealthInterface():damage(damage)
-        end
-end
-
-
--- throws Exception
-function BuildingLayer:getDamage(damageType)
+    getDamage(damageType) {
         return 0
-end
+    }
+    
 
+    addVisibility() {
+        var geographicMapCellPositionArea = this.geographicMapCellPositionAreaBase
+        var occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
+        VisibleCellPositionsSingleton.getInstance().addStationaryCellPositions(occupyList)
+        var surroundList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()
+        VisibleCellPositionsSingleton.getInstance().addStationaryCellPositions(surroundList)
+    }
+    
 
-function BuildingLayer:addVisibility()
-        local geographicMapCellPositionArea = self.geographicMapCellPositionAreaBase
-        local occupyList = geographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        VisibleCellPositionsSingleton.getInstance():addStationaryCellPositions(occupyList)
-        local surroundList = geographicMapCellPositionArea:getSurroundingGeographicMapCellPositionList()
-        VisibleCellPositionsSingleton.getInstance():addStationaryCellPositions(surroundList)
-end
+    removeVisibility() {
+        var occupyList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(occupyList)
+        var surroundList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
+        VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(surroundList)
+    }
+    
 
+    setDestroyed(destroyed) {
+        super.setDestroyed(destroyed)
+        if (this.isDestroyed()) {
+            DropCellPositionHistory.getInstance().removeAll(this)
+            TrackingEventHandler.getInstance().removeListener(this)
+            if (_local) {
+                this.removeVisibility()
+            }
+            if (!this.getHealthInterface().isAlive()) {
+                var damage = this.getHealthInterface().getMaxHealth()
+                if ((damage > 10)) {
+                    SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance())
+                    if ((damage < 100)) {
+                        this.shakeListener.onSmallShakeEvent()
+                        this.vibration.vibrate(this.duration, 0, 0)
+                    } else if ((damage < 1000)) {
+                        this.shakeListener.onMediumShakeEvent()
+                        this.vibration.vibrate((this.duration * 2), 0, 0)
+                    } else if ((damage < 3000)) {
+                        this.shakeListener.onLargeShakeEvent()
+                        this.vibration.vibrate((this.duration * 4), 0, 0)
+                    }
+                }
+            }
+        }
+    }
+    
 
-function BuildingLayer:removeVisibility()
-        local occupyList = self.geographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-        VisibleCellPositionsSingleton.getInstance():removeStationaryCellPositions(occupyList)
-        local surroundList = self.geographicMapCellPositionAreaBase:getSurroundingGeographicMapCellPositionList()
-        VisibleCellPositionsSingleton.getInstance():removeStationaryCellPositions(surroundList)
-end
-
-
--- throws Exception
-function BuildingLayer:setDestroyed(destroyed)
-        AdvancedRTSGameLayer.setDestroyed(self, destroyed)
-        if self:isDestroyed() then
-            DropCellPositionHistory.getInstance():removeAll(self)
-            TrackingEventHandler.getInstance():removeListener(self)
-            if self.local_ then
-                self:removeVisibility()
-            end
-            if not self:getHealthInterface():isAlive() then
-                local damage = self:getHealthInterface():getMaxHealth()
-                if damage > 10 then
-                    SecondaryPlayerQueueFactory.getInstance():add(ExplosionBasicSound.getInstance())
-                    if damage < 100 then
-                        self.shakeListener:onSmallShakeEvent()
-                        self.vibration:vibrate(self.duration, 0, 0)
-                    elseif damage < 1000 then
-                        self.shakeListener:onMediumShakeEvent()
-                        self.vibration:vibrate(self.duration * 2, 0, 0)
-                    elseif damage < 3000 then
-                        self.shakeListener:onLargeShakeEvent()
-                        self.vibration:vibrate(self.duration * 4, 0, 0)
-                    end
-                end
-            end
-        end
-end
-
-
-function BuildingLayer:createHudPaintable()
-        local buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
-        buildingInfoHudPaintable:setBasicColorP(self.allBinaryGameLayerManagerP:getForegroundBasicColor())
-        buildingInfoHudPaintable:setRtsLayer(self)
+    createHudPaintable() {
+        var buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+        buildingInfoHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor())
+        buildingInfoHudPaintable.setRtsLayer(this)
         return buildingInfoHudPaintable
-end
+    }
+    
 
-
-function BuildingLayer:getHudPaintable()
-        local buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+    getHudPaintable() {
+        var buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
         return buildingInfoHudPaintable
-end
+    }
+    
 
-
-function BuildingLayer:getType()
+    getType() {
         return BuildingLayer.getStaticType()
-end
+    }
+    
 
-
-function BuildingLayer.getStaticType()
+    static getStaticType() {
         return 2
-end
+    }
+    
 
+    getRotationAnimationInterface() {
+        return super.getRotationAnimationInterface()
+    }
+    
 
-function BuildingLayer:getRotationAnimationInterface()
-        return AdvancedRTSGameLayer.getRotationAnimationInterface(self)
-end
+    setFrame(index) {
+        super.setFrame(index)
+    }
+}
 
-
-function BuildingLayer:setFrame(index)
-        AdvancedRTSGameLayer.setFrame(self, index)
-end
-
-return BuildingLayer
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/ag/weapon/media/audio/ExplosionBasicSound" for ExplosionBasicSound
+import "../../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
+import "../../../../../org/allbinary/animation/NullIndexedAnimationFactory" for NullIndexedAnimationFactory
+import "../../../../../org/allbinary/game/identification/GroupFactory" for GroupFactory
+import "../../../../../org/allbinary/game/input/form/NullRTSFormInputFactory" for NullRTSFormInputFactory
+import "../../../../../org/allbinary/game/input/form/RTSFormInput" for RTSFormInput
+import "../../../../../org/allbinary/game/input/form/VisibleCellPositionsSingleton" for VisibleCellPositionsSingleton
+import "../../../../../org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface" for AdvancedRTSPlayerLayerInterface
+import "../../../../../org/allbinary/game/layer/AdvancedRTSProperties" for AdvancedRTSProperties
+import "../../../../../org/allbinary/game/layer/CollidableRTSBehavior" for CollidableRTSBehavior
+import "../../../../../org/allbinary/game/layer/RTSLayerUtil" for RTSLayerUtil
+import "../../../../../org/allbinary/game/layer/RTSPlayerLayerInterface" for RTSPlayerLayerInterface
+import "../../../../../org/allbinary/game/layer/SelectionHudPaintable" for SelectionHudPaintable
+import "../../../../../org/allbinary/game/layer/waypoint/Waypoint" for Waypoint
+import "../../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" for TileLayerPositionIntoViewPosition
+import "../../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
+import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/animation/RotationAnimationInterfaceCompositeInterface" for RotationAnimationInterfaceCompositeInterface
+import "../../../../../org/allbinary/direction/Direction" for Direction
+import "../../../../../org/allbinary/direction/DirectionFactory" for DirectionFactory
+import "../../../../../org/allbinary/game/combat/damage/DamageFloaters" for DamageFloaters
+import "../../../../../org/allbinary/game/health/Health" for Health
+import "../../../../../org/allbinary/game/identification/Group" for Group
+import "../../../../../org/allbinary/game/layer/GeographicMapCellPositionAreaBase" for GeographicMapCellPositionAreaBase
+import "../../../../../org/allbinary/game/layer/NullPathFindingLayer" for NullPathFindingLayer
+import "../../../../../org/allbinary/game/tracking/TrackingEvent" for TrackingEvent
+import "../../../../../org/allbinary/game/tracking/TrackingEventHandler" for TrackingEventHandler
+import "../../../../../org/allbinary/game/tracking/TrackingEventListenerInterface" for TrackingEventListenerInterface
+import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
+import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../../org/allbinary/media/audio/SecondaryPlayerQueueFactory" for SecondaryPlayerQueueFactory
+import "../../../../../org/allbinary/media/audio/SelectSound" for SelectSound
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil" for GeographicMapDirectionUtil
+import "../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory" for DropCellPositionHistory
+import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
+import "../../../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
+import "../../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" for RemoteInfo
+import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
+import "../../../../../org/allbinary/animation/RotationAnimation" for RotationAnimation
+import "./SimulatedBuildingPropertiesFactory" for SimulatedBuildingPropertiesFactory
+import "./BuildingPropertiesFactory" for BuildingPropertiesFactory
+import "./BuildingInfoHudPaintable" for BuildingInfoHudPaintable
 

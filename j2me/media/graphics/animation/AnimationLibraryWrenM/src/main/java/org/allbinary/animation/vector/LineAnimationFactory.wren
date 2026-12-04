@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.vector
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class LineAnimationFactory is JObject {
   basicColor { _basicColor }

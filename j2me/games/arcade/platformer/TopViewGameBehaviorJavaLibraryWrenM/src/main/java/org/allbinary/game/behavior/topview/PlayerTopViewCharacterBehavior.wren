@@ -1,76 +1,66 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.behavior.topview
 
-local Direction = require("org.allbinary.direction.Direction")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local TrackingEventCircularStaticPool = require("org.allbinary.game.tracking.TrackingEventCircularStaticPool")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapUtil = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local TopViewCharacterBehavior = require("org.allbinary.game.behavior.topview.TopViewCharacterBehavior")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./TopViewCharacterBehavior" for TopViewCharacterBehavior
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PlayerTopViewCharacterBehavior is TopViewCharacterBehavior {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PlayerTopViewCharacterBehavior() {
+    _logUtil = null
+        _logUtil = LogUtil.getInstance()
+  }
 
-local PlayerTopViewCharacterBehavior = {}
-PlayerTopViewCharacterBehavior.__index = PlayerTopViewCharacterBehavior
-PlayerTopViewCharacterBehavior.className = "PlayerTopViewCharacterBehavior"
-setmetatable(PlayerTopViewCharacterBehavior, {__index = TopViewCharacterBehavior})
+  construct new() {
+    super()
+    initFields_PlayerTopViewCharacterBehavior()
+  }
+    
 
-function PlayerTopViewCharacterBehavior:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+    terrainEvent(layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition) {
+        TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
+    }
+    
 
-function PlayerTopViewCharacterBehavior.new()
-    local self = setmetatable(TopViewCharacterBehavior.new(), PlayerTopViewCharacterBehavior)
-    self:_init_fields()
-    return self
-end
+    terrainMove(layer, geographicMapInterfaceArray, x, y) {
+        var basicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
+        basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
+    }
+    
 
+    moveIfOnScreen(layer, ax, ay) {
+    }
+    
 
--- throws Exception
-function PlayerTopViewCharacterBehavior:terrainEvent(layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition)
-        TrackingEventHandler.getInstance():fireEvent(TrackingEventCircularStaticPool.getInstance():getNextInstance(layer))
-end
+    isTiledLayerMoveable(terrainTiledLayer, x, y) {
+        return (((((terrainTiledLayer.getXP() + DisplayInfoSingleton.getInstance().getLastWidth()) < terrainTiledLayer.getWidth()) || (x < 0))) && (((terrainTiledLayer.getXP() > 0) || (x > 0))))
+    }
+}
 
-
-function PlayerTopViewCharacterBehavior:terrainMove(layer, geographicMapInterfaceArray, x, y)
-        local basicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
-        basicGeographicMapUtil:setPosition(geographicMapInterfaceArray, x, y)
-end
-
-
-function PlayerTopViewCharacterBehavior:moveIfOnScreen(layer, ax, ay)
-end
-
-
-function PlayerTopViewCharacterBehavior:isTiledLayerMoveable(terrainTiledLayer, x, y)
-        return (terrainTiledLayer:getXP() + DisplayInfoSingleton.getInstance():getLastWidth() < terrainTiledLayer:getWidth() or x < 0) and (terrainTiledLayer:getXP() > 0 or x > 0)
-end
-
-return PlayerTopViewCharacterBehavior
+import "../../../../../org/allbinary/direction/Direction" for Direction
+import "../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../org/allbinary/game/tracking/TrackingEventCircularStaticPool" for TrackingEventCircularStaticPool
+import "../../../../../org/allbinary/game/tracking/TrackingEventHandler" for TrackingEventHandler
+import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil" for BasicGeographicMapUtil
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
 

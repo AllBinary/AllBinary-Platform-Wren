@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.hardware.windows
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class WindowsHardware is JObject {
 

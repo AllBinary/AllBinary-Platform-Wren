@@ -1,87 +1,101 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.shader
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local ShaderUpdater = require("org.allbinary.graphics.opengles.shader.ShaderUpdater")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "./ShaderUpdater" for ShaderUpdater
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class CompositeShaderUpdater is ShaderUpdater {
+    static instanceC {
+    if (__instanceC_set == null) {
+      __instanceC_set = true
+      __instanceC = CompositeShaderUpdater.new(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
+    }
+    return __instanceC
+  }
+  static instanceC=(value) {
+    __instanceC_set = true
+    __instanceC = value
+  }
+  commonSeps { _commonSeps }
+  commonSeps=(value) { _commonSeps = value }
+  shaderStrings { _shaderStrings }
+  shaderStrings=(value) { _shaderStrings = value }
+  uniformBlockHandleArray { _uniformBlockHandleArray }
+  uniformBlockHandleArray=(value) { _uniformBlockHandleArray = value }
+  uniformBlockArray { _uniformBlockArray }
+  uniformBlockArray=(value) { _uniformBlockArray = value }
+  uniformHandleArray { _uniformHandleArray }
+  uniformHandleArray=(value) { _uniformHandleArray = value }
+  uniformArray { _uniformArray }
+  uniformArray=(value) { _uniformArray = value }
+  attributeHandleArray { _attributeHandleArray }
+  attributeHandleArray=(value) { _attributeHandleArray = value }
+  attributeArray { _attributeArray }
+  attributeArray=(value) { _attributeArray = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_CompositeShaderUpdater() {
+    _commonSeps = null
+    _shaderStrings = null
+    _uniformBlockHandleArray = null
+    _uniformBlockArray = null
+    _uniformHandleArray = null
+    _uniformArray = null
+    _attributeHandleArray = null
+    _attributeArray = null
+        _commonSeps = CommonSeps.getInstance()
+        _shaderStrings = ShaderStrings.getInstance()
+        
+        
+        
+        
+        
+        
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CompositeShaderUpdater = {}
-CompositeShaderUpdater.__index = CompositeShaderUpdater
-CompositeShaderUpdater.className = "CompositeShaderUpdater"
-setmetatable(CompositeShaderUpdater, {__index = ShaderUpdater})
-
-function CompositeShaderUpdater:_init_fields()
-    self.commonSeps = CommonSeps.getInstance()
-    self.shaderStrings = ShaderStrings.getInstance()
-    self.uniformBlockHandleArray = nil
-    self.uniformBlockArray = nil
-    self.uniformHandleArray = nil
-    self.uniformArray = nil
-    self.attributeHandleArray = nil
-    self.attributeArray = nil
-end
-
-
-function CompositeShaderUpdater.getInstance()
+    static getInstance() {
         return CompositeShaderUpdater.instanceC
-end
+    }
+    
 
+    construct new(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray) {
+    super()
+    initFields_CompositeShaderUpdater()
+        _uniformBlockArray = uniformBlockArray
+        _uniformBlockHandleArray = List.filled(_uniformBlockArray.count, 0)
+        _uniformArray = uniformArray
+        _uniformHandleArray = List.filled(_uniformArray.count, 0)
+        _attributeArray = attributeArray
+        _attributeHandleArray = attributeHandleArray
+    }
+    
 
-function CompositeShaderUpdater.new(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
-    local self = setmetatable(ShaderUpdater.new(), CompositeShaderUpdater)
-    self:_init_fields()
-        self.uniformBlockArray = uniformBlockArray
-        self.uniformBlockHandleArray = java_new_array(0, (self.uniformBlockArray.n or #self.uniformBlockArray))
-        self.uniformArray = uniformArray
-        self.uniformHandleArray = java_new_array(0, (self.uniformArray.n or #self.uniformArray))
-        self.attributeArray = attributeArray
-        self.attributeHandleArray = attributeHandleArray
-    return self
-end
+    onSurfaceCreated(gl, eglConfig, programHandle) {
+    }
+    
 
+    onSurfaceDestroyed(gl) {
+    }
+}
 
-function CompositeShaderUpdater:onSurfaceCreated(gl, eglConfig, programHandle)
-end
-
-
-function CompositeShaderUpdater:onSurfaceDestroyed(gl)
-end
-
-CompositeShaderUpdater.instanceC = CompositeShaderUpdater.new(StringUtil.getInstance():getArrayInstance(), StringUtil.getInstance():getArrayInstance(), StringUtil.getInstance():getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
-
-return CompositeShaderUpdater
+import "../../../../../javax/microedition/khronos/egl/EGLConfig" for EGLConfig
+import "../../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "./ShaderStrings" for ShaderStrings
 

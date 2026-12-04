@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.canvas
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
 
 class RunnableCanvas is MyCanvas {

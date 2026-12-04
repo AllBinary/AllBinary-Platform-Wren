@@ -1,73 +1,93 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BaseBasicArrayListCache = require("org.allbinary.logic.util.cache.BaseBasicArrayListCache")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../org/allbinary/logic/util/cache/BaseBasicArrayListCache" for BaseBasicArrayListCache
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class BasicGeographicMapExtractedPathsCacheFactory is BaseBasicArrayListCache {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = BasicGeographicMapExtractedPathsCacheFactory.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  maxConcurrentPaths { _maxConcurrentPaths }
+  maxConcurrentPaths=(value) { _maxConcurrentPaths = value }
+  maxPaths { _maxPaths }
+  maxPaths=(value) { _maxPaths = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_BasicGeographicMapExtractedPathsCacheFactory() {
+    _maxConcurrentPaths = 0
+    _maxPaths = 0
+        _maxConcurrentPaths = 0
+        _maxPaths = 0
+  }
+    
 
-local BasicGeographicMapExtractedPathsCacheFactory = {}
-BasicGeographicMapExtractedPathsCacheFactory.__index = BasicGeographicMapExtractedPathsCacheFactory
-BasicGeographicMapExtractedPathsCacheFactory.className = "BasicGeographicMapExtractedPathsCacheFactory"
-setmetatable(BasicGeographicMapExtractedPathsCacheFactory, {__index = BaseBasicArrayListCache})
-
-function BasicGeographicMapExtractedPathsCacheFactory:_init_fields()
-    self.maxConcurrentPaths = 0
-    self.maxPaths = 0
-end
-
-
-function BasicGeographicMapExtractedPathsCacheFactory.getInstance()
+    static getInstance() {
         return BasicGeographicMapExtractedPathsCacheFactory.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_BasicGeographicMapExtractedPathsCacheFactory()
+    }
+    
 
-function BasicGeographicMapExtractedPathsCacheFactory.new()
-    local self = setmetatable(BaseBasicArrayListCache.new(), BasicGeographicMapExtractedPathsCacheFactory)
-    self:_init_fields()
-    return self
-end
+    init(maxConcurrentPaths, maxPaths) {
+        if ((maxConcurrentPaths != _maxConcurrentPaths)) {
+            if (true) {
+                var index = maxConcurrentPaths
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index - 1)
+                    }
+                    jfirst = false
+                    if (!((index >= _maxConcurrentPaths))) break
+                this.list.add(BasicArrayListS.new(maxPaths))
+                }
+            }
+            _maxConcurrentPaths = maxConcurrentPaths
+        }
+        _maxPaths = maxPaths
+    }
+    
 
+    getPaths() {
+        if ((this.list.size() > 0)) {
+            return this.list.removeAt(0)
+        } else {
+            return BasicArrayListS.new(_maxPaths)
+        }
+    }
+    
 
-function BasicGeographicMapExtractedPathsCacheFactory:init(maxConcurrentPaths, maxPaths)
-        if maxConcurrentPaths ~= self.maxConcurrentPaths then
-            for index = maxConcurrentPaths, self.maxConcurrentPaths, -1 do
-                self.list:add(BasicArrayListS.new(maxPaths))
-            end
-            self.maxConcurrentPaths = maxConcurrentPaths
-        end
-        self.maxPaths = maxPaths
-end
+    release(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            BasicGeographicMapExtractedPathCacheFactory.getInstance().release(list.get(index))
+            }
+        }
+        list.clear()
+        this.list.add(list)
+    }
+}
 
-
-function BasicGeographicMapExtractedPathsCacheFactory:getPaths()
-        if self.list:size() > 0 then
-            return self.list:removeAt(0)
-        else
-            return BasicArrayListS.new(self.maxPaths)
-        end
-end
-
-
-function BasicGeographicMapExtractedPathsCacheFactory:release(list)
-        for index = list:size() - 1, 0, -1 do
-            BasicGeographicMapExtractedPathCacheFactory.getInstance():release(list:get(index))
-        end
-        list:clear()
-        self.list:add(list)
-end
-
-BasicGeographicMapExtractedPathsCacheFactory.instance = BasicGeographicMapExtractedPathsCacheFactory.new()
-
-return BasicGeographicMapExtractedPathsCacheFactory
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
+import "./BasicGeographicMapExtractedPathCacheFactory" for BasicGeographicMapExtractedPathCacheFactory
 

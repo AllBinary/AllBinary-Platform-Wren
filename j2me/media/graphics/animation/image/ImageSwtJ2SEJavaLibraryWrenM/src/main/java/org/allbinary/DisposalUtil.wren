@@ -1,74 +1,76 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary
 
--- local Image = require("javax.microedition.lcdui.Image")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Resource = require("org.eclipse.swt.graphics.Resource")
-local SwtMutableImage = require("org.microemu.device.swt.SwtMutableImage")
+import "../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class DisposalUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = DisposalUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  commonStrings { _commonStrings }
+  commonStrings=(value) { _commonStrings = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_DisposalUtil() {
+    _commonStrings = null
+        _commonStrings = CommonStrings.getInstance()
+  }
 
-local DisposalUtil = {}
-DisposalUtil.__index = DisposalUtil
-DisposalUtil.className = "DisposalUtil"
+  construct new() {
+    super()
+    initFields_DisposalUtil()
+  }
+    
 
-function DisposalUtil:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-function DisposalUtil.new()
-    local self = setmetatable({}, DisposalUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function DisposalUtil.getInstance()
+    static getInstance() {
         return DisposalUtil.instance
-end
+    }
+    
 
-
-function DisposalUtil:disposeImage(image)
-        if image == nil then
+    disposeImage(image) {
+        if ((image == null)) {
             return
-        end
-        if image:isMutable() then
-            local mutableImage = image
-            self:disposeResource(mutableImage:getImage())
-        else
-        end
-end
+        }
+        if (image.isMutable()) {
+            var mutableImage = image
+            this.disposeResource(mutableImage.getImage())
+        } else {
+        }
+    }
+    
 
+    disposeResource(resource) {
+        if (!resource.isDisposed()) {
+            System.print(JR.str(_commonStrings.CLOSE))
+            resource.dispose()
+        }
+    }
+}
 
-function DisposalUtil:disposeResource(resource)
-        if not resource:isDisposed() then
-            print(self.commonStrings.CLOSE)
-            resource:dispose()
-        end
-end
-
-DisposalUtil.instance = DisposalUtil.new()
-
-return DisposalUtil
+import "../../javax/microedition/lcdui/Image" for Image
+import "../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../org/eclipse/swt/graphics/Resource" for Resource
+import "../../org/microemu/device/swt/SwtMutableImage" for SwtMutableImage
+import "../../java/lang/System" for JSystem
 

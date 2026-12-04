@@ -1,152 +1,152 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.image.opengles
 
--- local InputStream = require("java.io.InputStream")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local NullGL10 = require("org.allbinary.device.NullGL10")
-local AllBinaryRendererBase3 = require("org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ImageCache = require("org.allbinary.image.ImageCache")
-local ImageCacheFactory = require("org.allbinary.image.ImageCacheFactory")
-local PreResourceImageUtil = require("org.allbinary.image.PreResourceImageUtil")
-local SynchObject = require("org.allbinary.thread.SynchObject")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
+import "../../../../org/allbinary/image/ImageCache" for ImageCache
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+//ImageCacheOpenGLESJavaLibrary
+class OpenGLImageCache is ImageCache {
+  imageCache { _imageCache }
+  imageCache=(value) { _imageCache = value }
+  preResourceImageUtil { _preResourceImageUtil }
+  preResourceImageUtil=(value) { _preResourceImageUtil = value }
+  gl { _gl }
+  gl=(value) { _gl = value }
+  lock { _lock }
+  lock=(value) { _lock = value }
+  list { _list }
+  list=(value) { _list = value }
+  renderer { _renderer }
+  renderer=(value) { _renderer = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_OpenGLImageCache() {
+    _imageCache = null
+    _preResourceImageUtil = null
+    _gl = null
+    _lock = null
+    _list = null
+    _renderer = null
+        _imageCache = ImageCacheFactory.getInstance()
+        _preResourceImageUtil = PreResourceImageUtil.getInstance()
+        _gl = NullGL10.NULL_GL10
+        _lock = SynchObject.new()
+        _list = BasicArrayListD.new()
+        _renderer = AllBinaryRendererBase3.new()
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new() {
+    super()
+    initFields_OpenGLImageCache()
+    }
+    
 
---ImageCacheOpenGLESJavaLibrary
-local OpenGLImageCache = {}
-OpenGLImageCache.__index = OpenGLImageCache
-OpenGLImageCache.className = "OpenGLImageCache"
-setmetatable(OpenGLImageCache, {__index = ImageCache})
+    addListener(renderer) {
+        _renderer = renderer
+    }
+    
 
-function OpenGLImageCache:_init_fields()
-    self.imageCache = ImageCacheFactory.getInstance()
-    self.preResourceImageUtil = PreResourceImageUtil.getInstance()
-    self.gl = NullGL10.NULL_GL10
-    self.lock = SynchObject.new()
-    self.list = BasicArrayListD.new()
-    self.renderer = AllBinaryRendererBase3.new()
-end
+    update(gl) {
+        _gl = gl
+        if (true) {
+            if (true) {
+                var index = JR.i32(_list.size() - 1)
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index - 1)
+                    }
+                    jfirst = false
+                    if (!((index >= 0))) break
+                var openGLESImage = (_list.objectArray[index])
+                if ((openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE)) {
+                    openGLESImage.set(gl)
+                }
+                }
+            }
+        }
+    }
+    
 
-
-function OpenGLImageCache.new()
-    local self = setmetatable(ImageCache.new(), OpenGLImageCache)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLImageCache:addListener(renderer)
-        self.renderer = renderer
-end
-
-
--- throws Exception
-function OpenGLImageCache:update(gl)
-        self.gl = gl
-        do -- synchronized (self.lock)
-            for index = self.list:size() - 1, 0, -1 do
-                local openGLESImage = (self.list.objectArray[index + 1])
-                if openGLESImage ~= OpenGLESImage.NULL_OPENGL_IMAGE then
-                    openGLESImage:set(gl)
-                end
-            end
-        end
-end
-
-
--- throws Exception
-function OpenGLImageCache:createImage(caller, width, height)
-        local textureSize = width
-        if height > width then
+    createImage(caller, width, height) {
+        var textureSize = width
+        if ((height > width)) {
             textureSize = height
-        end
-        while (math.fmod(textureSize, 4)) ~= 0 do
-            textureSize = textureSize + 1
-        end
+        }
+        while ((((textureSize % 4)) != 0)) {
+            textureSize = JR.i32(textureSize + 1)
+        }
         width = textureSize
         height = textureSize
-        local image2 = self.imageCache:get(caller, width, height)
-        local image = self.preResourceImageUtil:encapsulate(image2)
-        do -- synchronized (self.lock)
-            if image ~= NullImage.NULL_IMAGE then
-                self.list:add(image)
-            end
-        end
+        var image2 = _imageCache.get(caller, width, height)
+        var image = _preResourceImageUtil.encapsulate(image2)
+        if (true) {
+            if ((image != NullImage.NULL_IMAGE)) {
+                _list.add(image)
+            }
+        }
         return image
-end
+    }
+    
 
-
--- throws Exception
-function OpenGLImageCache:createImageFromInputStream(key, inputStream)
-        local cachedImage = self.imageCache:getWithKey(key)
-        local image = self.preResourceImageUtil:encapsulate(cachedImage)
-        do -- synchronized (self.lock)
-            if image ~= NullImage.NULL_IMAGE then
-                self.list:add(image)
-            end
-        end
+    createImageFromInputStream(key, inputStream) {
+        var cachedImage = _imageCache.getWithKey(key)
+        var image = _preResourceImageUtil.encapsulate(cachedImage)
+        if (true) {
+            if ((image != NullImage.NULL_IMAGE)) {
+                _list.add(image)
+            }
+        }
         return image
-end
+    }
+    
 
+    getGlP() {
+        return _gl
+    }
+    
 
-function OpenGLImageCache:getGlP()
-        return self.gl
-end
+    init(image) {
+        var jerror0 = Fiber.new {
+            if (true) {
+                if (_list.contains(image)) {
+                    Fiber.abort(JR.exception("RuntimeException", ""))
+                }
+                _list.add(image)
+            }
+            _renderer.add(image)
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
+        }
+    }
+}
 
-
-function OpenGLImageCache:init(image)
-        local try_ok, try_error = pcall(function()
-            do -- synchronized (self.lock)
-                if self.list:contains(image) then
-                    error(java_exception("RuntimeException"), 0)
-                end
-                self.list:add(image)
-            end
-            self.renderer:add(image)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-        end
-end
-
-return OpenGLImageCache
+import "../../../../java/io/InputStream" for InputStream
+import "../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../javax/microedition/lcdui/NullImage" for NullImage
+import "../../../../org/allbinary/device/NullGL10" for NullGL10
+import "../../../../org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3" for AllBinaryRendererBase3
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../org/allbinary/image/ImageCacheFactory" for ImageCacheFactory
+import "../../../../org/allbinary/image/PreResourceImageUtil" for PreResourceImageUtil
+import "../../../../org/allbinary/thread/SynchObject" for SynchObject
+import "./OpenGLESImage" for OpenGLESImage
 

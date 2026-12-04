@@ -1,112 +1,108 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.rts.technology
 
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RepairTechnology is JObject {
+  level { _level }
+  level=(value) { _level = value }
+  maxLevel { _maxLevel }
+  maxLevel=(value) { _maxLevel = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RepairTechnology() {
+    _level = 0
+    _maxLevel = 0
+        _level = 0
+        
+  }
+    
 
-local RepairTechnology = {}
-RepairTechnology.__index = RepairTechnology
-RepairTechnology.className = "RepairTechnology"
+    construct new(maxLevel) {
+    super()
+    initFields_RepairTechnology()
+        _maxLevel = maxLevel
+    }
+    
 
-function RepairTechnology:_init_fields()
-    self.level = 0
-    self.maxLevel = nil
-end
-
-
-function RepairTechnology.new(maxLevel)
-    local self = setmetatable({}, RepairTechnology)
-    self:_init_fields()
-        self.maxLevel = maxLevel
-    return self
-end
-
-
-function RepairTechnology:isCompleted()
+    isCompleted() {
         return false
-end
+    }
+    
 
-
-function RepairTechnology:getPercentComplete()
+    getPercentComplete() {
         return 0
-end
+    }
+    
 
+    getLevel() {
+        return _level
+    }
+    
 
-function RepairTechnology:getLevel()
-        return self.level
-end
+    getMaxLevel() {
+        return _maxLevel
+    }
+    
 
-
-function RepairTechnology:getMaxLevel()
-        return self.maxLevel
-end
-
-
-function RepairTechnology:getCost()
+    getCost() {
         return 0
-end
+    }
+    
 
+    downgrade() {
+    }
+    
 
-function RepairTechnology:downgrade()
-end
-
-
-function RepairTechnology:getDowngradeCost()
+    getDowngradeCost() {
         return 0
-end
+    }
+    
 
-
-function RepairTechnology:isDowngradeable()
+    isDowngradeable() {
         return false
-end
+    }
+    
 
+    getUpgradeCost() {
+        return JR.i32((JR.i32(this.getLevel() * this.getLevel())) * 1000)
+    }
+    
 
-function RepairTechnology:getUpgradeCost()
-        return (self:getLevel() * self:getLevel()) * 1000
-end
-
-
-function RepairTechnology:isUpgradeable()
-        if self:getLevel() < self:getMaxLevel() then
+    isUpgradeable() {
+        if ((this.getLevel() < this.getMaxLevel())) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    upgrade() {
+        _level = JR.i32(_level + 1)
+        var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
+        unitTechnologySingletonFactory.setRepair((unitTechnologySingletonFactory.getRepair() + (JR.i32(this.getLevel() * 10))))
+    }
+    
 
-function RepairTechnology:upgrade()
-        self.level = self.level + 1
-        local unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory:setRepair(unitTechnologySingletonFactory:getRepair() + (self:getLevel() * 10))
-end
-
-
-function RepairTechnology:isSelfUpgradeable()
+    isSelfUpgradeable() {
         return false
-end
+    }
+}
 
-return RepairTechnology
+import "../../../../../org/allbinary/game/layer/RTSInterface" for RTSInterface
+import "./UnitTechnologySingletonFactory" for UnitTechnologySingletonFactory
 

@@ -1,96 +1,77 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class PathFindingNode is JObject {
+  parent { _parent }
+  parent=(value) { _parent = value }
+  geographicMapCellPosition { _geographicMapCellPosition }
+  geographicMapCellPosition=(value) { _geographicMapCellPosition = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_PathFindingNode() {
+    _parent = null
+    _geographicMapCellPosition = null
+        _parent = NullUtil.getInstance().NULL_OBJECT
+        _geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new(parent, geographicMapCellPosition) {
+    super()
+    initFields_PathFindingNode()
+        _parent = parent
+        this.setGeographicMapCellPositionP(geographicMapCellPosition)
+        if ((_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
+            Fiber.abort(JR.exception("Exception", "No GeographicMapCellPosition"))
+        }
+    }
+    
 
-local PathFindingNode = {}
-PathFindingNode.__index = PathFindingNode
-PathFindingNode.className = "PathFindingNode"
+    getParentP() {
+        return _parent
+    }
+    
 
-function PathFindingNode:_init_fields()
-    self.parent = NullUtil.getInstance().NULL_OBJECT
-    self.geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
+    setGeographicMapCellPositionP(geographicMapCellPosition) {
+        _geographicMapCellPosition = geographicMapCellPosition
+    }
+    
 
+    toString() {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(JR.className(this))
+        stringBuffer.append(CommonLabels.getInstance().COLON_SEP)
+        stringBuffer.append(" Path: ")
+        stringBuffer.append(_geographicMapCellPosition.toString())
+        var pathFindingNode = this.getParentP()
+        while ((pathFindingNode != null)) {
+            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString())
+            stringBuffer.append(CommonSeps.getInstance().SPACE)
+            pathFindingNode = pathFindingNode.getParentP()
+        }
+        return stringBuffer.toString()
+    }
+}
 
-function PathFindingNode.new(parent, geographicMapCellPosition)
-    local self = setmetatable({}, PathFindingNode)
-    self:_init_fields()
-        self.parent = parent
-        self:setGeographicMapCellPositionP(geographicMapCellPosition)
-        if self.geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-            error(java_exception("Exception", "No GeographicMapCellPosition"), 0)
-        end
-    return self
-end
-
-
-function PathFindingNode:getParentP()
-        return self.parent
-end
-
-
-function PathFindingNode:setGeographicMapCellPositionP(geographicMapCellPosition)
-        self.geographicMapCellPosition = geographicMapCellPosition
-end
-
-
-function PathFindingNode:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(CommonLabels.getInstance().COLON_SEP)
-        stringBuffer:append(" Path: ")
-        stringBuffer:append(tostring(self.geographicMapCellPosition))
-        local pathFindingNode = self:getParentP()
-        while pathFindingNode ~= nil do
-            stringBuffer:append(tostring(pathFindingNode.geographicMapCellPosition))
-            stringBuffer:append(CommonSeps.getInstance().SPACE)
-            pathFindingNode = pathFindingNode:getParentP()
-        end
-        return tostring(stringBuffer)
-end
-PathFindingNode.__tostring = function(self) return self:toString() end
-
-return PathFindingNode
+import "../../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory" for SimpleGeographicMapCellPositionFactory
+import "../../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 

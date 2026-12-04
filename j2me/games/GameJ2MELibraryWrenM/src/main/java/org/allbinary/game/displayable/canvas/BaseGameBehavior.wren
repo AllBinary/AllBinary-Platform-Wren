@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./DemoGameBehavior" for DemoGameBehavior
 
 class BaseGameBehavior is DemoGameBehavior {

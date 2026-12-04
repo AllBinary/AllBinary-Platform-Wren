@@ -1,101 +1,92 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Screen = require("javax.microedition.lcdui.Screen")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local ABCustomItemInterface = require("org.allbinary.graphics.form.item.ABCustomItemInterface")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class TileLayerItem is ABCustomItem {
+  tiledLayer { _tiledLayer }
+  tiledLayer=(value) { _tiledLayer = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_TileLayerItem() {
+    _tiledLayer = null
+        
+  }
+    
 
-local TileLayerItem = {}
-TileLayerItem.__index = TileLayerItem
-TileLayerItem.className = "TileLayerItem"
-setmetatable(TileLayerItem, {__index = ABCustomItem})
+    construct new(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor) {
+        super(label, backgroundBasicColor, foregroundBasicColor)
+        initFields_TileLayerItem()
+        _tiledLayer = tiledLayer
+    }
+    
 
-function TileLayerItem:_init_fields()
-    self.tiledLayer = nil
-end
+    setOwner(owner) {
+    }
+    
 
+    getMinimumWidth() {
+        return _tiledLayer.getWidth()
+    }
+    
 
-function TileLayerItem.new(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
-    local self = setmetatable(ABCustomItem.new(label, backgroundBasicColor, foregroundBasicColor), TileLayerItem)
-    self:_init_fields()
-        -- super(...) made self above
-        self.tiledLayer = tiledLayer
-    return self
-end
+    getMinimumHeight() {
+        return _tiledLayer.getHeight()
+    }
+    
 
+    getMinContentHeight() {
+        return _tiledLayer.getHeight()
+    }
+    
 
-function TileLayerItem:setOwner(owner)
-end
+    getMinContentWidth() {
+        return _tiledLayer.getWidth()
+    }
+    
 
+    getPrefContentHeight(width) {
+        return _tiledLayer.getHeight()
+    }
+    
 
-function TileLayerItem:getMinimumWidth()
-        return self.tiledLayer:getWidth()
-end
+    getPrefContentWidth(height) {
+        return _tiledLayer.getWidth()
+    }
+    
 
+    paintXY(graphics, x, y) {
+        _tiledLayer.setPosition(x, y, _tiledLayer.getZP())
+        _tiledLayer.paint(graphics)
+    }
+    
 
-function TileLayerItem:getMinimumHeight()
-        return self.tiledLayer:getHeight()
-end
+    paintUnselected(graphics, x, y) {
+    }
+    
 
+    getLabel() {
+        return super.getLabel()
+    }
+}
 
-function TileLayerItem:getMinContentHeight()
-        return self.tiledLayer:getHeight()
-end
-
-
-function TileLayerItem:getMinContentWidth()
-        return self.tiledLayer:getWidth()
-end
-
-
-function TileLayerItem:getPrefContentHeight(width)
-        return self.tiledLayer:getHeight()
-end
-
-
-function TileLayerItem:getPrefContentWidth(height)
-        return self.tiledLayer:getWidth()
-end
-
-
-function TileLayerItem:paintXY(graphics, x, y)
-        self.tiledLayer:setPosition(x, y, self.tiledLayer:getZP())
-        self.tiledLayer:paint(graphics)
-end
-
-
-function TileLayerItem:paintUnselected(graphics, x, y)
-end
-
-
-function TileLayerItem:getLabel()
-        return ABCustomItem.getLabel(self)
-end
-
-return TileLayerItem
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../javax/microedition/lcdui/Screen" for Screen
+import "../../../../org/allbinary/graphics/form/item/ABCustomItemInterface" for ABCustomItemInterface
+import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "./AllBinaryTiledLayer" for AllBinaryTiledLayer
 

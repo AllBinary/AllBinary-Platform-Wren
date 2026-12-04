@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.path
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./AbPath" for AbPath
 
 class AbFilePath is AbPath {

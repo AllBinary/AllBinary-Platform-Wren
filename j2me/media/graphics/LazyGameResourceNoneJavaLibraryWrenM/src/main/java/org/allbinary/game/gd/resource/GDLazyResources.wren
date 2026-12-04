@@ -1,52 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.gd.resource
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.gd.resource
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GDLazyResources is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = GDLazyResources.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  imageResourceWidthArray { _imageResourceWidthArray }
+  imageResourceWidthArray=(value) { _imageResourceWidthArray = value }
+  imageResourceHeightArray { _imageResourceHeightArray }
+  imageResourceHeightArray=(value) { _imageResourceHeightArray = value }
+  requiredResourcesBeforeLoadingArray { _requiredResourcesBeforeLoadingArray }
+  requiredResourcesBeforeLoadingArray=(value) { _requiredResourcesBeforeLoadingArray = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GDLazyResources() {
+    _imageResourceWidthArray = null
+    _imageResourceHeightArray = null
+    _requiredResourcesBeforeLoadingArray = null
+        _imageResourceWidthArray = []
+        _imageResourceHeightArray = []
+        _requiredResourcesBeforeLoadingArray = []
+  }
 
-local GDLazyResources = {}
-GDLazyResources.__index = GDLazyResources
-GDLazyResources.className = "GDLazyResources"
+  construct new() {
+    super()
+    initFields_GDLazyResources()
+  }
+    
 
-function GDLazyResources:_init_fields()
-    self.imageResourceWidthArray = {}
-    self.imageResourceHeightArray = {}
-    self.requiredResourcesBeforeLoadingArray = {}
-end
-
-function GDLazyResources.new()
-    local self = setmetatable({}, GDLazyResources)
-    self:_init_fields()
-    return self
-end
-
-
-function GDLazyResources.getInstance()
+    static getInstance() {
         return GDLazyResources.instance
-end
+    }
+}
 
-GDLazyResources.instance = GDLazyResources.new()
-
-return GDLazyResources
 

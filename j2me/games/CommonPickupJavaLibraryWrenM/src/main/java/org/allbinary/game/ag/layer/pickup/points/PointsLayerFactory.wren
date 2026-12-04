@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.pickup.points
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PointsLayerFactory is JObject {
   points { _points }

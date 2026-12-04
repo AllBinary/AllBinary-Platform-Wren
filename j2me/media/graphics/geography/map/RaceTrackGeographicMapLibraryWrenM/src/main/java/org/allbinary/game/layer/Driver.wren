@@ -1,82 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class Driver is JObject {
+    static NULL_DRIVER {
+    if (__NULL_DRIVER_set == null) {
+      __NULL_DRIVER_set = true
+      __NULL_DRIVER = Driver.new(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), Aggression.new(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
+    }
+    return __NULL_DRIVER
+  }
+  static NULL_DRIVER=(value) {
+    __NULL_DRIVER_set = true
+    __NULL_DRIVER = value
+  }
+  turnSpeed { _turnSpeed }
+  turnSpeed=(value) { _turnSpeed = value }
+  trackPathSelectionSkill { _trackPathSelectionSkill }
+  trackPathSelectionSkill=(value) { _trackPathSelectionSkill = value }
+  aggression { _aggression }
+  aggression=(value) { _aggression = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_Driver() {
+    _turnSpeed = null
+    _trackPathSelectionSkill = null
+    _aggression = null
+        _turnSpeed = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        _trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        
+  }
+    
 
-local Driver = {}
-Driver.__index = Driver
-Driver.className = "Driver"
+    construct new(turnSpeed, trackPathSelectionSkill, aggression) {
+    super()
+    initFields_Driver()
+        this.setTurnSpeed(turnSpeed)
+        this.setTrackPathSelectionSkill(trackPathSelectionSkill)
+        _aggression = aggression
+    }
+    
 
-function Driver:_init_fields()
-    self.turnSpeed = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.aggression = nil
-end
+    getTurnSpeed() {
+        return _turnSpeed
+    }
+    
 
+    setTurnSpeed(turnSpeed) {
+        _turnSpeed = turnSpeed
+    }
+    
 
-function Driver.new(turnSpeed, trackPathSelectionSkill, aggression)
-    local self = setmetatable({}, Driver)
-    self:_init_fields()
-        self:setTurnSpeed(turnSpeed)
-        self:setTrackPathSelectionSkill(trackPathSelectionSkill)
-        self.aggression = aggression
-    return self
-end
+    getTrackPathSelectionSkill() {
+        return _trackPathSelectionSkill
+    }
+    
 
+    setTrackPathSelectionSkill(trackPathSelectionSkill) {
+        _trackPathSelectionSkill = trackPathSelectionSkill
+    }
+    
 
-function Driver:getTurnSpeed()
-        return self.turnSpeed
-end
+    getAggression() {
+        return _aggression
+    }
+    
 
+    setAggression(aggression) {
+        _aggression = aggression
+    }
+}
 
-function Driver:setTurnSpeed(turnSpeed)
-        self.turnSpeed = turnSpeed
-end
-
-
-function Driver:getTrackPathSelectionSkill()
-        return self.trackPathSelectionSkill
-end
-
-
-function Driver:setTrackPathSelectionSkill(trackPathSelectionSkill)
-        self.trackPathSelectionSkill = trackPathSelectionSkill
-end
-
-
-function Driver:getAggression()
-        return self.aggression
-end
-
-
-function Driver:setAggression(aggression)
-        self.aggression = aggression
-end
-
-Driver.NULL_DRIVER = Driver.new(SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0), Aggression.new(SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0)))
-
-return Driver
+import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
+import "../../../../java/lang/Integer" for Integer
+import "./Aggression" for Aggression
 

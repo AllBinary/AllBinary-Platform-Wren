@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.input.gyro
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/input/AllBinarySensor" for AllBinarySensor
 
 class AllBinaryOrientationSensor is AllBinarySensor {

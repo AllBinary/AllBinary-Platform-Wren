@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.resource
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./FeaturedResourceFactory" for FeaturedResourceFactory
 
 class FeaturedResourceRelativeRelationshipFactory is FeaturedResourceFactory {

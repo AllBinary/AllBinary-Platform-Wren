@@ -1,111 +1,118 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local LayerDistanceUtil = require("org.allbinary.math.LayerDistanceUtil")
-local PriorityRunnable = require("org.allbinary.thread.PriorityRunnable")
-local RunnableInterface = require("org.allbinary.thread.RunnableInterface")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointPathRunnableBase is JObject {
+  layerDistanceUtil { _layerDistanceUtil }
+  layerDistanceUtil=(value) { _layerDistanceUtil = value }
+  pathFindingLayer { _pathFindingLayer }
+  pathFindingLayer=(value) { _pathFindingLayer = value }
+  targetPathFindingLayer { _targetPathFindingLayer }
+  targetPathFindingLayer=(value) { _targetPathFindingLayer = value }
+  priorityP { _priorityP }
+  priorityP=(value) { _priorityP = value }
+  runningP { _runningP }
+  runningP=(value) { _runningP = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointPathRunnableBase() {
+    _layerDistanceUtil = null
+    _pathFindingLayer = null
+    _targetPathFindingLayer = null
+    _priorityP = 0
+    _runningP = false
+        _layerDistanceUtil = LayerDistanceUtil.getInstance()
+        _pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        _targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        _priorityP = Integer.MAX_VALUE
+        _runningP = false
+  }
 
-local WaypointPathRunnableBase = {}
-WaypointPathRunnableBase.__index = WaypointPathRunnableBase
-WaypointPathRunnableBase.className = "WaypointPathRunnableBase"
+  construct new() {
+    super()
+    initFields_WaypointPathRunnableBase()
+  }
+    
 
-function WaypointPathRunnableBase:_init_fields()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance()
-    self.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.priorityP = Integer.MAX_VALUE
-    self.runningP = false
-end
+    isRunning() {
+        return _runningP
+    }
+    
 
-function WaypointPathRunnableBase.new()
-    local self = setmetatable({}, WaypointPathRunnableBase)
-    self:_init_fields()
-    return self
-end
+    setRunning(isRunning) {
+        _runningP = isRunning
+    }
+    
 
+    setThread(thread) {
+    }
+    
 
-function WaypointPathRunnableBase:isRunning()
-        return self.runningP
-end
+    setTargetLayer(waypointLayer) {
+        _targetPathFindingLayer = waypointLayer
+        this.setPriority()
+    }
+    
 
+    setPriority() {
+        var pathFindingLayer = _pathFindingLayer
+        var targetLayer = _targetPathFindingLayer
+        if ((targetLayer != null)) {
+            var distance = _layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
+            var distanceCategory = JR.idiv(distance, 70)
+            _priorityP = distanceCategory
+        }
+    }
+    
 
-function WaypointPathRunnableBase:setRunning(isRunning)
-        self.runningP = isRunning
-end
+    getTargetLayer() {
+        return _targetPathFindingLayer
+    }
+    
 
+    setUnitLayer(unitLayer) {
+        _pathFindingLayer = unitLayer
+    }
+    
 
--- throws Exception
-function WaypointPathRunnableBase:setThread(thread)
-end
+    getPriority() {
+        return _priorityP
+    }
+    
 
-
-function WaypointPathRunnableBase:setTargetLayer(waypointLayer)
-        self.targetPathFindingLayer = waypointLayer
-        self:setPriority()
-end
-
-
-function WaypointPathRunnableBase:setPriority()
-        local pathFindingLayer = self.pathFindingLayer
-        local targetLayer = self.targetPathFindingLayer
-        if targetLayer ~= nil then
-            local distance = self.layerDistanceUtil:getDistance(targetLayer, pathFindingLayer)
-            local distanceCategory = java_idiv(distance, 70)
-            self.priorityP = distanceCategory
-        end
-end
-
-
-function WaypointPathRunnableBase:getTargetLayer()
-        return self.targetPathFindingLayer
-end
-
-
-function WaypointPathRunnableBase:setUnitLayer(unitLayer)
-        self.pathFindingLayer = unitLayer
-end
-
-
-function WaypointPathRunnableBase:getPriority()
-        return self.priorityP
-end
-
-
-function WaypointPathRunnableBase:isDone()
+    isDone() {
         return true
-end
+    }
+    
 
+    run() {
+    }
+    
 
-function WaypointPathRunnableBase:run()
-end
+    reset() {
+    }
+}
 
-
-function WaypointPathRunnableBase:reset()
-end
-
-return WaypointPathRunnableBase
+import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../org/allbinary/math/LayerDistanceUtil" for LayerDistanceUtil
+import "../../../../org/allbinary/thread/PriorityRunnable" for PriorityRunnable
+import "../../../../org/allbinary/thread/RunnableInterface" for RunnableInterface
+import "../../../../java/lang/Integer" for Integer
+import "../../../../java/lang/Thread" for Thread
+import "./NullPathFindingLayer" for NullPathFindingLayer
+import "./PathFindingLayerInterface" for PathFindingLayerInterface
 

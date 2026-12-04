@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.image
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class AnimationFactoryImageScaleUtil is JObject {
     static instance {

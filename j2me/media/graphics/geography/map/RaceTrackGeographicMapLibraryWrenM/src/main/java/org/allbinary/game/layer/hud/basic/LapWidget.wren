@@ -1,72 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud.basic
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.hud.basic
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicHud = require("org.allbinary.game.graphics.hud.BasicHud")
-local LapInfo = require("org.allbinary.game.layer.hud.LapInfo")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/game/graphics/hud/BasicHud" for BasicHud
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LapWidget is BasicHud {
+  LAP_STR { _LAP_STR }
+  LAP_STR=(value) { _LAP_STR = value }
+  OF_STR { _OF_STR }
+  OF_STR=(value) { _OF_STR = value }
+  string { _string }
+  string=(value) { _string = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LapWidget() {
+    _LAP_STR = null
+    _OF_STR = null
+    _string = null
+        _LAP_STR = "Lap "
+        _OF_STR = " of "
+        _string = StringUtil.getInstance().EMPTY_STRING
+  }
+    
 
-local LapWidget = {}
-LapWidget.__index = LapWidget
-LapWidget.className = "LapWidget"
-setmetatable(LapWidget, {__index = BasicHud})
+    construct new(location, direction, basicColor) {
+        super(location, direction, 2, basicColor)
+        initFields_LapWidget()
+        this.updateMaxHeight = 15
+        this.updateMaxWidth = 40
+    }
+    
 
-function LapWidget:_init_fields()
-    self.LAP_STR = "Lap "
-    self.OF_STR = " of "
-    self.string = StringUtil.getInstance().EMPTY_STRING
-end
+    update(lapInfo) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.append(_LAP_STR)
+        stringBuffer.appendint(JR.i32(lapInfo.getCurrentLap()))
+        stringBuffer.append(_OF_STR)
+        stringBuffer.appendint(JR.i32(lapInfo.getTotalLaps()))
+        _string = stringBuffer.toString()
+    }
+    
 
+    paint(graphics) {
+        super.paintString(graphics, _string)
+    }
+}
 
-function LapWidget.new(location, direction, basicColor)
-    local self = setmetatable(BasicHud.new(location, direction, 2, basicColor), LapWidget)
-    self:_init_fields()
-        -- super(...) made self above
-        self.updateMaxHeight = 15
-        self.updateMaxWidth = 40
-    return self
-end
-
-
-function LapWidget:update(lapInfo)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(self.LAP_STR)
-        stringBuffer:appendint(java_int(lapInfo:getCurrentLap()))
-        stringBuffer:append(self.OF_STR)
-        stringBuffer:appendint(java_int(lapInfo:getTotalLaps()))
-        self.string = tostring(stringBuffer)
-end
-
-
-function LapWidget:paint(graphics)
-        BasicHud.paintString(self, graphics, self.string)
-end
-
-return LapWidget
+import "../../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../../org/allbinary/game/layer/hud/LapInfo" for LapInfo
+import "../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 

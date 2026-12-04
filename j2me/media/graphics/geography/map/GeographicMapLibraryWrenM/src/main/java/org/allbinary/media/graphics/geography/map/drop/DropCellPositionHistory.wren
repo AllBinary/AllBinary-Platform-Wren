@@ -1,134 +1,168 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local CellPositionFactory = require("org.allbinary.graphics.CellPositionFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class DropCellPositionHistory is JObject {
+    static SINGLETON {
+    if (__SINGLETON_set == null) {
+      __SINGLETON_set = true
+      __SINGLETON = DropCellPositionHistory.new()
+    }
+    return __SINGLETON
+  }
+  static SINGLETON=(value) {
+    __SINGLETON_set = true
+    __SINGLETON = value
+  }
+  cellPositionFactory { _cellPositionFactory }
+  cellPositionFactory=(value) { _cellPositionFactory = value }
+  positionList { _positionList }
+  positionList=(value) { _positionList = value }
+  layerList { _layerList }
+  layerList=(value) { _layerList = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_DropCellPositionHistory() {
+    _cellPositionFactory = null
+    _positionList = null
+    _layerList = null
+        _cellPositionFactory = CellPositionFactory.getInstance()
+        _positionList = BasicArrayListD.new()
+        _layerList = BasicArrayListD.new()
+  }
 
-local DropCellPositionHistory = {}
-DropCellPositionHistory.__index = DropCellPositionHistory
-DropCellPositionHistory.className = "DropCellPositionHistory"
+  construct new() {
+    super()
+    initFields_DropCellPositionHistory()
+  }
+    
 
-function DropCellPositionHistory:_init_fields()
-    self.cellPositionFactory = CellPositionFactory.getInstance()
-    self.positionList = BasicArrayListD.new()
-    self.layerList = BasicArrayListD.new()
-end
-
-function DropCellPositionHistory.new()
-    local self = setmetatable({}, DropCellPositionHistory)
-    self:_init_fields()
-    return self
-end
-
-
-function DropCellPositionHistory.getInstance()
+    static getInstance() {
         return DropCellPositionHistory.SINGLETON
-end
+    }
+    
 
+    add(cellPosition, layerInterface) {
+        _positionList.add(cellPosition)
+        _layerList.add(layerInterface)
+    }
+    
 
-function DropCellPositionHistory:add(cellPosition, layerInterface)
-        self.positionList:add(cellPosition)
-        self.layerList:add(layerInterface)
-end
+    addAll(list, layerInterface) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            this.add(list.get(index), layerInterface)
+            }
+        }
+    }
+    
 
+    remove(cellPosition) {
+        var index = _positionList.indexOf(cellPosition)
+        if ((index >= 0)) {
+            _positionList.removeAt(index)
+            _layerList.removeAt(index)
+        }
+    }
+    
 
-function DropCellPositionHistory:addAll(list, layerInterface)
-        for index = list:size() - 1, 0, -1 do
-            self:add(list:get(index), layerInterface)
-        end
-end
+    removeAll(layerInterface) {
+        var index = 0
+        while ((index != -1)) {
+            index = _layerList.indexOf(layerInterface)
+            if ((index >= 0)) {
+                _positionList.removeAt(index)
+                _layerList.removeAt(index)
+            }
+        }
+    }
+    
 
+    clear() {
+        _positionList.clear()
+        _layerList.clear()
+    }
+    
 
-function DropCellPositionHistory:remove(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            self.positionList:removeAt(index)
-            self.layerList:removeAt(index)
-        end
-end
+    isCellPositionWithDrop(cellPosition) {
+        return _positionList.contains(cellPosition)
+    }
+    
 
-
-function DropCellPositionHistory:removeAll(layerInterface)
-        local index = 0
-        while index ~= -1 do
-            index = self.layerList:indexOf(layerInterface)
-            if index >= 0 then
-                self.positionList:removeAt(index)
-                self.layerList:removeAt(index)
-            end
-        end
-end
-
-
-function DropCellPositionHistory:clear()
-        self.positionList:clear()
-        self.layerList:clear()
-end
-
-
-function DropCellPositionHistory:isCellPositionWithDrop(cellPosition)
-        return self.positionList:contains(cellPosition)
-end
-
-
-function DropCellPositionHistory:anyCellPositionWithDrop(list)
-        for index = list:size() - 1, 0, -1 do
-            if self:isCellPositionWithDrop(list:get(index)) then
+    anyCellPositionWithDrop(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            if (this.isCellPositionWithDrop(list.get(index))) {
                 return true
-            end
-        end
+            }
+            }
+        }
         return false
-end
+    }
+    
 
-
-function DropCellPositionHistory:getCellPositionWithDrop(list)
-        local cellPosition = nil
-        for index = list:size() - 1, 0, -1 do
-            cellPosition = list:get(index)
-            if self:isCellPositionWithDrop(cellPosition) then
+    getCellPositionWithDrop(list) {
+        var cellPosition = null
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            cellPosition = list.get(index)
+            if (this.isCellPositionWithDrop(cellPosition)) {
                 return cellPosition
-            end
-        end
-        return self.cellPositionFactory.NONE
-end
+            }
+            }
+        }
+        return _cellPositionFactory.NONE
+    }
+    
 
-
-function DropCellPositionHistory:getLayerInterface(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            return self.layerList:get(index)
-        else
+    getLayerInterface(cellPosition) {
+        var index = _positionList.indexOf(cellPosition)
+        if ((index >= 0)) {
+            return _layerList.get(index)
+        } else {
             return AllBinaryLayer.NULL_ALLBINARY_LAYER
-        end
-end
+        }
+    }
+}
 
-DropCellPositionHistory.SINGLETON = DropCellPositionHistory.new()
-
-return DropCellPositionHistory
+import "../../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../../org/allbinary/graphics/CellPosition" for CellPosition
+import "../../../../../../../org/allbinary/graphics/CellPositionFactory" for CellPositionFactory
+import "../../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 

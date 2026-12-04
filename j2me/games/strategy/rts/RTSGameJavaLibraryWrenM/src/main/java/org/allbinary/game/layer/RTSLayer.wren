@@ -1,642 +1,702 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local MultiPlayerGameLayer = require("org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local IndexedAnimation = require("org.allbinary.animation.IndexedAnimation")
-local NullAnimationFactory = require("org.allbinary.animation.NullAnimationFactory")
-local NullIndexedAnimationFactory = require("org.allbinary.animation.NullIndexedAnimationFactory")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
-local CaptionAnimationHelperBase = require("org.allbinary.animation.caption.CaptionAnimationHelperBase")
-local DestroyedLayerProcessor = require("org.allbinary.game.combat.destroy.DestroyedLayerProcessor")
-local Health = require("org.allbinary.game.health.Health")
-local Group = require("org.allbinary.game.identification.Group")
-local GroupFactory = require("org.allbinary.game.identification.GroupFactory")
-local GameInputInterface = require("org.allbinary.game.input.GameInputInterface")
-local GameInputProcessor = require("org.allbinary.game.input.GameInputProcessor")
-local GameInputProcessorUtil = require("org.allbinary.game.input.GameInputProcessorUtil")
-local GameKeyEventSourceInterface = require("org.allbinary.game.input.GameKeyEventSourceInterface")
-local InputFactory = require("org.allbinary.game.input.InputFactory")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local Waypoint2LogHelper = require("org.allbinary.game.layer.waypoint.Waypoint2LogHelper")
-local WaypointLogHelper = require("org.allbinary.game.layer.waypoint.WaypointLogHelper")
-local WaypointRunnableLogHelper = require("org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local RectangleFactory = require("org.allbinary.graphics.RectangleFactory")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local ViewPositionEventHandler = require("org.allbinary.view.event.ViewPositionEventHandler")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local LayerDistanceUtil = require("org.allbinary.math.LayerDistanceUtil")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
+import "../../../../org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer" for MultiPlayerGameLayer
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class RTSLayer is MultiPlayerGameLayer {
+    static id { 0 }
+    static MAIN_INDEX { 0 }
+    static SECONDARY_INDEX { 1 }
+  debug { _debug }
+  debug=(value) { _debug = value }
+  showMoreCaptionStates { _showMoreCaptionStates }
+  showMoreCaptionStates=(value) { _showMoreCaptionStates = value }
+  inputProcessorArray { _inputProcessorArray }
+  inputProcessorArray=(value) { _inputProcessorArray = value }
+  rtsLayer2LogHelper { _rtsLayer2LogHelper }
+  rtsLayer2LogHelper=(value) { _rtsLayer2LogHelper = value }
+  waypointLogHelperP { _waypointLogHelperP }
+  waypointLogHelperP=(value) { _waypointLogHelperP = value }
+  waypoint2LogHelperP { _waypoint2LogHelperP }
+  waypoint2LogHelperP=(value) { _waypoint2LogHelperP = value }
+  waypointRunnableLogHelperP { _waypointRunnableLogHelperP }
+  waypointRunnableLogHelperP=(value) { _waypointRunnableLogHelperP = value }
+  rtsFormInput { _rtsFormInput }
+  rtsFormInput=(value) { _rtsFormInput = value }
+  verticleBuildAnimationInterface { _verticleBuildAnimationInterface }
+  verticleBuildAnimationInterface=(value) { _verticleBuildAnimationInterface = value }
+  rangeAnimation { _rangeAnimation }
+  rangeAnimation=(value) { _rangeAnimation = value }
+  initRangeAnimation { _initRangeAnimation }
+  initRangeAnimation=(value) { _initRangeAnimation = value }
+  sensorRangeAnimation { _sensorRangeAnimation }
+  sensorRangeAnimation=(value) { _sensorRangeAnimation = value }
+  initSensorRangeAnimation { _initSensorRangeAnimation }
+  initSensorRangeAnimation=(value) { _initSensorRangeAnimation = value }
+  baseAnimationInterface { _baseAnimationInterface }
+  baseAnimationInterface=(value) { _baseAnimationInterface = value }
+  buildFrameTimeHelper { _buildFrameTimeHelper }
+  buildFrameTimeHelper=(value) { _buildFrameTimeHelper = value }
+  buildAnimationInterface { _buildAnimationInterface }
+  buildAnimationInterface=(value) { _buildAnimationInterface = value }
+  animationInterface { _animationInterface }
+  animationInterface=(value) { _animationInterface = value }
+  initAnimationInterface { _initAnimationInterface }
+  initAnimationInterface=(value) { _initAnimationInterface = value }
+  indexedButShouldBeRotationAnimationInterface { _indexedButShouldBeRotationAnimationInterface }
+  indexedButShouldBeRotationAnimationInterface=(value) { _indexedButShouldBeRotationAnimationInterface = value }
+  emptyAnimationInterface { _emptyAnimationInterface }
+  emptyAnimationInterface=(value) { _emptyAnimationInterface = value }
+  destroyAnimationInterface { _destroyAnimationInterface }
+  destroyAnimationInterface=(value) { _destroyAnimationInterface = value }
+  fireTimeHelper { _fireTimeHelper }
+  fireTimeHelper=(value) { _fireTimeHelper = value }
+  rootName { _rootName }
+  rootName=(value) { _rootName = value }
+  hashtable { _hashtable }
+  hashtable=(value) { _hashtable = value }
+  BUILD_VALUE { _BUILD_VALUE }
+  BUILD_VALUE=(value) { _BUILD_VALUE = value }
+  geographicMapCellPositionAreaBase { _geographicMapCellPositionAreaBase }
+  geographicMapCellPositionAreaBase=(value) { _geographicMapCellPositionAreaBase = value }
+  healthInterface { _healthInterface }
+  healthInterface=(value) { _healthInterface = value }
+  level { _level }
+  level=(value) { _level = value }
+  maxLevel { _maxLevel }
+  maxLevel=(value) { _maxLevel = value }
+  hackVerticleBuild { _hackVerticleBuild }
+  hackVerticleBuild=(value) { _hackVerticleBuild = value }
+  slightAngle { _slightAngle }
+  slightAngle=(value) { _slightAngle = value }
+  percentCompleteP { _percentCompleteP }
+  percentCompleteP=(value) { _percentCompleteP = value }
+  destroyed { _destroyed }
+  destroyed=(value) { _destroyed = value }
+  selected { _selected }
+  selected=(value) { _selected = value }
+  rtsLayerUtil { _rtsLayerUtil }
+  rtsLayerUtil=(value) { _rtsLayerUtil = value }
+  layerDistanceUtil { _layerDistanceUtil }
+  layerDistanceUtil=(value) { _layerDistanceUtil = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_RTSLayer() {
+    _debug = false
+    _showMoreCaptionStates = false
+    _inputProcessorArray = null
+    _rtsLayer2LogHelper = null
+    _waypointLogHelperP = null
+    _waypoint2LogHelperP = null
+    _waypointRunnableLogHelperP = null
+    _rtsFormInput = null
+    _verticleBuildAnimationInterface = null
+    _rangeAnimation = null
+    _initRangeAnimation = null
+    _sensorRangeAnimation = null
+    _initSensorRangeAnimation = null
+    _baseAnimationInterface = null
+    _buildFrameTimeHelper = null
+    _buildAnimationInterface = null
+    _animationInterface = null
+    _initAnimationInterface = null
+    _indexedButShouldBeRotationAnimationInterface = null
+    _emptyAnimationInterface = null
+    _destroyAnimationInterface = null
+    _fireTimeHelper = null
+    _rootName = null
+    _hashtable = null
+    _BUILD_VALUE = 0
+    _geographicMapCellPositionAreaBase = null
+    _healthInterface = null
+    _level = 0
+    _maxLevel = 0
+    _hackVerticleBuild = 0
+    _slightAngle = 0
+    _percentCompleteP = 0
+    _destroyed = false
+    _selected = false
+    _rtsLayerUtil = null
+    _layerDistanceUtil = null
+        _debug = true
+        _showMoreCaptionStates = _debug
+        _inputProcessorArray = List.filled(InputFactory.getInstance().MAX, null)
+        _rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance()
+        _waypointLogHelperP = WaypointLogHelper.getInstance()
+        _waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
+        _waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
+        
+        
+        
+        
+        
+        
+        
+        _buildFrameTimeHelper = TimeDelayHelper.new(50)
+        
+        
+        
+        
+        
+        
+        _fireTimeHelper = TimeDelayHelper.new(700)
+        
+        _hashtable = StdUtil.getInstance().createHashtable()
+        _BUILD_VALUE = 63
+        
+        _healthInterface = Health.NULL_HEALTH
+        _level = 1
+        _maxLevel = 1
+        _hackVerticleBuild = _BUILD_VALUE
+        _slightAngle = 0
+        _percentCompleteP = 0
+        _destroyed = false
+        _selected = false
+        _rtsLayerUtil = RTSLayerUtil.getInstance()
+        _layerDistanceUtil = LayerDistanceUtil.getInstance()
+  }
+    
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RTSLayer = {}
-RTSLayer.__index = RTSLayer
-RTSLayer.className = "RTSLayer"
-setmetatable(RTSLayer, {__index = MultiPlayerGameLayer})
-
-function RTSLayer:_init_fields()
-    self.debug = true
-    self.showMoreCaptionStates = self.debug
-    self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance()
-    self.waypointLogHelperP = WaypointLogHelper.getInstance()
-    self.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
-    self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
-    self.rtsFormInput = nil
-    self.verticleBuildAnimationInterface = nil
-    self.rangeAnimation = nil
-    self.initRangeAnimation = nil
-    self.sensorRangeAnimation = nil
-    self.initSensorRangeAnimation = nil
-    self.baseAnimationInterface = nil
-    self.buildFrameTimeHelper = TimeDelayHelper.new(50)
-    self.buildAnimationInterface = nil
-    self.animationInterface = nil
-    self.initAnimationInterface = nil
-    self.indexedButShouldBeRotationAnimationInterface = nil
-    self.emptyAnimationInterface = nil
-    self.destroyAnimationInterface = nil
-    self.fireTimeHelper = TimeDelayHelper.new(700)
-    self.rootName = nil
-    self.hashtable = StdUtil.getInstance():createHashtable()
-    self.BUILD_VALUE = 63
-    self.geographicMapCellPositionAreaBase = nil
-    self.healthInterface = Health.NULL_HEALTH
-    self.level = 1
-    self.maxLevel = 1
-    self.hackVerticleBuild = self.BUILD_VALUE
-    self.slightAngle = 0
-    self.percentCompleteP = 0
-    self.destroyed = false
-    self.selected = false
-    self.rtsLayerUtil = RTSLayerUtil.getInstance()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance()
-end
-
-
--- throws Exception
-function RTSLayer.createSimulatedInstance(remoteInfo)
-        local nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        local nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
+    static createSimulatedInstance(remoteInfo) {
+        var nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
+        var nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
         return RTSLayer.new(RemoteInfo.REMOTE_INFO, GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition.new())
-end
+    }
+    
 
+    construct new(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) {
+        super(remoteInfo, groupInterface, name, rectangle, viewPosition)
+        initFields_RTSLayer()
+        this.initInputProcessors()
+        _rootName = rootName
+        _healthInterface = healthInterface
+        _rtsFormInput = rtsFormInput
+        this.setPosition(x, y, this.z)
+        _verticleBuildAnimationInterface = verticleBuildAnimationInterfaceFactoryInterface.getInstance(0)
+        _buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0)
+        _baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0)
+        _emptyAnimationInterface = emptyAnimationInterfaceFactoryInterface.getInstance(0)
+        _indexedButShouldBeRotationAnimationInterface = animationInterfaceFactoryInterface.getInstance(0)
+        _initAnimationInterface = _indexedButShouldBeRotationAnimationInterface
+        _destroyAnimationInterface = proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(_indexedButShouldBeRotationAnimationInterface)
+        var animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+        _rangeAnimation = animation
+        _initRangeAnimation = animation
+        _sensorRangeAnimation = animation
+        _initSensorRangeAnimation = animation
+        _animationInterface = _initAnimationInterface
+        _geographicMapCellPositionAreaBase = GeographicMapCellPositionArea.new(this)
+    }
+    
 
-function RTSLayer.new(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
-    local self = setmetatable(MultiPlayerGameLayer.new(remoteInfo, groupInterface, name, rectangle, viewPosition), RTSLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initInputProcessors()
-        self.rootName = rootName
-        self.healthInterface = healthInterface
-        self.rtsFormInput = rtsFormInput
-        self:setPosition(x, y, self.z)
-        self.verticleBuildAnimationInterface = verticleBuildAnimationInterfaceFactoryInterface:getInstance(0)
-        self.buildAnimationInterface = buildAnimationInterfaceFactoryInterface:getInstance(0)
-        self.baseAnimationInterface = baseAnimationInterfaceFactoryInterface:getInstance(0)
-        self.emptyAnimationInterface = emptyAnimationInterfaceFactoryInterface:getInstance(0)
-        self.indexedButShouldBeRotationAnimationInterface = animationInterfaceFactoryInterface:getInstance(0)
-        self.initAnimationInterface = self.indexedButShouldBeRotationAnimationInterface
-        self.destroyAnimationInterface = proceduralAnimationInterfaceFactoryInterface:getInstanceAnimation(self.indexedButShouldBeRotationAnimationInterface)
-        local animation = NullAnimationFactory.getFactoryInstance():getInstance(0)
-        self.rangeAnimation = animation
-        self.initRangeAnimation = animation
-        self.sensorRangeAnimation = animation
-        self.initSensorRangeAnimation = animation
-        self.animationInterface = self.initAnimationInterface
-        self.geographicMapCellPositionAreaBase = GeographicMapCellPositionArea.new(self)
-    return self
-end
+    setAllBinaryGameLayerManager(allBinaryGameLayerManager) {
+        super.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+        var geographicMapCompositeInterface = this.allBinaryGameLayerManagerP
+        var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        var viewPosition2 = this.getViewPosition()
+        viewPosition2.setTiledLayer(tiledLayer)
+        this.updateWaypointBehavior(geographicMapInterface)
+    }
+    
 
+    updateWaypointBehavior(geographicMapInterface) {
+        _geographicMapCellPositionAreaBase.update(geographicMapInterface)
+    }
+    
 
--- throws Exception
-function RTSLayer:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        MultiPlayerGameLayer.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local viewPosition2 = self:getViewPosition()
-        viewPosition2:setTiledLayer(tiledLayer)
-        self:updateWaypointBehavior(geographicMapInterface)
-end
+    construct_(rtsPlayerLayerInterface) {
+        ViewPositionEventHandler.getInstance().addListener(this)
+        _animationInterface = _buildAnimationInterface
+        _hackVerticleBuild = 0
+    }
+    
 
+    select() {
+        _rangeAnimation = _initRangeAnimation
+        _sensorRangeAnimation = _initSensorRangeAnimation
+        this.setSelected(true)
+    }
+    
 
--- throws Exception
-function RTSLayer:updateWaypointBehavior(geographicMapInterface)
-        self.geographicMapCellPositionAreaBase:update(geographicMapInterface)
-end
+    deselect() {
+        var animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+        _rangeAnimation = animation
+        _sensorRangeAnimation = animation
+        this.setSelected(false)
+    }
+    
 
+    setSelected(selected) {
+        _selected = selected
+    }
+    
 
--- throws Exception
-function RTSLayer:construct(rtsPlayerLayerInterface)
-        ViewPositionEventHandler.getInstance():addListener(self)
-        self.animationInterface = self.buildAnimationInterface
-        self.hackVerticleBuild = 0
-end
+    isSelected() {
+        return _selected
+    }
+    
 
+    getPercentComplete() {
+        return _percentCompleteP
+    }
+    
 
-function RTSLayer:select()
-        self.rangeAnimation = self.initRangeAnimation
-        self.sensorRangeAnimation = self.initSensorRangeAnimation
-        self:setSelected(true)
-end
-
-
-function RTSLayer:deselect()
-        local animation = NullAnimationFactory.getFactoryInstance():getInstance(0)
-        self.rangeAnimation = animation
-        self.sensorRangeAnimation = animation
-        self:setSelected(false)
-end
-
-
-function RTSLayer:setSelected(selected)
-        self.selected = selected
-end
-
-
-function RTSLayer:isSelected()
-        return self.selected
-end
-
-
-function RTSLayer:getPercentComplete()
-        return self.percentCompleteP
-end
-
-
-function RTSLayer:getScrollSelectionForm()
+    getScrollSelectionForm() {
         return ScrollSelectionForm.getNullScrollSelectionForm()
-end
+    }
+    
 
+    initInputProcessors() {
+        GameInputProcessorUtil.init(_inputProcessorArray)
+    }
+    
 
-function RTSLayer:initInputProcessors()
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-end
+    processBuiltTick(allBinaryLayerManager) {
+        _animationInterface = _indexedButShouldBeRotationAnimationInterface
+    }
+    
 
+    processTick(allBinaryLayerManager) {
+        var jerror0 = Fiber.new {
+            if (this.isCompleted()) {
+                this.processBuiltTick(allBinaryLayerManager)
+            } else {
+                this.build()
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "processTick", e)
+        }
+    }
+    
 
--- throws Exception
-function RTSLayer:processBuiltTick(allBinaryLayerManager)
-        self.animationInterface = self.indexedButShouldBeRotationAnimationInterface
-end
+    processInput(layerManager) {
+    }
+    
 
+    reload() {
+    }
+    
 
-function RTSLayer:processTick(allBinaryLayerManager)
-        local try_ok, try_error = pcall(function()
-            if self:isCompleted() then
-                self:processBuiltTick(allBinaryLayerManager)
-            else
-                self:build()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "processTick", e)
-        end
-end
+    onMovement(trackingEvent) {
+    }
+    
 
+    onMovementFound(trackingEvent) {
+    }
+    
 
--- throws Exception
-function RTSLayer:processInput(layerManager)
-end
+    paint(graphics) {
+        super.paintFirst(graphics)
+        var viewPosition = this.getViewPosition()
+        var viewX = viewPosition.getX()
+        var viewY = viewPosition.getY()
+        this.getAnimationInterface().paintXY(graphics, viewX, viewY)
+    }
+    
 
+    damage(damage, damageType) {
+    }
+    
 
-function RTSLayer:reload()
-end
-
-
-function RTSLayer:onMovement(trackingEvent)
-end
-
-
--- throws Exception
-function RTSLayer:onMovementFound(trackingEvent)
-end
-
-
-function RTSLayer:paint(graphics)
-        MultiPlayerGameLayer.paintFirst(self, graphics)
-        local viewPosition = self:getViewPosition()
-        local viewX = viewPosition:getX()
-        local viewY = viewPosition:getY()
-        self:getAnimationInterface():paintXY(graphics, viewX, viewY)
-end
-
-
--- throws Exception
-function RTSLayer:damage(damage, damageType)
-end
-
-
-function RTSLayer:getSourceId()
+    getSourceId() {
         return RTSLayer.id
-end
+    }
+    
 
+    downgrade() {
+        _rtsLayerUtil.downgrade(this)
+    }
+    
 
-function RTSLayer:downgrade()
-        self.rtsLayerUtil:downgrade(self)
-end
+    upgrade() {
+        _rtsLayerUtil.upgrade(this)
+    }
+    
 
-
-function RTSLayer:upgrade()
-        self.rtsLayerUtil:upgrade(self)
-end
-
-
-function RTSLayer:isCompleted()
-        if self.hackVerticleBuild < self.BUILD_VALUE then
+    isCompleted() {
+        if ((_hackVerticleBuild < _BUILD_VALUE)) {
             return false
-        else
+        } else {
             return true
-        end
-end
+        }
+    }
+    
 
+    build() {
+        if (_buildFrameTimeHelper.isTimeTNT()) {
+            _animationInterface = _buildAnimationInterface
+            _verticleBuildAnimationInterface.nextFrame()
+            _hackVerticleBuild = JR.i32(_hackVerticleBuild + 1)
+        }
+        _percentCompleteP = JR.idiv(JR.i32(100 * _hackVerticleBuild), _BUILD_VALUE)
+        this.getHudPaintable().updateInfo()
+    }
+    
 
--- throws Exception
-function RTSLayer:build()
-        if self.buildFrameTimeHelper:isTimeTNT() then
-            self.animationInterface = self.buildAnimationInterface
-            self.verticleBuildAnimationInterface:nextFrame()
-            self.hackVerticleBuild = self.hackVerticleBuild + 1
-        end
-        self.percentCompleteP = java_idiv(100 * self.hackVerticleBuild, self.BUILD_VALUE)
-        self:getHudPaintable():updateInfo()
-end
-
-
-function RTSLayer:isSelfUpgradeable()
+    isSelfUpgradeable() {
         return true
-end
+    }
+    
 
+    getCost() {
+        return _rtsLayerUtil.getCost(this)
+    }
+    
 
-function RTSLayer:getCost()
-        return self.rtsLayerUtil:getCost(self)
-end
+    getDowngradeCost() {
+        return _rtsLayerUtil.getDowngradeCost(this)
+    }
+    
 
+    getUpgradeCost() {
+        return _rtsLayerUtil.getUpgradeCost(this)
+    }
+    
 
-function RTSLayer:getDowngradeCost()
-        return self.rtsLayerUtil:getDowngradeCost(self)
-end
-
-
-function RTSLayer:getUpgradeCost()
-        return self.rtsLayerUtil:getUpgradeCost(self)
-end
-
-
-function RTSLayer:isUpgradeable()
-        if self:getLevel() < self:getMaxLevel() then
+    isUpgradeable() {
+        if ((this.getLevel() < this.getMaxLevel())) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
-
-function RTSLayer:isDowngradeable()
-        if self:getLevel() > 1 then
+    isDowngradeable() {
+        if ((this.getLevel() > 1)) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    getLevel() {
+        return _level
+    }
+    
 
-function RTSLayer:getLevel()
-        return self.level
-end
+    setLevel(level) {
+        _level = level
+    }
+    
 
+    getVerticleBuildAnimationInterface() {
+        return _verticleBuildAnimationInterface
+    }
+    
 
-function RTSLayer:setLevel(level)
-        self.level = level
-end
+    getAnimationInterface() {
+        return _animationInterface
+    }
+    
 
+    setAnimationInterface(animationInterface) {
+        _animationInterface = animationInterface
+    }
+    
 
-function RTSLayer:getVerticleBuildAnimationInterface()
-        return self.verticleBuildAnimationInterface
-end
+    setTarget(targetGameLayer) {
+        var anotherTargetDistance = _layerDistanceUtil.getDistance(this, targetGameLayer)
+        var waypointBehaviorBase = this.getWaypointBehavior()
+        waypointBehaviorBase.setTargetWithDistance(targetGameLayer, anotherTargetDistance)
+    }
+    
 
+    createHudPaintable() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function RTSLayer:getAnimationInterface()
-        return self.animationInterface
-end
+    getHudPaintable() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    getMaxLevel() {
+        return _maxLevel
+    }
+    
 
-function RTSLayer:setAnimationInterface(animationInterface)
-        self.animationInterface = animationInterface
-end
+    setMaxLevel(maxLevel) {
+        _maxLevel = maxLevel
+    }
+    
 
+    getHealthInterface() {
+        return _healthInterface
+    }
+    
 
--- throws Exception
-function RTSLayer:setTarget(targetGameLayer)
-        local anotherTargetDistance = self.layerDistanceUtil:getDistance(self, targetGameLayer)
-        local waypointBehaviorBase = self:getWaypointBehavior()
-        waypointBehaviorBase:setTargetWithDistance(targetGameLayer, anotherTargetDistance)
-end
+    setHealthInterface(healthInterface) {
+        _healthInterface = healthInterface
+    }
+    
 
+    getRTSFormInput() {
+        return _rtsFormInput
+    }
+    
 
-function RTSLayer:createHudPaintable()
-        error(java_exception("RuntimeException"), 0)
-end
+    isDestroyed() {
+        return _destroyed
+    }
+    
 
+    setDestroyed(destroyed) {
+        _destroyed = destroyed
+        if (this.isDestroyed()) {
+            DestroyedLayerProcessor.getInstance().add(this)
+            ViewPositionEventHandler.getInstance().removeListener(this)
+        }
+    }
+    
 
-function RTSLayer:getHudPaintable()
-        error(java_exception("RuntimeException"), 0)
-end
+    getEndGeographicMapCellPositionList() {
+        return _geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+    }
+    
 
+    getGeographicMapCellPositionArea() {
+        return _geographicMapCellPositionAreaBase
+    }
+    
 
-function RTSLayer:getMaxLevel()
-        return self.maxLevel
-end
-
-
-function RTSLayer:setMaxLevel(maxLevel)
-        self.maxLevel = maxLevel
-end
-
-
-function RTSLayer:getHealthInterface()
-        return self.healthInterface
-end
-
-
-function RTSLayer:setHealthInterface(healthInterface)
-        self.healthInterface = healthInterface
-end
-
-
-function RTSLayer:getRTSFormInput()
-        return self.rtsFormInput
-end
-
-
--- throws Exception
-function RTSLayer:isDestroyed()
-        return self.destroyed
-end
-
-
--- throws Exception
-function RTSLayer:setDestroyed(destroyed)
-        self.destroyed = destroyed
-        if self:isDestroyed() then
-            DestroyedLayerProcessor.getInstance():add(self)
-            ViewPositionEventHandler.getInstance():removeListener(self)
-        end
-end
-
-
-function RTSLayer:getEndGeographicMapCellPositionList()
-        return self.geographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-end
-
-
-function RTSLayer:getGeographicMapCellPositionArea()
-        return self.geographicMapCellPositionAreaBase
-end
-
-
-function RTSLayer:shouldHandleStartSameAsEnd()
+    shouldHandleStartSameAsEnd() {
         return true
-end
+    }
+    
 
+    handleCost(ownerLayer) {
+    }
+    
 
--- throws Exception
-function RTSLayer:handleCost(ownerLayer)
-end
+    getWaypointBehavior() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    getParentLayer() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function RTSLayer:getWaypointBehavior()
-        error(java_exception("RuntimeException"), 0)
-end
+    getRTSLayer2LogHelper() {
+        return _rtsLayer2LogHelper
+    }
+    
 
+    getWaypointLogHelper() {
+        return _waypointLogHelperP
+    }
+    
 
-function RTSLayer:getParentLayer()
-        error(java_exception("RuntimeException"), 0)
-end
+    getWaypoint2LogHelper() {
+        return _waypoint2LogHelperP
+    }
+    
 
+    getWaypointRunnableLogHelper() {
+        return _waypointRunnableLogHelperP
+    }
+    
 
-function RTSLayer:getRTSLayer2LogHelper()
-        return self.rtsLayer2LogHelper
-end
-
-
-function RTSLayer:getWaypointLogHelper()
-        return self.waypointLogHelperP
-end
-
-
-function RTSLayer:getWaypoint2LogHelper()
-        return self.waypoint2LogHelperP
-end
-
-
-function RTSLayer:getWaypointRunnableLogHelper()
-        return self.waypointRunnableLogHelperP
-end
-
-
-function RTSLayer:shouldAddWaypointFromBuilding()
+    shouldAddWaypointFromBuilding() {
         return false
-end
+    }
+    
 
+    getCaptionAnimationHelper() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function RTSLayer:getCaptionAnimationHelper()
-        error(java_exception("RuntimeException"), 0)
-end
+    isShowMoreCaptionStates() {
+        return _showMoreCaptionStates
+    }
+    
 
+    init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList) {
+    }
+    
 
-function RTSLayer:isShowMoreCaptionStates()
-        return self.showMoreCaptionStates
-end
+    getCurrentGeographicMapCellPosition() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    getTopLeftGeographicMapCellPosition() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
--- throws Exception
-function RTSLayer:init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
-end
+    getMoveOutOfBuildAreaPath(geographicMapCellPosition) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    setClosestGeographicMapCellHistory(pathsList) {
+    }
+    
 
--- throws Exception
-function RTSLayer:getCurrentGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
+    teleportTo(geographicMapCellPosition) {
+    }
+    
 
+    setLoad(resource) {
+    }
+    
 
--- throws Exception
-function RTSLayer:getTopLeftGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
+    getSurroundingGeographicMapCellPositionList() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    trackTo(reason) {
+    }
+    
 
-function RTSLayer:getMoveOutOfBuildAreaPath(geographicMapCellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
+    trackToDXY(dx, dy) {
+    }
+    
 
-
--- throws Exception
-function RTSLayer:setClosestGeographicMapCellHistory(pathsList)
-end
-
-
-function RTSLayer:teleportTo(geographicMapCellPosition)
-end
-
-
--- throws Exception
-function RTSLayer:setLoad(resource)
-end
-
-
--- throws Exception
-function RTSLayer:getSurroundingGeographicMapCellPositionList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function RTSLayer:trackTo(reason)
-end
-
-
--- throws Exception
-function RTSLayer:trackToDXY(dx, dy)
-end
-
-
-function RTSLayer:isWaypointListEmptyOrOnlyTargets()
+    isWaypointListEmptyOrOnlyTargets() {
         return false
-end
+    }
+    
 
+    getTrackingEvent() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function RTSLayer:getTrackingEvent()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function RTSLayer:buildingChase(allbinaryLayer, cellPosition)
+    buildingChase(allbinaryLayer, cellPosition) {
         return false
-end
+    }
+    
 
+    allStop() {
+    }
+    
 
-function RTSLayer:allStop()
-end
-
-
-function RTSLayer.getMinStaticType()
+    static getMinStaticType() {
         return 1
-end
+    }
+    
 
-
-function RTSLayer.getMaxStaticType()
+    static getMaxStaticType() {
         return 4
-end
+    }
+    
 
-
-function RTSLayer.isRTSLayer(layerInterface)
-        if layerInterface:getType() >= RTSLayer.getMinStaticType() and layerInterface:getType() <= RTSLayer.getMaxStaticType() then
+    static isRTSLayer(layerInterface) {
+        if (((layerInterface.getType() >= RTSLayer.getMinStaticType()) && (layerInterface.getType() <= RTSLayer.getMaxStaticType()))) {
             return true
-        end
+        }
         return false
-end
+    }
+    
 
-
-function RTSLayer:implmentsTickableInterface()
+    implmentsTickableInterface() {
         return true
-end
+    }
+    
 
-
-function RTSLayer:implmentsGameInputInterface()
+    implmentsGameInputInterface() {
         return true
-end
+    }
+    
 
+    getRootName() {
+        return _rootName
+    }
+    
 
-function RTSLayer:getRootName()
-        return self.rootName
-end
+    getRotationAnimationInterface() {
+        return _indexedButShouldBeRotationAnimationInterface
+    }
+    
 
+    setFrame(index) {
+        this.getRotationAnimationInterface().setFrame(index)
+    }
+    
 
-function RTSLayer:getRotationAnimationInterface()
-        return self.indexedButShouldBeRotationAnimationInterface
-end
+    setRotationAnimationInterface(rotationAnimationInterface) {
+        _indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
+    }
+}
 
-
-function RTSLayer:setFrame(index)
-        self:getRotationAnimationInterface():setFrame(index)
-end
-
-
-function RTSLayer:setRotationAnimationInterface(rotationAnimationInterface)
-        self.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
-end
-
-RTSLayer.id = 0
-RTSLayer.MAIN_INDEX = 0
-RTSLayer.SECONDARY_INDEX = 1
-
-return RTSLayer
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/game/input/form/RTSFormInput" for RTSFormInput
+import "../../../../org/allbinary/animation/Animation" for Animation
+import "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
+import "../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
+import "../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
+import "../../../../org/allbinary/animation/NullIndexedAnimationFactory" for NullIndexedAnimationFactory
+import "../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
+import "../../../../org/allbinary/animation/RotationAnimation" for RotationAnimation
+import "../../../../org/allbinary/animation/caption/CaptionAnimationHelperBase" for CaptionAnimationHelperBase
+import "../../../../org/allbinary/game/combat/destroy/DestroyedLayerProcessor" for DestroyedLayerProcessor
+import "../../../../org/allbinary/game/health/Health" for Health
+import "../../../../org/allbinary/game/identification/Group" for Group
+import "../../../../org/allbinary/game/identification/GroupFactory" for GroupFactory
+import "../../../../org/allbinary/game/input/GameInputInterface" for GameInputInterface
+import "../../../../org/allbinary/game/input/GameInputProcessor" for GameInputProcessor
+import "../../../../org/allbinary/game/input/GameInputProcessorUtil" for GameInputProcessorUtil
+import "../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
+import "../../../../org/allbinary/game/input/InputFactory" for InputFactory
+import "../../../../org/allbinary/game/input/form/NullRTSFormInputFactory" for NullRTSFormInputFactory
+import "../../../../org/allbinary/game/layer/waypoint/Waypoint2LogHelper" for Waypoint2LogHelper
+import "../../../../org/allbinary/game/layer/waypoint/WaypointLogHelper" for WaypointLogHelper
+import "../../../../org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper" for WaypointRunnableLogHelper
+import "../../../../org/allbinary/game/tick/TickableInterface" for TickableInterface
+import "../../../../org/allbinary/game/tracking/TrackingEvent" for TrackingEvent
+import "../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" for TileLayerPositionIntoViewPosition
+import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
+import "../../../../org/allbinary/graphics/form/ScrollSelectionForm" for ScrollSelectionForm
+import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
+import "../../../../org/allbinary/view/event/ViewPositionEventHandler" for ViewPositionEventHandler
+import "../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" for RemoteInfo
+import "../../../../org/allbinary/logic/StdUtil" for StdUtil
+import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../org/allbinary/math/LayerDistanceUtil" for LayerDistanceUtil
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellHistory" for GeographicMapCellHistory
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface" for GeographicMapCompositeInterface
+import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
+import "./RTSInterface" for RTSInterface
+import "./PathFindingLayerInterface" for PathFindingLayerInterface
+import "./RTSLayer2LogHelper" for RTSLayer2LogHelper
+import "./GeographicMapCellPositionAreaBase" for GeographicMapCellPositionAreaBase
+import "./GeographicMapCellPositionArea" for GeographicMapCellPositionArea
+import "./AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "./AllBinaryGameLayerManager" for AllBinaryGameLayerManager
+import "./RTSPlayerLayerInterface" for RTSPlayerLayerInterface
+import "./RTSLayerUtil" for RTSLayerUtil
+import "./WaypointBehaviorBase" for WaypointBehaviorBase
+import "./SelectionHudPaintable" for SelectionHudPaintable
 

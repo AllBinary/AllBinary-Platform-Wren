@@ -1,231 +1,214 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.building
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local NumberStringHud = require("org.allbinary.game.ag.layer.hud.basic.NumberStringHud")
-local NumberStringHudFactory = require("org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicHudFactory = require("org.allbinary.game.graphics.hud.BasicHudFactory")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local MathUtil = require("org.allbinary.logic.math.MathUtil")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/game/layer/SelectionHudPaintable" for SelectionHudPaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class BuildingInfoHudPaintable is SelectionHudPaintable {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = BuildingInfoHudPaintable.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  HEALTH { _HEALTH }
+  HEALTH=(value) { _HEALTH = value }
+  productivityHud { _productivityHud }
+  productivityHud=(value) { _productivityHud = value }
+  efficiencyHud { _efficiencyHud }
+  efficiencyHud=(value) { _efficiencyHud = value }
+  healthHud { _healthHud }
+  healthHud=(value) { _healthHud = value }
+  maxHealthHud { _maxHealthHud }
+  maxHealthHud=(value) { _maxHealthHud = value }
+  rtsLayer { _rtsLayer }
+  rtsLayer=(value) { _rtsLayer = value }
+  currentHealth { _currentHealth }
+  currentHealth=(value) { _currentHealth = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_BuildingInfoHudPaintable() {
+    _logUtil = null
+    _HEALTH = null
+    _productivityHud = null
+    _efficiencyHud = null
+    _healthHud = null
+    _maxHealthHud = null
+    _rtsLayer = null
+    _currentHealth = 0
+        _logUtil = LogUtil.getInstance()
+        _HEALTH = "Health:"
+        
+        
+        
+        
+        _rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+        _currentHealth = 0
+  }
+    
 
-local BuildingInfoHudPaintable = {}
-BuildingInfoHudPaintable.__index = BuildingInfoHudPaintable
-BuildingInfoHudPaintable.className = "BuildingInfoHudPaintable"
-setmetatable(BuildingInfoHudPaintable, {__index = SelectionHudPaintable})
-
-function BuildingInfoHudPaintable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.HEALTH = "Health:"
-    self.productivityHud = nil
-    self.efficiencyHud = nil
-    self.healthHud = nil
-    self.maxHealthHud = nil
-    self.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.currentHealth = 0
-end
-
-
-function BuildingInfoHudPaintable.getInstance()
+    static getInstance() {
         return BuildingInfoHudPaintable.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_BuildingInfoHudPaintable()
+        var numberStringHudFactory = NumberStringHudFactory.getInstance()
+        var productivityHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        var efficiencyHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        var healthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        var maxHealthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        var jerror0 = Fiber.new {
+            var basicHudFactory = BasicHudFactory.getInstance()
+            var basicColor = this.getBasicColorP()
+            var textX = this.textX
+            var y = this.y
+            productivityHud = BuildingInfoHudPaintable_BuildingNumberHud.new("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true)
+            efficiencyHud = BuildingInfoHudPaintable_BuildingNumberHud.new("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false)
+            healthHud = BuildingInfoHudPaintable_BuildingNumberHud.new(_HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
+            maxHealthHud = BuildingInfoHudPaintable_BuildingNumberHud.new("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, JR.i32(JR.length(_HEALTH) + 1), false)
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            var commonStrings = CommonStrings.getInstance()
+            _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
+        }
+        _productivityHud = productivityHud
+        _efficiencyHud = efficiencyHud
+        _healthHud = healthHud
+        _maxHealthHud = maxHealthHud
+    }
+    
 
-function BuildingInfoHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), BuildingInfoHudPaintable)
-    self:_init_fields()
-        local numberStringHudFactory = NumberStringHudFactory.getInstance()
-        local productivityHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local efficiencyHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local healthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local maxHealthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local try_ok, try_error = pcall(function()
-            local index = 0
-            local basicHudFactory = BasicHudFactory.getInstance()
-            local basicColor = self:getBasicColorP()
-            local textX = self.textX
-            local y = self.y
-            local firstIndex = index
-            local ProductivityNumberStringHud = {}
-            ProductivityNumberStringHud.__index = ProductivityNumberStringHud
-            ProductivityNumberStringHud.className = "ProductivityNumberStringHud"
-            setmetatable(ProductivityNumberStringHud, {__index = NumberStringHud})
+    updateMeasurement(graphics) {
+        var font = graphics.getFont()
+        var totalLength = (JR.length(_HEALTH) + MathUtil.getInstance().getTotalDigits(_currentHealth))
+        _maxHealthHud.setX((this.textX + MyFontProcessor.defaultStringWidth(font, totalLength)))
+        this.myFontProcessor = MyFontProcessor.getInstance()
+    }
+    
+
+    setBasicColorP(basicColor) {
+        super.setBasicColorP(basicColor)
+        _productivityHud.setBasicColorP(basicColor)
+        _efficiencyHud.setBasicColorP(basicColor)
+        _healthHud.setBasicColorP(basicColor)
+        _maxHealthHud.setBasicColorP(basicColor)
+    }
+    
+
+    paint(graphics) {
+        super.paint(graphics)
+        this.myFontProcessor.process(graphics)
+        _productivityHud.paint(graphics)
+        _efficiencyHud.paint(graphics)
+        _healthHud.paint(graphics)
+        _maxHealthHud.paint(graphics)
+        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
+    }
+    
+
+    updateSelectionInfo() {
+        var buildingLayer = _rtsLayer
+        this.setName(buildingLayer.getName())
+        this.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface())
+        _productivityHud.set(buildingLayer.getProductivity())
+        _efficiencyHud.set((buildingLayer.getEfficiency() / 100))
+        _currentHealth = buildingLayer.getHealthInterface().getHealth()
+        _healthHud.set(_currentHealth)
+        this.myFontProcessor = this.updateMyFontProcessor
+        _maxHealthHud.set(buildingLayer.getHealthInterface().getMaxHealth())
+    }
+    
+
+    setRtsLayer(rtsLayer) {
+        _rtsLayer = rtsLayer
+    }
+}
+
+import "../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHud" for NumberStringHud
+import "../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHudFactory" for NumberStringHudFactory
+import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../org/allbinary/game/graphics/hud/BasicHudFactory" for BasicHudFactory
+import "../../../../../org/allbinary/game/layer/NullPathFindingLayer" for NullPathFindingLayer
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../../org/allbinary/logic/math/MathUtil" for MathUtil
+import "./BuildingLayer" for BuildingLayer
+
+class BuildingInfoHudPaintable_BuildingNumberHud is NumberStringHud {
+  baseTextX { _baseTextX }
+  baseTextX=(value) { _baseTextX = value }
+  baseY { _baseY }
+  baseY=(value) { _baseY = value }
+  row { _row }
+  row=(value) { _row = value }
+  prefixLength { _prefixLength }
+  prefixLength=(value) { _prefixLength = value }
+  positionBeforeMeasurement { _positionBeforeMeasurement }
+  positionBeforeMeasurement=(value) { _positionBeforeMeasurement = value }
+
+  initFields_BuildingInfoHudPaintable_BuildingNumberHud() {
+    _baseTextX = 0
+    _baseY = 0
+    _row = 0
+    _prefixLength = 0
+    _positionBeforeMeasurement = false
             
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("Productivity:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
             
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.firstIndex + 1) * font:getHeight())
-                    NumberStringHud.updateMeasurement(self, graphics)
-            end
-
-            productivityHud = ProductivityNumberStringHud.new()
-            index = index + 1
-            local secondIndex = index
-            local EfficiencyNumberStringHud = {}
-            EfficiencyNumberStringHud.__index = EfficiencyNumberStringHud
-            EfficiencyNumberStringHud.className = "EfficiencyNumberStringHud"
-            setmetatable(EfficiencyNumberStringHud, {__index = NumberStringHud})
             
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("Efficiency:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
             
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    NumberStringHud.updateMeasurement(self, graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.secondIndex + 1) * font:getHeight())
-            end
-
-            efficiencyHud = EfficiencyNumberStringHud.new()
-            index = index + 1
-            local HEALTH = self.HEALTH
-            local thirdIndex = index
-            local HealthNumberStringHud = {}
-            HealthNumberStringHud.__index = HealthNumberStringHud
-            HealthNumberStringHud.className = "HealthNumberStringHud"
-            setmetatable(HealthNumberStringHud, {__index = NumberStringHud})
             
+  }
+        
 
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new(self.HEALTH, 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
+        construct new(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement) {
+            super(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
+            initFields_BuildingInfoHudPaintable_BuildingNumberHud()
+            _baseTextX = baseTextX
+            _baseY = baseY
+            _row = row
+            _prefixLength = prefixLength
+            _positionBeforeMeasurement = positionBeforeMeasurement
+        }
+        
 
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.thirdIndex + 1) * font:getHeight())
-                    NumberStringHud.updateMeasurement(self, graphics)
-            end
-
-            local totalLength = #HEALTH + 1
-            healthHud = HealthNumberStringHud.new()
-            local fourthIndex = index
-            local MaxHealthNumberStringHud = {}
-            MaxHealthNumberStringHud.__index = MaxHealthNumberStringHud
-            MaxHealthNumberStringHud.className = "MaxHealthNumberStringHud"
-            setmetatable(MaxHealthNumberStringHud, {__index = NumberStringHud})
-            
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("/ ", 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    NumberStringHud.updateMeasurement(self, graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX + (self.totalLength * font:getHeight())
-                    self.updateMaxHeight = self.y + ((self.fourthIndex + 1) * font:getHeight())
-            end
-
-            maxHealthHud = MaxHealthNumberStringHud.new()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        end
-        self.productivityHud = productivityHud
-        self.efficiencyHud = efficiencyHud
-        self.healthHud = healthHud
-        self.maxHealthHud = maxHealthHud
-    return self
-end
-
-
-function BuildingInfoHudPaintable:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        local totalLength = #self.HEALTH + MathUtil.getInstance():getTotalDigits(self.currentHealth)
-        self.maxHealthHud:setX(self.textX + MyFontProcessor.defaultStringWidth(font, totalLength))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function BuildingInfoHudPaintable:setBasicColorP(basicColor)
-        SelectionHudPaintable.setBasicColorP(self, basicColor)
-        self.productivityHud:setBasicColorP(basicColor)
-        self.efficiencyHud:setBasicColorP(basicColor)
-        self.healthHud:setBasicColorP(basicColor)
-        self.maxHealthHud:setBasicColorP(basicColor)
-end
-
-
-function BuildingInfoHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.myFontProcessor:process(graphics)
-        self.productivityHud:paint(graphics)
-        self.efficiencyHud:paint(graphics)
-        self.healthHud:paint(graphics)
-        self.maxHealthHud:paint(graphics)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-
-function BuildingInfoHudPaintable:updateSelectionInfo()
-        local buildingLayer = self.rtsLayer
-        self:setName(buildingLayer:getName())
-        self:setAnimationInterface(buildingLayer:getVerticleBuildAnimationInterface())
-        self.productivityHud:set(buildingLayer:getProductivity())
-        self.efficiencyHud:set(buildingLayer:getEfficiency() / 100)
-        self.currentHealth = buildingLayer:getHealthInterface():getHealth()
-        self.healthHud:set(self.currentHealth)
-        self.myFontProcessor = self.updateMyFontProcessor
-        self.maxHealthHud:set(buildingLayer:getHealthInterface():getMaxHealth())
-end
-
-
-function BuildingInfoHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayer = rtsLayer
-end
-
-BuildingInfoHudPaintable.instance = BuildingInfoHudPaintable.new()
-
-return BuildingInfoHudPaintable
+        updateMeasurement(graphics) {
+            if (!_positionBeforeMeasurement) {
+                super.updateMeasurement(graphics)
+            }
+            var font = graphics.getFont()
+            this.updateMaxWidth = (_baseTextX + (_prefixLength * font.getHeight()))
+            this.updateMaxHeight = (_baseY + (_row * font.getHeight()))
+            if (_positionBeforeMeasurement) {
+                super.updateMeasurement(graphics)
+            }
+        }
+}
 

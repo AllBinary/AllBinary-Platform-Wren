@@ -1,164 +1,214 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
-local LoadTextures = require("org.allbinary.device.LoadTextures")
-local OpenGLESGraphics = require("org.allbinary.device.OpenGLESGraphics")
-local ProgressCanvas = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local CanvasStrings = require("org.allbinary.graphics.displayable.CanvasStrings")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local RendererStrings = require("org.allbinary.graphics.opengles.renderer.RendererStrings")
-local PreResourceImageUtil = require("org.allbinary.image.PreResourceImageUtil")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
-local OpenGLImageCache = require("org.allbinary.image.opengles.OpenGLImageCache")
-local OpenGLImageCacheFactory = require("org.allbinary.image.opengles.OpenGLImageCacheFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local SynchObject = require("org.allbinary.thread.SynchObject")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class OpenGLUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OpenGLUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  commonStrings { _commonStrings }
+  commonStrings=(value) { _commonStrings = value }
+  renderStrings { _renderStrings }
+  renderStrings=(value) { _renderStrings = value }
+  canvasStrings { _canvasStrings }
+  canvasStrings=(value) { _canvasStrings = value }
+  displayInfoSingleton { _displayInfoSingleton }
+  displayInfoSingleton=(value) { _displayInfoSingleton = value }
+  preResourceImageUtil { _preResourceImageUtil }
+  preResourceImageUtil=(value) { _preResourceImageUtil = value }
+  lockObject { _lockObject }
+  lockObject=(value) { _lockObject = value }
+  anyType { _anyType }
+  anyType=(value) { _anyType = value }
+  list { _list }
+  list=(value) { _list = value }
+  runnableList { _runnableList }
+  runnableList=(value) { _runnableList = value }
+  created { _created }
+  created=(value) { _created = value }
+  surfaceCreatedAndInitialized { _surfaceCreatedAndInitialized }
+  surfaceCreatedAndInitialized=(value) { _surfaceCreatedAndInitialized = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_OpenGLUtil() {
+    _logUtil = null
+    _commonStrings = null
+    _renderStrings = null
+    _canvasStrings = null
+    _displayInfoSingleton = null
+    _preResourceImageUtil = null
+    _lockObject = null
+    _anyType = null
+    _list = null
+    _runnableList = null
+    _created = false
+    _surfaceCreatedAndInitialized = false
+        _logUtil = LogUtil.getInstance()
+        _commonStrings = CommonStrings.getInstance()
+        _renderStrings = RendererStrings.getInstance()
+        _canvasStrings = CanvasStrings.getInstance()
+        _displayInfoSingleton = DisplayInfoSingleton.getInstance()
+        _preResourceImageUtil = PreResourceImageUtil.getInstance()
+        _lockObject = SynchObject.new()
+        _anyType = SynchObject.new()
+        _list = BasicArrayListD.new()
+        _runnableList = BasicArrayListD.new()
+        _created = false
+        _surfaceCreatedAndInitialized = false
+  }
 
-local OpenGLUtil = {}
-OpenGLUtil.__index = OpenGLUtil
-OpenGLUtil.className = "OpenGLUtil"
+  construct new() {
+    super()
+    initFields_OpenGLUtil()
+  }
+    
 
-function OpenGLUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.renderStrings = RendererStrings.getInstance()
-    self.canvasStrings = CanvasStrings.getInstance()
-    self.displayInfoSingleton = DisplayInfoSingleton.getInstance()
-    self.preResourceImageUtil = PreResourceImageUtil.getInstance()
-    self.lockObject = SynchObject.new()
-    self.anyType = SynchObject.new()
-    self.list = BasicArrayListD.new()
-    self.runnableList = BasicArrayListD.new()
-    self.created = false
-    self.surfaceCreatedAndInitialized = false
-end
-
-function OpenGLUtil.new()
-    local self = setmetatable({}, OpenGLUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLUtil.getInstance()
+    static getInstance() {
         return OpenGLUtil.instance
-end
+    }
+    
 
+    onSurfaceCreated(gl) {
+        var jerror0 = Fiber.new {
+            if (!_created) {
+                _created = true
+                PreLogUtil.put(JR.str(CommonLabels.getInstance().START_LABEL) + OpenGLCapabilities.getInstance().toString(), this, _renderStrings.ON_SURFACE_CREATED)
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            _logUtil.put(_commonStrings.EXCEPTION, this, _renderStrings.ON_SURFACE_CREATED, e)
+        }
+    }
+    
 
-function OpenGLUtil:onSurfaceCreated(gl)
-        local try_ok, try_error = pcall(function()
-            if not self.created then
-                self.created = true
-                PreLogUtil.put(tostring(CommonLabels.getInstance().START_LABEL) .. tostring(OpenGLCapabilities.getInstance()), self, self.renderStrings.ON_SURFACE_CREATED)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-        end
-end
+    onSurfaceCreated(gl, loadTextures) {
+        var jerror1 = Fiber.new {
+            loadTextures.load(gl)
+            OpenGLLogUtil.getInstance().logError(gl)
+        }.try()
+        if (jerror1 != null) {
+            var e = jerror1
+            _logUtil.put(_commonStrings.EXCEPTION, this, _renderStrings.ON_SURFACE_CREATED, e)
+        }
+    }
+    
 
+    onSurfaceChanged(gl, graphics) {
+        if (!_surfaceCreatedAndInitialized) {
+            graphics.init()
+            _surfaceCreatedAndInitialized = true
+        }
+        graphics.update()
+        var progressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas.update(graphics)
+        (OpenGLImageCacheFactory.getInstance()).update(gl)
+        this.processRunnables()
+        this.set(gl)
+    }
+    
 
--- Java overloaded method: Lua keeps the last definition
-function OpenGLUtil:onSurfaceCreated(gl, loadTextures)
-        local try_ok, try_error = pcall(function()
-            loadTextures:load(gl)
-            OpenGLLogUtil.getInstance():logError(gl)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-        end
-end
-
-
--- throws Exception
-function OpenGLUtil:onSurfaceChanged(gl, graphics)
-        if not self.surfaceCreatedAndInitialized then
-            graphics:init()
-            self.surfaceCreatedAndInitialized = true
-        end
-        graphics:update()
-        local progressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas:update(graphics)
-        (OpenGLImageCacheFactory.getInstance()):update(gl)
-        self:processRunnables()
-        self:set(gl)
-end
-
-
-function OpenGLUtil:addImage(image)
-        local encapsulateImage = self.preResourceImageUtil:encapsulate(image)
-        if encapsulateImage ~= image then
-            do -- synchronized (self.anyType)
-                self.list:add(encapsulateImage)
-            end
+    addImage(image) {
+        var encapsulateImage = _preResourceImageUtil.encapsulate(image)
+        if ((encapsulateImage != image)) {
+            if (true) {
+                _list.add(encapsulateImage)
+            }
             return encapsulateImage
-        end
+        }
         return image
-end
+    }
+    
 
+    clear() {
+        if (true) {
+            _list.clear()
+        }
+    }
+    
 
-function OpenGLUtil:clear()
-        do -- synchronized (self.anyType)
-            self.list:clear()
-        end
-end
+    addRunnable(runnable) {
+        if (true) {
+            if (!_runnableList.contains(runnable)) {
+                _runnableList.add(runnable)
+                _displayInfoSingleton.add(_canvasStrings.SCALED_IMAGES)
+            }
+        }
+    }
+    
 
+    processRunnables() {
+        if (true) {
+            var runnable = null
+            var size = _runnableList.size()
+            if (true) {
+                var index = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index + 1)
+                    }
+                    jfirst = false
+                    if (!((index < size))) break
+                runnable = _runnableList.get(index)
+                runnable.run()
+                }
+            }
+            _runnableList.clear()
+        }
+    }
+    
 
-function OpenGLUtil:addRunnable(runnable)
-        do -- synchronized (self.lockObject)
-            if not self.runnableList:contains(runnable) then
-                self.runnableList:add(runnable)
-                self.displayInfoSingleton:add(self.canvasStrings.SCALED_IMAGES)
-            end
-        end
-end
+    set(gl) {
+        var size = _list.size()
+        var image = null
+        if (true) {
+            var index2 = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index2 = JR.i32(index2 + 1)
+                }
+                jfirst = false
+                if (!((index2 < size))) break
+            image = _list.get(index2)
+            image.set(gl)
+            }
+        }
+    }
+}
 
-
-function OpenGLUtil:processRunnables()
-        do -- synchronized (self.lockObject)
-            local runnable = nil
-            local size = self.runnableList:size()
-            for index = 0, size - 1 do
-                runnable = self.runnableList:get(index)
-                runnable:run()
-            end
-            self.runnableList:clear()
-        end
-end
-
-
--- throws Exception
-function OpenGLUtil:set(gl)
-        local size = self.list:size()
-        local image = nil
-        for index2 = 0, size - 1 do
-            image = self.list:get(index2)
-            image:set(gl)
-        end
-end
-
-OpenGLUtil.instance = OpenGLUtil.new()
-
-return OpenGLUtil
+import "../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../org/allbinary/device/LoadTextures" for LoadTextures
+import "../../../../org/allbinary/device/OpenGLESGraphics" for OpenGLESGraphics
+import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
+import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
+import "../../../../org/allbinary/graphics/displayable/CanvasStrings" for CanvasStrings
+import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../org/allbinary/graphics/opengles/renderer/RendererStrings" for RendererStrings
+import "../../../../org/allbinary/image/PreResourceImageUtil" for PreResourceImageUtil
+import "../../../../org/allbinary/image/opengles/OpenGLESImage" for OpenGLESImage
+import "../../../../org/allbinary/image/opengles/OpenGLImageCache" for OpenGLImageCache
+import "../../../../org/allbinary/image/opengles/OpenGLImageCacheFactory" for OpenGLImageCacheFactory
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
+import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
+import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../org/allbinary/thread/SynchObject" for SynchObject
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../java/lang/Runnable" for Runnable
+import "./OpenGLCapabilities" for OpenGLCapabilities
+import "./OpenGLLogUtil" for OpenGLLogUtil
 

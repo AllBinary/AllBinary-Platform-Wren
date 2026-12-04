@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.math
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PrimitiveLongSingleton is JObject {
     static instance {

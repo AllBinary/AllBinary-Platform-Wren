@@ -1,48 +1,48 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
 
-local CompositeSound = require("org.allbinary.media.audio.CompositeSound")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./CompositeSound" for CompositeSound
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class AttackSound is CompositeSound {
+    static soundInterface {
+    if (__soundInterface_set == null) {
+      __soundInterface_set = true
+      __soundInterface = AttackSound.new()
+    }
+    return __soundInterface
+  }
+  static soundInterface=(value) {
+    __soundInterface_set = true
+    __soundInterface = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AttackSound() {
+  }
+    
 
-local AttackSound = {}
-AttackSound.__index = AttackSound
-AttackSound.className = "AttackSound"
-setmetatable(AttackSound, {__index = CompositeSound})
+    construct new() {
+        super("resource:/wav/attack.wav")
+    }
+    
 
-
-function AttackSound.new()
-    local self = setmetatable(CompositeSound.new("resource:/wav/attack.wav"), AttackSound)
-        -- super(...) made self above
-    return self
-end
-
-
-function AttackSound.getInstance()
+    static getInstance() {
         return AttackSound.soundInterface
-end
+    }
+}
 
-AttackSound.soundInterface = AttackSound.new()
-
-return AttackSound
+import "./Sound" for Sound
 

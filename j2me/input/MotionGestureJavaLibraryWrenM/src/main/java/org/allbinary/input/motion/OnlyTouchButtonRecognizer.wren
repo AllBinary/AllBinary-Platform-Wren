@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./MotionRecognizer" for MotionRecognizer
 
 class OnlyTouchButtonRecognizer is MotionRecognizer {

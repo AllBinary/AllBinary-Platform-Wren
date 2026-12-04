@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary
 
-import "../../allbinary_java" for JObject, JException, JR
+import "../../allbinary_java" for JObject, JException, JR, InterruptedException
 
 //TempBase
 class TsUtil is JObject {

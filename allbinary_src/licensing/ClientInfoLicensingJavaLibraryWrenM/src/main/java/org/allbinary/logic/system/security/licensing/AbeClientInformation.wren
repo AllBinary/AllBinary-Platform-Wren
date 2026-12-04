@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./ClientInformation" for ClientInformation
 
 // This is the information sent to the license server

@@ -1,57 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building.event
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.building.event
 
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LocalPlayerBuildingEventHandler is BasicEventHandler {
+    static eventHandler {
+    if (__eventHandler_set == null) {
+      __eventHandler_set = true
+      __eventHandler = LocalPlayerBuildingEventHandler.new()
+    }
+    return __eventHandler
+  }
+  static eventHandler=(value) {
+    __eventHandler_set = true
+    __eventHandler = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LocalPlayerBuildingEventHandler() {
+  }
+    
 
-local LocalPlayerBuildingEventHandler = {}
-LocalPlayerBuildingEventHandler.__index = LocalPlayerBuildingEventHandler
-LocalPlayerBuildingEventHandler.className = "LocalPlayerBuildingEventHandler"
-setmetatable(LocalPlayerBuildingEventHandler, {__index = BasicEventHandler})
+    construct new() {
+    super()
+    initFields_LocalPlayerBuildingEventHandler()
+    }
+    
 
-
-function LocalPlayerBuildingEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), LocalPlayerBuildingEventHandler)
-    return self
-end
-
-
-function LocalPlayerBuildingEventHandler.getInstance()
+    static getInstance() {
         return LocalPlayerBuildingEventHandler.eventHandler
-end
+    }
+    
 
+    process(eventObject, eventListenerInterface) {
+        var buildingEventListenerInterface = (eventListenerInterface)
+        buildingEventListenerInterface.onBuildingEvent(eventObject)
+    }
+}
 
--- throws Exception
-function LocalPlayerBuildingEventHandler:process(eventObject, eventListenerInterface)
-        local buildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface:onBuildingEvent(eventObject)
-end
-
-LocalPlayerBuildingEventHandler.eventHandler = LocalPlayerBuildingEventHandler.new()
-
-return LocalPlayerBuildingEventHandler
+import "../../../../../../org/allbinary/game/layer/RTSLayerEvent" for RTSLayerEvent
+import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
+import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
+import "./BuildingEventListenerInterface" for BuildingEventListenerInterface
 

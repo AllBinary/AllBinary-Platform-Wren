@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.resources
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class OnDemandLoader is JObject {
   onDemandResourcesFactory { _onDemandResourcesFactory }

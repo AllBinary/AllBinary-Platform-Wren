@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.weapon.mine
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../../org/allbinary/game/layer/weapon/SimpleWeaponLayer" for SimpleWeaponLayer
 
 class MineLayer is SimpleWeaponLayer {

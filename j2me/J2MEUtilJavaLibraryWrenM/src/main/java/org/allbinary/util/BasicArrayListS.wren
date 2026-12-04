@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.util
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, IllegalArgumentException
 import "./BasicArrayList" for BasicArrayList
 
 class BasicArrayListS is BasicArrayList {

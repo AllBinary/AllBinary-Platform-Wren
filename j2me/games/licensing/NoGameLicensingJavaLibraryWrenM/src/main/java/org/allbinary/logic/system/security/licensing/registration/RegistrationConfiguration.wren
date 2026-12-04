@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing.registration
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class RegistrationConfiguration is JObject {
     static SINGLETON {

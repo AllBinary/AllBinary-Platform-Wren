@@ -1,56 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.canvas
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.canvas
 
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class FullScreenInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    isFullScreenMode() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isFullScreenMode"))
+    }
+    
 
--- Java interface
-local FullScreenInterface = {}
-FullScreenInterface.__index = FullScreenInterface
-FullScreenInterface.className = "FullScreenInterface"
+    setFullScreenMode(mode) {
+        Fiber.abort(JR.exception("AbstractMethodError", "setFullScreenMode"))
+    }
+    
 
+    stopWaiting() {
+        Fiber.abort(JR.exception("AbstractMethodError", "stopWaiting"))
+    }
+    
 
-function FullScreenInterface:isFullScreenMode()
-    error("abstract method isFullScreenMode")
-end
+    waitOnNotify(wait) {
+        Fiber.abort(JR.exception("AbstractMethodError", "waitOnNotify"))
+    }
+}
 
-
-function FullScreenInterface:setFullScreenMode(mode)
-    error("abstract method setFullScreenMode")
-end
-
-
--- throws Exception
-function FullScreenInterface:stopWaiting()
-    error("abstract method stopWaiting")
-end
-
-
--- throws Exception
-function FullScreenInterface:waitOnNotify(wait)
-    error("abstract method waitOnNotify")
-end
-
-return FullScreenInterface
 

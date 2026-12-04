@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class NumberStringHudFactory is JObject {
     static instance {

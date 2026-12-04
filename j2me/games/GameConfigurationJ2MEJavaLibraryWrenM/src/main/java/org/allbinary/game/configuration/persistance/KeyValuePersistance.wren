@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.persistance
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasicPersitance" for BasicPersitance
 
 class KeyValuePersistance is BasicPersitance {

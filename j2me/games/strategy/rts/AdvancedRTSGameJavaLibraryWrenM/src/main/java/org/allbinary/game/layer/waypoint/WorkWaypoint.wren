@@ -1,103 +1,109 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local GeologicalGeographicMapCellPosition = require("org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition")
-local GeologicalResource = require("org.allbinary.game.layer.geological.resources.GeologicalResource")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local UnitWaypointBehavior = require("org.allbinary.game.layer.unit.UnitWaypointBehavior")
-local WorkSound = require("org.allbinary.media.audio.WorkSound")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local Waypoint = require("org.allbinary.game.layer.waypoint.Waypoint")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./Waypoint" for Waypoint
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WorkWaypoint is Waypoint {
+    static ID {
+    if (__ID_set == null) {
+      __ID_set = true
+      __ID = SmallIntegerSingletonFactory.getInstance().getAt(25)
+    }
+    return __ID
+  }
+  static ID=(value) {
+    __ID_set = true
+    __ID = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WorkWaypoint() {
+  }
+    
 
-local WorkWaypoint = {}
-WorkWaypoint.__index = WorkWaypoint
-WorkWaypoint.className = "WorkWaypoint"
-setmetatable(WorkWaypoint, {__index = Waypoint})
+    construct new(ownerLayer) {
+        super(ownerLayer, WorkSound.getInstance())
+    }
+    
 
-
-function WorkWaypoint.new(ownerLayer)
-    local self = setmetatable(Waypoint.new(ownerLayer, WorkSound.getInstance()), WorkWaypoint)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function WorkWaypoint:visit(unitLayer)
-        if unitLayer:getGroupInterface()[1] ~= self.ownerLayer:getGroupInterface()[1] then
+    visit(unitLayer) {
+        if ((unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0])) {
             return
-        end
-        local size = self:getConnectedWaypointList():size()
-        if size > 0 then
-            local occupyList = self.ownerLayer:getGeographicMapCellPositionArea():getOccupyingGeographicMapCellPositionList()
-            local outOfResources = true
-            local geologicalGeographicMapCellPosition = nil
-            local geologicalResource = nil
-            do
-                local index = occupyList:size()
-                while (function() index = index - 1 return index end)() >= 0 do
-                geologicalGeographicMapCellPosition = occupyList:get(index)
-                geologicalResource = geologicalGeographicMapCellPosition:getGeologicalResource()
-                if geologicalResource:getTotal() >= 1 then
+        }
+        var size = this.getConnectedWaypointList().size()
+        if ((size > 0)) {
+            var occupyList = this.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList()
+            var outOfResources = true
+            var geologicalGeographicMapCellPosition = null
+            var geologicalResource = null
+            if (true) {
+                var index = occupyList.size()
+                var jfirst = true
+                while (true) {
+                    jfirst = false
+                    if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+                geologicalGeographicMapCellPosition = occupyList.get(index)
+                geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource()
+                if ((geologicalResource.getTotal() >= 1)) {
                     outOfResources = false
-                    local maxResourceLoad = java_int(unitLayer:getMaxResourceLoad())
-                    geologicalResource:remove(maxResourceLoad)
-                    unitLayer:setLoad(maxResourceLoad)
-                end
-                end
-            end
-            local waypointInfoHudPaintable = self.ownerLayer:getHudPaintable()
-            if self.ownerLayer == waypointInfoHudPaintable:getRtsLayer() then
-                waypointInfoHudPaintable:updateSelectionInfo()
-            end
-            if not outOfResources then
-                local unitWaypointBehavior = unitLayer:getWaypointBehavior()
-                local rtsLayer = nil
-                while self:getConnectedWaypointList():size() > 0 do
-                    rtsLayer = self:getConnectedWaypointList():get(0)
-                    if rtsLayer:isDestroyed() then
-                        self:getConnectedWaypointList():remove(rtsLayer)
-                    else
-                        unitWaypointBehavior:insertWaypoint(0, rtsLayer)
+                    var maxResourceLoad = JR.i32(unitLayer.getMaxResourceLoad())
+                    geologicalResource.remove(maxResourceLoad)
+                    unitLayer.setLoad(maxResourceLoad)
+                }
+                }
+            }
+            var waypointInfoHudPaintable = this.ownerLayer.getHudPaintable()
+            if ((this.ownerLayer == waypointInfoHudPaintable.getRtsLayer())) {
+                waypointInfoHudPaintable.updateSelectionInfo()
+            }
+            if (!outOfResources) {
+                var unitWaypointBehavior = unitLayer.getWaypointBehavior()
+                var rtsLayer = null
+                while ((this.getConnectedWaypointList().size() > 0)) {
+                    rtsLayer = this.getConnectedWaypointList().get(0)
+                    if (rtsLayer.isDestroyed()) {
+                        this.getConnectedWaypointList().remove(rtsLayer)
+                    } else {
+                        unitWaypointBehavior.insertWaypoint(0, rtsLayer)
                         break
-                    end
-                end
-            end
-        end
-end
+                    }
+                }
+            }
+        }
+    }
+    
 
-
-function WorkWaypoint:getType()
+    getType() {
         return 2
-end
+    }
+}
 
-WorkWaypoint.ID = SmallIntegerSingletonFactory.getInstance():getAt(25)
-
-return WorkWaypoint
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/RTSLayer" for RTSLayer
+import "../../../../../org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition" for GeologicalGeographicMapCellPosition
+import "../../../../../org/allbinary/game/layer/geological/resources/GeologicalResource" for GeologicalResource
+import "../../../../../org/allbinary/game/layer/unit/UnitLayer" for UnitLayer
+import "../../../../../org/allbinary/game/layer/unit/UnitWaypointBehavior" for UnitWaypointBehavior
+import "../../../../../org/allbinary/media/audio/WorkSound" for WorkSound
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
+import "../../../../../java/lang/Integer" for Integer
+import "./WaypointInfoHudPaintable" for WaypointInfoHudPaintable
 

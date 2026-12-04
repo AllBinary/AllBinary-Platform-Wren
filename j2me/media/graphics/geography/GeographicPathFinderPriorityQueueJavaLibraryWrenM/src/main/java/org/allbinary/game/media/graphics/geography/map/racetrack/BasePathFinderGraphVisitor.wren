@@ -1,84 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local PathFinderGraphVisitorBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+import "../../../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase" for PathFinderGraphVisitorBase
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+//1.4.2
+class BasePathFinderGraphVisitor is PathFinderGraphVisitorBase {
+  geographicMapInterface { _geographicMapInterface }
+  geographicMapInterface=(value) { _geographicMapInterface = value }
+  edgeMinimum { _edgeMinimum }
+  edgeMinimum=(value) { _edgeMinimum = value }
+  minPathWeight { _minPathWeight }
+  minPathWeight=(value) { _minPathWeight = value }
+  maxPathWeight { _maxPathWeight }
+  maxPathWeight=(value) { _maxPathWeight = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_BasePathFinderGraphVisitor() {
+    _geographicMapInterface = null
+    _edgeMinimum = 0
+    _minPathWeight = 0
+    _maxPathWeight = 0
+        
+        
+        
+        
+  }
+    
 
---1.4.2
-local BasePathFinderGraphVisitor = {}
-BasePathFinderGraphVisitor.__index = BasePathFinderGraphVisitor
-BasePathFinderGraphVisitor.className = "BasePathFinderGraphVisitor"
-setmetatable(BasePathFinderGraphVisitor, {__index = PathFinderGraphVisitorBase})
+    construct new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight) {
+    super()
+    initFields_BasePathFinderGraphVisitor()
+        _geographicMapInterface = geographicMapInterface
+        _edgeMinimum = edgeMinimum
+        _minPathWeight = minPathWeight
+        _maxPathWeight = maxPathWeight
+    }
+    
 
-function BasePathFinderGraphVisitor:_init_fields()
-    self.geographicMapInterface = nil
-    self.edgeMinimum = nil
-    self.minPathWeight = nil
-    self.maxPathWeight = nil
-end
+    visit(graph, startPathFindingNodeList, endPathFindingNodeList) {
+    }
+    
 
+    fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList) {
+        var startPathFindingNode = null
+        if (true) {
+            var index = JR.i32(startPathFindingNodeList.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            startPathFindingNode = startPathFindingNodeList.get(index)
+            pathList.remove(startPathFindingNode.geographicMapCellPosition)
+            pathList.addAt(0, startPathFindingNode.geographicMapCellPosition)
+            }
+        }
+    }
+    
 
-function BasePathFinderGraphVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(PathFinderGraphVisitorBase.new(), BasePathFinderGraphVisitor)
-    self:_init_fields()
-        self.geographicMapInterface = geographicMapInterface
-        self.edgeMinimum = edgeMinimum
-        self.minPathWeight = minPathWeight
-        self.maxPathWeight = maxPathWeight
-    return self
-end
-
-
--- throws Exception
-function BasePathFinderGraphVisitor:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-end
-
-
--- throws Exception
-function BasePathFinderGraphVisitor:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        local startPathFindingNode = nil
-        for index = startPathFindingNodeList:size() - 1, 0, -1 do
-            startPathFindingNode = startPathFindingNodeList:get(index)
-            pathList:remove(startPathFindingNode.geographicMapCellPosition)
-            pathList:addAt(0, startPathFindingNode.geographicMapCellPosition)
-        end
-end
-
-
-function BasePathFinderGraphVisitor:isValid(graphPath)
+    isValid(graphPath) {
         return false
-end
+    }
+    
 
-
-function BasePathFinderGraphVisitor:getInvalidReason(graphPath)
+    getInvalidReason(graphPath) {
         return StringUtil.getInstance().EMPTY_STRING
-end
+    }
+}
 
-return BasePathFinderGraphVisitor
+import "../../../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFindingNode" for PathFindingNode
+import "../../../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

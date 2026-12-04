@@ -1,190 +1,244 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
 
--- local SimpleTiledLayer = require("javax.microedition.lcdui.game.SimpleTiledLayer")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local BuildingEventListenerInterface = require("org.allbinary.game.layer.building.event.BuildingEventListenerInterface")
-local LocalPlayerBuildingEventHandler = require("org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local ScrollMapEvent = require("org.allbinary.layer.event.ScrollMapEvent")
-local ScrollMapEventHandler = require("org.allbinary.layer.event.ScrollMapEventHandler")
-local ScrollMapEventListenerInterface = require("org.allbinary.layer.event.ScrollMapEventListenerInterface")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class VisibleCellPositionsSingleton is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = VisibleCellPositionsSingleton.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  stationaryVisibleCellPositions { _stationaryVisibleCellPositions }
+  stationaryVisibleCellPositions=(value) { _stationaryVisibleCellPositions = value }
+  visibleCellPositions { _visibleCellPositions }
+  visibleCellPositions=(value) { _visibleCellPositions = value }
+  currentlyVisibleCellPositions { _currentlyVisibleCellPositions }
+  currentlyVisibleCellPositions=(value) { _currentlyVisibleCellPositions = value }
+  ALL_VISIBLE_TILEDLAYER { _ALL_VISIBLE_TILEDLAYER }
+  ALL_VISIBLE_TILEDLAYER=(value) { _ALL_VISIBLE_TILEDLAYER = value }
+  simpleTiledLayer { _simpleTiledLayer }
+  simpleTiledLayer=(value) { _simpleTiledLayer = value }
+  paintSimpleTiledLayer { _paintSimpleTiledLayer }
+  paintSimpleTiledLayer=(value) { _paintSimpleTiledLayer = value }
+  currentIndex { _currentIndex }
+  currentIndex=(value) { _currentIndex = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_VisibleCellPositionsSingleton() {
+    _stationaryVisibleCellPositions = null
+    _visibleCellPositions = null
+    _currentlyVisibleCellPositions = null
+    _ALL_VISIBLE_TILEDLAYER = null
+    _simpleTiledLayer = null
+    _paintSimpleTiledLayer = null
+    _currentIndex = 0
+        _stationaryVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
+        _visibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
+        _currentlyVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
+        _ALL_VISIBLE_TILEDLAYER = SimpleTiledLayer.new(0, 0, 0, 0)
+        _simpleTiledLayer = _ALL_VISIBLE_TILEDLAYER
+        _paintSimpleTiledLayer = _ALL_VISIBLE_TILEDLAYER
+        _currentIndex = 0
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local VisibleCellPositionsSingleton = {}
-VisibleCellPositionsSingleton.__index = VisibleCellPositionsSingleton
-VisibleCellPositionsSingleton.className = "VisibleCellPositionsSingleton"
-
-function VisibleCellPositionsSingleton:_init_fields()
-    self.stationaryVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-    self.visibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-    self.currentlyVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-    self.ALL_VISIBLE_TILEDLAYER = SimpleTiledLayer.new(0, 0, 0, 0)
-    self.simpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-    self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-    self.currentIndex = 0
-end
-
-
-function VisibleCellPositionsSingleton.getInstance()
+    static getInstance() {
         return VisibleCellPositionsSingleton.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_VisibleCellPositionsSingleton()
+        LocalPlayerBuildingEventHandler.getInstance().addListenerInterface(this)
+        ScrollMapEventHandler.getInstance().addListenerInterface(this)
+    }
+    
 
-function VisibleCellPositionsSingleton.new()
-    local self = setmetatable({}, VisibleCellPositionsSingleton)
-    self:_init_fields()
-        LocalPlayerBuildingEventHandler.getInstance():addListenerInterface(self)
-        ScrollMapEventHandler.getInstance():addListenerInterface(self)
-    return self
-end
+    init(simpleTiledLayer) {
+        _paintSimpleTiledLayer = _ALL_VISIBLE_TILEDLAYER
+        _currentIndex = 0
+        var rows = simpleTiledLayer.getRows()
+        var columns = simpleTiledLayer.getColumns()
+        _stationaryVisibleCellPositions = JR.listOf(rows, Fn.new { List.filled(columns, 0) })
+        _visibleCellPositions = JR.listOf(rows, Fn.new { List.filled(columns, 0) })
+        _currentlyVisibleCellPositions = JR.listOf(rows, Fn.new { List.filled(columns, 0) })
+        this.setSimpleTiledLayer(simpleTiledLayer)
+    }
+    
 
+    onEvent(eventObject) {
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+    }
+    
 
-function VisibleCellPositionsSingleton:init(simpleTiledLayer)
-        self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-        self.currentIndex = 0
-        local rows = simpleTiledLayer:getRows()
-        local columns = simpleTiledLayer:getColumns()
-        self.stationaryVisibleCellPositions = java_new_array(0, rows, columns)
-        self.visibleCellPositions = java_new_array(0, rows, columns)
-        self.currentlyVisibleCellPositions = java_new_array(0, rows, columns)
-        self:setSimpleTiledLayer(simpleTiledLayer)
-end
+    onBuildingEvent(event) {
+        _paintSimpleTiledLayer = _simpleTiledLayer
+    }
+    
 
+    onMoveEvent(scrollMapEvent) {
+        this.move(scrollMapEvent.getDx(), scrollMapEvent.getDy())
+    }
+    
 
-function VisibleCellPositionsSingleton:onEvent(eventObject)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
+    addStationaryCellPositions(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            var cellPosition = list.get(index)
+            _stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = JR.i32(_stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] + 1)
+            }
+        }
+    }
+    
 
+    removeStationaryCellPositions(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            var cellPosition = list.get(index)
+            _stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = JR.i32(_stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] - 1)
+            }
+        }
+    }
+    
 
--- throws Exception
-function VisibleCellPositionsSingleton:onBuildingEvent(event)
-        self.paintSimpleTiledLayer = self.simpleTiledLayer
-end
+    update() {
+        if ((_currentIndex == 0)) {
+            var temp = _currentlyVisibleCellPositions
+            _currentlyVisibleCellPositions = _visibleCellPositions
+            _visibleCellPositions = temp
+            if (true) {
+                var index = JR.i32(_visibleCellPositions.count - 1)
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index - 1)
+                    }
+                    jfirst = false
+                    if (!((index >= 0))) break
+                if (true) {
+                    var index2 = JR.i32(_visibleCellPositions[0].count - 1)
+                    var jfirst = true
+                    while (true) {
+                        if (!jfirst) {
+                            index2 = JR.i32(index2 - 1)
+                        }
+                        jfirst = false
+                        if (!((index2 >= 0))) break
+                    _visibleCellPositions[index][index2] = _stationaryVisibleCellPositions[index][index2]
+                    }
+                }
+                }
+            }
+        }
+        _currentIndex = JR.i32(_currentIndex + 1)
+        if ((_currentIndex > 10)) {
+            _currentIndex = 0
+        }
+    }
+    
 
-
--- throws Exception
-function VisibleCellPositionsSingleton:onMoveEvent(scrollMapEvent)
-        self:move(scrollMapEvent:getDx(), scrollMapEvent:getDy())
-end
-
-
-function VisibleCellPositionsSingleton:addStationaryCellPositions(list)
-        for index = list:size() - 1, 0, -1 do
-            local cellPosition = list:get(index)
-            self.stationaryVisibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] = self.stationaryVisibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] + 1
-        end
-end
-
-
-function VisibleCellPositionsSingleton:removeStationaryCellPositions(list)
-        for index = list:size() - 1, 0, -1 do
-            local cellPosition = list:get(index)
-            self.stationaryVisibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] = self.stationaryVisibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] - 1
-        end
-end
-
-
-function VisibleCellPositionsSingleton:update()
-        if self.currentIndex == 0 then
-            local temp = self.currentlyVisibleCellPositions
-            self.currentlyVisibleCellPositions = self.visibleCellPositions
-            self.visibleCellPositions = temp
-            for index = (self.visibleCellPositions.n or #self.visibleCellPositions) - 1, 0, -1 do
-                for index2 = (self.visibleCellPositions[1].n or #self.visibleCellPositions[1]) - 1, 0, -1 do
-                    self.visibleCellPositions[index + 1][index2 + 1] = self.stationaryVisibleCellPositions[index + 1][index2 + 1]
-                end
-            end
-        end
-        self.currentIndex = self.currentIndex + 1
-        if self.currentIndex > 10 then
-            self.currentIndex = 0
-        end
-end
-
-
-function VisibleCellPositionsSingleton:shouldProcess()
-        if self.currentIndex == 0 then
+    shouldProcess() {
+        if ((_currentIndex == 0)) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    addCellPositions(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            var cellPosition = list.get(index)
+            _visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = JR.i32(_visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] + 1)
+            }
+        }
+    }
+    
 
-function VisibleCellPositionsSingleton:addCellPositions(list)
-        for index = list:size() - 1, 0, -1 do
-            local cellPosition = list:get(index)
-            self.visibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] = self.visibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] + 1
-        end
-end
-
-
-function VisibleCellPositionsSingleton:isVisible(cellPosition)
-        if self.visibleCellPositions[cellPosition:getRow() + 1][cellPosition:getColumn() + 1] > 0 then
+    isVisible(cellPosition) {
+        if ((_visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] > 0)) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    move(dx, dy) {
+        this.getSimpleTiledLayer().moveDXY(dx, dy)
+    }
+    
 
-function VisibleCellPositionsSingleton:move(dx, dy)
-        self:getSimpleTiledLayer():moveDXY(dx, dy)
-end
+    paint(graphics) {
+        _paintSimpleTiledLayer.paint(graphics, _currentlyVisibleCellPositions)
+    }
+    
 
+    setSimpleTiledLayer(simpleTiledLayer) {
+        _simpleTiledLayer = simpleTiledLayer
+    }
+    
 
-function VisibleCellPositionsSingleton:paint(graphics)
-        self.paintSimpleTiledLayer:paint(graphics, self.currentlyVisibleCellPositions)
-end
+    getSimpleTiledLayer() {
+        return _simpleTiledLayer
+    }
+}
 
-
-function VisibleCellPositionsSingleton:setSimpleTiledLayer(simpleTiledLayer)
-        self.simpleTiledLayer = simpleTiledLayer
-end
-
-
-function VisibleCellPositionsSingleton:getSimpleTiledLayer()
-        return self.simpleTiledLayer
-end
-
-VisibleCellPositionsSingleton.instance = VisibleCellPositionsSingleton.new()
-
-return VisibleCellPositionsSingleton
+import "../../../../../javax/microedition/lcdui/game/SimpleTiledLayer" for SimpleTiledLayer
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/game/layer/RTSLayerEvent" for RTSLayerEvent
+import "../../../../../org/allbinary/game/layer/building/event/BuildingEventListenerInterface" for BuildingEventListenerInterface
+import "../../../../../org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler" for LocalPlayerBuildingEventHandler
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
+import "../../../../../org/allbinary/graphics/CellPosition" for CellPosition
+import "../../../../../org/allbinary/layer/event/ScrollMapEvent" for ScrollMapEvent
+import "../../../../../org/allbinary/layer/event/ScrollMapEventHandler" for ScrollMapEventHandler
+import "../../../../../org/allbinary/layer/event/ScrollMapEventListenerInterface" for ScrollMapEventListenerInterface
+import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
+import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 

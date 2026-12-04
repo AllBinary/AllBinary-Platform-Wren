@@ -1,50 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.shader
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class ModelViewProjection is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ModelViewProjection.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_ModelViewProjection() {
+  }
 
-local ModelViewProjection = {}
-ModelViewProjection.__index = ModelViewProjection
-ModelViewProjection.className = "ModelViewProjection"
+  construct new() {
+    super()
+    initFields_ModelViewProjection()
+  }
+    
 
-function ModelViewProjection.new()
-    local self = setmetatable({}, ModelViewProjection)
-    return self
-end
-
-
-function ModelViewProjection.getInstance()
+    static getInstance() {
         return ModelViewProjection.instance
-end
+    }
+    
 
+    get() {
+        return null
+    }
+}
 
-function ModelViewProjection:get()
-        return nil
-end
-
-ModelViewProjection.instance = ModelViewProjection.new()
-
-return ModelViewProjection
 

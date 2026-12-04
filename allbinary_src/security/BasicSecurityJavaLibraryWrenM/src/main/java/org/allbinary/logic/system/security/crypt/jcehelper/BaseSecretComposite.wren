@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.crypt.jcehelper
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BaseSecretComposite is JObject {
     static NULL_SECRET_COMPOSITE {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.combat.damage
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./DamageFloaters" for DamageFloaters
 
 class AnimationDamageFloaters is DamageFloaters {

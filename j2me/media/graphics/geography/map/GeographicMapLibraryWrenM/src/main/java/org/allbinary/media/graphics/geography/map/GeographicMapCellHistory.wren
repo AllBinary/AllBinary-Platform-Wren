@@ -1,310 +1,383 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationBehavior = require("org.allbinary.animation.AnimationBehavior")
-local TextAnimation = require("org.allbinary.animation.text.TextAnimation")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class GeographicMapCellHistory is JObject {
+    static NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY {
+    if (__NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY_set == null) {
+      __NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY_set = true
+      __NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = List.filled(0, null)
+    }
+    return __NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+  }
+  static NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY=(value) {
+    __NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY_set = true
+    __NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  booleanFactory { _booleanFactory }
+  booleanFactory=(value) { _booleanFactory = value }
+  list { _list }
+  list=(value) { _list = value }
+  visitedList { _visitedList }
+  visitedList=(value) { _visitedList = value }
+  MISSED_INFO { _MISSED_INFO }
+  MISSED_INFO=(value) { _MISSED_INFO = value }
+  animation { _animation }
+  animation=(value) { _animation = value }
+  myFontProcessor { _myFontProcessor }
+  myFontProcessor=(value) { _myFontProcessor = value }
+  totalVisited { _totalVisited }
+  totalVisited=(value) { _totalVisited = value }
+  halfWidth { _halfWidth }
+  halfWidth=(value) { _halfWidth = value }
+  fontHeight { _fontHeight }
+  fontHeight=(value) { _fontHeight = value }
+  RED { _RED }
+  RED=(value) { _RED = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_GeographicMapCellHistory() {
+    _logUtil = null
+    _booleanFactory = null
+    _list = null
+    _visitedList = null
+    _MISSED_INFO = null
+    _animation = null
+    _myFontProcessor = null
+    _totalVisited = 0
+    _halfWidth = 0
+    _fontHeight = 0
+    _RED = 0
+        _logUtil = LogUtil.getInstance()
+        _booleanFactory = BooleanFactory.getInstance()
+        
+        
+        _MISSED_INFO = "Missed"
+        _animation = TextAnimation.new(_MISSED_INFO, AnimationBehavior.getInstance())
+        _myFontProcessor = UpdateMyFontProcessor.new(this)
+        _totalVisited = 0
+        _halfWidth = 0
+        _fontHeight = 0
+        _RED = BasicColorFactory.getInstance().RED.intValue()
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new() {
+    super()
+    initFields_GeographicMapCellHistory()
+        _list = BasicArrayListD.new()
+        _visitedList = BasicArrayListD.new()
+        this.init()
+    }
+    
 
-local GeographicMapCellHistory = {}
-GeographicMapCellHistory.__index = GeographicMapCellHistory
-GeographicMapCellHistory.className = "GeographicMapCellHistory"
+    updateMeasurement(graphics) {
+        var font = graphics.getFont()
+        _fontHeight = font.getHeight()
+        _myFontProcessor = MyFontProcessor.getInstance()
+    }
+    
 
-function GeographicMapCellHistory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.booleanFactory = BooleanFactory.getInstance()
-    self.list = nil
-    self.visitedList = nil
-    self.MISSED_INFO = "Missed"
-    self.animation = TextAnimation.new(self.MISSED_INFO, AnimationBehavior.getInstance())
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.totalVisited = 0
-    self.halfWidth = 0
-    self.fontHeight = 0
-    self.RED = math.tointeger(BasicColorFactory.getInstance().RED // 1)
-end
+    getTotalVisited() {
+        return _totalVisited
+    }
+    
 
+    getTotalNotVisited() {
+        return JR.i32(this.getSize() - _totalVisited)
+    }
+    
 
-function GeographicMapCellHistory.new()
-    local self = setmetatable({}, GeographicMapCellHistory)
-    self:_init_fields()
-        self.list = BasicArrayListD.new()
-        self.visitedList = BasicArrayListD.new()
-        self:init()
-    return self
-end
+    getSize() {
+        return _list.size()
+    }
+    
 
+    trackAll(list) {
+        var size = list.size()
+        _list.ensureCapacity(size)
+        _visitedList.ensureCapacity(size)
+        var geographicMapCellPosition = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            geographicMapCellPosition = list.get(index)
+            this.track(geographicMapCellPosition)
+            }
+        }
+    }
+    
 
-function GeographicMapCellHistory:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
+    track(geographicMapCellPosition) {
+        if (!_list.contains(geographicMapCellPosition)) {
+            _list.add(geographicMapCellPosition)
+            _visitedList.add(_booleanFactory.FALSE)
+        }
+    }
+    
 
+    getTracked() {
+        return _list
+    }
+    
 
-function GeographicMapCellHistory:getTotalVisited()
-        return self.totalVisited
-end
+    getVisited() {
+        return _visitedList
+    }
+    
 
-
-function GeographicMapCellHistory:getTotalNotVisited()
-        return self:getSize() - self.totalVisited
-end
-
-
-function GeographicMapCellHistory:getSize()
-        return self.list:size()
-end
-
-
-function GeographicMapCellHistory:trackAll(list)
-        local size = list:size()
-        self.list:ensureCapacity(size)
-        self.visitedList:ensureCapacity(size)
-        local geographicMapCellPosition = nil
-        for index = 0, size - 1 do
-            geographicMapCellPosition = list:get(index)
-            self:track(geographicMapCellPosition)
-        end
-end
-
-
-function GeographicMapCellHistory:track(geographicMapCellPosition)
-        if not self.list:contains(geographicMapCellPosition) then
-            self.list:add(geographicMapCellPosition)
-            self.visitedList:add(self.booleanFactory.FALSE)
-        end
-end
-
-
-function GeographicMapCellHistory:getTracked()
-        return self.list
-end
-
-
-function GeographicMapCellHistory:getVisited()
-        return self.visitedList
-end
-
-
-function GeographicMapCellHistory:getAfterIfNotLast(geographicMapCellPosition)
-        local localList = self.list
-        local index = localList:indexOf(geographicMapCellPosition)
-        if localList:size() > index + 1 then
-            return localList:get(index + 1)
-        end
+    getAfterIfNotLast(geographicMapCellPosition) {
+        var localList = _list
+        var index = localList.indexOf(geographicMapCellPosition)
+        if ((localList.size() > JR.i32(index + 1))) {
+            return localList.get(JR.i32(index + 1))
+        }
         return geographicMapCellPosition
-end
+    }
+    
 
+    getFirstUnvisited() {
+        var localList = _list
+        var localVisitedList = _visitedList
+        var size = localVisitedList.size()
+        var value = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            value = _visitedList.get(index)
+            if ((value == _booleanFactory.FALSE)) {
+                return localList.get(index)
+            }
+            }
+        }
+        return localList.get(0)
+    }
+    
 
-function GeographicMapCellHistory:getFirstUnvisited()
-        local localList = self.list
-        local localVisitedList = self.visitedList
-        local size = localVisitedList:size()
-        local value = nil
-        for index = 0, size - 1 do
-            value = self.visitedList:get(index)
-            if value == self.booleanFactory.FALSE then
-                return localList:get(index)
-            end
-        end
-        return localList:get(0)
-end
-
-
-function GeographicMapCellHistory:getFirstUnvisitedIndex()
-        local localVisitedList = self.visitedList
-        local size = localVisitedList:size()
-        local value = nil
-        for index = 0, size - 1 do
-            value = self.visitedList:get(index)
-            if value == self.booleanFactory.FALSE then
+    getFirstUnvisitedIndex() {
+        var localVisitedList = _visitedList
+        var size = localVisitedList.size()
+        var value = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            value = _visitedList.get(index)
+            if ((value == _booleanFactory.FALSE)) {
                 return index
-            end
-        end
+            }
+            }
+        }
         return 0
-end
+    }
+    
 
-
-function GeographicMapCellHistory:getInPathButNotTracked(pathList)
-        local inPathButNotTrackedList = BasicArrayListD.new()
-        local localList = self.list
-        local size = pathList:size()
-        local geographicMapCellPosition = nil
-        for index = 0, size - 1 do
-            geographicMapCellPosition = pathList:get(index)
-            if not localList:contains(geographicMapCellPosition) then
-                inPathButNotTrackedList:add(geographicMapCellPosition)
-            end
-        end
+    getInPathButNotTracked(pathList) {
+        var inPathButNotTrackedList = BasicArrayListD.new()
+        var localList = _list
+        var size = pathList.size()
+        var geographicMapCellPosition = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            geographicMapCellPosition = pathList.get(index)
+            if (!localList.contains(geographicMapCellPosition)) {
+                inPathButNotTrackedList.add(geographicMapCellPosition)
+            }
+            }
+        }
         return inPathButNotTrackedList
-end
+    }
+    
 
-
-function GeographicMapCellHistory:isVisited(geographicMapCellPosition)
-        local index = self.list:indexOf(geographicMapCellPosition)
-        if index ~= -1 then
-            local value = self.visitedList:get(index)
-            if value == self.booleanFactory.TRUE then
+    isVisited(geographicMapCellPosition) {
+        var index = _list.indexOf(geographicMapCellPosition)
+        if ((index != -1)) {
+            var value = _visitedList.get(index)
+            if ((value == _booleanFactory.TRUE)) {
                 return true
-            end
-        else
-        end
+            }
+        } else {
+        }
         return false
-end
+    }
+    
 
-
-function GeographicMapCellHistory:visit(geographicMapCellPosition)
-        local index = self.list:indexOf(geographicMapCellPosition)
-        local value = nil
-        if index ~= -1 then
-            value = self.visitedList:get(index)
-            local TRUE = self.booleanFactory.TRUE
-            if value ~= TRUE then
-                self.visitedList:set(index, TRUE)
-                self.totalVisited = self.totalVisited + 1
+    visit(geographicMapCellPosition) {
+        var index = _list.indexOf(geographicMapCellPosition)
+        var value = null
+        if ((index != -1)) {
+            value = _visitedList.get(index)
+            var TRUE = _booleanFactory.TRUE
+            if ((value != TRUE)) {
+                _visitedList.set(index, TRUE)
+                _totalVisited = JR.i32(_totalVisited + 1)
                 return true
-            end
-        else
-        end
+            }
+        } else {
+        }
         return false
-end
+    }
+    
 
-
--- throws Exception
-function GeographicMapCellHistory:isAllVisited()
-        if self.totalVisited == self:getSize() - 1 then
+    isAllVisited() {
+        if ((_totalVisited == JR.i32(this.getSize() - 1))) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
-
--- throws Exception
-function GeographicMapCellHistory:isAllVisited2()
-        if self.totalVisited == self:getSize() then
+    isAllVisited2() {
+        if ((_totalVisited == this.getSize())) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
-
--- throws Exception
-function GeographicMapCellHistory:isPortionVisited(basicDecimal)
-        local size = self:getSize()
-        local numberRequired = java_idiv((size << basicDecimal:getScaledFactor()), java_int(basicDecimal:getUnscaled()))
-        local numberNotVisited = self:getSize() - 1 - self.totalVisited
-        if size - numberNotVisited > numberRequired then
+    isPortionVisited(basicDecimal) {
+        var size = this.getSize()
+        var numberRequired = JR.idiv((JR.shl(size, basicDecimal.getScaledFactor())), JR.i32(basicDecimal.getUnscaled()))
+        var numberNotVisited = JR.i32(JR.i32(this.getSize() - 1) - _totalVisited)
+        if ((JR.i32(size - numberNotVisited) > numberRequired)) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    reset() {
+        var localVisitedList = _visitedList
+        var localFalseBoolean = _booleanFactory.FALSE
+        var size = localVisitedList.size()
+        if (true) {
+            var index = JR.i32(size - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            localVisitedList.set(index, localFalseBoolean)
+            }
+        }
+        _totalVisited = 0
+    }
+    
 
--- throws Exception
-function GeographicMapCellHistory:reset()
-        local localVisitedList = self.visitedList
-        local localFalseBoolean = self.booleanFactory.FALSE
-        local size = localVisitedList:size()
-        for index = size - 1, 0, -1 do
-            localVisitedList:set(index, localFalseBoolean)
-        end
-        self.totalVisited = 0
-end
+    paintNotVisitedRelativeToPoint(graphics, tiledLayer, point) {
+        var x = (point.getX() - tiledLayer.getXP())
+        var y = (point.getY() - tiledLayer.getYP())
+        if ((_halfWidth == 0)) {
+            _halfWidth = (JR.shr(graphics.getFont().stringWidth(_MISSED_INFO), 1))
+        }
+        var height = JR.i32(2 * _fontHeight)
+        _animation.paintXY(graphics, JR.i32(x + _halfWidth), JR.i32(y + (height)))
+    }
+    
 
+    paintNotVisited(graphics, geographicMapInterface) {
+        var jerror0 = Fiber.new {
+            _myFontProcessor.process(graphics)
+            graphics.setColor(_RED)
+            var localVisitedList = _visitedList
+            var size = localVisitedList.size()
+            var geographicMapCellPosition = null
+            var isCellVisitedBoolean = null
+            if (true) {
+                var index = size
+                var jfirst = true
+                while (true) {
+                    jfirst = false
+                    if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+                geographicMapCellPosition = _list.get(index)
+                isCellVisitedBoolean = localVisitedList.get(index)
+                if (!isCellVisitedBoolean.booleanValue()) {
+                    this.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint())
+                }
+                }
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            var commonStrings = CommonStrings.getInstance()
+            _logUtil.put(commonStrings.EXCEPTION, this, "paintNotVisited", e)
+        }
+    }
+    
 
-function GeographicMapCellHistory:paintNotVisitedRelativeToPoint(graphics, tiledLayer, point)
-        local x = point:getX() - tiledLayer:getXP()
-        local y = point:getY() - tiledLayer:getYP()
-        if self.halfWidth == 0 then
-            self.halfWidth = (((graphics:getFont():stringWidth(self.MISSED_INFO)) // (1 << (1))))
-        end
-        local height = 2 * self.fontHeight
-        self.animation:paintXY(graphics, x + self.halfWidth, y + (height))
-end
+    init() {
+        _list.clear()
+        _visitedList.clear()
+        _totalVisited = 0
+    }
+}
 
-
-function GeographicMapCellHistory:paintNotVisited(graphics, geographicMapInterface)
-        local try_ok, try_error = pcall(function()
-            self.myFontProcessor:process(graphics)
-            graphics:setColor(self.RED)
-            local localVisitedList = self.visitedList
-            local size = localVisitedList:size()
-            local geographicMapCellPosition = nil
-            local isCellVisitedBoolean = nil
-            do
-                local index = size
-                while (function() index = index - 1 return index end)() >= 0 do
-                geographicMapCellPosition = self.list:get(index)
-                isCellVisitedBoolean = localVisitedList:get(index)
-                if not isCellVisitedBoolean then
-                    self:paintNotVisitedRelativeToPoint(graphics, geographicMapInterface:getAllBinaryTiledLayer(), geographicMapCellPosition:getPoint())
-                end
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "paintNotVisited", e)
-        end
-end
-
-
-function GeographicMapCellHistory:init()
-        self.list:clear()
-        self.visitedList:clear()
-        self.totalVisited = 0
-end
-
-GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = java_new_array(nil, 0)
-
-return GeographicMapCellHistory
+import "../../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
+import "../../../../../../org/allbinary/animation/Animation" for Animation
+import "../../../../../../org/allbinary/animation/AnimationBehavior" for AnimationBehavior
+import "../../../../../../org/allbinary/animation/text/TextAnimation" for TextAnimation
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/graphics/GPoint" for GPoint
+import "../../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
+import "../../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
+import "../../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
+import "../../../../../../org/allbinary/logic/math/BasicDecimal" for BasicDecimal
+import "../../../../../../java/lang/Boolean" for Boolean
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./BasicGeographicMap" for BasicGeographicMap
 

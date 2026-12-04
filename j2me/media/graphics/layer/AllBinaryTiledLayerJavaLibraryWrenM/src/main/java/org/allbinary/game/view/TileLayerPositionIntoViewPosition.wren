@@ -1,70 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.view
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local Layer = require("org.allbinary.layer.Layer")
-local NullLayer = require("org.allbinary.layer.NullLayer")
-local ViewPosition = require("org.allbinary.view.ViewPosition")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/view/ViewPosition" for ViewPosition
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class TileLayerPositionIntoViewPosition is ViewPosition {
+  tiledLayer { _tiledLayer }
+  tiledLayer=(value) { _tiledLayer = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_TileLayerPositionIntoViewPosition() {
+    _tiledLayer = null
+        _tiledLayer = NullLayer.getInstance()
+  }
+    
 
-local TileLayerPositionIntoViewPosition = {}
-TileLayerPositionIntoViewPosition.__index = TileLayerPositionIntoViewPosition
-TileLayerPositionIntoViewPosition.className = "TileLayerPositionIntoViewPosition"
-setmetatable(TileLayerPositionIntoViewPosition, {__index = ViewPosition})
+    construct new() {
+        super(0, 0, 0)
+        initFields_TileLayerPositionIntoViewPosition()
+    }
+    
 
-function TileLayerPositionIntoViewPosition:_init_fields()
-    self.tiledLayer = NullLayer.getInstance()
-end
+    getX() {
+        return (super.getX() - _tiledLayer.getXP())
+    }
+    
 
+    getY() {
+        return (super.getY() - _tiledLayer.getYP())
+    }
+    
 
-function TileLayerPositionIntoViewPosition.new()
-    local self = setmetatable(ViewPosition.new(0, 0, 0), TileLayerPositionIntoViewPosition)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+    getZ() {
+        return (super.getZ() - _tiledLayer.getZP())
+    }
+    
 
+    setTiledLayer(tiledLayer) {
+        _tiledLayer = tiledLayer
+    }
+}
 
-function TileLayerPositionIntoViewPosition:getX()
-        return ViewPosition.getX(self) - self.tiledLayer:getXP()
-end
-
-
-function TileLayerPositionIntoViewPosition:getY()
-        return ViewPosition.getY(self) - self.tiledLayer:getYP()
-end
-
-
-function TileLayerPositionIntoViewPosition:getZ()
-        return ViewPosition.getZ(self) - self.tiledLayer:getZP()
-end
-
-
-function TileLayerPositionIntoViewPosition:setTiledLayer(tiledLayer)
-        self.tiledLayer = tiledLayer
-end
-
-return TileLayerPositionIntoViewPosition
+import "../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../org/allbinary/layer/Layer" for Layer
+import "../../../../org/allbinary/layer/NullLayer" for NullLayer
 

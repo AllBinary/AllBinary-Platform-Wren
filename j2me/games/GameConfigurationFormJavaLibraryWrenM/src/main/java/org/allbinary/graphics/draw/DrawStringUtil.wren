@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.draw
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DrawStringUtil is JObject {
     static instance {

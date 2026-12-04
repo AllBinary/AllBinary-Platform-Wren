@@ -1,57 +1,79 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.topview
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.topview
 
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class BasicTopViewGeographicMapStrings is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = BasicTopViewGeographicMapStrings.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  DEFAULT { _DEFAULT }
+  DEFAULT=(value) { _DEFAULT = value }
+  OTHER { _OTHER }
+  OTHER=(value) { _OTHER = value }
+  WALL { _WALL }
+  WALL=(value) { _WALL = value }
+  OFF_MAP { _OFF_MAP }
+  OFF_MAP=(value) { _OFF_MAP = value }
+  FLOOR { _FLOOR }
+  FLOOR=(value) { _FLOOR = value }
+  DOOR { _DOOR }
+  DOOR=(value) { _DOOR = value }
+  STAIRS_UP { _STAIRS_UP }
+  STAIRS_UP=(value) { _STAIRS_UP = value }
+  STAIRS_DOWN { _STAIRS_DOWN }
+  STAIRS_DOWN=(value) { _STAIRS_DOWN = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_BasicTopViewGeographicMapStrings() {
+    _DEFAULT = null
+    _OTHER = null
+    _WALL = null
+    _OFF_MAP = null
+    _FLOOR = null
+    _DOOR = null
+    _STAIRS_UP = null
+    _STAIRS_DOWN = null
+        _DEFAULT = "Default"
+        _OTHER = "Other"
+        _WALL = "Wall"
+        _OFF_MAP = "OffMap"
+        _FLOOR = "Floor"
+        _DOOR = "Door"
+        _STAIRS_UP = "StairsUp"
+        _STAIRS_DOWN = "StairsDown"
+  }
 
-local BasicTopViewGeographicMapStrings = {}
-BasicTopViewGeographicMapStrings.__index = BasicTopViewGeographicMapStrings
-BasicTopViewGeographicMapStrings.className = "BasicTopViewGeographicMapStrings"
+  construct new() {
+    super()
+    initFields_BasicTopViewGeographicMapStrings()
+  }
+    
 
-function BasicTopViewGeographicMapStrings:_init_fields()
-    self.DEFAULT = "Default"
-    self.OTHER = "Other"
-    self.WALL = "Wall"
-    self.OFF_MAP = "OffMap"
-    self.FLOOR = "Floor"
-    self.DOOR = "Door"
-    self.STAIRS_UP = "StairsUp"
-    self.STAIRS_DOWN = "StairsDown"
-end
-
-function BasicTopViewGeographicMapStrings.new()
-    local self = setmetatable({}, BasicTopViewGeographicMapStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicTopViewGeographicMapStrings.getInstance()
+    static getInstance() {
         return BasicTopViewGeographicMapStrings.instance
-end
+    }
+}
 
-BasicTopViewGeographicMapStrings.instance = BasicTopViewGeographicMapStrings.new()
-
-return BasicTopViewGeographicMapStrings
 

@@ -1,54 +1,56 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointRunnableLogHelper is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = WaypointRunnableLogHelper.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointRunnableLogHelper() {
+  }
 
-local WaypointRunnableLogHelper = {}
-WaypointRunnableLogHelper.__index = WaypointRunnableLogHelper
-WaypointRunnableLogHelper.className = "WaypointRunnableLogHelper"
+  construct new() {
+    super()
+    initFields_WaypointRunnableLogHelper()
+  }
+    
 
-function WaypointRunnableLogHelper.new()
-    local self = setmetatable({}, WaypointRunnableLogHelper)
-    return self
-end
-
-
-function WaypointRunnableLogHelper.getInstance()
+    static getInstance() {
         return WaypointRunnableLogHelper.instance
-end
+    }
+    
 
+    start(pathFindingLayerInterface) {
+    }
+    
 
-function WaypointRunnableLogHelper:start(pathFindingLayerInterface)
-end
+    end(pathFindingLayerInterface) {
+    }
+}
 
-
-function WaypointRunnableLogHelper:end_(pathFindingLayerInterface)
-end
-
-WaypointRunnableLogHelper.instance = WaypointRunnableLogHelper.new()
-
-return WaypointRunnableLogHelper
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
 

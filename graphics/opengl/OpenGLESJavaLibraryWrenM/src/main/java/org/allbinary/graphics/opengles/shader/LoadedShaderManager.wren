@@ -1,45 +1,48 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.shader
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LoadedShaderManager is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ShaderManager.new(-1, -1)
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LoadedShaderManager() {
+  }
 
-local LoadedShaderManager = {}
-LoadedShaderManager.__index = LoadedShaderManager
-LoadedShaderManager.className = "LoadedShaderManager"
+  construct new() {
+    super()
+    initFields_LoadedShaderManager()
+  }
+    
 
-function LoadedShaderManager.new()
-    local self = setmetatable({}, LoadedShaderManager)
-    return self
-end
-
-
-function LoadedShaderManager.getInstance()
+    static getInstance() {
         return LoadedShaderManager.instance
-end
+    }
+}
 
-LoadedShaderManager.instance = ShaderManager.new(-1, -1)
-
-return LoadedShaderManager
+import "./ShaderManager" for ShaderManager
 

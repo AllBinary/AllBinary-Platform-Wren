@@ -1,51 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LayerCaptionResources is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = LayerCaptionResources.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  RESOURCE { _RESOURCE }
+  RESOURCE=(value) { _RESOURCE = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LayerCaptionResources() {
+    _RESOURCE = null
+        _RESOURCE = "/unit_message_bubbled_box.png"
+  }
+    
 
-local LayerCaptionResources = {}
-LayerCaptionResources.__index = LayerCaptionResources
-LayerCaptionResources.className = "LayerCaptionResources"
-
-function LayerCaptionResources:_init_fields()
-    self.RESOURCE = "/unit_message_bubbled_box.png"
-end
-
-
-function LayerCaptionResources.getInstance()
+    static getInstance() {
         return LayerCaptionResources.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_LayerCaptionResources()
+    }
+}
 
-function LayerCaptionResources.new()
-    local self = setmetatable({}, LayerCaptionResources)
-    self:_init_fields()
-    return self
-end
-
-LayerCaptionResources.instance = LayerCaptionResources.new()
-
-return LayerCaptionResources
 

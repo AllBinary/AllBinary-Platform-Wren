@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NullSpecialAnimationFactory is JObject {
     static NULL_SPECIAL_ANIMATION_FACTORY {

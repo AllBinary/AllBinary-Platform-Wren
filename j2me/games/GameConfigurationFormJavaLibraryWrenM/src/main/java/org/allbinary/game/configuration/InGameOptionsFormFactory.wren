@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class InGameOptionsFormFactory is JObject {
     static instance {

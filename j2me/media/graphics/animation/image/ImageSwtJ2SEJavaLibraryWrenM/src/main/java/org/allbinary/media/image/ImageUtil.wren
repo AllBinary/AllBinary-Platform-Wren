@@ -1,220 +1,281 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.image
 
-local SWT = require("org.eclipse.swt.SWT")
-local Canvas = require("org.eclipse.swt.widgets.Canvas")
-local Composite = require("org.eclipse.swt.widgets.Composite")
-local GC = require("org.eclipse.swt.graphics.GC")
-local ImageData = require("org.eclipse.swt.graphics.ImageData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local PaintEvent = require("org.eclipse.swt.events.PaintEvent")
-local PaintListener = require("org.eclipse.swt.events.PaintListener")
-local Transform = require("org.eclipse.swt.graphics.Transform")
-local Display = require("org.eclipse.swt.widgets.Display")
-local BareMain = require("org.microemu.app.BareMain")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class ImageUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ImageUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  commonStrings { _commonStrings }
+  commonStrings=(value) { _commonStrings = value }
+  commonSeps { _commonSeps }
+  commonSeps=(value) { _commonSeps = value }
+  IIOIMAGE_POOL_NAME { _IIOIMAGE_POOL_NAME }
+  IIOIMAGE_POOL_NAME=(value) { _IIOIMAGE_POOL_NAME = value }
+  CREATE_BUFFERED_IMAGE { _CREATE_BUFFERED_IMAGE }
+  CREATE_BUFFERED_IMAGE=(value) { _CREATE_BUFFERED_IMAGE = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_ImageUtil() {
+    _logUtil = null
+    _commonStrings = null
+    _commonSeps = null
+    _IIOIMAGE_POOL_NAME = null
+    _CREATE_BUFFERED_IMAGE = null
+        _logUtil = LogUtil.getInstance()
+        _commonStrings = CommonStrings.getInstance()
+        _commonSeps = CommonSeps.getInstance()
+        _IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME"
+        _CREATE_BUFFERED_IMAGE = "createBufferedImage"
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ImageUtil = {}
-ImageUtil.__index = ImageUtil
-ImageUtil.className = "ImageUtil"
-
-function ImageUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME"
-    self.CREATE_BUFFERED_IMAGE = "createBufferedImage"
-end
-
-
-function ImageUtil.getInstance()
+    static getInstance() {
         return ImageUtil.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_ImageUtil()
+        var jerror0 = Fiber.new {
+            _logUtil.putF(_commonStrings.START, this, _commonStrings.CONSTRUCTOR)
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
+        }
+    }
+    
 
-function ImageUtil.new()
-    local self = setmetatable({}, ImageUtil)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
-
-
-function ImageUtil:create(width, height)
-        local display = BareMain.shell:getDisplay()
+    create(width, height) {
+        var display = BareMain.shell.getDisplay()
         return Image.new(display, width, height)
-end
+    }
+    
 
-
--- throws Exception
-function ImageUtil:createBufferedImage(bufferedImageArray, percent, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        local bufferedImage = nil
-        local imageData = nil
-        for index = 0, size - 1 do
-            bufferedImage = bufferedImageArray[index + 1]
-            imageData = bufferedImage:getImageData()
-            local newWidth = java_int((imageData.width * percent / 100))
-            local newHeight = java_int((imageData.height * percent / 100))
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        end
+    createBufferedImage(bufferedImageArray, percent, scale) {
+        var size = bufferedImageArray.count
+        var scaledBufferedImageArray = List.filled(size, null)
+        var bufferedImage = null
+        var imageData = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            bufferedImage = bufferedImageArray[index]
+            imageData = bufferedImage.getImageData()
+            var newWidth = JR.i32((((imageData.width * percent) / 100)))
+            var newHeight = JR.i32((((imageData.height * percent) / 100)))
+            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+            }
+        }
         return scaledBufferedImageArray
-end
+    }
+    
 
-
--- throws Exception
-function ImageUtil:createBufferedImage2(bufferedImageArray, percent, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        local bufferedImage = nil
-        local imageData = nil
-        for index = 0, size - 1 do
-            bufferedImage = bufferedImageArray[index + 1]
-            imageData = bufferedImage:getImageData()
-            local newWidth = java_int((imageData.width * percent))
-            local newHeight = java_int((imageData.height * percent))
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        end
+    createBufferedImage2(bufferedImageArray, percent, scale) {
+        var size = bufferedImageArray.count
+        var scaledBufferedImageArray = List.filled(size, null)
+        var bufferedImage = null
+        var imageData = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            bufferedImage = bufferedImageArray[index]
+            imageData = bufferedImage.getImageData()
+            var newWidth = JR.i32(((imageData.width * percent)))
+            var newHeight = JR.i32(((imageData.height * percent)))
+            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+            }
+        }
         return scaledBufferedImageArray
-end
+    }
+    
 
-
--- throws Exception
-function ImageUtil:createBufferedImage3(bufferedImageArray, width, height, scale)
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local scaledBufferedImageArray = java_new_array(nil, size)
-        for index = 0, size - 1 do
-            scaledBufferedImageArray[index + 1] = self:createBufferedImage5(bufferedImageArray[index + 1], width, height, scale)
-        end
+    createBufferedImage3(bufferedImageArray, width, height, scale) {
+        var size = bufferedImageArray.count
+        var scaledBufferedImageArray = List.filled(size, null)
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale)
+            }
+        }
         return scaledBufferedImageArray
-end
+    }
+    
 
+    createBufferedImage4(bufferedImage, newWidth, newHeight) {
+        return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true)
+    }
+    
 
--- throws Exception
-function ImageUtil:createBufferedImage4(bufferedImage, newWidth, newHeight)
-        return self:createBufferedImage5(bufferedImage, newWidth, newHeight, true)
-end
+    createBufferedImage5(bufferedImage, newWidth, newHeight, scale) {
+        return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
+    }
+    
 
-
--- throws Exception
-function ImageUtil:createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
-        return self:createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
-end
-
-
--- throws Exception
-function ImageUtil:createBufferedImage6(bufferedImage, newWidth, newHeight, scale, allowTranslate)
-        local imageData = bufferedImage:getImageData()
-        local width = imageData.width
-        local height = imageData.height
-        local d_newWidth = (newWidth + 0.0)
-        local d_newHeight = (newHeight + 0.0)
-        local widthRatio = d_newWidth / width
-        local heightRatio = d_newHeight / height
-        local ratioX = 1.0
-        local ratioY = 1.0
-        if scale then
+    createBufferedImage6(bufferedImage, newWidth, newHeight, scale, allowTranslate) {
+        var imageData = bufferedImage.getImageData()
+        var width = imageData.width
+        var height = imageData.height
+        var d_newWidth = newWidth
+        var d_newHeight = newHeight
+        var widthRatio = (d_newWidth / width)
+        var heightRatio = (d_newHeight / height)
+        var ratioX = 1.0
+        var ratioY = 1.0
+        if (scale) {
             ratioX = widthRatio
             ratioY = heightRatio
-        end
-        self.logUtil:putF(tostring(StringMaker.new():appendfloat(width):append(self.commonSeps.FORWARD_SLASH):appendfloat(height):append(self.commonSeps.COLON):appendint(newWidth):append(self.commonSeps.FORWARD_SLASH):appendint(newHeight):append(self.commonSeps.COLON):appendfloat(widthRatio):append(self.commonSeps.FORWARD_SLASH):appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE)
-        local dx = 0.0
-        local dy = 0.0
-        if not scale and allowTranslate then
-            dx = ((newWidth + 0.0) - width) / 2.0
-            dy = ((newHeight + 0.0) - height) / 2.0
-            self.logUtil:putF(tostring(StringMaker.new():append("Translate dx: "):appendfloat(dx):append(" dy: "):appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE)
-        end
-        local newBufferedImage = Image.new(BareMain.shell:getDisplay(), newWidth, newHeight)
-        local gc = GC.new(newBufferedImage)
-        local affineTransform = Transform.new(gc:getDevice())
-        affineTransform:scale(ratioX, ratioY)
-        affineTransform:translate(dx, dy)
-        gc:setTransform(affineTransform)
-        gc:setAntialias(SWT.ON)
-        gc:setInterpolation(SWT.HIGH)
-        gc:drawImage(bufferedImage, 0, 0, bufferedImage:getBounds().width, bufferedImage:getBounds().height, 0, 0, newWidth, newHeight)
-        gc:dispose()
+        }
+        _logUtil.putF(StringMaker.new().appendfloat(width).append(_commonSeps.FORWARD_SLASH).appendfloat(height).append(_commonSeps.COLON).appendint(newWidth).append(_commonSeps.FORWARD_SLASH).appendint(newHeight).append(_commonSeps.COLON).appendfloat(widthRatio).append(_commonSeps.FORWARD_SLASH).appendfloat(heightRatio).toString(), this, _CREATE_BUFFERED_IMAGE)
+        var dx = 0
+        var dy = 0
+        if ((!scale && allowTranslate)) {
+            dx = (((newWidth - width)) / 2)
+            dy = (((newHeight - height)) / 2)
+            _logUtil.putF(StringMaker.new().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, _CREATE_BUFFERED_IMAGE)
+        }
+        var newBufferedImage = Image.new(BareMain.shell.getDisplay(), newWidth, newHeight)
+        var gc = GC.new(newBufferedImage)
+        var affineTransform = Transform.new(gc.getDevice())
+        affineTransform.scale(ratioX, ratioY)
+        affineTransform.translate(dx, dy)
+        gc.setTransform(affineTransform)
+        gc.setAntialias(SWT.ON)
+        gc.setInterpolation(SWT.HIGH)
+        gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
+        gc.dispose()
         return newBufferedImage
-end
+    }
+    
 
-
-function ImageUtil:drawTransformedImage(image, parent, dx, dy, width, height)
-        local imageCanvas = Canvas.new(parent, SWT.NONE)
-        imageCanvas:addPaintListener((function()
-            local o = PaintListener.new and PaintListener.new() or setmetatable({}, {__index = PaintListener})
-            
-
-            function o:paintControl(event)
-                local gc = event.gc
-                local affineTransform = Transform.new(gc:getDevice())
-                affineTransform:translate(dx, dy)
-                gc:setAntialias(SWT.ON)
-                gc:setInterpolation(SWT.HIGH)
-                gc:drawImage(image, 0, 0, image:getBounds().width, image:getBounds().height, 0, 0, width, height)
-            end
-            return o
-        end)())
+    drawTransformedImage(image, parent, dx, dy, width, height) {
+        var imageCanvas = Canvas.new(parent, SWT.NONE)
+        imageCanvas.addPaintListener(ImageUtil_ImageUtil_Anon_drawTransformedImage_1.new(dx, dy, image, width, height))
         return imageCanvas
-end
+    }
+    
 
+    toString(bufferedImage) {
+        var commonLabels = CommonLabels.getInstance()
+        var stringBuffer = StringMaker.new()
+        var imageData = bufferedImage.getImageData()
+        stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
+        stringBuffer.append(commonLabels.WIDTH_LABEL)
+        stringBuffer.appendint(JR.i32(imageData.width))
+        stringBuffer.append(commonLabels.HEIGHT_LABEL)
+        stringBuffer.appendint(JR.i32(imageData.height))
+        stringBuffer.append(" Type: ")
+        stringBuffer.appendint(JR.i32(imageData.type))
+        return stringBuffer.toString()
+    }
+}
 
-function ImageUtil:toString(bufferedImage)
-        local commonLabels = CommonLabels.getInstance()
-        local stringBuffer = StringMaker.new()
-        local imageData = bufferedImage:getImageData()
-        stringBuffer:append(" org.eclipse.swt.graphics.Image: ")
-        stringBuffer:append(commonLabels.WIDTH_LABEL)
-        stringBuffer:appendint(java_int(imageData.width))
-        stringBuffer:append(commonLabels.HEIGHT_LABEL)
-        stringBuffer:appendint(java_int(imageData.height))
-        stringBuffer:append(" Type: ")
-        stringBuffer:appendint(java_int(imageData.type))
-        return tostring(stringBuffer)
-end
+import "../../../../org/eclipse/swt/SWT" for SWT
+import "../../../../org/eclipse/swt/widgets/Canvas" for Canvas
+import "../../../../org/eclipse/swt/widgets/Composite" for Composite
+import "../../../../org/eclipse/swt/graphics/GC" for GC
+import "../../../../org/eclipse/swt/graphics/ImageData" for ImageData
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
+import "../../../../org/eclipse/swt/events/PaintEvent" for PaintEvent
+import "../../../../org/eclipse/swt/events/PaintListener" for PaintListener
+import "../../../../org/eclipse/swt/graphics/Transform" for Transform
+import "../../../../org/eclipse/swt/widgets/Display" for Display
+import "../../../../org/microemu/app/BareMain" for BareMain
+import "../../../../org/eclipse/swt/graphics/Image" for Image
 
-ImageUtil.instance = ImageUtil.new()
+class ImageUtil_ImageUtil_Anon_drawTransformedImage_1 is PaintListener {
+  dx { _dx }
+  dx=(value) { _dx = value }
+  dy { _dy }
+  dy=(value) { _dy = value }
+  image { _image }
+  image=(value) { _image = value }
+  width { _width }
+  width=(value) { _width = value }
+  height { _height }
+  height=(value) { _height = value }
 
-return ImageUtil
+  initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1() {
+    _dx = 0
+    _dy = 0
+    _image = null
+    _width = 0
+    _height = 0
+            
+            
+            
+            
+            
+  }
+        
+
+        construct new(dx, dy, image, width, height) {
+            super()
+            initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1()
+            _dx = dx
+            _dy = dy
+            _image = image
+            _width = width
+            _height = height
+        }
+        
+
+        paintControl(event) {
+            var gc = event.gc
+            var affineTransform = Transform.new(gc.getDevice())
+            affineTransform.translate(_dx, _dy)
+            gc.setAntialias(SWT.ON)
+            gc.setInterpolation(SWT.HIGH)
+            gc.drawImage(_image, 0, 0, _image.getBounds().width, _image.getBounds().height, 0, 0, _width, _height)
+        }
+}
 

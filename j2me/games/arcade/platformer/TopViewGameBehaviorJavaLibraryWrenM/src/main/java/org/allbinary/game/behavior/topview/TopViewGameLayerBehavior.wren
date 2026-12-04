@@ -1,100 +1,104 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.behavior.topview
 
-local GameLayerBehavior = require("org.allbinary.game.layer.behavior.GameLayerBehavior")
-local BasicAccelerationProperties = require("org.allbinary.game.physics.acceleration.BasicAccelerationProperties")
-local VelocityProperties = require("org.allbinary.game.physics.velocity.VelocityProperties")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../org/allbinary/game/layer/behavior/GameLayerBehavior" for GameLayerBehavior
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class TopViewGameLayerBehavior is GameLayerBehavior {
+  maxGravityActionIndex { _maxGravityActionIndex }
+  maxGravityActionIndex=(value) { _maxGravityActionIndex = value }
+  isJumpAction { _isJumpAction }
+  isJumpAction=(value) { _isJumpAction = value }
+  isJumpOver { _isJumpOver }
+  isJumpOver=(value) { _isJumpOver = value }
+  isFallingWithoutJumpAttempt { _isFallingWithoutJumpAttempt }
+  isFallingWithoutJumpAttempt=(value) { _isFallingWithoutJumpAttempt = value }
+  gravityActionIndex { _gravityActionIndex }
+  gravityActionIndex=(value) { _gravityActionIndex = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_TopViewGameLayerBehavior() {
+    _maxGravityActionIndex = 0
+    _isJumpAction = false
+    _isJumpOver = false
+    _isFallingWithoutJumpAttempt = false
+    _gravityActionIndex = 0
+        
+        _isJumpAction = true
+        _isJumpOver = false
+        _isFallingWithoutJumpAttempt = false
+        _gravityActionIndex = 0
+  }
+    
 
-local TopViewGameLayerBehavior = {}
-TopViewGameLayerBehavior.__index = TopViewGameLayerBehavior
-TopViewGameLayerBehavior.className = "TopViewGameLayerBehavior"
-setmetatable(TopViewGameLayerBehavior, {__index = GameLayerBehavior})
+    construct new(maxGravityActionIndex) {
+    super()
+    initFields_TopViewGameLayerBehavior()
+        _maxGravityActionIndex = maxGravityActionIndex
+    }
+    
 
-function TopViewGameLayerBehavior:_init_fields()
-    self.maxGravityActionIndex = nil
-    self.isJumpAction = true
-    self.isJumpOver = false
-    self.isFallingWithoutJumpAttempt = false
-    self.gravityActionIndex = 0
-end
+    gravity() {
+        if ((_gravityActionIndex == 0)) {
+            _gravityActionIndex = JR.i32(_gravityActionIndex + 1)
+            _isFallingWithoutJumpAttempt = true
+        }
+    }
+    
 
+    land(velocityProperties) {
+        velocityProperties.getVelocityYBasicDecimalP().setint(0)
+        this.landReset()
+    }
+    
 
-function TopViewGameLayerBehavior.new(maxGravityActionIndex)
-    local self = setmetatable(GameLayerBehavior.new(), TopViewGameLayerBehavior)
-    self:_init_fields()
-        self.maxGravityActionIndex = maxGravityActionIndex
-    return self
-end
+    landReset() {
+        _gravityActionIndex = 0
+        _isFallingWithoutJumpAttempt = false
+        _isJumpAction = true
+        _isJumpOver = false
+    }
+    
 
+    up(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier) {
+        if (!_isJumpOver) {
+            if ((_gravityActionIndex < _maxGravityActionIndex)) {
+                var acceleration2 = (-acceleration.getForward() * accelerationMultiplier)
+                velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
+                velocityProperties.limitXYToForwardAndReverseMaxVelocity()
+                _gravityActionIndex = JR.i32(_gravityActionIndex + 1)
+            } else {
+            }
+        } else {
+        }
+        if (_isJumpAction) {
+            jumpBehavior.process()
+            _isJumpAction = false
+        }
+    }
+    
 
-function TopViewGameLayerBehavior:gravity()
-        if self.gravityActionIndex == 0 then
-            self.gravityActionIndex = self.gravityActionIndex + 1
-            self.isFallingWithoutJumpAttempt = true
-        end
-end
+    inputFrames(velocityProperties) {
+        if (((_gravityActionIndex > 0) && (velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0))) {
+            _isJumpOver = true
+        }
+    }
+}
 
-
-function TopViewGameLayerBehavior:land(velocityProperties)
-        velocityProperties:getVelocityYBasicDecimalP():setint(0)
-        self:landReset()
-end
-
-
-function TopViewGameLayerBehavior:landReset()
-        self.gravityActionIndex = 0
-        self.isFallingWithoutJumpAttempt = false
-        self.isJumpAction = true
-        self.isJumpOver = false
-end
-
-
-function TopViewGameLayerBehavior:up(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier)
-        if not self.isJumpOver then
-            if self.gravityActionIndex < self.maxGravityActionIndex then
-                local acceleration2 = -acceleration:getForward() * accelerationMultiplier
-                velocityProperties:getVelocityYBasicDecimalP():addint(acceleration2)
-                velocityProperties:limitXYToForwardAndReverseMaxVelocity()
-                self.gravityActionIndex = self.gravityActionIndex + 1
-            else
-            end
-        else
-        end
-        if self.isJumpAction then
-            jumpBehavior:process()
-            self.isJumpAction = false
-        end
-end
-
-
-function TopViewGameLayerBehavior:inputFrames(velocityProperties)
-        if self.gravityActionIndex > 0 and velocityProperties:getVelocityYBasicDecimalP():getUnscaled() > 0 then
-            self.isJumpOver = true
-        end
-end
-
-return TopViewGameLayerBehavior
+import "../../../../../org/allbinary/game/physics/acceleration/BasicAccelerationProperties" for BasicAccelerationProperties
+import "../../../../../org/allbinary/game/physics/velocity/VelocityProperties" for VelocityProperties
+import "./InitialJumpBehavior" for InitialJumpBehavior
 

@@ -111,5 +111,6 @@ class TouchButtonLocationHelper is JObject {
 
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../../java/lang/Math" for Math
 import "./CommonButtons" for CommonButtons
 

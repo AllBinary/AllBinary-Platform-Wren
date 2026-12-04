@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/canvas/RunnableCanvas" for RunnableCanvas
 
 class ProgressCanvas is RunnableCanvas {
@@ -98,7 +98,7 @@ class ProgressCanvas is RunnableCanvas {
         _background = true
         _paintable = _GAUGE_PAINTABLE
         _inProgress = false
-        _IN_GAME_PROCESSOR = Processor.new()
+        _IN_GAME_PROCESSOR = ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1.new()
         _inGameProcessor = Processor.getInstance()
         _progressEndListener = ProgressEndListener.instance
         _backgroundLabel = "Background AI Game Loading..."
@@ -302,4 +302,26 @@ import "../../../../../../org/allbinary/thread/PathFindingThreadPool" for PathFi
 import "../../../../../../org/allbinary/thread/ThreadPool" for ThreadPool
 import "./ProgressPaintable" for ProgressPaintable
 import "./ProgressEndListener" for ProgressEndListener
+
+class ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 is Processor {
+  pathFindingThreadPool { _pathFindingThreadPool }
+  pathFindingThreadPool=(value) { _pathFindingThreadPool = value }
+
+  initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GA54ROCESSOR_1() {
+    _pathFindingThreadPool = null
+            
+  }
+        
+
+        construct new() {
+            super()
+            initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GA54ROCESSOR_1()
+            _pathFindingThreadPool = PathFindingThreadPool.getInstance()
+        }
+        
+
+        process() {
+            _pathFindingThreadPool.runAPriorityTask()
+        }
+}
 

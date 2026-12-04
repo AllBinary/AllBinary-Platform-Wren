@@ -1,149 +1,156 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack.drop
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local BaseDropCellPositionGenerator = require("org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
-local NullRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap")
-local RaceTrackGeographicMapCellType = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
-local RaceTrackGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
-local RaceTrackGeographicMapInterface = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface")
-local RaceTrackRoadsGeographicMapCellHistoryFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory")
-local GameTickTimeDelayHelperFactory = require("org.allbinary.time.GameTickTimeDelayHelperFactory")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
+import "../../../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator" for BaseDropCellPositionGenerator
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class RaceTrackDropCellPositionGenerator is BaseDropCellPositionGenerator {
+  list { _list }
+  list=(value) { _list = value }
+  timeDelayHelper { _timeDelayHelper }
+  timeDelayHelper=(value) { _timeDelayHelper = value }
+  STRAIGHTAWAY { _STRAIGHTAWAY }
+  STRAIGHTAWAY=(value) { _STRAIGHTAWAY = value }
+  raceTrackGeographicMap { _raceTrackGeographicMap }
+  raceTrackGeographicMap=(value) { _raceTrackGeographicMap = value }
+  raceTrackGeographicMapCellTypeFactory { _raceTrackGeographicMapCellTypeFactory }
+  raceTrackGeographicMapCellTypeFactory=(value) { _raceTrackGeographicMapCellTypeFactory = value }
+  basicArrayListUtil { _basicArrayListUtil }
+  basicArrayListUtil=(value) { _basicArrayListUtil = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_RaceTrackDropCellPositionGenerator() {
+    _list = null
+    _timeDelayHelper = null
+    _STRAIGHTAWAY = 0
+    _raceTrackGeographicMap = null
+    _raceTrackGeographicMapCellTypeFactory = null
+    _basicArrayListUtil = null
+        _list = BasicArrayListD.new()
+        
+        _STRAIGHTAWAY = 4
+        _raceTrackGeographicMap = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP
+        _raceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+        _basicArrayListUtil = BasicArrayListUtil.getInstance()
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new() {
+    super()
+    initFields_RaceTrackDropCellPositionGenerator()
+        _timeDelayHelper = TimeDelayHelper.new(10000)
+    }
+    
 
-local RaceTrackDropCellPositionGenerator = {}
-RaceTrackDropCellPositionGenerator.__index = RaceTrackDropCellPositionGenerator
-RaceTrackDropCellPositionGenerator.className = "RaceTrackDropCellPositionGenerator"
-setmetatable(RaceTrackDropCellPositionGenerator, {__index = BaseDropCellPositionGenerator})
+    init() {
+        _list.clear()
+    }
+    
 
-function RaceTrackDropCellPositionGenerator:_init_fields()
-    self.list = BasicArrayListD.new()
-    self.timeDelayHelper = nil
-    self.STRAIGHTAWAY = 4
-    self.raceTrackGeographicMap = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP
-    self.raceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-end
-
-
-function RaceTrackDropCellPositionGenerator.new()
-    local self = setmetatable(BaseDropCellPositionGenerator.new(), RaceTrackDropCellPositionGenerator)
-    self:_init_fields()
-        self.timeDelayHelper = TimeDelayHelper.new(10000)
-    return self
-end
-
-
-function RaceTrackDropCellPositionGenerator:init()
-        self.list:clear()
-end
-
-
--- throws Exception
-function RaceTrackDropCellPositionGenerator:isDropAllowedAt(geographicMapCellPosition)
-        local raceTrackGeographicMapCellType = self.raceTrackGeographicMap:getCellTypeAt(geographicMapCellPosition)
-        local raceTrackGeographicMapCellTypeFactory = self.raceTrackGeographicMapCellTypeFactory
-        if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE or raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE then
+    isDropAllowedAt(geographicMapCellPosition) {
+        var raceTrackGeographicMapCellType = _raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
+        var raceTrackGeographicMapCellTypeFactory = _raceTrackGeographicMapCellTypeFactory
+        if (((raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) || (raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE))) {
             return true
-        end
+        }
         return false
-end
+    }
+    
 
-
--- throws Exception
-function RaceTrackDropCellPositionGenerator:update(allBinaryGameLayerManager, geographicMapInterface)
-        self:init()
-        local baseRaceTrackGeographicMap = geographicMapInterface
-        self.raceTrackGeographicMap = baseRaceTrackGeographicMap
-        self.raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap:getGeographicMapCellTypeFactory()
-        local roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
-        local trackedList = roadGeographicMapCellHistory:getTracked()
-        local geographicMapCellPosition = nil
-        local lastIndex = trackedList:size() - 1
-        local total = 0
-        local ahead = 0
-        for index = lastIndex, 0 + 1, -1 do
-            geographicMapCellPosition = trackedList:get(index)
+    update(allBinaryGameLayerManager, geographicMapInterface) {
+        this.init()
+        var baseRaceTrackGeographicMap = geographicMapInterface
+        _raceTrackGeographicMap = baseRaceTrackGeographicMap
+        _raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()
+        var roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
+        var trackedList = roadGeographicMapCellHistory.getTracked()
+        var geographicMapCellPosition = null
+        var lastIndex = JR.i32(trackedList.size() - 1)
+        var total = 0
+        var ahead = 0
+        if (true) {
+            var index = lastIndex
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index > 0))) break
+            geographicMapCellPosition = trackedList.get(index)
             total = 0
             ahead = index
-            while self:isDropAllowedAt(trackedList:get(ahead)) do
-                total = total + 1
-                if total > self.STRAIGHTAWAY then
-                    self.list:add(geographicMapCellPosition)
+            while (this.isDropAllowedAt(trackedList.get(ahead))) {
+                total = JR.i32(total + 1)
+                if ((total > _STRAIGHTAWAY)) {
+                    _list.add(geographicMapCellPosition)
                     break
-                end
-                ahead = ahead + 1
-                if ahead > lastIndex then
+                }
+                ahead = JR.i32(ahead + 1)
+                if ((ahead > lastIndex)) {
                     break
-                end
-            end
-        end
-        local size = self.list:size()
-        for index = size - 1, 0, -1 do
-            self:drop(allBinaryGameLayerManager, index)
-        end
-end
+                }
+            }
+            }
+        }
+        var size = _list.size()
+        if (true) {
+            var index = JR.i32(size - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            this.drop(allBinaryGameLayerManager, index)
+            }
+        }
+    }
+    
 
+    processTick(allBinaryLayerManager) {
+        if (_timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)) {
+            var index = _basicArrayListUtil.getRandomIndex(_list)
+            this.drop(allBinaryLayerManager, index)
+        }
+    }
+    
 
--- throws Exception
-function RaceTrackDropCellPositionGenerator:processTick(allBinaryLayerManager)
-        if self.timeDelayHelper:isTime(GameTickTimeDelayHelperFactory.getInstance().startTime) then
-            local index = self.basicArrayListUtil:getRandomIndex(self.list)
-            self:drop(allBinaryLayerManager, index)
-        end
-end
+    drop(allBinaryLayerManager, index) {
+        Fiber.abort(JR.exception("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED))
+    }
+}
 
-
--- throws Exception
-function RaceTrackDropCellPositionGenerator:drop(allBinaryLayerManager, index)
-        error(java_exception("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED), 0)
-end
-
-return RaceTrackDropCellPositionGenerator
+import "../../../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
+import "../../../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
+import "../../../../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellHistory" for GeographicMapCellHistory
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory" for GeographicMapCellTypeFactory
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap" for BaseRaceTrackGeographicMap
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/NullRaceTrackGeographicMap" for NullRaceTrackGeographicMap
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType" for RaceTrackGeographicMapCellType
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory" for RaceTrackGeographicMapCellTypeFactory
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface" for RaceTrackGeographicMapInterface
+import "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory" for RaceTrackRoadsGeographicMapCellHistoryFactory
+import "../../../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
+import "../../../../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
 

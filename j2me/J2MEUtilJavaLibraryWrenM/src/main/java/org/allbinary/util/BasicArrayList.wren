@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.util
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, IndexOutOfBoundsException
 
 //This is a very fast and simple resizable list.
 class BasicArrayList is JObject {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.rand
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 //Do not use in client code for money related things.
 class MyRandomFactory is JObject {

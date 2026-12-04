@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.text
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
 
 class TextAnimation is IndexedAnimation {

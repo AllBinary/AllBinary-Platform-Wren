@@ -1,112 +1,108 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.rts.technology
 
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class DamageTechnology is JObject {
+  level { _level }
+  level=(value) { _level = value }
+  maxLevel { _maxLevel }
+  maxLevel=(value) { _maxLevel = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_DamageTechnology() {
+    _level = 0
+    _maxLevel = 0
+        _level = 0
+        
+  }
+    
 
-local DamageTechnology = {}
-DamageTechnology.__index = DamageTechnology
-DamageTechnology.className = "DamageTechnology"
+    construct new(maxLevel) {
+    super()
+    initFields_DamageTechnology()
+        _maxLevel = maxLevel
+    }
+    
 
-function DamageTechnology:_init_fields()
-    self.level = 0
-    self.maxLevel = nil
-end
-
-
-function DamageTechnology.new(maxLevel)
-    local self = setmetatable({}, DamageTechnology)
-    self:_init_fields()
-        self.maxLevel = maxLevel
-    return self
-end
-
-
-function DamageTechnology:isCompleted()
+    isCompleted() {
         return false
-end
+    }
+    
 
-
-function DamageTechnology:getPercentComplete()
+    getPercentComplete() {
         return 0
-end
+    }
+    
 
+    getLevel() {
+        return _level
+    }
+    
 
-function DamageTechnology:getLevel()
-        return self.level
-end
+    getMaxLevel() {
+        return _maxLevel
+    }
+    
 
-
-function DamageTechnology:getMaxLevel()
-        return self.maxLevel
-end
-
-
-function DamageTechnology:getCost()
+    getCost() {
         return 0
-end
+    }
+    
 
+    downgrade() {
+    }
+    
 
-function DamageTechnology:downgrade()
-end
-
-
-function DamageTechnology:getDowngradeCost()
+    getDowngradeCost() {
         return 0
-end
+    }
+    
 
-
-function DamageTechnology:isDowngradeable()
+    isDowngradeable() {
         return false
-end
+    }
+    
 
+    getUpgradeCost() {
+        return JR.i32((JR.i32(this.getLevel() * this.getLevel())) * 1000)
+    }
+    
 
-function DamageTechnology:getUpgradeCost()
-        return (self:getLevel() * self:getLevel()) * 1000
-end
-
-
-function DamageTechnology:isUpgradeable()
-        if self:getLevel() < self:getMaxLevel() then
+    isUpgradeable() {
+        if ((this.getLevel() < this.getMaxLevel())) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
+    upgrade() {
+        _level = JR.i32(_level + 1)
+        var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
+        unitTechnologySingletonFactory.setDamage((unitTechnologySingletonFactory.getDamage() + (JR.i32(this.getLevel() * 100))))
+    }
+    
 
-function DamageTechnology:upgrade()
-        self.level = self.level + 1
-        local unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory:setDamage(unitTechnologySingletonFactory:getDamage() + (self:getLevel() * 100))
-end
-
-
-function DamageTechnology:isSelfUpgradeable()
+    isSelfUpgradeable() {
         return false
-end
+    }
+}
 
-return DamageTechnology
+import "../../../../../org/allbinary/game/layer/RTSInterface" for RTSInterface
+import "./UnitTechnologySingletonFactory" for UnitTechnologySingletonFactory
 

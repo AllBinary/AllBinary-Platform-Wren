@@ -1,94 +1,96 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointLogHelper is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = WaypointLogHelper.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointLogHelper() {
+  }
 
-local WaypointLogHelper = {}
-WaypointLogHelper.__index = WaypointLogHelper
-WaypointLogHelper.className = "WaypointLogHelper"
+  construct new() {
+    super()
+    initFields_WaypointLogHelper()
+  }
+    
 
-function WaypointLogHelper.new()
-    local self = setmetatable({}, WaypointLogHelper)
-    return self
-end
-
-
-function WaypointLogHelper.getInstance()
+    static getInstance() {
         return WaypointLogHelper.instance
-end
+    }
+    
 
+    onWaypointEvent(associatedAdvancedRTSGameLayer, advancedRTSGameLayer) {
+    }
+    
 
-function WaypointLogHelper:onWaypointEvent(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-end
+    addWaypointFromBuilding(associatedAdvancedRTSGameLayer, advancedRTSGameLayer) {
+    }
+    
 
+    addWaypointFromBuildingList(associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list) {
+    }
+    
 
-function WaypointLogHelper:addWaypointFromBuilding(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-end
+    insertWaypoint(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName) {
+    }
+    
 
+    insertWaypointList(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list) {
+    }
+    
 
-function WaypointLogHelper:addWaypointFromBuildingList(associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list)
-end
+    setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer, pathsList) {
+    }
+    
 
+    moveAwayFromBuilding(associatedAdvancedRTSGameLayer) {
+    }
+    
 
-function WaypointLogHelper:insertWaypoint(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName)
-end
+    needToMove(associatedAdvancedRTSGameLayer, unitWaypointBehavior) {
+    }
+    
 
+    setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer) {
+    }
+    
 
-function WaypointLogHelper:insertWaypointList(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list)
-end
+    setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition) {
+    }
+    
 
+    setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition) {
+    }
+}
 
-function WaypointLogHelper:setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer, pathsList)
-end
-
-
-function WaypointLogHelper:moveAwayFromBuilding(associatedAdvancedRTSGameLayer)
-end
-
-
-function WaypointLogHelper:needToMove(associatedAdvancedRTSGameLayer, unitWaypointBehavior)
-end
-
-
-function WaypointLogHelper:setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer)
-end
-
-
-function WaypointLogHelper:setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition)
-end
-
-
-function WaypointLogHelper:setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition)
-end
-
-WaypointLogHelper.instance = WaypointLogHelper.new()
-
-return WaypointLogHelper
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/WaypointBehaviorBase" for WaypointBehaviorBase
+import "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

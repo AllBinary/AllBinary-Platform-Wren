@@ -27,7 +27,7 @@
 
     <modules>
         
-        <!--<module>../../ProgressLazyJ2MEJavaLibraryWrenM</module>-->
+        <module>../../ProgressLazyJ2MEJavaLibraryWrenM</module>
         <!--
                 <module>../../games/GameScoresBaseHTMLLibraryWrenM</module>
                 <module>../../games/GameScoresJ2MEJavaLibraryWrenM</module>
@@ -36,7 +36,7 @@
                 <module>../../games/GameScoresRemoteAndLocalLibraryWrenM</module>
         -->
 <!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryWrenM</module>-->
-        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryWrenM</module>-->
+        <module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryWrenM</module>
         <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryWrenM</module>-->
         <module>../../media/graphics/LazyGameResourceNoneJavaLibraryWrenM</module>
 
@@ -63,9 +63,9 @@
         <module>../../../../workwren/j2me/media/graphics/FormJSEJavaLibraryWrenM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryWrenM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryWrenM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryWrenM</module>-->
-        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryWrenM</module>-->
+        <module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryWrenM</module>
 
         <!--
                 <module>../../../../workwren/j2me/ScreenCaptureAndroidJavaLibraryWrenM</module>

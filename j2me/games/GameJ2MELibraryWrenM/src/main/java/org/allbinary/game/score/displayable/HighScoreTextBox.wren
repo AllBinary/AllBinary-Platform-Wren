@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.score.displayable
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/graphics/form/item/CustomTextBox" for CustomTextBox
 
 class HighScoreTextBox is CustomTextBox {

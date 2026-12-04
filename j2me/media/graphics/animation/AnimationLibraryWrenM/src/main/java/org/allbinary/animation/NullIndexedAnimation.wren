@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./IndexedAnimation" for IndexedAnimation
 
 class NullIndexedAnimation is IndexedAnimation {

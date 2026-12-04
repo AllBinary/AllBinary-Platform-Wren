@@ -1,86 +1,97 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/game/layer/resources/BasicGameResources" for BasicGameResources
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class FlagGameResources is BasicGameResources {
+    static ICON { "_icon" }
+    static BUILD { "_build" }
+    static DESTROY { "_destroy" }
+    static ICON_BUILD {
+    if (__ICON_BUILD_set == null) {
+      __ICON_BUILD_set = true
+      __ICON_BUILD = "_icon" + JR.str(FlagGameResources.BUILD)
+    }
+    return __ICON_BUILD
+  }
+  static ICON_BUILD=(value) {
+    __ICON_BUILD_set = true
+    __ICON_BUILD = value
+  }
+  NAME { _NAME }
+  NAME=(value) { _NAME = value }
+  RESOURCE_ICON_ANIMATION { _RESOURCE_ICON_ANIMATION }
+  RESOURCE_ICON_ANIMATION=(value) { _RESOURCE_ICON_ANIMATION = value }
+  RESOURCE_ICON_BUILD { _RESOURCE_ICON_BUILD }
+  RESOURCE_ICON_BUILD=(value) { _RESOURCE_ICON_BUILD = value }
+  RESOURCE_ICON { _RESOURCE_ICON }
+  RESOURCE_ICON=(value) { _RESOURCE_ICON = value }
+  ICON_SIZE { _ICON_SIZE }
+  ICON_SIZE=(value) { _ICON_SIZE = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_FlagGameResources() {
+    _NAME = null
+    _RESOURCE_ICON_ANIMATION = null
+    _RESOURCE_ICON_BUILD = null
+    _RESOURCE_ICON = null
+    _ICON_SIZE = null
+        _NAME = StringUtil.getInstance().EMPTY_STRING
+        _RESOURCE_ICON_ANIMATION = StringUtil.getInstance().EMPTY_STRING
+        _RESOURCE_ICON_BUILD = StringUtil.getInstance().EMPTY_STRING
+        _RESOURCE_ICON = StringUtil.getInstance().EMPTY_STRING
+        _ICON_SIZE = "_64_by_64.png"
+  }
+    
 
-local FlagGameResources = {}
-FlagGameResources.__index = FlagGameResources
-FlagGameResources.className = "FlagGameResources"
-setmetatable(FlagGameResources, {__index = BasicGameResources})
+    construct new() {
+    super()
+    initFields_FlagGameResources()
+    }
+    
 
-function FlagGameResources:_init_fields()
-    self.NAME = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON_ANIMATION = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON_BUILD = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON = StringUtil.getInstance().EMPTY_STRING
-    self.ICON_SIZE = "_64_by_64.png"
-end
+    append(ROOT, sizeString) {
+        super.append(ROOT, sizeString)
+        var string = GameGraphicsResourceUtil.getInstance().getName()
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.append(ROOT)
+        BasicGameResources.stringBuffer.append(FlagGameResources.DESTROY)
+        BasicGameResources.stringBuffer.append(string)
+        BasicGameResources.stringBuffer.append(sizeString)
+        this.RESOURCE_DESTROY = BasicGameResources.stringBuffer.toString()
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.append(FlagGameResources.ICON)
+        BasicGameResources.stringBuffer.append(ROOT)
+        _RESOURCE_ICON_ANIMATION = BasicGameResources.stringBuffer.toString()
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.append(ROOT)
+        BasicGameResources.stringBuffer.append(FlagGameResources.ICON)
+        BasicGameResources.stringBuffer.append(string)
+        BasicGameResources.stringBuffer.append(_ICON_SIZE)
+        _RESOURCE_ICON = BasicGameResources.stringBuffer.toString()
+        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.append(ROOT)
+        BasicGameResources.stringBuffer.append(FlagGameResources.ICON_BUILD)
+        BasicGameResources.stringBuffer.append(string)
+        BasicGameResources.stringBuffer.append(_ICON_SIZE)
+        _RESOURCE_ICON_BUILD = BasicGameResources.stringBuffer.toString()
+    }
+}
 
-
-function FlagGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), FlagGameResources)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function FlagGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-        local string = GameGraphicsResourceUtil.getInstance():getName()
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.DESTROY)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(sizeString)
-        self.RESOURCE_DESTROY = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON)
-        BasicGameResources.stringBuffer:append(ROOT)
-        self.RESOURCE_ICON_ANIMATION = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(self.ICON_SIZE)
-        self.RESOURCE_ICON = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON_BUILD)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(self.ICON_SIZE)
-        self.RESOURCE_ICON_BUILD = tostring(BasicGameResources.stringBuffer)
-end
-
-FlagGameResources.ICON = "_icon"
-FlagGameResources.BUILD = "_build"
-FlagGameResources.DESTROY = "_destroy"
-FlagGameResources.ICON_BUILD = "_icon" .. tostring(FlagGameResources.BUILD)
-
-return FlagGameResources
+import "../../../../../org/allbinary/game/layer/resources/GameGraphicsResourceUtil" for GameGraphicsResourceUtil
+import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 

@@ -1,91 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local OpenGLFeatureFactory = require("org.allbinary.graphics.opengles.OpenGLFeatureFactory")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local GC = require("org.eclipse.swt.graphics.GC")
-local SwtImmutableImage = require("org.microemu.device.swt.SwtImmutableImage")
-local SwtMutableImage = require("org.microemu.device.swt.SwtMutableImage")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class ImageRotationUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ImageRotationUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  imageSwtRotationUtil { _imageSwtRotationUtil }
+  imageSwtRotationUtil=(value) { _imageSwtRotationUtil = value }
+  features { _features }
+  features=(value) { _features = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_ImageRotationUtil() {
+    _imageSwtRotationUtil = null
+    _features = null
+        _imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
+        _features = Features.getInstance()
+  }
+    
 
-local ImageRotationUtil = {}
-ImageRotationUtil.__index = ImageRotationUtil
-ImageRotationUtil.className = "ImageRotationUtil"
-
-function ImageRotationUtil:_init_fields()
-    self.imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
-    self.features = Features.getInstance()
-end
-
-
-function ImageRotationUtil.getInstance()
+    static getInstance() {
         return ImageRotationUtil.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_ImageRotationUtil()
+    }
+    
 
-function ImageRotationUtil.new()
-    local self = setmetatable({}, ImageRotationUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ImageRotationUtil:rotateImage(originalImage, image, totalAngle)
-        local originalImage2 = originalImage
-        if self.features:isFeature(OpenGLFeatureFactory.getInstance().OPENGL) then
-            if image:getType() >= OpenGLESImage.TYPE then
-                local openGLESImage = (image)
+    rotateImage(originalImage, image, totalAngle) {
+        var originalImage2 = originalImage
+        if (_features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
+            if ((image.getType() >= OpenGLESImage.TYPE)) {
+                var openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 return
-            else
-                PreLogUtil.put("OpenGL but image is: " .. tostring(image) .. " type: " .. tostring(image:getType()), self, "rotateImage")
-            end
-        end
-        local originalSwtImage = (originalImage2:getImage())
-        local gc = nil
-        local copySwtImage = nil
-        if image:isMutable() then
-            local swtImage = image
-            copySwtImage = swtImage:getImage()
-            gc = swtImage:getGc()
-            self.imageSwtRotationUtil:rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
-        else
-            PreLogUtil.put("No rotation for: " .. tostring(image), self, "rotateImage")
-        end
-end
+            } else {
+                PreLogUtil.put("OpenGL but image is: " + JR.str(image) + " type: " + JR.str(image.getType()), this, "rotateImage")
+            }
+        }
+        var originalSwtImage = (originalImage2.getImage())
+        var gc = null
+        var copySwtImage = null
+        if (image.isMutable()) {
+            var swtImage = image
+            copySwtImage = swtImage.getImage()
+            gc = swtImage.getGc()
+            _imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
+        } else {
+            PreLogUtil.put("No rotation for: " + image.toString(), this, "rotateImage")
+        }
+    }
+    
 
-
--- throws Exception
-function ImageRotationUtil:createRotatedImage(originalImage, rotationInDegrees)
+    createRotatedImage(originalImage, rotationInDegrees) {
         return originalImage
-end
+    }
+}
 
-ImageRotationUtil.instance = ImageRotationUtil.new()
-
-return ImageRotationUtil
+import "../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../org/allbinary/game/configuration/feature/Features" for Features
+import "../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
+import "../../../../org/allbinary/image/opengles/OpenGLESImage" for OpenGLESImage
+import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
+import "../../../../org/eclipse/swt/graphics/GC" for GC
+import "../../../../org/microemu/device/swt/SwtMutableImage" for SwtMutableImage
+import "./ImageSwtRotationUtil" for ImageSwtRotationUtil
+import "./SwtOpenGLESImageBridge" for SwtOpenGLESImageBridge
 

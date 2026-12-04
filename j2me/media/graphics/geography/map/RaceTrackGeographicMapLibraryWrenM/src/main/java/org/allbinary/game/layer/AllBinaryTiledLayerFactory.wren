@@ -1,65 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local TiledLayer = require("javax.microedition.lcdui.game.TiledLayer")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local AllBinaryTiledLayerFactoryInterface = require("org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface")
-local RaceTrackData = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData")
-local RaceTrackInfo = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo")
-local TiledLayerFactory = require("org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class AllBinaryTiledLayerFactory is JObject {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AllBinaryTiledLayerFactory() {
+  }
 
-local AllBinaryTiledLayerFactory = {}
-AllBinaryTiledLayerFactory.__index = AllBinaryTiledLayerFactory
-AllBinaryTiledLayerFactory.className = "AllBinaryTiledLayerFactory"
+  construct new() {
+    super()
+    initFields_AllBinaryTiledLayerFactory()
+  }
+    
 
-function AllBinaryTiledLayerFactory.new()
-    local self = setmetatable({}, AllBinaryTiledLayerFactory)
-    return self
-end
-
-
--- throws Exception
-function AllBinaryTiledLayerFactory:getInstance(raceTrackInfo, raceTrackData)
-        local allbinaryTiledLayer = nil
-        local tiledLayer = TiledLayerFactory.new():getInstance(raceTrackData)
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(raceTrackData:getId(), tiledLayer, raceTrackData:getMapArray(), math.tointeger(BasicColorFactory.getInstance().RED // 1))
-        allbinaryTiledLayer:setCells(raceTrackData:getMapArray())
+    getInstance(raceTrackInfo, raceTrackData) {
+        var allbinaryTiledLayer = null
+        var tiledLayer = TiledLayerFactory.new().getInstance(raceTrackData)
+        allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue())
+        allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
         return allbinaryTiledLayer
-end
+    }
+    
 
-
--- throws Exception
-function AllBinaryTiledLayerFactory:getMiniInstance(raceTrackData)
-        local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local tiledLayer = TiledLayerFactory.new():getMiniInstance(raceTrackData)
-        local allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(smallIntegerSingletonFactory:getAt(math.tointeger(raceTrackData:getId() // 1) + 100 + 1), tiledLayer, raceTrackData:getMapArray(), math.tointeger(BasicColorFactory.getInstance().RED // 1))
-        allbinaryTiledLayer:setCells(raceTrackData:getMapArray())
+    getMiniInstance(raceTrackData) {
+        var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        var tiledLayer = TiledLayerFactory.new().getMiniInstance(raceTrackData)
+        var allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(smallIntegerSingletonFactory.getAt(((raceTrackData.getId().intValue() + 100) + 1)), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue())
+        allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
         return allbinaryTiledLayer
-end
+    }
+}
 
-return AllBinaryTiledLayerFactory
+import "../../../../javax/microedition/lcdui/game/TiledLayer" for TiledLayer
+import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
+import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
+import "../../../../org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface" for AllBinaryTiledLayerFactoryInterface
+import "../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData" for RaceTrackData
+import "../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo" for RaceTrackInfo
+import "../../../../org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory" for TiledLayerFactory
+import "./AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "./AllBinaryJ2METiledLayer" for AllBinaryJ2METiledLayer
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture.observer
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NullCompleteMotionGestureReceiver is JObject {
   logUtil { _logUtil }

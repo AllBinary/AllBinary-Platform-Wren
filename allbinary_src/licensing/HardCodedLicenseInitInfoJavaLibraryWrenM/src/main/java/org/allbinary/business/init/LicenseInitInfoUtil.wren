@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.business.init
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class LicenseInitInfoUtil is JObject {
     static instance {

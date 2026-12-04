@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/game/layer/AllBinaryGameLayer" for AllBinaryGameLayer
 
 class TestingInputSingleton is AllBinaryGameLayer {
@@ -62,12 +62,12 @@ class TestingInputSingleton is AllBinaryGameLayer {
     initInputProcessorsForTestInput(aTestInputInterface) {
         var testInputInterface = aTestInputInterface
         _testInputPaintable = testInputInterface
-        _inputProcessorArray[Canvas.UP] = GameInputProcessor.new()
-        _inputProcessorArray[Canvas.DOWN] = GameInputProcessor.new()
-        _inputProcessorArray[Canvas.LEFT] = GameInputProcessor.new()
-        _inputProcessorArray[Canvas.RIGHT] = GameInputProcessor.new()
-        _inputProcessorArray[Canvas.KEY_NUM7] = GameInputProcessor.new()
-        _inputProcessorArray[Canvas.KEY_NUM9] = GameInputProcessor.new()
+        _inputProcessorArray[Canvas.UP] = TestingInputSingleton_TestingInputSingle82x7fa0e0c5estInput_1.new(testInputInterface)
+        _inputProcessorArray[Canvas.DOWN] = TestingInputSingleton_TestingInputSingle82x7fa0e0c6estInput_2.new(testInputInterface)
+        _inputProcessorArray[Canvas.LEFT] = TestingInputSingleton_TestingInputSingle82x7fa0e0c7estInput_3.new(testInputInterface)
+        _inputProcessorArray[Canvas.RIGHT] = TestingInputSingleton_TestingInputSingle82x7fa0e0c8estInput_4.new(testInputInterface)
+        _inputProcessorArray[Canvas.KEY_NUM7] = TestingInputSingleton_TestingInputSingle82x7fa0e0c9estInput_5.new(testInputInterface)
+        _inputProcessorArray[Canvas.KEY_NUM9] = TestingInputSingleton_TestingInputSingle82x7fa0e0caestInput_6.new(testInputInterface)
         GameInputProcessorUtil.init(_inputProcessorArray)
     }
     
@@ -124,4 +124,136 @@ import "./GameInputProcessor" for GameInputProcessor
 import "./InputFactory" for InputFactory
 import "./GameInputProcessorUtil" for GameInputProcessorUtil
 import "./TestInputInterface" for TestInputInterface
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0c5estInput_1 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_1() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_1()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.up()
+        }
+}
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0c6estInput_2 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_2() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_2()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.down()
+        }
+}
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0c7estInput_3 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_3() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_3()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.left()
+        }
+}
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0c8estInput_4 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_4() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_4()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.right()
+        }
+}
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0c9estInput_5 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_5() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_5()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.strafeLeft()
+        }
+}
+
+class TestingInputSingleton_TestingInputSingle82x7fa0e0caestInput_6 is GameInputProcessor {
+  testInputInterface { _testInputInterface }
+  testInputInterface=(value) { _testInputInterface = value }
+
+  initFields_TestingInputSingleton_TestingInputSingle61estInput_6() {
+    _testInputInterface = null
+            
+  }
+        
+
+        construct new(testInputInterface) {
+            super()
+            initFields_TestingInputSingleton_TestingInputSingle61estInput_6()
+            _testInputInterface = testInputInterface
+        }
+        
+
+        processEvent(allbinaryLayerManager, gameKeyEvent) {
+            _testInputInterface.strafeRight()
+        }
+}
 

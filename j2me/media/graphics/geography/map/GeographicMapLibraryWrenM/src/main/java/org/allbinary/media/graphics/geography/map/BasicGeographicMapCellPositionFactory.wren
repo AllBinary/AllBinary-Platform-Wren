@@ -1,140 +1,177 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class BasicGeographicMapCellPositionFactory is JObject {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  geographicMapCellPositionArray { _geographicMapCellPositionArray }
+  geographicMapCellPositionArray=(value) { _geographicMapCellPositionArray = value }
+  geographicMapInterface { _geographicMapInterface }
+  geographicMapInterface=(value) { _geographicMapInterface = value }
+  geographicMapCellPositionFactoryInterface { _geographicMapCellPositionFactoryInterface }
+  geographicMapCellPositionFactoryInterface=(value) { _geographicMapCellPositionFactoryInterface = value }
+  columns { _columns }
+  columns=(value) { _columns = value }
+  rows { _rows }
+  rows=(value) { _rows = value }
+  tiledLayer { _tiledLayer }
+  tiledLayer=(value) { _tiledLayer = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_BasicGeographicMapCellPositionFactory() {
+    _logUtil = null
+    _geographicMapCellPositionArray = null
+    _geographicMapInterface = null
+    _geographicMapCellPositionFactoryInterface = null
+    _columns = 0
+    _rows = 0
+    _tiledLayer = null
+        _logUtil = LogUtil.getInstance()
+        
+        
+        
+        
+        
+        
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new(geographicMapInterface) {
+    super()
+    initFields_BasicGeographicMapCellPositionFactory()
+        _geographicMapInterface = geographicMapInterface
+        _geographicMapCellPositionFactoryInterface = _geographicMapInterface.getGeographicMapCellPositionFactoryInterface()
+        _tiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        _columns = _tiledLayer.getColumns()
+        _rows = _tiledLayer.getRows()
+        _geographicMapCellPositionArray = JR.listOf(_rows, Fn.new { List.filled(_columns, null) })
+        this.init()
+    }
+    
 
-local BasicGeographicMapCellPositionFactory = {}
-BasicGeographicMapCellPositionFactory.__index = BasicGeographicMapCellPositionFactory
-BasicGeographicMapCellPositionFactory.className = "BasicGeographicMapCellPositionFactory"
+    init() {
+        var tiledLayer = _tiledLayer
+        var columns = this.getColumns()
+        var rows = this.getRows()
+        var width = tiledLayer.getCellWidth()
+        var height = tiledLayer.getCellHeight()
+        if (true) {
+            var column = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    column = JR.i32(column + 1)
+                }
+                jfirst = false
+                if (!((column < columns))) break
+            if (true) {
+                var row = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        row = JR.i32(row + 1)
+                    }
+                    jfirst = false
+                    if (!((row < rows))) break
+                this.createInstance(column, row, width, height)
+                }
+            }
+            }
+        }
+    }
+    
 
-function BasicGeographicMapCellPositionFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.geographicMapCellPositionArray = nil
-    self.geographicMapInterface = nil
-    self.geographicMapCellPositionFactoryInterface = nil
-    self.columns = nil
-    self.rows = nil
-    self.tiledLayer = nil
-end
+    visit(geographicMapCelPositionFactoryInitVisitorInterface) {
+        var tiledLayer = _tiledLayer
+        var columns = this.getColumns()
+        var rows = this.getRows()
+        var jerror0 = Fiber.new {
+            var cellPosition = null
+            if (true) {
+                var column = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        column = JR.i32(column + 1)
+                    }
+                    jfirst = false
+                    if (!((column < columns))) break
+                if (true) {
+                    var row = 0
+                    var jfirst = true
+                    while (true) {
+                        if (!jfirst) {
+                            row = JR.i32(row + 1)
+                        }
+                        jfirst = false
+                        if (!((row < rows))) break
+                    cellPosition = this.getAt(column, row)
+                    geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition)
+                    }
+                }
+                }
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            var commonSeps = CommonSeps.getInstance()
+            _logUtil.put(StringMaker.new().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e)
+            Fiber.abort(e)
+        }
+    }
+    
 
+    getAt(i_column, i_row) {
+        return _geographicMapCellPositionArray[i_row][i_column]
+    }
+    
 
-function BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
-    local self = setmetatable({}, BasicGeographicMapCellPositionFactory)
-    self:_init_fields()
-        self.geographicMapInterface = geographicMapInterface
-        self.geographicMapCellPositionFactoryInterface = self.geographicMapInterface:getGeographicMapCellPositionFactoryInterface()
-        self.tiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        self.columns = self.tiledLayer:getColumns()
-        self.rows = self.tiledLayer:getRows()
-        self.geographicMapCellPositionArray = java_new_array(nil, self.rows, self.columns)
-        self:init()
-    return self
-end
+    getInstance(anotherMapGeographicMapCellPosition) {
+        return this.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow())
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:init()
-        local tiledLayer = self.tiledLayer
-        local columns = self:getColumns()
-        local rows = self:getRows()
-        local width = tiledLayer:getCellWidth()
-        local height = tiledLayer:getCellHeight()
-        for column = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                self:createInstance(column, row, width, height)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:visit(geographicMapCelPositionFactoryInitVisitorInterface)
-        local tiledLayer = self.tiledLayer
-        local columns = self:getColumns()
-        local rows = self:getRows()
-        local try_ok, try_error = pcall(function()
-            local cellPosition = nil
-            for column = 0, columns - 1 do
-                for row = 0, rows - 1 do
-                    cellPosition = self:getAt(column, row)
-                    geographicMapCelPositionFactoryInitVisitorInterface:visit(tiledLayer, cellPosition)
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonSeps = CommonSeps.getInstance()
-            self.logUtil:put(tostring(StringMaker.new():append(commonSeps.BRACKET_OPEN):appendint(rows):append(commonSeps.BRACKET_CLOSE):append(commonSeps.BRACKET_OPEN):appendint(columns):append(commonSeps.BRACKET_CLOSE)), self, "visit", e)
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:getAt(i_column, i_row)
-        return self.geographicMapCellPositionArray[i_row + 1][i_column + 1]
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:getInstance(anotherMapGeographicMapCellPosition)
-        return self:getAt(anotherMapGeographicMapCellPosition:getColumn(), anotherMapGeographicMapCellPosition:getRow())
-end
-
-
--- throws Exception
-function BasicGeographicMapCellPositionFactory:createInstance(i_column, i_row, width, height)
-        local cellPositionCanBeNull = self.geographicMapCellPositionArray[i_row + 1][i_column + 1]
-        if cellPositionCanBeNull == nil then
-            cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface:getInstance(self.geographicMapInterface, i_column, i_row, self.columns, self.rows, width, height)
-            self.geographicMapCellPositionArray[i_row + 1][i_column + 1] = cellPositionCanBeNull
-        end
+    createInstance(i_column, i_row, width, height) {
+        var cellPositionCanBeNull = _geographicMapCellPositionArray[i_row][i_column]
+        if ((cellPositionCanBeNull == null)) {
+            cellPositionCanBeNull = _geographicMapCellPositionFactoryInterface.getInstance(_geographicMapInterface, i_column, i_row, _columns, _rows, width, height)
+            _geographicMapCellPositionArray[i_row][i_column] = cellPositionCanBeNull
+        }
         return cellPositionCanBeNull
-end
+    }
+    
 
+    getColumns() {
+        return _columns
+    }
+    
 
-function BasicGeographicMapCellPositionFactory:getColumns()
-        return self.columns
-end
+    getRows() {
+        return _rows
+    }
+}
 
-
-function BasicGeographicMapCellPositionFactory:getRows()
-        return self.rows
-end
-
-return BasicGeographicMapCellPositionFactory
+import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./BasicGeographicMap" for BasicGeographicMap
+import "./GeographicMapCellPositionFactoryInterface" for GeographicMapCellPositionFactoryInterface
+import "./GeographicMapCellPositionFactoryInitVisitorInterface" for GeographicMapCellPositionFactoryInitVisitorInterface
 

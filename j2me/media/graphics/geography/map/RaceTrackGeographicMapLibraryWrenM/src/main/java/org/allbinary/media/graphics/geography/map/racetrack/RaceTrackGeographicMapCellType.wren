@@ -1,56 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType" for GeographicMapCellType
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RaceTrackGeographicMapCellType is GeographicMapCellType {
+  name { _name }
+  name=(value) { _name = value }
+  travelCost { _travelCost }
+  travelCost=(value) { _travelCost = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RaceTrackGeographicMapCellType() {
+    _name = null
+    _travelCost = 0
+        
+        
+  }
+    
 
-local RaceTrackGeographicMapCellType = {}
-RaceTrackGeographicMapCellType.__index = RaceTrackGeographicMapCellType
-RaceTrackGeographicMapCellType.className = "RaceTrackGeographicMapCellType"
-setmetatable(RaceTrackGeographicMapCellType, {__index = GeographicMapCellType})
+    construct new(name, type, travelCost, reset) {
+        super(type, reset)
+        initFields_RaceTrackGeographicMapCellType()
+        _name = name
+        _travelCost = travelCost
+    }
+    
 
-function RaceTrackGeographicMapCellType:_init_fields()
-    self.name = nil
-    self.travelCost = nil
-end
+    getTravelCost() {
+        return _travelCost
+    }
+}
 
-
-function RaceTrackGeographicMapCellType.new(name, type, travelCost, reset)
-    local self = setmetatable(GeographicMapCellType.new(type, reset), RaceTrackGeographicMapCellType)
-    self:_init_fields()
-        -- super(...) made self above
-        self.name = name
-        self.travelCost = travelCost
-    return self
-end
-
-
-function RaceTrackGeographicMapCellType:getTravelCost()
-        return self.travelCost
-end
-
-return RaceTrackGeographicMapCellType
 

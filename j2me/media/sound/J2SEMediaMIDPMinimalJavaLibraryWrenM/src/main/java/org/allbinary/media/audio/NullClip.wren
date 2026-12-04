@@ -1,199 +1,190 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
 
--- local IOException = require("java.io.IOException")
--- local AudioFormat = require("javax.sound.sampled.AudioFormat")
--- local AudioInputStream = require("javax.sound.sampled.AudioInputStream")
--- local BooleanControl = require("javax.sound.sampled.BooleanControl")
--- local Clip = require("javax.sound.sampled.Clip")
--- local Control = require("javax.sound.sampled.Control")
--- local Type = require("javax.sound.sampled.Control.Type")
--- local Info = require("javax.sound.sampled.Line.Info")
--- local LineListener = require("javax.sound.sampled.LineListener")
--- local LineUnavailableException = require("javax.sound.sampled.LineUnavailableException")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class NullClip is JObject {
+    static NULL_CONTROL {
+    if (__NULL_CONTROL_set == null) {
+      __NULL_CONTROL_set = true
+      __NULL_CONTROL = NullJ2SEControl.new(BooleanControl.Type.MUTE)
+    }
+    return __NULL_CONTROL
+  }
+  static NULL_CONTROL=(value) {
+    __NULL_CONTROL_set = true
+    __NULL_CONTROL = value
+  }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_NullClip() {
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  construct new() {
+    super()
+    initFields_NullClip()
+  }
+    
 
-local NullClip = {}
-NullClip.__index = NullClip
-NullClip.className = "NullClip"
+    open(format, data, offset, bufferSize) {
+    }
+    
 
-function NullClip.new()
-    local self = setmetatable({}, NullClip)
-    return self
-end
+    open(stream) {
+    }
+    
 
-
--- throws LineUnavailableException
-function NullClip:open(format, data, offset, bufferSize)
-end
-
-
--- throws LineUnavailableException, IOException
--- Java overloaded method: Lua keeps the last definition
-function NullClip:open(stream)
-end
-
-
-function NullClip:getFrameLength()
+    getFrameLength() {
         return 0
-end
+    }
+    
 
-
-function NullClip:getMicrosecondLength()
+    getMicrosecondLength() {
         return 0
-end
+    }
+    
 
+    setFramePosition(frames) {
+    }
+    
 
-function NullClip:setFramePosition(frames)
-end
+    setMicrosecondPosition(microseconds) {
+    }
+    
 
+    setLoopPoints(start, end) {
+    }
+    
 
-function NullClip:setMicrosecondPosition(microseconds)
-end
+    loop(count) {
+    }
+    
 
+    drain() {
+    }
+    
 
-function NullClip:setLoopPoints(start, end_)
-end
+    flush() {
+    }
+    
 
+    start() {
+    }
+    
 
-function NullClip:loop(count)
-end
+    stop() {
+    }
+    
 
-
-function NullClip:drain()
-end
-
-
-function NullClip:flush()
-end
-
-
-function NullClip:start()
-end
-
-
-function NullClip:stop()
-end
-
-
-function NullClip:isRunning()
+    isRunning() {
         return false
-end
+    }
+    
 
-
-function NullClip:isActive()
+    isActive() {
         return false
-end
+    }
+    
 
-
-function NullClip:getFormat()
+    getFormat() {
         return NullAudioFormat.NULL_AUDIO_FORMAT
-end
+    }
+    
 
-
-function NullClip:getBufferSize()
+    getBufferSize() {
         return 0
-end
+    }
+    
 
-
-function NullClip:available()
+    available() {
         return 0
-end
+    }
+    
 
-
-function NullClip:getFramePosition()
+    getFramePosition() {
         return 0
-end
+    }
+    
 
-
-function NullClip:getLongFramePosition()
+    getLongFramePosition() {
         return 0
-end
+    }
+    
 
-
-function NullClip:getMicrosecondPosition()
+    getMicrosecondPosition() {
         return 0
-end
+    }
+    
 
-
-function NullClip:getLevel()
+    getLevel() {
         return 0.0
-end
+    }
+    
 
+    getLineInfo() {
+        return Info.new(JR.className(this), NullAudioFormat.NULL_AUDIO_FORMAT)
+    }
+    
 
-function NullClip:getLineInfo()
-        return Info.new(getmetatable(self), NullAudioFormat.NULL_AUDIO_FORMAT)
-end
+    open() {
+    }
+    
 
+    close() {
+    }
+    
 
--- throws LineUnavailableException
--- Java overloaded method: Lua keeps the last definition
-function NullClip:open()
-end
-
-
-function NullClip:close()
-end
-
-
-function NullClip:isOpen()
+    isOpen() {
         return false
-end
+    }
+    
 
+    getControls() {
+        return List.filled(0, null)
+    }
+    
 
-function NullClip:getControls()
-        return java_new_array(nil, 0)
-end
-
-
-function NullClip:isControlSupported(control)
+    isControlSupported(control) {
         return false
-end
+    }
+    
 
-
-function NullClip:getControl(control)
+    getControl(control) {
         return NullClip.NULL_CONTROL
-end
+    }
+    
 
+    addLineListener(listener) {
+    }
+    
 
-function NullClip:addLineListener(listener)
-end
+    removeLineListener(listener) {
+    }
+}
 
-
-function NullClip:removeLineListener(listener)
-end
-
-NullClip.NULL_CONTROL = NullJ2SEControl.new(BooleanControl.Type.MUTE)
-
-return NullClip
+import "../../../../java/io/IOException" for IOException
+import "../../../../javax/sound/sampled/AudioFormat" for AudioFormat
+import "../../../../javax/sound/sampled/AudioInputStream" for AudioInputStream
+import "../../../../javax/sound/sampled/BooleanControl" for BooleanControl
+import "../../../../javax/sound/sampled/Clip" for Clip
+import "../../../../javax/sound/sampled/Control" for Control
+import "../../../../javax/sound/sampled/Control/Type" for Type
+import "../../../../javax/sound/sampled/DataLine/Info" for Info
+import "../../../../javax/sound/sampled/LineListener" for LineListener
+import "../../../../javax/sound/sampled/LineUnavailableException" for LineUnavailableException
+import "./NullJ2SEControl" for NullJ2SEControl
+import "./NullAudioFormat" for NullAudioFormat
 

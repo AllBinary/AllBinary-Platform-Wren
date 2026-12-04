@@ -1,63 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local VelocityProperties = require("org.allbinary.game.physics.velocity.VelocityProperties")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class VehicleProperties is JObject {
+  velocityProperties { _velocityProperties }
+  velocityProperties=(value) { _velocityProperties = value }
+  vehicleFrictionProperties { _vehicleFrictionProperties }
+  vehicleFrictionProperties=(value) { _vehicleFrictionProperties = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_VehicleProperties() {
+    _velocityProperties = null
+    _vehicleFrictionProperties = null
+        
+        
+  }
+    
 
-local VehicleProperties = {}
-VehicleProperties.__index = VehicleProperties
-VehicleProperties.className = "VehicleProperties"
+    construct new(velocityProperties, vehicleFrictionProperties) {
+    super()
+    initFields_VehicleProperties()
+        _velocityProperties = velocityProperties
+        _vehicleFrictionProperties = vehicleFrictionProperties
+    }
+    
 
-function VehicleProperties:_init_fields()
-    self.velocityProperties = nil
-    self.vehicleFrictionProperties = nil
-end
+    getVehicleFrictionProperties() {
+        return _vehicleFrictionProperties
+    }
+    
 
+    setVehicleFrictionProperties(vehicleFrictionProperties) {
+        _vehicleFrictionProperties = vehicleFrictionProperties
+    }
+    
 
-function VehicleProperties.new(velocityProperties, vehicleFrictionProperties)
-    local self = setmetatable({}, VehicleProperties)
-    self:_init_fields()
-        self.velocityProperties = velocityProperties
-        self.vehicleFrictionProperties = vehicleFrictionProperties
-    return self
-end
+    getVelocityProperties() {
+        return _velocityProperties
+    }
+}
 
-
-function VehicleProperties:getVehicleFrictionProperties()
-        return self.vehicleFrictionProperties
-end
-
-
-function VehicleProperties:setVehicleFrictionProperties(vehicleFrictionProperties)
-        self.vehicleFrictionProperties = vehicleFrictionProperties
-end
-
-
-function VehicleProperties:getVelocityProperties()
-        return self.velocityProperties
-end
-
-return VehicleProperties
+import "../../../../org/allbinary/game/physics/velocity/VelocityProperties" for VelocityProperties
+import "./VehicleFrictionProperties" for VehicleFrictionProperties
 

@@ -1,56 +1,80 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2026 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation
 
+import "../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class ShapeTypeFactory is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = ShapeTypeFactory.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  KEY_LINE { _KEY_LINE }
+  KEY_LINE=(value) { _KEY_LINE = value }
+  KEY_CIRCLE { _KEY_CIRCLE }
+  KEY_CIRCLE=(value) { _KEY_CIRCLE = value }
+  KEY_RECTANGLE { _KEY_RECTANGLE }
+  KEY_RECTANGLE=(value) { _KEY_RECTANGLE = value }
+  KEY_RECT { _KEY_RECT }
+  KEY_RECT=(value) { _KEY_RECT = value }
+  LINE { _LINE }
+  LINE=(value) { _LINE = value }
+  CIRCLE { _CIRCLE }
+  CIRCLE=(value) { _CIRCLE = value }
+  RECTANGLE { _RECTANGLE }
+  RECTANGLE=(value) { _RECTANGLE = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_ShapeTypeFactory() {
+    _KEY_LINE = null
+    _KEY_CIRCLE = null
+    _KEY_RECTANGLE = null
+    _KEY_RECT = null
+    _LINE = null
+    _CIRCLE = null
+    _RECTANGLE = null
+        _KEY_LINE = "line"
+        _KEY_CIRCLE = "circle"
+        _KEY_RECTANGLE = "rectangle"
+        _KEY_RECT = "rect"
+        
+        
+        
+  }
+    
 
-local ShapeTypeFactory = {}
-ShapeTypeFactory.__index = ShapeTypeFactory
-ShapeTypeFactory.className = "ShapeTypeFactory"
-
-function ShapeTypeFactory:_init_fields()
-    self.KEY_LINE = "line"
-    self.KEY_CIRCLE = "circle"
-    self.KEY_RECTANGLE = "rectangle"
-    self.KEY_RECT = "rect"
-    self.LINE = ShapeType.new(self.KEY_LINE)
-    self.CIRCLE = ShapeType.new(self.KEY_CIRCLE)
-    self.RECTANGLE = ShapeType.new(self.KEY_RECTANGLE)
-end
-
-function ShapeTypeFactory.new()
-    local self = setmetatable({}, ShapeTypeFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function ShapeTypeFactory.getInstance()
+    static getInstance() {
         return ShapeTypeFactory.instance
-end
+    }
+    
 
-ShapeTypeFactory.instance = ShapeTypeFactory.new()
+    construct new() {
+    super()
+    initFields_ShapeTypeFactory()
+        _LINE = ShapeType.new(_KEY_LINE)
+        _CIRCLE = ShapeType.new(_KEY_CIRCLE)
+        _RECTANGLE = ShapeType.new(_KEY_RECTANGLE)
+    }
+}
 
-return ShapeTypeFactory
+import "./ShapeType" for ShapeType
 

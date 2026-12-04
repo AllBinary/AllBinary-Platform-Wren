@@ -1,103 +1,90 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
-local LayerInterface = require("org.allbinary.layer.LayerInterface")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPositionTracking = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
-local VehiclePropertiesCompositeInterface = require("org.allbinary.game.layer.VehiclePropertiesCompositeInterface")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../org/allbinary/layer/LayerInterface" for LayerInterface
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class VehicleLayerInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    getGameKeyEventList() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getGameKeyEventList"))
+    }
+    
 
--- Java interface
-local VehicleLayerInterface = {}
-VehicleLayerInterface.__index = VehicleLayerInterface
-VehicleLayerInterface.className = "VehicleLayerInterface"
-setmetatable(VehicleLayerInterface, {__index = LayerInterface})
+    getSpeedBasicDecimal() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getSpeedBasicDecimal"))
+    }
+    
 
+    isReadyForExplosion() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isReadyForExplosion"))
+    }
+    
 
-function VehicleLayerInterface:getGameKeyEventList()
-    error("abstract method getGameKeyEventList")
-end
+    getRotationAnimationInterface() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getRotationAnimationInterface"))
+    }
+    
 
+    setRotationAnimationInterface(animationInterface) {
+        Fiber.abort(JR.exception("AbstractMethodError", "setRotationAnimationInterface"))
+    }
+    
 
-function VehicleLayerInterface:getSpeedBasicDecimal()
-    error("abstract method getSpeedBasicDecimal")
-end
+    isDestroyed() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isDestroyed"))
+    }
+    
 
+    isFinish() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isFinish"))
+    }
+    
 
-function VehicleLayerInterface:isReadyForExplosion()
-    error("abstract method isReadyForExplosion")
-end
+    getFinalPosition() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getFinalPosition"))
+    }
+    
 
+    handleFinish() {
+        Fiber.abort(JR.exception("AbstractMethodError", "handleFinish"))
+    }
+    
 
-function VehicleLayerInterface:getRotationAnimationInterface()
-    error("abstract method getRotationAnimationInterface")
-end
+    getGeographicMapCellPositionTracking() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getGeographicMapCellPositionTracking"))
+    }
+    
 
+    getGeographicMapCellHistoryArray() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getGeographicMapCellHistoryArray"))
+    }
+    
 
-function VehicleLayerInterface:setRotationAnimationInterface(animationInterface)
-    error("abstract method setRotationAnimationInterface")
-end
+    setGeographicMapCellHistoryArray(geographicMapCellHistory) {
+        Fiber.abort(JR.exception("AbstractMethodError", "setGeographicMapCellHistoryArray"))
+    }
+}
 
-
-function VehicleLayerInterface:isDestroyed()
-    error("abstract method isDestroyed")
-end
-
-
-function VehicleLayerInterface:isFinish()
-    error("abstract method isFinish")
-end
-
-
-function VehicleLayerInterface:getFinalPosition()
-    error("abstract method getFinalPosition")
-end
-
-
--- throws Exception
-function VehicleLayerInterface:handleFinish()
-    error("abstract method handleFinish")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellPositionTracking()
-    error("abstract method getGeographicMapCellPositionTracking")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellHistoryArray()
-    error("abstract method getGeographicMapCellHistoryArray")
-end
-
-
-function VehicleLayerInterface:setGeographicMapCellHistoryArray(geographicMapCellHistory)
-    error("abstract method setGeographicMapCellHistoryArray")
-end
-
-return VehicleLayerInterface
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/animation/RotationAnimation" for RotationAnimation
+import "../../../../org/allbinary/logic/math/BasicDecimal" for BasicDecimal
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellHistory" for GeographicMapCellHistory
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking" for GeographicMapCellPositionTracking
+import "./VehiclePropertiesCompositeInterface" for VehiclePropertiesCompositeInterface
 

@@ -1,89 +1,103 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local CircularIndexUtil = require("org.allbinary.util.CircularIndexUtil")
-local LayerCoveringCellPositionsUtil = require("org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local CellPositionsUtil = require("org.allbinary.media.graphics.geography.map.CellPositionsUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local GeographicMapCellPositionAreaBase = require("org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./GeographicMapCellPositionAreaBase" for GeographicMapCellPositionAreaBase
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeographicMapCellPositionArea is GeographicMapCellPositionAreaBase {
+  cellPositionsUtil { _cellPositionsUtil }
+  cellPositionsUtil=(value) { _cellPositionsUtil = value }
+  layerCoveringCellPositionsUtil { _layerCoveringCellPositionsUtil }
+  layerCoveringCellPositionsUtil=(value) { _layerCoveringCellPositionsUtil = value }
+  reusableOccupyingGeographicMapCellPositionList { _reusableOccupyingGeographicMapCellPositionList }
+  reusableOccupyingGeographicMapCellPositionList=(value) { _reusableOccupyingGeographicMapCellPositionList = value }
+  reusableSurroundingGeographicMapCellPositionList { _reusableSurroundingGeographicMapCellPositionList }
+  reusableSurroundingGeographicMapCellPositionList=(value) { _reusableSurroundingGeographicMapCellPositionList = value }
+  surroundingCircularIndexUtil { _surroundingCircularIndexUtil }
+  surroundingCircularIndexUtil=(value) { _surroundingCircularIndexUtil = value }
+  layerInterface { _layerInterface }
+  layerInterface=(value) { _layerInterface = value }
+  LIST { _LIST }
+  LIST=(value) { _LIST = value }
+  occupyingGeographicMapCellPositionList { _occupyingGeographicMapCellPositionList }
+  occupyingGeographicMapCellPositionList=(value) { _occupyingGeographicMapCellPositionList = value }
+  surroundingGeographicMapCellPositionList { _surroundingGeographicMapCellPositionList }
+  surroundingGeographicMapCellPositionList=(value) { _surroundingGeographicMapCellPositionList = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GeographicMapCellPositionArea() {
+    _cellPositionsUtil = null
+    _layerCoveringCellPositionsUtil = null
+    _reusableOccupyingGeographicMapCellPositionList = null
+    _reusableSurroundingGeographicMapCellPositionList = null
+    _surroundingCircularIndexUtil = null
+    _layerInterface = null
+    _LIST = null
+    _occupyingGeographicMapCellPositionList = null
+    _surroundingGeographicMapCellPositionList = null
+        _cellPositionsUtil = CellPositionsUtil.getInstance()
+        _layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()
+        _reusableOccupyingGeographicMapCellPositionList = BasicArrayListS.new(4)
+        _reusableSurroundingGeographicMapCellPositionList = BasicArrayListS.new(12)
+        _surroundingCircularIndexUtil = CircularIndexUtil.createInstance(0)
+        
+        _LIST = BasicArrayListUtil.getInstance().getImmutableInstance()
+        _occupyingGeographicMapCellPositionList = _LIST
+        _surroundingGeographicMapCellPositionList = _LIST
+  }
+    
 
-local GeographicMapCellPositionArea = {}
-GeographicMapCellPositionArea.__index = GeographicMapCellPositionArea
-GeographicMapCellPositionArea.className = "GeographicMapCellPositionArea"
-setmetatable(GeographicMapCellPositionArea, {__index = GeographicMapCellPositionAreaBase})
+    construct new(layerInterface) {
+    super()
+    initFields_GeographicMapCellPositionArea()
+        _layerInterface = layerInterface
+    }
+    
 
-function GeographicMapCellPositionArea:_init_fields()
-    self.cellPositionsUtil = CellPositionsUtil.getInstance()
-    self.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()
-    self.reusableOccupyingGeographicMapCellPositionList = BasicArrayListS.new(4)
-    self.reusableSurroundingGeographicMapCellPositionList = BasicArrayListS.new(12)
-    self.surroundingCircularIndexUtil = CircularIndexUtil.createInstance(0)
-    self.layerInterface = nil
-    self.LIST = BasicArrayListUtil.getInstance():getImmutableInstance()
-    self.occupyingGeographicMapCellPositionList = self.LIST
-    self.surroundingGeographicMapCellPositionList = self.LIST
-end
+    update(geographicMapInterface) {
+        _occupyingGeographicMapCellPositionList = _layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface, _layerInterface, _layerInterface.getXP(), _layerInterface.getYP(), _reusableOccupyingGeographicMapCellPositionList)
+        _surroundingGeographicMapCellPositionList = _cellPositionsUtil.getAllSurrounding(geographicMapInterface, _occupyingGeographicMapCellPositionList, _reusableSurroundingGeographicMapCellPositionList)
+        _surroundingCircularIndexUtil.setSize(_surroundingGeographicMapCellPositionList.size())
+    }
+    
 
+    getOccupyingGeographicMapCellPositionList() {
+        return _occupyingGeographicMapCellPositionList
+    }
+    
 
-function GeographicMapCellPositionArea.new(layerInterface)
-    local self = setmetatable(GeographicMapCellPositionAreaBase.new(), GeographicMapCellPositionArea)
-    self:_init_fields()
-        self.layerInterface = layerInterface
-    return self
-end
+    getSurroundingGeographicMapCellPositionList() {
+        return _surroundingGeographicMapCellPositionList
+    }
+    
 
-
--- throws Exception
-function GeographicMapCellPositionArea:update(geographicMapInterface)
-        self.occupyingGeographicMapCellPositionList = self.layerCoveringCellPositionsUtil:getAllXY(geographicMapInterface, self.layerInterface, self.layerInterface:getXP(), self.layerInterface:getYP(), self.reusableOccupyingGeographicMapCellPositionList)
-        self.surroundingGeographicMapCellPositionList = self.cellPositionsUtil:getAllSurrounding(geographicMapInterface, self.occupyingGeographicMapCellPositionList, self.reusableSurroundingGeographicMapCellPositionList)
-        self.surroundingCircularIndexUtil:setSize(self.surroundingGeographicMapCellPositionList:size())
-end
-
-
-function GeographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        return self.occupyingGeographicMapCellPositionList
-end
-
-
-function GeographicMapCellPositionArea:getSurroundingGeographicMapCellPositionList()
-        return self.surroundingGeographicMapCellPositionList
-end
-
-
-function GeographicMapCellPositionArea:getNextSurroundingGeographicMapCellPosition()
-        local geographicMapCellPosition = self.surroundingGeographicMapCellPositionList:get(self.surroundingCircularIndexUtil:getIndex())
-        self.surroundingCircularIndexUtil:next()
+    getNextSurroundingGeographicMapCellPosition() {
+        var geographicMapCellPosition = _surroundingGeographicMapCellPositionList.get(_surroundingCircularIndexUtil.getIndex())
+        _surroundingCircularIndexUtil.next()
         return geographicMapCellPosition
-end
+    }
+}
 
-return GeographicMapCellPositionArea
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
+import "../../../../org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil" for LayerCoveringCellPositionsUtil
+import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../org/allbinary/media/graphics/geography/map/CellPositionsUtil" for CellPositionsUtil
+import "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
+import "../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 

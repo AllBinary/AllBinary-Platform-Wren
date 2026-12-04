@@ -1,64 +1,65 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
 
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointLayer = require("org.allbinary.game.layer.waypoint.WaypointLayer")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PrimaryWaypointHelper is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = PrimaryWaypointHelper.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  waypointLayer { _waypointLayer }
+  waypointLayer=(value) { _waypointLayer = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PrimaryWaypointHelper() {
+    _waypointLayer = null
+        _waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+  }
+    
 
-local PrimaryWaypointHelper = {}
-PrimaryWaypointHelper.__index = PrimaryWaypointHelper
-PrimaryWaypointHelper.className = "PrimaryWaypointHelper"
-
-function PrimaryWaypointHelper:_init_fields()
-    self.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-end
-
-
-function PrimaryWaypointHelper.getInstance()
+    static getInstance() {
         return PrimaryWaypointHelper.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_PrimaryWaypointHelper()
+    }
+    
 
-function PrimaryWaypointHelper.new()
-    local self = setmetatable({}, PrimaryWaypointHelper)
-    self:_init_fields()
-    return self
-end
+    getWaypointLayer() {
+        return _waypointLayer
+    }
+    
 
+    setWaypointLayer(waypointLayer) {
+        _waypointLayer = waypointLayer
+    }
+}
 
-function PrimaryWaypointHelper:getWaypointLayer()
-        return self.waypointLayer
-end
-
-
-function PrimaryWaypointHelper:setWaypointLayer(waypointLayer)
-        self.waypointLayer = waypointLayer
-end
-
-PrimaryWaypointHelper.instance = PrimaryWaypointHelper.new()
-
-return PrimaryWaypointHelper
+import "../../../../../org/allbinary/game/layer/NullPathFindingLayer" for NullPathFindingLayer
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/waypoint/WaypointLayer" for WaypointLayer
 

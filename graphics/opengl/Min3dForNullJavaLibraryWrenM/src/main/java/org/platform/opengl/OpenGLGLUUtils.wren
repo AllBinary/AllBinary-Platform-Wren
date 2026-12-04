@@ -1,66 +1,57 @@
--- Generated Code Do Not Modify
--- package org.platform.opengl
+// Generated Code Do Not Modify
+// package org.platform.opengl
 
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local OpenGLBitmap = require("org.allbinary.graphics.OpenGLBitmap")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+import "../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class OpenGLGLUUtils is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OpenGLGLUUtils.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_OpenGLGLUUtils() {
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  construct new() {
+    super()
+    initFields_OpenGLGLUUtils()
+  }
+    
 
-local OpenGLGLUUtils = {}
-OpenGLGLUUtils.__index = OpenGLGLUUtils
-OpenGLGLUUtils.className = "OpenGLGLUUtils"
-
-function OpenGLGLUUtils.new()
-    local self = setmetatable({}, OpenGLGLUUtils)
-    return self
-end
-
-
-function OpenGLGLUUtils.getInstance()
+    static getInstance() {
         return OpenGLGLUUtils.instance
-end
+    }
+    
 
+    makeByteBuffer(bmp, flip) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function OpenGLGLUUtils:makeByteBuffer(bmp, flip)
-        error(java_exception("RuntimeException"), 0)
-end
+    texImage2D(jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8) {
+        if ((true) && (jp2 is String) && (jp3 is Num) && (jp4 is Num) && (jp5 is Bool) && (true) && (jp7 is Num) && (jp8 is Bool)) return this.texImage2D_jo1(jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8)
+        return this.texImage2D_jo2(jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8)
+    }
 
+    texImage2D_jo1(gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
+    texImage2D_jo2(gl, glVersion, target, level, generateMipMap, bitmap, border, flip) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+}
 
-
--- Java overloaded method: Lua keeps the last definition
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, bitmap, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLGLUUtils.instance = OpenGLGLUUtils.new()
-
-return OpenGLGLUUtils
+import "../../../java/nio/ByteBuffer" for ByteBuffer
+import "../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../org/allbinary/graphics/OpenGLBitmap" for OpenGLBitmap
+import "../../../org/allbinary/image/opengles/OpenGLESImage" for OpenGLESImage
 

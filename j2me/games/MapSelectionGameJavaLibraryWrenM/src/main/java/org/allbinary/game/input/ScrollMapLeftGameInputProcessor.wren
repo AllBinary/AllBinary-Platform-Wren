@@ -1,50 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input
 
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local ScrollMapGameInputProcessor = require("org.allbinary.game.input.ScrollMapGameInputProcessor")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./ScrollMapGameInputProcessor" for ScrollMapGameInputProcessor
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class ScrollMapLeftGameInputProcessor is ScrollMapGameInputProcessor {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_ScrollMapLeftGameInputProcessor() {
+  }
+    
 
-local ScrollMapLeftGameInputProcessor = {}
-ScrollMapLeftGameInputProcessor.__index = ScrollMapLeftGameInputProcessor
-ScrollMapLeftGameInputProcessor.className = "ScrollMapLeftGameInputProcessor"
-setmetatable(ScrollMapLeftGameInputProcessor, {__index = ScrollMapGameInputProcessor})
+    construct new(scrollMapPlayerGameInput) {
+        super(scrollMapPlayerGameInput)
+    }
+    
 
+    processEvent(allbinaryLayerManager, gameKeyEvent) {
+        this.scrollMapPlayerGameInput.left()
+    }
+}
 
-function ScrollMapLeftGameInputProcessor.new(scrollMapPlayerGameInput)
-    local self = setmetatable(ScrollMapGameInputProcessor.new(scrollMapPlayerGameInput), ScrollMapLeftGameInputProcessor)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function ScrollMapLeftGameInputProcessor:processEvent(allbinaryLayerManager, gameKeyEvent)
-        self.scrollMapPlayerGameInput:left()
-end
-
-return ScrollMapLeftGameInputProcessor
+import "../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
+import "../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "./ScrollMapPlayerGameInput" for ScrollMapPlayerGameInput
 

@@ -1,133 +1,135 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class Waypoint2LogHelper is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = Waypoint2LogHelper.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_Waypoint2LogHelper() {
+  }
 
-local Waypoint2LogHelper = {}
-Waypoint2LogHelper.__index = Waypoint2LogHelper
-Waypoint2LogHelper.className = "Waypoint2LogHelper"
+  construct new() {
+    super()
+    initFields_Waypoint2LogHelper()
+  }
+    
 
-function Waypoint2LogHelper.new()
-    local self = setmetatable({}, Waypoint2LogHelper)
-    return self
-end
-
-
-function Waypoint2LogHelper.getInstance()
+    static getInstance() {
         return Waypoint2LogHelper.instance
-end
+    }
+    
 
+    initRange(associatedAdvancedRTSGameLayer, closeRange, sensorRange) {
+    }
+    
 
-function Waypoint2LogHelper:initRange(associatedAdvancedRTSGameLayer, closeRange, sensorRange)
-end
+    processPossibleTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed) {
+    }
+    
 
+    processSetTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance) {
+    }
+    
 
-function Waypoint2LogHelper:processPossibleTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
-end
+    processPossibleTargetCloser(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance) {
+    }
+    
 
+    setTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance) {
+    }
+    
 
-function Waypoint2LogHelper:processSetTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
+    setTargetPath(associatedAdvancedRTSGameLayer) {
+    }
+    
 
+    setTargetPathIgnoreNewPath(associatedAdvancedRTSGameLayer, unitWaypointBehavior2) {
+    }
+    
 
-function Waypoint2LogHelper:processPossibleTargetCloser(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
+    processWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, targetLayer, size) {
+    }
+    
 
+    processWaypointTracked(associatedAdvancedRTSGameLayer, unitWaypointBehavior2) {
+    }
+    
 
-function Waypoint2LogHelper:setTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
+    processWaypointTrackedVisit(associatedAdvancedRTSGameLayer, geographicMapCellPosition) {
+    }
+    
 
+    processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer, reason) {
+    }
+    
 
-function Waypoint2LogHelper:setTargetPath(associatedAdvancedRTSGameLayer)
-end
+    wander(associatedAdvancedRTSGameLayer) {
+    }
+    
 
+    targetDestroyed(associatedAdvancedRTSGameLayer) {
+    }
+    
 
-function Waypoint2LogHelper:setTargetPathIgnoreNewPath(associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
-end
+    processTargeting(associatedAdvancedRTSGameLayer, dx, dy) {
+    }
+    
 
+    processTargetingNonWayPoint(associatedAdvancedRTSGameLayer, dx, dy) {
+    }
+    
 
-function Waypoint2LogHelper:processWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, targetLayer, size)
-end
+    removeWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason) {
+    }
+    
 
+    removeWaypointList(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list) {
+    }
+    
 
-function Waypoint2LogHelper:processWaypointTracked(associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
-end
+    removeWaypointClear(associatedAdvancedRTSGameLayer) {
+    }
+    
 
+    clearTarget(associatedAdvancedRTSGameLayer) {
+    }
+    
 
-function Waypoint2LogHelper:processWaypointTrackedVisit(associatedAdvancedRTSGameLayer, geographicMapCellPosition)
-end
+    addWaypointFromUser(associatedAdvancedRTSGameLayer, advancedRTSGameLayer) {
+    }
+    
 
+    targetMovedSoRetarget(associatedAdvancedRTSGameLayer) {
+    }
+}
 
-function Waypoint2LogHelper:processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer, reason)
-end
-
-
-function Waypoint2LogHelper:wander(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:targetDestroyed(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:processTargeting(associatedAdvancedRTSGameLayer, dx, dy)
-end
-
-
-function Waypoint2LogHelper:processTargetingNonWayPoint(associatedAdvancedRTSGameLayer, dx, dy)
-end
-
-
-function Waypoint2LogHelper:removeWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
-end
-
-
-function Waypoint2LogHelper:removeWaypointList(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
-end
-
-
-function Waypoint2LogHelper:removeWaypointClear(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:clearTarget(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:addWaypointFromUser(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:targetMovedSoRetarget(associatedAdvancedRTSGameLayer)
-end
-
-Waypoint2LogHelper.instance = Waypoint2LogHelper.new()
-
-return Waypoint2LogHelper
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/layer/WaypointBehaviorBase" for WaypointBehaviorBase
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

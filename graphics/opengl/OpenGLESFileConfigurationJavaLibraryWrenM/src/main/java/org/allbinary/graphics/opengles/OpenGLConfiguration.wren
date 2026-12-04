@@ -1,355 +1,364 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles
 
--- local Closeable = require("java.io.Closeable")
--- local DataInputStream = require("java.io.DataInputStream")
--- local InputStream = require("java.io.InputStream")
--- local OutputStream = require("java.io.OutputStream")
-local TsUtil = require("org.allbinary.TsUtil")
-local AbDataOutputStream = require("org.allbinary.logic.io.AbDataOutputStream")
-local FileStreamFactory = require("org.allbinary.logic.io.FileStreamFactory")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local FileFactory = require("org.allbinary.logic.io.file.FileFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local ChangedGameFeatureListener = require("org.allbinary.game.configuration.event.ChangedGameFeatureListener")
-local Feature = require("org.allbinary.game.configuration.feature.Feature")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local MainFeatureFactory = require("org.allbinary.game.configuration.feature.MainFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local NullCloseable = require("org.allbinary.logic.io.NullCloseable")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class OpenGLConfiguration is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = NullUtil.getInstance().NULL_OBJECT
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  FILE { _FILE }
+  FILE=(value) { _FILE = value }
+  commonStrings { _commonStrings }
+  commonStrings=(value) { _commonStrings = value }
+  tsUtil { _tsUtil }
+  tsUtil=(value) { _tsUtil = value }
+  opengl { _opengl }
+  opengl=(value) { _opengl = value }
+  type { _type }
+  type=(value) { _type = value }
+  imageColor { _imageColor }
+  imageColor=(value) { _imageColor = value }
+  color { _color }
+  color=(value) { _color = value }
+  versionSelector { _versionSelector }
+  versionSelector=(value) { _versionSelector = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_OpenGLConfiguration() {
+    _logUtil = null
+    _FILE = null
+    _commonStrings = null
+    _tsUtil = null
+    _opengl = false
+    _type = null
+    _imageColor = null
+    _color = null
+    _versionSelector = null
+        _logUtil = LogUtil.getInstance()
+        _FILE = "OpenGLConfiguration.dat"
+        _commonStrings = CommonStrings.getInstance()
+        _tsUtil = TsUtil.getInstance()
+        _opengl = false
+        _type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
+        _imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+        _color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
+        _versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLConfiguration = {}
-OpenGLConfiguration.__index = OpenGLConfiguration
-OpenGLConfiguration.className = "OpenGLConfiguration"
-
-function OpenGLConfiguration:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.FILE = "OpenGLConfiguration.dat"
-    self.commonStrings = CommonStrings.getInstance()
-    self.tsUtil = TsUtil.getInstance()
-    self.opengl = false
-    self.type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
-    self.imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-    self.color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-    self.versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
-end
-
-
-function OpenGLConfiguration.getInstance()
-        if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT then
+    static getInstance() {
+        if ((OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT)) {
             OpenGLConfiguration.instance = OpenGLConfiguration.new()
-        end
+        }
         return OpenGLConfiguration.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_OpenGLConfiguration()
+        var jerror0 = Fiber.new {
+            if (FileFactory.getInstance().isFile(_FILE)) {
+                this.read()
+            } else {
+                this.write()
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
+        }
+    }
+    
 
-function OpenGLConfiguration.new()
-    local self = setmetatable({}, OpenGLConfiguration)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            if FileFactory.getInstance():isFile(self.FILE) then
-                self:read()
-            else
-                self:write()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
+    read() {
+        var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        var fileInputStreamFactory = FileStreamFactory.getInstance()
+        var fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, _FILE)
+        var dataInputStream = DataInputStream.new(fileInputStream)
+        var openGLValue = dataInputStream.readInt()
+        if ((openGLValue == 0)) {
+            this.setOpenGL(false)
+        } else if ((openGLValue == 1)) {
+            this.setOpenGL(true)
+        } else {
+            Fiber.abort(JR.exception("Exception", "Invalid OpenGL Setting"))
+        }
+        var version = dataInputStream.readUTF()
+        if ((_tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT.getName()) == 0)) {
+            this.setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
+        } else if ((_tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0)) {
+            this.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
+        } else {
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading version selector: " + version))
+        }
+        var type = dataInputStream.readUTF()
+        if ((_tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0)) {
+            this.setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
+        } else if ((_tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) == 0)) {
+            this.setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
+        } else {
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading image color"))
+        }
+        var imageColor = dataInputStream.readUTF()
+        if ((_tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0)) {
+            this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        } else if ((_tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0)) {
+            this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        } else if ((_tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0)) {
+            this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+        } else {
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading image color: " + imageColor))
+        }
+        var color = dataInputStream.readUTF()
+        if ((_tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0)) {
+            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+        } else if ((_tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565.getName()) == 0)) {
+            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+        } else if ((_tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0)) {
+            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+        } else {
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading color: " + color))
+        }
+        PreLogUtil.put("Read Configuration: " + this.toString(), this, "read")
+    }
+    
 
-
--- throws Exception
-function OpenGLConfiguration:read()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        local fileInputStreamFactory = FileStreamFactory.getInstance()
-        local fileInputStream = fileInputStreamFactory:getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-        local dataInputStream = DataInputStream.new(fileInputStream)
-        local openGLValue = dataInputStream:readInt()
-        if openGLValue == 0 then
-            self:setOpenGL(false)
-        elseif openGLValue == 1 then
-            self:setOpenGL(true)
-        else
-            error(java_exception("Exception", "Invalid OpenGL Setting"), 0)
-        end
-        local version = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT:getName()) == 0 then
-            self:setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
-        elseif self.tsUtil:compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM:getName()) == 0 then
-            self:setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading version selector: " .. version), 0)
-        end
-        local type = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD:getName()) == 0 then
-            self:setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
-        elseif self.tsUtil:compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS:getName()) == 0 then
-            self:setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading image color"), 0)
-        end
-        local imageColor = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading image color: " .. tostring(imageColor)), 0)
-        end
-        local color = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-        elseif self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading color: " .. tostring(color)), 0)
-        end
-        PreLogUtil.put("Read Configuration: " .. tostring(self), self, "read")
-end
-
-
--- throws Exception
-function OpenGLConfiguration:write()
-        local closeable = NullCloseable.NULL_CLOSEABLE
-        local try_ok, try_error = pcall(function()
-            PreLogUtil.put("Write Configuration: " .. tostring(self), self, "write")
-            local fileInputStreamFactory = FileStreamFactory.getInstance()
-            local fileOutputStream = fileInputStreamFactory:getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-            local dataOutputStream = AbDataOutputStream.new(fileOutputStream)
+    write() {
+        var closeable = NullCloseable.NULL_CLOSEABLE
+        var jerror1 = Fiber.new {
+            PreLogUtil.put("Write Configuration: " + this.toString(), this, "write")
+            var fileInputStreamFactory = FileStreamFactory.getInstance()
+            var fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, _FILE)
+            var dataOutputStream = AbDataOutputStream.new(fileOutputStream)
             closeable = dataOutputStream
-            if self:isOpenGL() then
-                dataOutputStream:writeInt(1)
-            else
-                dataOutputStream:writeInt(0)
-            end
-            dataOutputStream:writeUTF(self:getVersionSelector():getName())
-            dataOutputStream:writeUTF(self:getType():getName())
-            dataOutputStream:writeUTF(self:getImageColor():getName())
-            dataOutputStream:writeUTF(self:getColor():getName())
-            dataOutputStream:flush()
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-        do -- finally
-            StreamUtil.getInstance():close(closeable)
-        end
-end
+            if (this.isOpenGL()) {
+                dataOutputStream.writeInt(1)
+            } else {
+                dataOutputStream.writeInt(0)
+            }
+            dataOutputStream.writeUTF(this.getVersionSelector().getName())
+            dataOutputStream.writeUTF(this.getType().getName())
+            dataOutputStream.writeUTF(this.getImageColor().getName())
+            dataOutputStream.writeUTF(this.getColor().getName())
+            dataOutputStream.flush()
+        }.try()
+        if (jerror1 != null) {
+            var e = jerror1
+            Fiber.abort(e)
+        }
+        if (true) {
+            StreamUtil.getInstance().close(closeable)
+        }
+    }
+    
 
+    init() {
+        var features = Features.getInstance()
+        if (ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().STATIC)) {
+            var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            if (this.isOpenGL()) {
+                if (((features.isFeature(openGLFeatureFactory.OPENGL_2D) || features.isFeature(openGLFeatureFactory.OPENGL_3D)) || features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D))) {
+                    if (!features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
+                        _logUtil.putF("Turning on OpenGL as Default", this, _commonStrings.INIT)
+                        features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
+                        _logUtil.putF("Using OpenGL Type Feature: " + JR.str(this.getType()), this, _commonStrings.INIT)
+                        features.addDefault(this.getType())
+                        _logUtil.putF("Using OpenGL ImageColor Feature: " + JR.str(this.getImageColor()), this, _commonStrings.INIT)
+                        features.addDefault(this.getImageColor())
+                        _logUtil.putF("Using OpenGL Color Feature: " + JR.str(this.getColor()), this, _commonStrings.INIT)
+                        features.addDefault(this.getColor())
+                        _logUtil.putF("Using OpenGL Version Selector Feature: " + JR.str(this.getVersionSelector()), this, _commonStrings.INIT)
+                        features.addDefault(this.getVersionSelector())
+                    }
+                } else {
+                    _logUtil.putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", this, _commonStrings.INIT)
+                }
+            } else {
+                _logUtil.putF("OpenGL is Off", this, _commonStrings.INIT)
+            }
+        } else {
+            if ((this.isOpenGL() && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))) {
+                PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", this, _commonStrings.INIT)
+            }
+        }
+        PreLogUtil.put(this.toString(), this, _commonStrings.INIT)
+    }
+    
 
--- throws Exception
-function OpenGLConfiguration:init()
-        local features = Features.getInstance()
-        if ChangedGameFeatureListener.getInstance():isChangedFeature(MainFeatureFactory.getInstance().STATIC) then
-            local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            if self:isOpenGL() then
-                if features:isFeature(openGLFeatureFactory.OPENGL_2D) or features:isFeature(openGLFeatureFactory.OPENGL_3D) or features:isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) then
-                    if not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-                        self.logUtil:putF("Turning on OpenGL as Default", self, self.commonStrings.INIT)
-                        features:addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                        self.logUtil:putF("Using OpenGL Type Feature: " .. tostring(self:getType()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getType())
-                        self.logUtil:putF("Using OpenGL ImageColor Feature: " .. tostring(self:getImageColor()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getImageColor())
-                        self.logUtil:putF("Using OpenGL Color Feature: " .. tostring(self:getColor()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getColor())
-                        self.logUtil:putF("Using OpenGL Version Selector Feature: " .. tostring(self:getVersionSelector()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getVersionSelector())
-                    end
-                else
-                    self.logUtil:putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", self, self.commonStrings.INIT)
-                end
-            else
-                self.logUtil:putF("OpenGL is Off", self, self.commonStrings.INIT)
-            end
-        else
-            if self:isOpenGL() and not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-                PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, self.commonStrings.INIT)
-            end
-        end
-        PreLogUtil.put(tostring(self), self, self.commonStrings.INIT)
-end
-
-
--- throws Exception
-function OpenGLConfiguration:update(gameFeature, colorLocked)
-        local features = Features.getInstance()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        local modified = false
-        if gameFeature == openGLFeatureFactory.OPENGL then
-            if features:isFeature(gameFeature) then
-                if not self:isOpenGL() then
-                    self:setOpenGL(true)
+    update(gameFeature, colorLocked) {
+        var features = Features.getInstance()
+        var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        var modified = false
+        if ((gameFeature == openGLFeatureFactory.OPENGL)) {
+            if (features.isFeature(gameFeature)) {
+                if (!this.isOpenGL()) {
+                    this.setOpenGL(true)
                     modified = true
-                end
-            else
-                if self:isOpenGL() then
-                    self:setOpenGL(false)
+                }
+            } else {
+                if (this.isOpenGL()) {
+                    this.setOpenGL(false)
                     modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD then
-            if features:isFeature(gameFeature) then
-                if gameFeature ~= self:getType() then
-                    self:setType(gameFeature)
+                }
+            }
+        }
+        if (((gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS) || (gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD))) {
+            if (features.isFeature(gameFeature)) {
+                if ((gameFeature != this.getType())) {
+                    this.setType(gameFeature)
                     modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888 then
-            if features:isFeature(gameFeature) then
-                if self:getImageColor() ~= gameFeature then
-                    self:setImageColor(gameFeature)
-                    if colorLocked then
-                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-                        elseif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-                        elseif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
-                        end
-                    end
+                }
+            }
+        }
+        if ((((gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444) || (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565)) || (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888))) {
+            if (features.isFeature(gameFeature)) {
+                if ((this.getImageColor() != gameFeature)) {
+                    this.setImageColor(gameFeature)
+                    if (colorLocked) {
+                        if ((gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) {
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+                        } else if ((gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565)) {
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+                        } else if ((gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)) {
+                            this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+                        }
+                    }
                     modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888 then
-            if features:isFeature(gameFeature) then
-                if self:getColor() ~= gameFeature then
-                    self:setColor(gameFeature)
+                }
+            }
+        }
+        if ((((gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444) || (gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)) || (gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888))) {
+            if (features.isFeature(gameFeature)) {
+                if ((this.getColor() != gameFeature)) {
+                    this.setColor(gameFeature)
                     modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM then
-            if features:isFeature(gameFeature) then
-                self:setVersionSelector(gameFeature)
-            end
+                }
+            }
+        }
+        if (((gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT) || (gameFeature == openGLFeatureFactory.OPENGL_MINIMUM))) {
+            if (features.isFeature(gameFeature)) {
+                this.setVersionSelector(gameFeature)
+            }
             modified = true
-        end
-        if modified then
-            self:write()
-        end
-end
+        }
+        if (modified) {
+            this.write()
+        }
+    }
+    
 
+    setOpenGL(opengl) {
+        _opengl = opengl
+    }
+    
 
-function OpenGLConfiguration:setOpenGL(opengl)
-        self.opengl = opengl
-end
+    isOpenGL() {
+        return _opengl
+    }
+    
 
+    setImageColor(imageColor) {
+        _imageColor = imageColor
+    }
+    
 
-function OpenGLConfiguration:isOpenGL()
-        return self.opengl
-end
+    getImageColor() {
+        return _imageColor
+    }
+    
 
+    setColor(color) {
+        _color = color
+    }
+    
 
-function OpenGLConfiguration:setImageColor(imageColor)
-        self.imageColor = imageColor
-end
+    getColor() {
+        return _color
+    }
+    
 
+    setVersionSelector(versionSelector) {
+        _versionSelector = versionSelector
+    }
+    
 
-function OpenGLConfiguration:getImageColor()
-        return self.imageColor
-end
+    getVersionSelector() {
+        return _versionSelector
+    }
+    
 
+    setType(type) {
+        _type = type
+    }
+    
 
-function OpenGLConfiguration:setColor(color)
-        self.color = color
-end
+    getType() {
+        return _type
+    }
+    
 
+    toString() {
+        var stringBuffer = StringMaker.new()
+        var stringUtil = StringUtil.getInstance()
+        stringBuffer.append(" isOpenGL: ")
+        stringBuffer.appendboolean(this.isOpenGL())
+        stringBuffer.append(" VersionSelector: ")
+        stringBuffer.append(stringUtil.toString(this.getVersionSelector()))
+        stringBuffer.append(" Type: ")
+        stringBuffer.append(stringUtil.toString(this.getType()))
+        stringBuffer.append(" Image Color: ")
+        stringBuffer.append(stringUtil.toString(this.getImageColor()))
+        stringBuffer.append(" Color: ")
+        stringBuffer.append(stringUtil.toString(this.getColor()))
+        return stringBuffer.toString()
+    }
+}
 
-function OpenGLConfiguration:getColor()
-        return self.color
-end
-
-
-function OpenGLConfiguration:setVersionSelector(versionSelector)
-        self.versionSelector = versionSelector
-end
-
-
-function OpenGLConfiguration:getVersionSelector()
-        return self.versionSelector
-end
-
-
-function OpenGLConfiguration:setType(type)
-        self.type = type
-end
-
-
-function OpenGLConfiguration:getType()
-        return self.type
-end
-
-
-function OpenGLConfiguration:toString()
-        local stringBuffer = StringMaker.new()
-        local stringUtil = StringUtil.getInstance()
-        stringBuffer:append(" isOpenGL: ")
-        stringBuffer:appendboolean(self:isOpenGL())
-        stringBuffer:append(" VersionSelector: ")
-        stringBuffer:append(stringUtil:toString(self:getVersionSelector()))
-        stringBuffer:append(" Type: ")
-        stringBuffer:append(stringUtil:toString(self:getType()))
-        stringBuffer:append(" Image Color: ")
-        stringBuffer:append(stringUtil:toString(self:getImageColor()))
-        stringBuffer:append(" Color: ")
-        stringBuffer:append(stringUtil:toString(self:getColor()))
-        return tostring(stringBuffer)
-end
-OpenGLConfiguration.__tostring = function(self) return self:toString() end
-
-OpenGLConfiguration.instance = NullUtil.getInstance().NULL_OBJECT
-
-return OpenGLConfiguration
+import "../../../../java/io/Closeable" for Closeable
+import "../../../../java/io/DataInputStream" for DataInputStream
+import "../../../../java/io/InputStream" for InputStream
+import "../../../../java/io/OutputStream" for OutputStream
+import "../../../../org/allbinary/TsUtil" for TsUtil
+import "../../../../org/allbinary/logic/io/AbDataOutputStream" for AbDataOutputStream
+import "../../../../org/allbinary/logic/io/FileStreamFactory" for FileStreamFactory
+import "../../../../org/allbinary/logic/io/StreamUtil" for StreamUtil
+import "../../../../org/allbinary/logic/io/file/FileFactory" for FileFactory
+import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
+import "../../../../org/allbinary/game/configuration/event/ChangedGameFeatureListener" for ChangedGameFeatureListener
+import "../../../../org/allbinary/game/configuration/feature/Feature" for Feature
+import "../../../../org/allbinary/game/configuration/feature/Features" for Features
+import "../../../../org/allbinary/game/configuration/feature/MainFeatureFactory" for MainFeatureFactory
+import "../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../org/allbinary/logic/io/NullCloseable" for NullCloseable
+import "./OpenGLFeatureFactory" for OpenGLFeatureFactory
+import "./OpenGLFeature" for OpenGLFeature
 

@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.device
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class OpenGLESGraphics is JObject {
   commonStrings { _commonStrings }

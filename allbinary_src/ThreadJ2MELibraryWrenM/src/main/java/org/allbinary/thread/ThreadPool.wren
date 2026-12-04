@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.thread
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException, InterruptedException
 
 class ThreadPool is JObject {
     static ROOT_NAME { "-PooledThread-" }

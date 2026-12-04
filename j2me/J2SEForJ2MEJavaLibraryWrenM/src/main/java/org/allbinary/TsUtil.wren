@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary
 
-import "../../allbinary_java" for JObject, JException, JR
+import "../../allbinary_java" for JObject, JException, JR, InterruptedException
 
 //J2SE
 class TsUtil is JObject {
@@ -136,4 +136,5 @@ import "../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../java/lang/System" for JSystem
 import "../../java/lang/Float" for Float
 import "../../java/lang/Double" for Double
+import "../../java/lang/ClassLoader" for ClassLoader
 

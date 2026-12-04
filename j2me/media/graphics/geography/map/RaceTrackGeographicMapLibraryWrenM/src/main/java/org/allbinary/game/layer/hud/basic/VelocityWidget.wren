@@ -1,116 +1,133 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud.basic
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.hud.basic
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local OpenGLFeatureUtil = require("org.allbinary.graphics.opengles.OpenGLFeatureUtil")
-local BasicHud = require("org.allbinary.game.graphics.hud.BasicHud")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local MathUtil = require("org.allbinary.logic.math.MathUtil")
-local PrimitiveLongSingleton = require("org.allbinary.logic.math.PrimitiveLongSingleton")
-local PrimitiveLongUtil = require("org.allbinary.logic.math.PrimitiveLongUtil")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/game/graphics/hud/BasicHud" for BasicHud
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class VelocityWidget is BasicHud {
+  KILOMETERS_PER_HOUR_STR { _KILOMETERS_PER_HOUR_STR }
+  KILOMETERS_PER_HOUR_STR=(value) { _KILOMETERS_PER_HOUR_STR = value }
+  totalChars { _totalChars }
+  totalChars=(value) { _totalChars = value }
+  velocity { _velocity }
+  velocity=(value) { _velocity = value }
+  maxVelocity { _maxVelocity }
+  maxVelocity=(value) { _maxVelocity = value }
+  string { _string }
+  string=(value) { _string = value }
+  totalDigits { _totalDigits }
+  totalDigits=(value) { _totalDigits = value }
+  powerOfTenVelocity { _powerOfTenVelocity }
+  powerOfTenVelocity=(value) { _powerOfTenVelocity = value }
+  primitiveLongUtil { _primitiveLongUtil }
+  primitiveLongUtil=(value) { _primitiveLongUtil = value }
+  offset { _offset }
+  offset=(value) { _offset = value }
+  offset2 { _offset2 }
+  offset2=(value) { _offset2 = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_VelocityWidget() {
+    _KILOMETERS_PER_HOUR_STR = null
+    _totalChars = 0
+    _velocity = 0
+    _maxVelocity = 0
+    _string = null
+    _totalDigits = 0
+    _powerOfTenVelocity = 0
+    _primitiveLongUtil = null
+    _offset = 0
+    _offset2 = 0
+        _KILOMETERS_PER_HOUR_STR = [" ".bytes[0], "k".bytes[0], "m".bytes[0], "/".bytes[0], "h".bytes[0]]
+        _totalChars = _KILOMETERS_PER_HOUR_STR.count
+        
+        
+        _string = PrimitiveLongSingleton.getInstance().ZERO
+        _totalDigits = 1
+        
+        
+        _offset = 0
+        _offset2 = 0
+  }
+    
 
-local VelocityWidget = {}
-VelocityWidget.__index = VelocityWidget
-VelocityWidget.className = "VelocityWidget"
-setmetatable(VelocityWidget, {__index = BasicHud})
+    construct new(powerOfTenVelocity, location, direction, basicColor) {
+        super(location, direction, 2, basicColor)
+        initFields_VelocityWidget()
+        _powerOfTenVelocity = powerOfTenVelocity
+        _maxVelocity = powerOfTenVelocity
+        _velocity = 0
+        _primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity)
+        this.updateMaxHeight = 14
+    }
+    
 
-function VelocityWidget:_init_fields()
-    self.KILOMETERS_PER_HOUR_STR = {" ", "k", "m", "/", "h"}
-    self.totalChars = (self.KILOMETERS_PER_HOUR_STR.n or #self.KILOMETERS_PER_HOUR_STR)
-    self.velocity = nil
-    self.maxVelocity = nil
-    self.string = PrimitiveLongSingleton.getInstance().ZERO
-    self.totalDigits = 1
-    self.powerOfTenVelocity = nil
-    self.primitiveLongUtil = nil
-    self.offset = 0
-    self.offset2 = 0
-end
+    updateMeasurement(graphics) {
+        var font = graphics.getFont()
+        this.updateMaxWidth = (font.getSize() * (((5 + MathUtil.getInstance().getTotalDigits(_powerOfTenVelocity)) + 1)))
+        super.updateMeasurement(graphics)
+        _offset = (MyFontProcessor.defaultStringWidth(font, _primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2))
+        _offset2 = ((_offset - MyFontProcessor.defaultStringWidth(font, _totalDigits)) - MyFontProcessor.defaultStringWidth(font, 2))
+    }
+    
 
+    get() {
+        return _velocity
+    }
+    
 
-function VelocityWidget.new(powerOfTenVelocity, location, direction, basicColor)
-    local self = setmetatable(BasicHud.new(location, direction, 2, basicColor), VelocityWidget)
-    self:_init_fields()
-        -- super(...) made self above
-        self.powerOfTenVelocity = powerOfTenVelocity
-        self.maxVelocity = powerOfTenVelocity
-        self.velocity = 0
-        self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity)
-        self.updateMaxHeight = 14
-    return self
-end
+    add(value) {
+        this.set(JR.i32(_velocity + value))
+    }
+    
 
+    set(value) {
+        var lastVelocity = _velocity
+        _velocity = value
+        if ((_velocity > _maxVelocity)) {
+            _velocity = 0
+        }
+        if ((lastVelocity != _velocity)) {
+            _string = _primitiveLongUtil.getCharArray(JR.i32(_velocity * 18))
+            if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
+                _totalDigits = (_primitiveLongUtil.getCurrentTotalDigits() + 1)
+            } else {
+                _totalDigits = _primitiveLongUtil.getCurrentTotalDigits()
+            }
+            this.myFontProcessor = this.updateMyFontProcessor
+        }
+    }
+    
 
-function VelocityWidget:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.updateMaxWidth = font:getSize() * (5 + MathUtil.getInstance():getTotalDigits(self.powerOfTenVelocity) + 1)
-        BasicHud.updateMeasurement(self, graphics)
-        self.offset = MyFontProcessor.defaultStringWidth(font, self.primitiveLongUtil:getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)
-        self.offset2 = self.offset - MyFontProcessor.defaultStringWidth(font, self.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)
-end
+    reduce(value) {
+        this.set(JR.i32(_velocity - value))
+    }
+    
 
+    paint(graphics) {
+        super.paintDXY(graphics, _string, 0, _totalDigits, _KILOMETERS_PER_HOUR_STR, 0, _totalChars, _offset2, _offset)
+    }
+}
 
-function VelocityWidget:get()
-        return self.velocity
-end
-
-
-function VelocityWidget:add(value)
-        self:set(self.velocity + value)
-end
-
-
-function VelocityWidget:set(value)
-        local lastVelocity = self.velocity
-        self.velocity = value
-        if self.velocity > self.maxVelocity then
-            self.velocity = 0
-        end
-        if lastVelocity ~= self.velocity then
-            self.string = self.primitiveLongUtil:getCharArray(self.velocity * 18)
-            if OpenGLFeatureUtil.getInstance():isAnyThreed() then
-                self.totalDigits = self.primitiveLongUtil:getCurrentTotalDigits() + 1
-            else
-                self.totalDigits = self.primitiveLongUtil:getCurrentTotalDigits()
-            end
-            self.myFontProcessor = self.updateMyFontProcessor
-        end
-end
-
-
-function VelocityWidget:reduce(value)
-        self:set(self.velocity - value)
-end
-
-
-function VelocityWidget:paint(graphics)
-        BasicHud.paintDXY(self, graphics, self.string, 0, self.totalDigits, self.KILOMETERS_PER_HOUR_STR, 0, self.totalChars, self.offset2, self.offset)
-end
-
-return VelocityWidget
+import "../../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil" for OpenGLFeatureUtil
+import "../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../../../org/allbinary/logic/math/MathUtil" for MathUtil
+import "../../../../../../org/allbinary/logic/math/PrimitiveLongSingleton" for PrimitiveLongSingleton
+import "../../../../../../org/allbinary/logic/math/PrimitiveLongUtil" for PrimitiveLongUtil
 

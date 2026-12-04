@@ -1,69 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local GameNotificationHudCompositeInterface = require("org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface")
-local BuildMenuCompositeInterface = require("org.allbinary.game.input.BuildMenuCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local DestroyedEventListenerInterface = require("org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface")
-local PlayerGameInputCompositeInterface = require("org.allbinary.game.input.PlayerGameInputCompositeInterface")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local Sound = require("org.allbinary.media.audio.Sound")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface" for GameNotificationHudCompositeInterface
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSPlayerLayerInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    getCapital() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCapital"))
+    }
+    
 
--- Java interface
-local RTSPlayerLayerInterface = {}
-RTSPlayerLayerInterface.__index = RTSPlayerLayerInterface
-RTSPlayerLayerInterface.className = "RTSPlayerLayerInterface"
-setmetatable(RTSPlayerLayerInterface, {__index = GameNotificationHudCompositeInterface})
+    getRTSFormInput() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getRTSFormInput"))
+    }
+    
 
+    add(sound) {
+        Fiber.abort(JR.exception("AbstractMethodError", "add"))
+    }
+    
 
-function RTSPlayerLayerInterface:getCapital()
-    error("abstract method getCapital")
-end
+    getPlayerOwnedRTSLayers() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getPlayerOwnedRTSLayers"))
+    }
+    
 
+    implmentsArtificialIntelligenceCompositeInterface() {
+        Fiber.abort(JR.exception("AbstractMethodError", "implmentsArtificialIntelligenceCompositeInterface"))
+    }
+}
 
-function RTSPlayerLayerInterface:getRTSFormInput()
-    error("abstract method getRTSFormInput")
-end
-
-
-function RTSPlayerLayerInterface:add(sound)
-    error("abstract method add")
-end
-
-
-function RTSPlayerLayerInterface:getPlayerOwnedRTSLayers()
-    error("abstract method getPlayerOwnedRTSLayers")
-end
-
-
-function RTSPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface()
-    error("abstract method implmentsArtificialIntelligenceCompositeInterface")
-end
-
-return RTSPlayerLayerInterface
+import "../../../../org/allbinary/game/input/BuildMenuCompositeInterface" for BuildMenuCompositeInterface
+import "../../../../org/allbinary/game/input/form/RTSFormInput" for RTSFormInput
+import "../../../../org/allbinary/game/layer/capital/Capital" for Capital
+import "../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface" for DestroyedEventListenerInterface
+import "../../../../org/allbinary/game/input/PlayerGameInputCompositeInterface" for PlayerGameInputCompositeInterface
+import "../../../../org/allbinary/game/tick/TickableInterface" for TickableInterface
+import "../../../../org/allbinary/media/audio/Sound" for Sound
+import "./PathFindingLayerInterface" for PathFindingLayerInterface
+import "./PlayerOwnedRTSLayers" for PlayerOwnedRTSLayers
 

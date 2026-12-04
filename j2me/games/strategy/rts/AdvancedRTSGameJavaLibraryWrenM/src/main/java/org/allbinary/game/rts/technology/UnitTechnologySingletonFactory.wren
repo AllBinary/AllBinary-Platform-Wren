@@ -1,114 +1,127 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.rts.technology
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class UnitTechnologySingletonFactory is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = UnitTechnologySingletonFactory.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  damage { _damage }
+  damage=(value) { _damage = value }
+  health { _health }
+  health=(value) { _health = value }
+  reload { _reload }
+  reload=(value) { _reload = value }
+  repair { _repair }
+  repair=(value) { _repair = value }
+  speed { _speed }
+  speed=(value) { _speed = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_UnitTechnologySingletonFactory() {
+    _damage = 0
+    _health = 0
+    _reload = 0
+    _repair = 0
+    _speed = 0
+        _damage = 0
+        _health = 0
+        _reload = 0
+        _repair = 0
+        _speed = 0
+  }
+    
 
-local UnitTechnologySingletonFactory = {}
-UnitTechnologySingletonFactory.__index = UnitTechnologySingletonFactory
-UnitTechnologySingletonFactory.className = "UnitTechnologySingletonFactory"
-
-function UnitTechnologySingletonFactory:_init_fields()
-    self.damage = 0
-    self.health = 0
-    self.reload = 0
-    self.repair = 0
-    self.speed = 0
-end
-
-
-function UnitTechnologySingletonFactory.getInstance()
+    static getInstance() {
         return UnitTechnologySingletonFactory.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_UnitTechnologySingletonFactory()
+    }
+    
 
-function UnitTechnologySingletonFactory.new()
-    local self = setmetatable({}, UnitTechnologySingletonFactory)
-    self:_init_fields()
-    return self
-end
+    init() {
+        this.setDamage(0)
+        this.setHealth(0)
+        this.setReload(0)
+        this.setRepair(0)
+        this.setSpeed(0)
+    }
+    
 
+    getDamage() {
+        return _damage
+    }
+    
 
-function UnitTechnologySingletonFactory:init()
-        self:setDamage(0)
-        self:setHealth(0)
-        self:setReload(0)
-        self:setRepair(0)
-        self:setSpeed(0)
-end
+    setDamage(damage) {
+        _damage = damage
+    }
+    
 
+    getHealth() {
+        return _health
+    }
+    
 
-function UnitTechnologySingletonFactory:getDamage()
-        return self.damage
-end
+    setHealth(health) {
+        _health = health
+    }
+    
 
+    getReload() {
+        return _reload
+    }
+    
 
-function UnitTechnologySingletonFactory:setDamage(damage)
-        self.damage = damage
-end
+    setReload(reload) {
+        _reload = reload
+    }
+    
 
+    getRepair() {
+        return _repair
+    }
+    
 
-function UnitTechnologySingletonFactory:getHealth()
-        return self.health
-end
+    setRepair(repair) {
+        _repair = repair
+    }
+    
 
+    getSpeed() {
+        return _speed
+    }
+    
 
-function UnitTechnologySingletonFactory:setHealth(health)
-        self.health = health
-end
+    setSpeed(speed) {
+        _speed = speed
+    }
+}
 
-
-function UnitTechnologySingletonFactory:getReload()
-        return self.reload
-end
-
-
-function UnitTechnologySingletonFactory:setReload(reload)
-        self.reload = reload
-end
-
-
-function UnitTechnologySingletonFactory:getRepair()
-        return self.repair
-end
-
-
-function UnitTechnologySingletonFactory:setRepair(repair)
-        self.repair = repair
-end
-
-
-function UnitTechnologySingletonFactory:getSpeed()
-        return self.speed
-end
-
-
-function UnitTechnologySingletonFactory:setSpeed(speed)
-        self.speed = speed
-end
-
-UnitTechnologySingletonFactory.instance = UnitTechnologySingletonFactory.new()
-
-return UnitTechnologySingletonFactory
 

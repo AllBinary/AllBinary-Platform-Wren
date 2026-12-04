@@ -1,74 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local FrictionProperties = require("org.allbinary.game.physics.FrictionProperties")
-local FrictionData = require("org.allbinary.game.physics.friction.FrictionData")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/game/physics/FrictionProperties" for FrictionProperties
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class VehicleFrictionProperties is FrictionProperties {
+  TIRE_FRICTION_NOMINATOR { _TIRE_FRICTION_NOMINATOR }
+  TIRE_FRICTION_NOMINATOR=(value) { _TIRE_FRICTION_NOMINATOR = value }
+  BRAKE_FRICTION_NOMINATOR { _BRAKE_FRICTION_NOMINATOR }
+  BRAKE_FRICTION_NOMINATOR=(value) { _BRAKE_FRICTION_NOMINATOR = value }
+  AIR_FRICTION_NOMINATOR { _AIR_FRICTION_NOMINATOR }
+  AIR_FRICTION_NOMINATOR=(value) { _AIR_FRICTION_NOMINATOR = value }
+  CRASH_FRICTION_NOMINATOR { _CRASH_FRICTION_NOMINATOR }
+  CRASH_FRICTION_NOMINATOR=(value) { _CRASH_FRICTION_NOMINATOR = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_VehicleFrictionProperties() {
+    _TIRE_FRICTION_NOMINATOR = 0
+    _BRAKE_FRICTION_NOMINATOR = 0
+    _AIR_FRICTION_NOMINATOR = 0
+    _CRASH_FRICTION_NOMINATOR = 0
+        
+        
+        
+        
+  }
+    
 
-local VehicleFrictionProperties = {}
-VehicleFrictionProperties.__index = VehicleFrictionProperties
-VehicleFrictionProperties.className = "VehicleFrictionProperties"
-setmetatable(VehicleFrictionProperties, {__index = FrictionProperties})
+    construct new(tireFriction, brakeFriction, airFriction, crashFriction) {
+    super()
+    initFields_VehicleFrictionProperties()
+        _TIRE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - tireFriction)
+        _BRAKE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - brakeFriction)
+        _AIR_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - airFriction)
+        _CRASH_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - crashFriction)
+    }
+    
 
-function VehicleFrictionProperties:_init_fields()
-    self.TIRE_FRICTION_NOMINATOR = nil
-    self.BRAKE_FRICTION_NOMINATOR = nil
-    self.AIR_FRICTION_NOMINATOR = nil
-    self.CRASH_FRICTION_NOMINATOR = nil
-end
+    getTireFrictionNominator() {
+        return _TIRE_FRICTION_NOMINATOR
+    }
+    
 
+    getBrakeFrictionNominator() {
+        return _BRAKE_FRICTION_NOMINATOR
+    }
+    
 
-function VehicleFrictionProperties.new(tireFriction, brakeFriction, airFriction, crashFriction)
-    local self = setmetatable(FrictionProperties.new(), VehicleFrictionProperties)
-    self:_init_fields()
-        self.TIRE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - tireFriction
-        self.BRAKE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - brakeFriction
-        self.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction
-        self.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - crashFriction
-    return self
-end
+    getAirFrictionNominator() {
+        return _AIR_FRICTION_NOMINATOR
+    }
+    
 
+    getCrashFrictionNominator() {
+        return _CRASH_FRICTION_NOMINATOR
+    }
+}
 
-function VehicleFrictionProperties:getTireFrictionNominator()
-        return self.TIRE_FRICTION_NOMINATOR
-end
-
-
-function VehicleFrictionProperties:getBrakeFrictionNominator()
-        return self.BRAKE_FRICTION_NOMINATOR
-end
-
-
-function VehicleFrictionProperties:getAirFrictionNominator()
-        return self.AIR_FRICTION_NOMINATOR
-end
-
-
-function VehicleFrictionProperties:getCrashFrictionNominator()
-        return self.CRASH_FRICTION_NOMINATOR
-end
-
-return VehicleFrictionProperties
+import "../../../../org/allbinary/game/physics/friction/FrictionData" for FrictionData
 

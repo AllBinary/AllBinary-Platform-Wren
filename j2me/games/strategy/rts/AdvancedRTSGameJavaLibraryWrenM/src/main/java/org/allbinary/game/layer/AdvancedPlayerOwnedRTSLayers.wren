@@ -1,197 +1,210 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PlayerOwnedRTSLayers = require("org.allbinary.game.layer.PlayerOwnedRTSLayers")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./PlayerOwnedRTSLayers" for PlayerOwnedRTSLayers
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class AdvancedPlayerOwnedRTSLayers is PlayerOwnedRTSLayers {
+  unitsList { _unitsList }
+  unitsList=(value) { _unitsList = value }
+  waypointsList { _waypointsList }
+  waypointsList=(value) { _waypointsList = value }
+  buildingList { _buildingList }
+  buildingList=(value) { _buildingList = value }
+  baseList { _baseList }
+  baseList=(value) { _baseList = value }
+  garrisonList { _garrisonList }
+  garrisonList=(value) { _garrisonList = value }
+  houseList { _houseList }
+  houseList=(value) { _houseList = value }
+  labList { _labList }
+  labList=(value) { _labList = value }
+  factoryList { _factoryList }
+  factoryList=(value) { _factoryList = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AdvancedPlayerOwnedRTSLayers() {
+    _unitsList = null
+    _waypointsList = null
+    _buildingList = null
+    _baseList = null
+    _garrisonList = null
+    _houseList = null
+    _labList = null
+    _factoryList = null
+        _unitsList = BasicArrayListD.new()
+        _waypointsList = BasicArrayListD.new()
+        _buildingList = BasicArrayListD.new()
+        _baseList = BasicArrayListD.new()
+        _garrisonList = BasicArrayListD.new()
+        _houseList = BasicArrayListD.new()
+        _labList = BasicArrayListD.new()
+        _factoryList = BasicArrayListD.new()
+  }
 
-local AdvancedPlayerOwnedRTSLayers = {}
-AdvancedPlayerOwnedRTSLayers.__index = AdvancedPlayerOwnedRTSLayers
-AdvancedPlayerOwnedRTSLayers.className = "AdvancedPlayerOwnedRTSLayers"
-setmetatable(AdvancedPlayerOwnedRTSLayers, {__index = PlayerOwnedRTSLayers})
+  construct new() {
+    super()
+    initFields_AdvancedPlayerOwnedRTSLayers()
+  }
+    
 
-function AdvancedPlayerOwnedRTSLayers:_init_fields()
-    self.unitsList = BasicArrayListD.new()
-    self.waypointsList = BasicArrayListD.new()
-    self.buildingList = BasicArrayListD.new()
-    self.baseList = BasicArrayListD.new()
-    self.garrisonList = BasicArrayListD.new()
-    self.houseList = BasicArrayListD.new()
-    self.labList = BasicArrayListD.new()
-    self.factoryList = BasicArrayListD.new()
-end
+    addUnit(rtsLayer) {
+        _unitsList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers.new()
-    local self = setmetatable(PlayerOwnedRTSLayers.new(), AdvancedPlayerOwnedRTSLayers)
-    self:_init_fields()
-    return self
-end
+    addWaypoint(rtsLayer) {
+        _waypointsList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
+    addBase(rtsLayer) {
+        _baseList.add(rtsLayer)
+        _buildingList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addUnit(rtsLayer)
-        self.unitsList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    addGarrison(rtsLayer) {
+        _garrisonList.add(rtsLayer)
+        _buildingList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
+    addHouse(rtsLayer) {
+        _houseList.add(rtsLayer)
+        _buildingList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addWaypoint(rtsLayer)
-        self.waypointsList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    addLab(rtsLayer) {
+        _labList.add(rtsLayer)
+        _buildingList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
+    addFactory(rtsLayer) {
+        _factoryList.add(rtsLayer)
+        _buildingList.add(rtsLayer)
+        this.rtsLayerList.add(rtsLayer)
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addBase(rtsLayer)
-        self.baseList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    removeUnit(gameLayer) {
+        _unitsList.remove(gameLayer)
+        this.rtsLayerList.remove(gameLayer)
+    }
+    
 
+    removeWaypoint(gameLayer) {
+        _waypointsList.remove(gameLayer)
+        this.rtsLayerList.remove(gameLayer)
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addGarrison(rtsLayer)
-        self.garrisonList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    getUnitsList() {
+        return _unitsList
+    }
+    
 
+    getWaypointsList() {
+        return _waypointsList
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addHouse(rtsLayer)
-        self.houseList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    getBaseList() {
+        return _baseList
+    }
+    
 
+    getGarrisonList() {
+        return _garrisonList
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addLab(rtsLayer)
-        self.labList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    getHouseList() {
+        return _houseList
+    }
+    
 
+    getLabList() {
+        return _labList
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:addFactory(rtsLayer)
-        self.factoryList:add(rtsLayer)
-        self.buildingList:add(rtsLayer)
-        self.rtsLayerList:add(rtsLayer)
-end
+    getFactoryList() {
+        return _factoryList
+    }
+    
 
+    getTotalBuildings() {
+        return JR.i32(JR.i32(JR.i32(JR.i32(_baseList.size() + _garrisonList.size()) + _houseList.size()) + _labList.size()) + _factoryList.size())
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:removeUnit(gameLayer)
-        self.unitsList:remove(gameLayer)
-        self.rtsLayerList:remove(gameLayer)
-end
+    removeBuilding(layerInterface) {
+        _buildingList.add(layerInterface)
+        if (this.getBaseList().remove(layerInterface)) {
+            this.rtsLayerList.remove(layerInterface)
+        } else if (this.getFactoryList().remove(layerInterface)) {
+            this.rtsLayerList.remove(layerInterface)
+        } else if (this.getGarrisonList().remove(layerInterface)) {
+            this.rtsLayerList.remove(layerInterface)
+        } else if (this.getLabList().remove(layerInterface)) {
+            this.rtsLayerList.remove(layerInterface)
+        } else if (this.getHouseList().remove(layerInterface)) {
+            this.rtsLayerList.remove(layerInterface)
+        }
+    }
+    
 
+    toString() {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append(super.toString())
+        stringBuffer.append(" Bases: ")
+        stringBuffer.appendint(this.getBaseList().size())
+        stringBuffer.append(" Factory: ")
+        stringBuffer.appendint(this.getFactoryList().size())
+        stringBuffer.append(" Garrison: ")
+        stringBuffer.appendint(this.getGarrisonList().size())
+        stringBuffer.append(" Labs: ")
+        stringBuffer.appendint(this.getLabList().size())
+        stringBuffer.append(" Houses: ")
+        stringBuffer.appendint(this.getHouseList().size())
+        stringBuffer.append(" Waypoints: ")
+        stringBuffer.appendint(this.getWaypointsList().size())
+        stringBuffer.append(" Units: ")
+        stringBuffer.appendint(this.getUnitsList().size())
+        return stringBuffer.toString()
+    }
+    
 
-function AdvancedPlayerOwnedRTSLayers:removeWaypoint(gameLayer)
-        self.waypointsList:remove(gameLayer)
-        self.rtsLayerList:remove(gameLayer)
-end
+    getBuildingList() {
+        return _buildingList
+    }
+}
 
-
-function AdvancedPlayerOwnedRTSLayers:getUnitsList()
-        return self.unitsList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getWaypointsList()
-        return self.waypointsList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getBaseList()
-        return self.baseList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getGarrisonList()
-        return self.garrisonList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getHouseList()
-        return self.houseList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getLabList()
-        return self.labList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getFactoryList()
-        return self.factoryList
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:getTotalBuildings()
-        return self.baseList:size() + self.garrisonList:size() + self.houseList:size() + self.labList:size() + self.factoryList:size()
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:removeBuilding(layerInterface)
-        self.buildingList:add(layerInterface)
-        if self:getBaseList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getFactoryList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getGarrisonList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getLabList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        elseif self:getHouseList():remove(layerInterface) then
-            self.rtsLayerList:remove(layerInterface)
-        end
-end
-
-
-function AdvancedPlayerOwnedRTSLayers:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(PlayerOwnedRTSLayers))
-        stringBuffer:append(" Bases: ")
-        stringBuffer:appendint(self:getBaseList():size())
-        stringBuffer:append(" Factory: ")
-        stringBuffer:appendint(self:getFactoryList():size())
-        stringBuffer:append(" Garrison: ")
-        stringBuffer:appendint(self:getGarrisonList():size())
-        stringBuffer:append(" Labs: ")
-        stringBuffer:appendint(self:getLabList():size())
-        stringBuffer:append(" Houses: ")
-        stringBuffer:appendint(self:getHouseList():size())
-        stringBuffer:append(" Waypoints: ")
-        stringBuffer:appendint(self:getWaypointsList():size())
-        stringBuffer:append(" Units: ")
-        stringBuffer:appendint(self:getUnitsList():size())
-        return tostring(stringBuffer)
-end
-AdvancedPlayerOwnedRTSLayers.__tostring = function(self) return self:toString() end
-
-
-function AdvancedPlayerOwnedRTSLayers:getBuildingList()
-        return self.buildingList
-end
-
-return AdvancedPlayerOwnedRTSLayers
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "./RTSLayer" for RTSLayer
+import "./AllBinaryGameLayer" for AllBinaryGameLayer
 

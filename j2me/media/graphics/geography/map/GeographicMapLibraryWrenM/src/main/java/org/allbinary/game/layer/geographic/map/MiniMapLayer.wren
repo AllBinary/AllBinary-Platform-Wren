@@ -1,157 +1,174 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geographic.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.geographic.map
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local CircleFilledAnimation = require("org.allbinary.animation.vector.CircleFilledAnimation")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local ColorCompositeInterface = require("org.allbinary.graphics.color.ColorCompositeInterface")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionEvent = require("org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent")
-local GeographicMapCellPositionEventHandler = require("org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler")
-local GeographicMapCellPositionEventListenerInterface = require("org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface")
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class MiniMapLayer is AllBinaryLayer {
+  allBinaryTiledLayer { _allBinaryTiledLayer }
+  allBinaryTiledLayer=(value) { _allBinaryTiledLayer = value }
+  geographicMapCellPositionFactory { _geographicMapCellPositionFactory }
+  geographicMapCellPositionFactory=(value) { _geographicMapCellPositionFactory = value }
+  list { _list }
+  list=(value) { _list = value }
+  basicColorList { _basicColorList }
+  basicColorList=(value) { _basicColorList = value }
+  positionList { _positionList }
+  positionList=(value) { _positionList = value }
+  animationInterface { _animationInterface }
+  animationInterface=(value) { _animationInterface = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_MiniMapLayer() {
+    _allBinaryTiledLayer = null
+    _geographicMapCellPositionFactory = null
+    _list = null
+    _basicColorList = null
+    _positionList = null
+    _animationInterface = null
+        
+        
+        
+        
+        
+        
+  }
+    
 
-local MiniMapLayer = {}
-MiniMapLayer.__index = MiniMapLayer
-MiniMapLayer.className = "MiniMapLayer"
-setmetatable(MiniMapLayer, {__index = AllBinaryLayer})
+    construct new(geographicMapInterface, viewPosition) {
+        super(StringUtil.getInstance().EMPTY_STRING, Rectangle.new(PointFactory.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight()), viewPosition)
+        initFields_MiniMapLayer()
+        _allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        _geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        _animationInterface = CircleFilledAnimation.new(_allBinaryTiledLayer.getCellWidth(), _allBinaryTiledLayer.getCellHeight(), BasicColorFactory.getInstance().WHITE)
+        _list = BasicArrayListD.new()
+        _basicColorList = BasicArrayListD.new()
+        _positionList = BasicArrayListD.new()
+        GeographicMapCellPositionEventHandler.getInstance().addListener(this)
+        this.init()
+    }
+    
 
-function MiniMapLayer:_init_fields()
-    self.allBinaryTiledLayer = nil
-    self.geographicMapCellPositionFactory = nil
-    self.list = nil
-    self.basicColorList = nil
-    self.positionList = nil
-    self.animationInterface = nil
-end
+    init() {
+        _allBinaryTiledLayer.setPosition(this.x, this.y, this.z)
+    }
+    
 
+    onEvent(eventObject) {
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+    }
+    
 
-function MiniMapLayer.new(geographicMapInterface, viewPosition)
-    local self = setmetatable(AllBinaryLayer.new(StringUtil.getInstance().EMPTY_STRING, Rectangle.new(PointFactory.getInstance():createXY(0, viewPosition:getY()), geographicMapInterface:getAllBinaryTiledLayer():getWidth(), geographicMapInterface:getAllBinaryTiledLayer():getHeight()), viewPosition), MiniMapLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self.allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        self.geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        self.animationInterface = CircleFilledAnimation.new(self.allBinaryTiledLayer:getCellWidth(), self.allBinaryTiledLayer:getCellHeight(), BasicColorFactory.getInstance().WHITE)
-        self.list = BasicArrayListD.new()
-        self.basicColorList = BasicArrayListD.new()
-        self.positionList = BasicArrayListD.new()
-        GeographicMapCellPositionEventHandler.getInstance():addListener(self)
-        self:init()
-    return self
-end
+    onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent) {
+        var colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+        var index = _list.indexOf(colorCompositeInterface)
+        if ((index >= 0)) {
+            _list.removeAt(index)
+            _basicColorList.removeAt(index)
+            _positionList.removeAt(index)
+        }
+    }
+    
 
-
--- throws Exception
-function MiniMapLayer:init()
-        self.allBinaryTiledLayer:setPosition(self.x, self.y, self.z)
-end
-
-
-function MiniMapLayer:onEvent(eventObject)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
-
-
--- throws Exception
-function MiniMapLayer:onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent)
-        local colorCompositeInterface = geographicMapCellPositionEvent:getSource()
-        local index = self.list:indexOf(colorCompositeInterface)
-        if index >= 0 then
-            self.list:removeAt(index)
-            self.basicColorList:removeAt(index)
-            self.positionList:removeAt(index)
-        end
-end
-
-
--- throws Exception
-function MiniMapLayer:onGeographicMapCellPositionEvent(geographicMapCellPositionEvent)
-        local colorCompositeInterface = geographicMapCellPositionEvent:getSource()
-        local layerIndex = -1
-        local size = self.list:size()
-        local nextColorCompositeInterface = nil
-        for index = 0, size - 1 do
-            nextColorCompositeInterface = self.list:get(index)
-            if nextColorCompositeInterface == colorCompositeInterface then
+    onGeographicMapCellPositionEvent(geographicMapCellPositionEvent) {
+        var colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+        var layerIndex = -1
+        var size = _list.size()
+        var nextColorCompositeInterface = null
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            nextColorCompositeInterface = _list.get(index)
+            if ((nextColorCompositeInterface == colorCompositeInterface)) {
                 layerIndex = index
                 break
-            end
-        end
-        local geographicMapCellPosition = self.geographicMapCellPositionFactory:getInstance(geographicMapCellPositionEvent:getGeographicMapCellPosition())
-        local point = geographicMapCellPosition:getPoint()
-        if layerIndex == -1 then
-            self.list:add(colorCompositeInterface)
-            local basicColor = colorCompositeInterface:getBasicColorP()
-            self.basicColorList:add(basicColor)
-            self.positionList:add(point)
-            layerIndex = self.basicColorList:size() - 1
-        else
-            self.positionList:set(layerIndex, point)
-        end
-end
+            }
+            }
+        }
+        var geographicMapCellPosition = _geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
+        var point = geographicMapCellPosition.getPoint()
+        if ((layerIndex == -1)) {
+            _list.add(colorCompositeInterface)
+            var basicColor = colorCompositeInterface.getBasicColorP()
+            _basicColorList.add(basicColor)
+            _positionList.add(point)
+            layerIndex = JR.i32(_basicColorList.size() - 1)
+        } else {
+            _positionList.set(layerIndex, point)
+        }
+    }
+    
 
+    paintDots(graphics) {
+        var localPositionList = _positionList
+        var localBasicColorList = _basicColorList
+        var length = localPositionList.size()
+        var point = null
+        var basicColor = null
+        if (true) {
+            var index = length
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            point = localPositionList.get(index)
+            basicColor = localBasicColorList.get(index)
+            graphics.setColor(basicColor.intValue())
+            _animationInterface.setBasicColorP(basicColor)
+            _animationInterface.paintXY(graphics, (point.getX() + this.x), (point.getY() + this.y))
+            }
+        }
+    }
+    
 
-function MiniMapLayer:paintDots(graphics)
-        local localPositionList = self.positionList
-        local localBasicColorList = self.basicColorList
-        local length = localPositionList:size()
-        local point = nil
-        local basicColor = nil
-        do
-            local index = length
-            while (function() index = index - 1 return index end)() >= 0 do
-            point = localPositionList:get(index)
-            basicColor = localBasicColorList:get(index)
-            graphics:setColor(math.tointeger(basicColor // 1))
-            self.animationInterface:setBasicColorP(basicColor)
-            self.animationInterface:paintXY(graphics, point:getX() + self.x, point:getY() + self.y)
-            end
-        end
-end
+    paint(graphics) {
+        _allBinaryTiledLayer.paint(graphics)
+        this.paintDots(graphics)
+    }
+}
 
-
-function MiniMapLayer:paint(graphics)
-        self.allBinaryTiledLayer:paint(graphics)
-        self:paintDots(graphics)
-end
-
-return MiniMapLayer
+import "../../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
+import "../../../../../../org/allbinary/animation/vector/CircleFilledAnimation" for CircleFilledAnimation
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/graphics/GPoint" for GPoint
+import "../../../../../../org/allbinary/graphics/PointFactory" for PointFactory
+import "../../../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
+import "../../../../../../org/allbinary/graphics/color/ColorCompositeInterface" for ColorCompositeInterface
+import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
+import "../../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
+import "../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory" for BasicGeographicMapCellPositionFactory
+import "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../../org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent" for GeographicMapCellPositionEvent
+import "../../../../../../org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler" for GeographicMapCellPositionEventHandler
+import "../../../../../../org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface" for GeographicMapCellPositionEventListenerInterface
+import "../../../../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
 

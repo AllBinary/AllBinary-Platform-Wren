@@ -1,40 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
 
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PlayersSingletonFactory is JObject {
+    static total {
+    if (__total_set == null) {
+      __total_set = true
+      __total = 0
+    }
+    return __total
+  }
+  static total=(value) {
+    __total_set = true
+    __total = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PlayersSingletonFactory() {
+  }
 
-local PlayersSingletonFactory = {}
-PlayersSingletonFactory.__index = PlayersSingletonFactory
-PlayersSingletonFactory.className = "PlayersSingletonFactory"
+  construct new() {
+    super()
+    initFields_PlayersSingletonFactory()
+  }
+}
 
-function PlayersSingletonFactory.new()
-    local self = setmetatable({}, PlayersSingletonFactory)
-    return self
-end
-
-PlayersSingletonFactory.total = 0
-
-return PlayersSingletonFactory
 

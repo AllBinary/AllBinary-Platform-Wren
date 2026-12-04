@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.layer
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./LayerManagerLoggingBase" for LayerManagerLoggingBase
 
 class LayerManagerLogging is LayerManagerLoggingBase {

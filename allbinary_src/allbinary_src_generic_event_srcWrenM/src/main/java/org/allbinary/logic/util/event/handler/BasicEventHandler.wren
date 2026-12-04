@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.util.event.handler
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicEventHandler is JObject {
     static PERFORMANCE_MESSAGE { "Use Custom onEvent Methods for needed optimization" }

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.sequence
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./SequenceAI" for SequenceAI
 
 class ComboSequenceAI is SequenceAI {

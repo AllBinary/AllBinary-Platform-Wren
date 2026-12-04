@@ -1,41 +1,29 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.capital.event
 
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class CapitalEventListenerInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    onCapitalChangeEvent(event) {
+        Fiber.abort(JR.exception("AbstractMethodError", "onCapitalChangeEvent"))
+    }
+}
 
--- Java interface
-local CapitalEventListenerInterface = {}
-CapitalEventListenerInterface.__index = CapitalEventListenerInterface
-CapitalEventListenerInterface.className = "CapitalEventListenerInterface"
-setmetatable(CapitalEventListenerInterface, {__index = EventListenerInterface})
-
-
--- throws Exception
-function CapitalEventListenerInterface:onCapitalChangeEvent(event)
-    error("abstract method onCapitalChangeEvent")
-end
-
-return CapitalEventListenerInterface
+import "./CapitalEvent" for CapitalEvent
 

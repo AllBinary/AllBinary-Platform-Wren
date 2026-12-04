@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasePatrolAI" for BasePatrolAI
 
 class RandomPatrolAI is BasePatrolAI {

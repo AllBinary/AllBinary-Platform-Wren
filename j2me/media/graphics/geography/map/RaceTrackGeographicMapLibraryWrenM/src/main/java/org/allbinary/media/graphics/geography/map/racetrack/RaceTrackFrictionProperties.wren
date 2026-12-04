@@ -1,58 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-local FrictionData = require("org.allbinary.game.physics.friction.FrictionData")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RaceTrackFrictionProperties is JObject {
+  ROAD_FRICTION_NOMINATOR { _ROAD_FRICTION_NOMINATOR }
+  ROAD_FRICTION_NOMINATOR=(value) { _ROAD_FRICTION_NOMINATOR = value }
+  GROUND_FRICTION_NOMINATOR { _GROUND_FRICTION_NOMINATOR }
+  GROUND_FRICTION_NOMINATOR=(value) { _GROUND_FRICTION_NOMINATOR = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RaceTrackFrictionProperties() {
+    _ROAD_FRICTION_NOMINATOR = 0
+    _GROUND_FRICTION_NOMINATOR = 0
+        
+        
+  }
+    
 
-local RaceTrackFrictionProperties = {}
-RaceTrackFrictionProperties.__index = RaceTrackFrictionProperties
-RaceTrackFrictionProperties.className = "RaceTrackFrictionProperties"
+    construct new(roadFriction, groundFriction) {
+    super()
+    initFields_RaceTrackFrictionProperties()
+        _ROAD_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - roadFriction)
+        _GROUND_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - groundFriction)
+    }
+    
 
-function RaceTrackFrictionProperties:_init_fields()
-    self.ROAD_FRICTION_NOMINATOR = nil
-    self.GROUND_FRICTION_NOMINATOR = nil
-end
+    getRoadFrictionNominator() {
+        return _ROAD_FRICTION_NOMINATOR
+    }
+    
 
+    getGroundFrictionNominator() {
+        return _GROUND_FRICTION_NOMINATOR
+    }
+}
 
-function RaceTrackFrictionProperties.new(roadFriction, groundFriction)
-    local self = setmetatable({}, RaceTrackFrictionProperties)
-    self:_init_fields()
-        self.ROAD_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - roadFriction
-        self.GROUND_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - groundFriction
-    return self
-end
-
-
-function RaceTrackFrictionProperties:getRoadFrictionNominator()
-        return self.ROAD_FRICTION_NOMINATOR
-end
-
-
-function RaceTrackFrictionProperties:getGroundFrictionNominator()
-        return self.GROUND_FRICTION_NOMINATOR
-end
-
-return RaceTrackFrictionProperties
+import "../../../../../../../org/allbinary/game/physics/friction/FrictionData" for FrictionData
 

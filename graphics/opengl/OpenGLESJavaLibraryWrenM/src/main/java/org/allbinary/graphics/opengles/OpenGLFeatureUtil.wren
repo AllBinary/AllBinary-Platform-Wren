@@ -1,61 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles
 
-local Features = require("org.allbinary.game.configuration.feature.Features")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class OpenGLFeatureUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OpenGLFeatureUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  anyThreed { _anyThreed }
+  anyThreed=(value) { _anyThreed = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_OpenGLFeatureUtil() {
+    _anyThreed = false
+        
+  }
+    
 
-local OpenGLFeatureUtil = {}
-OpenGLFeatureUtil.__index = OpenGLFeatureUtil
-OpenGLFeatureUtil.className = "OpenGLFeatureUtil"
-
-function OpenGLFeatureUtil:_init_fields()
-    self.anyThreed = nil
-end
-
-
-function OpenGLFeatureUtil.getInstance()
+    static getInstance() {
         return OpenGLFeatureUtil.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_OpenGLFeatureUtil()
+        var openGLConfiguration = OpenGLConfiguration.getInstance()
+        var features = Features.getInstance()
+        var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        _anyThreed = (openGLConfiguration.isOpenGL() && ((features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) || features.isFeature(openGLFeatureFactory.OPENGL_3D))))
+    }
+    
 
-function OpenGLFeatureUtil.new()
-    local self = setmetatable({}, OpenGLFeatureUtil)
-    self:_init_fields()
-        local openGLConfiguration = OpenGLConfiguration.getInstance()
-        local features = Features.getInstance()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        self.anyThreed = openGLConfiguration:isOpenGL() and (features:isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) or features:isFeature(openGLFeatureFactory.OPENGL_3D))
-    return self
-end
+    isAnyThreed() {
+        return _anyThreed
+    }
+}
 
-
-function OpenGLFeatureUtil:isAnyThreed()
-        return self.anyThreed
-end
-
-OpenGLFeatureUtil.instance = OpenGLFeatureUtil.new()
-
-return OpenGLFeatureUtil
+import "../../../../org/allbinary/game/configuration/feature/Features" for Features
+import "./OpenGLConfiguration" for OpenGLConfiguration
+import "./OpenGLFeatureFactory" for OpenGLFeatureFactory
 

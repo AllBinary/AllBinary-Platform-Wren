@@ -1,52 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class FinalPositionRaceTrackFactory is JObject {
+    static FIRST_POSITION { 1 }
+    static index {
+    if (__index_set == null) {
+      __index_set = true
+      __index = FinalPositionRaceTrackFactory.FIRST_POSITION
+    }
+    return __index
+  }
+  static index=(value) {
+    __index_set = true
+    __index = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_FinalPositionRaceTrackFactory() {
+  }
+    
 
-local FinalPositionRaceTrackFactory = {}
-FinalPositionRaceTrackFactory.__index = FinalPositionRaceTrackFactory
-FinalPositionRaceTrackFactory.className = "FinalPositionRaceTrackFactory"
+    construct new() {
+    super()
+    initFields_FinalPositionRaceTrackFactory()
+    }
+    
 
+    static getInstance() {
+        return Fn.new {
+var jold = FinalPositionRaceTrackFactory.index
+FinalPositionRaceTrackFactory.index = JR.i32(jold + 1)
+return jold
+}.call()
+    }
+    
 
-function FinalPositionRaceTrackFactory.new()
-    local self = setmetatable({}, FinalPositionRaceTrackFactory)
-    return self
-end
-
-
-function FinalPositionRaceTrackFactory.getInstance()
-        return (function() local value = FinalPositionRaceTrackFactory.index FinalPositionRaceTrackFactory.index = value + 1 return value end)()
-end
-
-
-function FinalPositionRaceTrackFactory.reset()
+    static reset() {
         FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
-end
+    }
+}
 
-FinalPositionRaceTrackFactory.FIRST_POSITION = 1
-FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
-
-return FinalPositionRaceTrackFactory
 

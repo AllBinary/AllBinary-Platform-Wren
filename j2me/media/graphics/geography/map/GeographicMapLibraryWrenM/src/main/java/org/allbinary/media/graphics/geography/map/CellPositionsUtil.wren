@@ -1,109 +1,158 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class CellPositionsUtil is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = CellPositionsUtil.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  reusableSingleThreadedSurroundingList { _reusableSingleThreadedSurroundingList }
+  reusableSingleThreadedSurroundingList=(value) { _reusableSingleThreadedSurroundingList = value }
+  surroundArray { _surroundArray }
+  surroundArray=(value) { _surroundArray = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_CellPositionsUtil() {
+    _reusableSingleThreadedSurroundingList = null
+    _surroundArray = null
+        _reusableSingleThreadedSurroundingList = BasicArrayListS.new(8)
+        _surroundArray = [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]]
+  }
 
-local CellPositionsUtil = {}
-CellPositionsUtil.__index = CellPositionsUtil
-CellPositionsUtil.className = "CellPositionsUtil"
+  construct new() {
+    super()
+    initFields_CellPositionsUtil()
+  }
+    
 
-function CellPositionsUtil:_init_fields()
-    self.reusableSingleThreadedSurroundingList = BasicArrayListS.new(8)
-    self.surroundArray = {{-1, -1}, {0, -1}, {1, -1}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {-1, 0}}
-end
-
-function CellPositionsUtil.new()
-    local self = setmetatable({}, CellPositionsUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function CellPositionsUtil.getInstance()
+    static getInstance() {
         return CellPositionsUtil.instance
-end
+    }
+    
 
-
--- throws Exception
-function CellPositionsUtil:getAll(geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList)
-        reusableList:clear()
-        local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local lastColumn = topRightGeographicMapCellPosition:getColumn() + columns
-        local lastRow = topRightGeographicMapCellPosition:getRow() + rows
-        if (columns > 1 and lastColumn > geographicMapInterface:getAllBinaryTiledLayer():getColumns()) or (rows > 1 and lastRow > geographicMapInterface:getAllBinaryTiledLayer():getRows()) then
+    getAll(geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList) {
+        reusableList.clear()
+        var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        var lastColumn = (topRightGeographicMapCellPosition.getColumn() + columns)
+        var lastRow = (topRightGeographicMapCellPosition.getRow() + rows)
+        if (((((columns > 1) && (lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns()))) || (((rows > 1) && (lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows()))))) {
             return reusableList
-        end
-        for rowIndex = 0, rows - 1 do
-            for columnIndex = 0, columns - 1 do
-                local geographicMapCellPosition = geographicMapCellPositionFactory:getAt(topRightGeographicMapCellPosition:getColumn() + columnIndex, topRightGeographicMapCellPosition:getRow() + rowIndex)
-                reusableList:add(geographicMapCellPosition)
-            end
-        end
+        }
+        if (true) {
+            var rowIndex = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    rowIndex = JR.i32(rowIndex + 1)
+                }
+                jfirst = false
+                if (!((rowIndex < rows))) break
+            if (true) {
+                var columnIndex = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        columnIndex = JR.i32(columnIndex + 1)
+                    }
+                    jfirst = false
+                    if (!((columnIndex < columns))) break
+                var geographicMapCellPosition = geographicMapCellPositionFactory.getAt((topRightGeographicMapCellPosition.getColumn() + columnIndex), (topRightGeographicMapCellPosition.getRow() + rowIndex))
+                reusableList.add(geographicMapCellPosition)
+                }
+            }
+            }
+        }
         return reusableList
-end
+    }
+    
 
-
--- throws Exception
-function CellPositionsUtil:getAllSurrounding(geographicMapInterface, occupyList, reusableList)
-        reusableList:clear()
-        for index = occupyList:size() - 1, 0, -1 do
-            local layerGeographicMapCellPosition = occupyList:get(index)
-            local surroundingGeographicMapCellPositionList = self:getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, self.reusableSingleThreadedSurroundingList)
-            for index2 = surroundingGeographicMapCellPositionList:size() - 1, 0, -1 do
-                local geographicMapCellPosition = surroundingGeographicMapCellPositionList:get(index2)
-                if not reusableList:contains(geographicMapCellPosition) and not occupyList:contains(geographicMapCellPosition) then
-                    reusableList:add(geographicMapCellPosition)
-                end
-            end
-        end
+    getAllSurrounding(geographicMapInterface, occupyList, reusableList) {
+        reusableList.clear()
+        if (true) {
+            var index = JR.i32(occupyList.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            var layerGeographicMapCellPosition = occupyList.get(index)
+            var surroundingGeographicMapCellPositionList = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, _reusableSingleThreadedSurroundingList)
+            if (true) {
+                var index2 = JR.i32(surroundingGeographicMapCellPositionList.size() - 1)
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index2 = JR.i32(index2 - 1)
+                    }
+                    jfirst = false
+                    if (!((index2 >= 0))) break
+                var geographicMapCellPosition = surroundingGeographicMapCellPositionList.get(index2)
+                if ((!reusableList.contains(geographicMapCellPosition) && !occupyList.contains(geographicMapCellPosition))) {
+                    reusableList.add(geographicMapCellPosition)
+                }
+                }
+            }
+            }
+        }
         return reusableList
-end
+    }
+    
 
-
--- throws Exception
-function CellPositionsUtil:getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList)
-        reusableSurroundingList:clear()
-        local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local row = 0
-        local column = 0
-        for index = 0, 8 - 1 do
-            column = layerGeographicMapCellPosition:getColumn() + self.surroundArray[index + 1][1]
-            row = layerGeographicMapCellPosition:getRow() + self.surroundArray[index + 1][2]
-            if tiledLayer:isOnTileLayer(column, row) then
-                local geographicMapCellPosition = geographicMapCellPositionFactory:getAt(column, row)
-                reusableSurroundingList:add(geographicMapCellPosition)
-            end
-        end
+    getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList) {
+        reusableSurroundingList.clear()
+        var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        var row = 0
+        var column = 0
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < 8))) break
+            column = (layerGeographicMapCellPosition.getColumn() + _surroundArray[index][0])
+            row = (layerGeographicMapCellPosition.getRow() + _surroundArray[index][1])
+            if (tiledLayer.isOnTileLayer(column, row)) {
+                var geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
+                reusableSurroundingList.add(geographicMapCellPosition)
+            }
+            }
+        }
         return reusableSurroundingList
-end
+    }
+}
 
-CellPositionsUtil.instance = CellPositionsUtil.new()
-
-return CellPositionsUtil
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
+import "./BasicGeographicMapCellPositionFactory" for BasicGeographicMapCellPositionFactory
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./BasicGeographicMap" for BasicGeographicMap
 

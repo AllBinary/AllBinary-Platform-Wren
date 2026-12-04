@@ -1,51 +1,57 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles
 
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class OrthogonalLightingOpenGLProcessorFactory is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OrthogonalLightingOpenGLProcessorFactory.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  sceneLightingOrthogonalModeOpenGLProcessor { _sceneLightingOrthogonalModeOpenGLProcessor }
+  sceneLightingOrthogonalModeOpenGLProcessor=(value) { _sceneLightingOrthogonalModeOpenGLProcessor = value }
+  sceneLightsOrthogonalModeOpenGLProcessor { _sceneLightsOrthogonalModeOpenGLProcessor }
+  sceneLightsOrthogonalModeOpenGLProcessor=(value) { _sceneLightsOrthogonalModeOpenGLProcessor = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_OrthogonalLightingOpenGLProcessorFactory() {
+    _sceneLightingOrthogonalModeOpenGLProcessor = null
+    _sceneLightsOrthogonalModeOpenGLProcessor = null
+        _sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+        _sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+  }
 
-local OrthogonalLightingOpenGLProcessorFactory = {}
-OrthogonalLightingOpenGLProcessorFactory.__index = OrthogonalLightingOpenGLProcessorFactory
-OrthogonalLightingOpenGLProcessorFactory.className = "OrthogonalLightingOpenGLProcessorFactory"
+  construct new() {
+    super()
+    initFields_OrthogonalLightingOpenGLProcessorFactory()
+  }
+    
 
-function OrthogonalLightingOpenGLProcessorFactory:_init_fields()
-    self.sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-    self.sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-end
-
-function OrthogonalLightingOpenGLProcessorFactory.new()
-    local self = setmetatable({}, OrthogonalLightingOpenGLProcessorFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function OrthogonalLightingOpenGLProcessorFactory.getInstance()
+    static getInstance() {
         return OrthogonalLightingOpenGLProcessorFactory.instance
-end
+    }
+}
 
-OrthogonalLightingOpenGLProcessorFactory.instance = OrthogonalLightingOpenGLProcessorFactory.new()
-
-return OrthogonalLightingOpenGLProcessorFactory
+import "./NullOpenGLProcessorFactory" for NullOpenGLProcessorFactory
+import "./OpenGLProcessor" for OpenGLProcessor
 

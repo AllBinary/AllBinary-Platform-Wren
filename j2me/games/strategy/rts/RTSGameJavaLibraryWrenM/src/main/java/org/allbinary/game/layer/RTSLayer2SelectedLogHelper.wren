@@ -1,106 +1,113 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local RTSLayer2LogHelper = require("org.allbinary.game.layer.RTSLayer2LogHelper")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./RTSLayer2LogHelper" for RTSLayer2LogHelper
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSLayer2SelectedLogHelper is RTSLayer2LogHelper {
+    static instanceC {
+    if (__instanceC_set == null) {
+      __instanceC_set = true
+      __instanceC = RTSLayer2SelectedLogHelper.new()
+    }
+    return __instanceC
+  }
+  static instanceC=(value) {
+    __instanceC_set = true
+    __instanceC = value
+  }
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  TRACK_TO_FIRE_OR_MOVE { _TRACK_TO_FIRE_OR_MOVE }
+  TRACK_TO_FIRE_OR_MOVE=(value) { _TRACK_TO_FIRE_OR_MOVE = value }
+  BUILDING_CHASE { _BUILDING_CHASE }
+  BUILDING_CHASE=(value) { _BUILDING_CHASE = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSLayer2SelectedLogHelper() {
+    _logUtil = null
+    _TRACK_TO_FIRE_OR_MOVE = null
+    _BUILDING_CHASE = null
+        _logUtil = LogUtil.getInstance()
+        _TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove"
+        _BUILDING_CHASE = "buildingChase"
+  }
 
-local RTSLayer2SelectedLogHelper = {}
-RTSLayer2SelectedLogHelper.__index = RTSLayer2SelectedLogHelper
-RTSLayer2SelectedLogHelper.className = "RTSLayer2SelectedLogHelper"
-setmetatable(RTSLayer2SelectedLogHelper, {__index = RTSLayer2LogHelper})
+  construct new() {
+    super()
+    initFields_RTSLayer2SelectedLogHelper()
+  }
+    
 
-function RTSLayer2SelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove"
-    self.BUILDING_CHASE = "buildingChase"
-end
-
-function RTSLayer2SelectedLogHelper.new()
-    local self = setmetatable(RTSLayer2LogHelper.new(), RTSLayer2SelectedLogHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function RTSLayer2SelectedLogHelper.getInstance()
+    static getInstance() {
         return RTSLayer2SelectedLogHelper.instanceC
-end
+    }
+    
 
+    steeringUp(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Up").toString(), this, _TRACK_TO_FIRE_OR_MOVE)
+    }
+    
 
-function RTSLayer2SelectedLogHelper:steeringUp(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Up")), self, self.TRACK_TO_FIRE_OR_MOVE)
-end
+    steeringFireOrStop(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop").toString(), this, _TRACK_TO_FIRE_OR_MOVE)
+    }
+    
 
+    buildingAbove(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" Building Above").toString(), this, _BUILDING_CHASE)
+    }
+    
 
-function RTSLayer2SelectedLogHelper:steeringFireOrStop(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Fire/All Stop")), self, self.TRACK_TO_FIRE_OR_MOVE)
-end
+    buildingChaseLeft(pathFindingLayerInterface, angle) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle).toString(), this, _BUILDING_CHASE)
+    }
+    
 
+    buildingChaseRight(pathFindingLayerInterface, angle) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle).toString(), this, _BUILDING_CHASE)
+    }
+    
 
-function RTSLayer2SelectedLogHelper:buildingAbove(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Above")), self, self.BUILDING_CHASE)
-end
+    buildingDown(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" Building Below").toString(), this, _BUILDING_CHASE)
+    }
+    
 
+    buildingChaseDown(pathFindingLayerInterface, angle) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle).toString(), this, _BUILDING_CHASE)
+    }
+    
 
-function RTSLayer2SelectedLogHelper:buildingChaseLeft(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Left: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
+    buildingChaseUp(pathFindingLayerInterface, angle) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle).toString(), this, _BUILDING_CHASE)
+    }
+    
 
+    buildingLeft(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" Building Left").toString(), this, _BUILDING_CHASE)
+    }
+    
 
-function RTSLayer2SelectedLogHelper:buildingChaseRight(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Right: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
+    buildingRight(pathFindingLayerInterface) {
+        _logUtil.putF(StringMaker.new().append(pathFindingLayerInterface.getName()).append(" Building Right").toString(), this, _BUILDING_CHASE)
+    }
+}
 
-
-function RTSLayer2SelectedLogHelper:buildingDown(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Below")), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseDown(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Down: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingChaseUp(pathFindingLayerInterface, angle)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" steering - Going Up: "):appendint(angle)), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingLeft(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Left")), self, self.BUILDING_CHASE)
-end
-
-
-function RTSLayer2SelectedLogHelper:buildingRight(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(" Building Right")), self, self.BUILDING_CHASE)
-end
-
-RTSLayer2SelectedLogHelper.instanceC = RTSLayer2SelectedLogHelper.new()
-
-return RTSLayer2SelectedLogHelper
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "./PathFindingLayerInterface" for PathFindingLayerInterface
 

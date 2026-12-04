@@ -1,84 +1,68 @@
--- Generated Code Do Not Modify
--- package org.platform
+// Generated Code Do Not Modify
+// package org.platform
 
--- local InputStream = require("java.io.InputStream")
+import "../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class OpenGLResources is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = OpenGLResources.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_OpenGLResources() {
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  construct new() {
+    super()
+    initFields_OpenGLResources()
+  }
+    
 
-local OpenGLResources = {}
-OpenGLResources.__index = OpenGLResources
-OpenGLResources.className = "OpenGLResources"
-
-function OpenGLResources.new()
-    local self = setmetatable({}, OpenGLResources)
-    return self
-end
-
-
-function OpenGLResources.getInstance()
+    static getInstance() {
         return OpenGLResources.instance
-end
+    }
+    
 
+    init() {
+    }
+    
 
-function OpenGLResources:init()
-end
+    isExcluded(name) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    getIdentifier(name, defType, defPackage) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function OpenGLResources:isExcluded(name)
-        error(java_exception("RuntimeException"), 0)
-end
+    openRawResource(id) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    openRawResourceFromName(resourceName) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
-function OpenGLResources:getIdentifier(name, defType, defPackage)
-        error(java_exception("RuntimeException"), 0)
-end
+    getResourceAsStream(resourceName) {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+    
 
+    getPackageName() {
+        Fiber.abort(JR.exception("RuntimeException", ""))
+    }
+}
 
--- throws Exception
-function OpenGLResources:openRawResource(id)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLResources:openRawResourceFromName(resourceName)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLResources:getResourceAsStream(resourceName)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLResources:getPackageName()
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLResources.instance = OpenGLResources.new()
-
-return OpenGLResources
+import "../../java/io/InputStream" for InputStream
 

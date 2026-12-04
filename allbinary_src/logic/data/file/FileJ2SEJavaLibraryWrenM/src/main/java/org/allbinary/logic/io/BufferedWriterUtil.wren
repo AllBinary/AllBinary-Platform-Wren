@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BufferedWriterUtil is JObject {
     static instance {
@@ -61,6 +61,8 @@ class BufferedWriterUtil is JObject {
     
 
     overwrite(jp1, jp2) {
+        if ((jp1 is String) && (jp2 is String)) return this.overwrite_jo1(jp1, jp2)
+        return this.overwrite_jo2(jp1, jp2)
     }
 
     overwrite_jo1(path, data) {

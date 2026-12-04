@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.resources
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicGameResources is JObject {
     static stringBuffer {

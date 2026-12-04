@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.part
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CountedLayerInterfaceFactoryPart is JObject {
     static NULL_COUNTED_LAYER_INTERFACE_FACTORY {

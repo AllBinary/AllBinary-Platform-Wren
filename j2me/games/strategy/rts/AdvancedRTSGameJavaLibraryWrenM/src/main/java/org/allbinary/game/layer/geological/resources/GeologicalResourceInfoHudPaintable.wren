@@ -1,84 +1,84 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.geological.resources
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local WaypointInfoHudPaintable = require("org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local KeyValueDrawCharArray = require("org.allbinary.graphics.draw.KeyValueDrawCharArray")
+import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable" for WaypointInfoHudPaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeologicalResourceInfoHudPaintable is WaypointInfoHudPaintable {
+    static RESOURCES { "Resources: " }
+  keyvalueDrawString { _keyvalueDrawString }
+  keyvalueDrawString=(value) { _keyvalueDrawString = value }
+  fontHeight { _fontHeight }
+  fontHeight=(value) { _fontHeight = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GeologicalResourceInfoHudPaintable() {
+    _keyvalueDrawString = null
+    _fontHeight = 0
+        
+        _fontHeight = 0
+  }
+    
 
-local GeologicalResourceInfoHudPaintable = {}
-GeologicalResourceInfoHudPaintable.__index = GeologicalResourceInfoHudPaintable
-GeologicalResourceInfoHudPaintable.className = "GeologicalResourceInfoHudPaintable"
-setmetatable(GeologicalResourceInfoHudPaintable, {__index = WaypointInfoHudPaintable})
+    construct new() {
+    super()
+    initFields_GeologicalResourceInfoHudPaintable()
+        _keyvalueDrawString = KeyValueDrawCharArray.new(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX)
+    }
+    
 
-function GeologicalResourceInfoHudPaintable:_init_fields()
-    self.keyvalueDrawString = nil
-    self.fontHeight = 0
-end
+    updateMeasurement(graphics) {
+        super.updateMeasurement(graphics)
+        var font = graphics.getFont()
+        _fontHeight = ((2 * font.getHeight()))
+    }
+    
 
+    updateSelectionInfo() {
+        super.updateSelectionInfo()
+        var rtsLayer = this.rtsLayerP
+        var list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        var total = 0
+        if (true) {
+            var index = list.size()
+            var jfirst = true
+            while (true) {
+                jfirst = false
+                if (!((Fn.new {
+index = JR.i32(index - 1)
+return index
+}.call() >= 0))) break
+            var geographicMapCellPosition = list.get(index)
+            total = JR.i32(total + geographicMapCellPosition.getGeologicalResource().getTotal())
+            }
+        }
+        _keyvalueDrawString.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits())
+    }
+    
 
-function GeologicalResourceInfoHudPaintable.new()
-    local self = setmetatable(WaypointInfoHudPaintable.new(), GeologicalResourceInfoHudPaintable)
-    self:_init_fields()
-        self.keyvalueDrawString = KeyValueDrawCharArray.new(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
-    return self
-end
+    paint(graphics) {
+        super.paint(graphics)
+        _keyvalueDrawString.paint(graphics, ((this.y + _fontHeight)))
+    }
+}
 
-
-function GeologicalResourceInfoHudPaintable:updateMeasurement(graphics)
-        WaypointInfoHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.fontHeight = (2 * font:getHeight())
-end
-
-
-function GeologicalResourceInfoHudPaintable:updateSelectionInfo()
-        WaypointInfoHudPaintable.updateSelectionInfo(self)
-        local rtsLayer = self.rtsLayerP
-        local list = rtsLayer.geographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-        local total = 0
-        do
-            local index = list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local geographicMapCellPosition = list:get(index)
-            total = total + (geographicMapCellPosition:getGeologicalResource():getTotal())
-            end
-        end
-        self.keyvalueDrawString:update(self:getPrimitiveLongUtil():getCharArray(total), self:getPrimitiveLongUtil():getCurrentTotalDigits())
-end
-
-
-function GeologicalResourceInfoHudPaintable:paint(graphics)
-        WaypointInfoHudPaintable.paint(self, graphics)
-        self.keyvalueDrawString:paint(graphics, (self.y + self.fontHeight))
-end
-
-GeologicalResourceInfoHudPaintable.RESOURCES = "Resources: "
-
-return GeologicalResourceInfoHudPaintable
+import "../../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../../org/allbinary/game/layer/RTSLayer" for RTSLayer
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../org/allbinary/graphics/draw/KeyValueDrawCharArray" for KeyValueDrawCharArray
+import "./GeologicalGeographicMapCellPosition" for GeologicalGeographicMapCellPosition
 

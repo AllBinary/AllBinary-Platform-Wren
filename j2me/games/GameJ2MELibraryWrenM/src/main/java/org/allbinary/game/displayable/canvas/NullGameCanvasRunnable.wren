@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NullGameCanvasRunnable is JObject {
     static NULL_GAME_CANVAS_RUNNABLE {

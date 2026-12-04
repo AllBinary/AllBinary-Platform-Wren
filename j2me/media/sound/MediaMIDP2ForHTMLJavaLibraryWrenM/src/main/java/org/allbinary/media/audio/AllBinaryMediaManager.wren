@@ -1,105 +1,96 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
 
--- local Manager = require("javax.microedition.media.Manager")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local Player = require("javax.microedition.media.Player")
-local TsUtil = require("org.allbinary.TsUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+//MediaMIDP2ForHTMLJavaLibrary
+class AllBinaryMediaManager is JObject {
+    static THIS { "AllBinaryMediaManagerHTML5" }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AllBinaryMediaManager() {
+  }
+    
 
---MediaMIDP2ForHTMLJavaLibrary
-local AllBinaryMediaManager = {}
-AllBinaryMediaManager.__index = AllBinaryMediaManager
-AllBinaryMediaManager.className = "AllBinaryMediaManager"
+    construct new() {
+    super()
+    initFields_AllBinaryMediaManager()
+    }
+    
 
-
-function AllBinaryMediaManager.new()
-    local self = setmetatable({}, AllBinaryMediaManager)
-    return self
-end
-
-
-function AllBinaryMediaManager.isMuted()
+    static isMuted() {
         return false
-end
+    }
+    
 
+    static setMuted(aMuted) {
+    }
+    
 
-function AllBinaryMediaManager.setMuted(aMuted)
-end
-
-
-function AllBinaryMediaManager.update()
+    static update() {
         return true
-end
+    }
+    
 
+    static init(soundsFactoryInterface) {
+        var logUtil = LogUtil.getInstance()
+        var commonString = CommonStrings.getInstance()
+        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
+        ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
+        Sounds.new(soundsFactoryInterface).init()
+    }
+    
 
--- throws Exception
-function AllBinaryMediaManager.init(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonString = CommonStrings.getInstance()
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
-        ProgressCanvasFactory.getInstance():addNormalPortion(50, "Media Manager")
-        Sounds.new(soundsFactoryInterface):init()
-end
+    static shutdown(soundsFactoryInterface) {
+        Sounds.new(soundsFactoryInterface).stopAll()
+        Sounds.new(soundsFactoryInterface).closeAll()
+        TsUtil.getInstance().gc()
+    }
+    
 
-
--- throws Exception
-function AllBinaryMediaManager.shutdown(soundsFactoryInterface)
-        Sounds.new(soundsFactoryInterface):stopAll()
-        Sounds.new(soundsFactoryInterface):closeAll()
-        TsUtil.getInstance():gc()
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.createPlayer(resource)
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
-            if TsUtil.getInstance():compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0 then
+    static createPlayer(resource) {
+        if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
+            if ((TsUtil.getInstance().compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0)) {
                 return Manager.createPlayer(resource)
-            else
-                return Manager.createPlayer(string.sub(resource, (0) + 1, #resource - 4))
-            end
-        else
+            } else {
+                return Manager.createPlayer(JR.substring(resource, 0, JR.i32(JR.length(resource) - 4)))
+            }
+        } else {
             return NoPlayer.NO_PLAYER
-        end
-end
+        }
+    }
+    
 
-
--- throws MediaException
-function AllBinaryMediaManager.playTone(frequency, time, volume)
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
+    static playTone(frequency, time, volume) {
+        if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             Manager.playTone(frequency, time, volume)
-        end
-end
+        }
+    }
+}
 
-AllBinaryMediaManager.THIS = "AllBinaryMediaManagerHTML5"
-
-return AllBinaryMediaManager
+import "../../../../javax/microedition/media/Manager" for Manager
+import "../../../../javax/microedition/media/MediaException" for MediaException
+import "../../../../javax/microedition/media/Player" for Player
+import "../../../../org/allbinary/TsUtil" for TsUtil
+import "../../../../org/allbinary/game/configuration/feature/Features" for Features
+import "../../../../org/allbinary/game/configuration/feature/GameFeatureFactory" for GameFeatureFactory
+import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "./Sounds" for Sounds
+import "./SoundsFactoryInterface" for SoundsFactoryInterface
+import "./NoPlayer" for NoPlayer
 

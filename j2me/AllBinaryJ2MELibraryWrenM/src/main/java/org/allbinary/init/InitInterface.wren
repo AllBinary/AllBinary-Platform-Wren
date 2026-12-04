@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.init
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class InitInterface is JObject {
     

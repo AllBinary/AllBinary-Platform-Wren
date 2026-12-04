@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.thread
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../java/lang/Runnable" for Runnable
 
 class RunnableInterface is JObject {

@@ -59,4 +59,5 @@ class J2SEMath is JObject {
     }
 }
 
+import "../../../../java/lang/Math" for Math
 

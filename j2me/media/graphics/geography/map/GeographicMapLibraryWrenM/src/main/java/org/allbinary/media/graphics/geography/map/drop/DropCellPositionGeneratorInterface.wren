@@ -1,61 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.drop
 
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class DropCellPositionGeneratorInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    getName() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getName"))
+    }
+    
 
--- Java interface
-local DropCellPositionGeneratorInterface = {}
-DropCellPositionGeneratorInterface.__index = DropCellPositionGeneratorInterface
-DropCellPositionGeneratorInterface.className = "DropCellPositionGeneratorInterface"
+    update(allBinaryGameLayerManager, geographicMapInterface) {
+        Fiber.abort(JR.exception("AbstractMethodError", "update"))
+    }
+    
 
+    processTick(allBinaryLayerManager) {
+        Fiber.abort(JR.exception("AbstractMethodError", "processTick"))
+    }
+    
 
-function DropCellPositionGeneratorInterface:getName()
-    error("abstract method getName")
-end
+    isDropAllowedAt(geographicMapCellPosition) {
+        Fiber.abort(JR.exception("AbstractMethodError", "isDropAllowedAt"))
+    }
+}
 
-
--- throws Exception
-function DropCellPositionGeneratorInterface:update(allBinaryGameLayerManager, geographicMapInterface)
-    error("abstract method update")
-end
-
-
--- throws Exception
-function DropCellPositionGeneratorInterface:processTick(allBinaryLayerManager)
-    error("abstract method processTick")
-end
-
-
--- throws Exception
-function DropCellPositionGeneratorInterface:isDropAllowedAt(geographicMapCellPosition)
-    error("abstract method isDropAllowedAt")
-end
-
-return DropCellPositionGeneratorInterface
+import "../../../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
+import "../../../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
 

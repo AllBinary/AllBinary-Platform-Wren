@@ -1,47 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.drop
 
-local BaseDropCellPositionGenerator = require("org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "./BaseDropCellPositionGenerator" for BaseDropCellPositionGenerator
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class NullDropCellPositionGenerator is BaseDropCellPositionGenerator {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = NullDropCellPositionGenerator.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_NullDropCellPositionGenerator() {
+  }
 
-local NullDropCellPositionGenerator = {}
-NullDropCellPositionGenerator.__index = NullDropCellPositionGenerator
-NullDropCellPositionGenerator.className = "NullDropCellPositionGenerator"
-setmetatable(NullDropCellPositionGenerator, {__index = BaseDropCellPositionGenerator})
+  construct new() {
+    super()
+    initFields_NullDropCellPositionGenerator()
+  }
+    
 
-function NullDropCellPositionGenerator.new()
-    local self = setmetatable(BaseDropCellPositionGenerator.new(), NullDropCellPositionGenerator)
-    return self
-end
-
-
-function NullDropCellPositionGenerator.getInstance()
+    static getInstance() {
         return NullDropCellPositionGenerator.instance
-end
+    }
+}
 
-NullDropCellPositionGenerator.instance = NullDropCellPositionGenerator.new()
-
-return NullDropCellPositionGenerator
 

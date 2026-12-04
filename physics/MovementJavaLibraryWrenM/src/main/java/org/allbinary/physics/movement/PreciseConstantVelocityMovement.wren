@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.physics.movement
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasicConstantVelocityMovement" for BasicConstantVelocityMovement
 
 class PreciseConstantVelocityMovement is BasicConstantVelocityMovement {

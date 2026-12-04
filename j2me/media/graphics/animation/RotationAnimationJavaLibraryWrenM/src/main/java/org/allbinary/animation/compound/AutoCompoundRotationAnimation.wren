@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.compound
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/animation/RotationAnimation" for RotationAnimation
 
 class AutoCompoundRotationAnimation is RotationAnimation {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.image
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 import "./ImageCacheBase" for ImageCacheBase
 
 class ImageCache is ImageCacheBase {

@@ -1,136 +1,172 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local CharArrayFactory = require("org.allbinary.logic.java.character.CharArrayFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local CommonButtons = require("org.allbinary.input.motion.button.CommonButtons")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./SelectionHudPaintable" for SelectionHudPaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class UpgradableRTSLayerHudPaintable is SelectionHudPaintable {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = UpgradableRTSLayerHudPaintable.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  PERCENT { _PERCENT }
+  PERCENT=(value) { _PERCENT = value }
+  rtsLayer { _rtsLayer }
+  rtsLayer=(value) { _rtsLayer = value }
+  costY { _costY }
+  costY=(value) { _costY = value }
+  costY1 { _costY1 }
+  costY1=(value) { _costY1 = value }
+  percentCompleteX2 { _percentCompleteX2 }
+  percentCompleteX2=(value) { _percentCompleteX2 = value }
+  rtsLayerCompositePaintableLateInit { _rtsLayerCompositePaintableLateInit }
+  rtsLayerCompositePaintableLateInit=(value) { _rtsLayerCompositePaintableLateInit = value }
+  charHeight { _charHeight }
+  charHeight=(value) { _charHeight = value }
+  charWidth { _charWidth }
+  charWidth=(value) { _charWidth = value }
+  percentComplete { _percentComplete }
+  percentComplete=(value) { _percentComplete = value }
+  percentCompleteX { _percentCompleteX }
+  percentCompleteX=(value) { _percentCompleteX = value }
+  percentCompleteArray { _percentCompleteArray }
+  percentCompleteArray=(value) { _percentCompleteArray = value }
+  currentTotalDigits { _currentTotalDigits }
+  currentTotalDigits=(value) { _currentTotalDigits = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_UpgradableRTSLayerHudPaintable() {
+    _PERCENT = null
+    _rtsLayer = null
+    _costY = 0
+    _costY1 = 0
+    _percentCompleteX2 = 0
+    _rtsLayerCompositePaintableLateInit = null
+    _charHeight = 0
+    _charWidth = 0
+    _percentComplete = 0
+    _percentCompleteX = 0
+    _percentCompleteArray = null
+    _currentTotalDigits = 0
+        _PERCENT = "\%"
+        _rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance()
+        _costY = 0
+        _costY1 = 0
+        _percentCompleteX2 = 0
+        _rtsLayerCompositePaintableLateInit = null
+        _charHeight = 0
+        _charWidth = 0
+        _percentComplete = 0
+        _percentCompleteX = 0
+        _percentCompleteArray = CharArrayFactory.getInstance().getZeroCharArray()
+        _currentTotalDigits = 0
+  }
+    
 
-local UpgradableRTSLayerHudPaintable = {}
-UpgradableRTSLayerHudPaintable.__index = UpgradableRTSLayerHudPaintable
-UpgradableRTSLayerHudPaintable.className = "UpgradableRTSLayerHudPaintable"
-setmetatable(UpgradableRTSLayerHudPaintable, {__index = SelectionHudPaintable})
-
-function UpgradableRTSLayerHudPaintable:_init_fields()
-    self.PERCENT = "%"
-    self.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-    self.costY = 0
-    self.costY1 = 0
-    self.percentCompleteX2 = 0
-    self.rtsLayerCompositePaintableLateInit = nil
-    self.charHeight = 0
-    self.charWidth = 0
-    self.percentComplete = 0
-    self.percentCompleteX = 0
-    self.percentCompleteArray = CharArrayFactory.getInstance():getZeroCharArray()
-    self.currentTotalDigits = 0
-end
-
-
-function UpgradableRTSLayerHudPaintable.getInstance()
+    static getInstance() {
         return UpgradableRTSLayerHudPaintable.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_UpgradableRTSLayerHudPaintable()
+    }
+    
 
-function UpgradableRTSLayerHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), UpgradableRTSLayerHudPaintable)
-    self:_init_fields()
-    return self
-end
+    updateMeasurement(graphics) {
+        super.updateMeasurement(graphics)
+        var font = graphics.getFont()
+        _charHeight = font.getHeight()
+        _charWidth = MyFontProcessor.defaultCharWidth(font)
+    }
+    
 
+    update() {
+        super.update()
+        var commonButtons = CommonButtons.getInstance()
+        _costY = ((this.y + commonButtons.STANDARD_BUTTON_SIZE))
+        _costY1 = (((this.y + commonButtons.STANDARD_BUTTON_SIZE) - _charHeight))
+        _percentCompleteX2 = ((this.imageX + commonButtons.STANDARD_BUTTON_SIZE) - _charWidth)
+        var displayInfoSingleton = DisplayInfoSingleton.getInstance()
+        if ((displayInfoSingleton.getLastWidth() > 320)) {
+            _rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable.new(this)
+        } else {
+            _rtsLayerCompositePaintableLateInit = RTSLayerCompositePaintable.new(this)
+        }
+    }
+    
 
-function UpgradableRTSLayerHudPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.charHeight = font:getHeight()
-        self.charWidth = MyFontProcessor.defaultCharWidth(font)
-end
+    updateSelectionInfo() {
+        var rtsLayer = this.getRtsLayer()
+        _rtsLayerCompositePaintableLateInit.update(rtsLayer)
+        this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
+        this.setName(rtsLayer.getName())
+    }
+    
 
+    updateInfo() {
+        var rtsLayer = this.getRtsLayer()
+        _percentComplete = rtsLayer.getPercentComplete()
+        if ((_percentComplete < 10)) {
+            _percentCompleteX = 32
+        } else if ((_percentComplete < 100)) {
+            _percentCompleteX = 24
+        } else {
+            _percentCompleteX = 16
+        }
+        _percentCompleteArray = this.getPrimitiveLongUtil().getCharArray(_percentComplete)
+        _currentTotalDigits = this.getPrimitiveLongUtil().getCurrentTotalDigits()
+    }
+    
 
-function UpgradableRTSLayerHudPaintable:update()
-        SelectionHudPaintable.update(self)
-        local commonButtons = CommonButtons.getInstance()
-        self.costY = (self.y + commonButtons.STANDARD_BUTTON_SIZE)
-        self.costY1 = (self.y + commonButtons.STANDARD_BUTTON_SIZE - self.charHeight)
-        self.percentCompleteX2 = self.imageX + commonButtons.STANDARD_BUTTON_SIZE - self.charWidth
-        local displayInfoSingleton = DisplayInfoSingleton.getInstance()
-        if displayInfoSingleton:getLastWidth() > 320 then
-            self.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable.new(self)
-        else
-            self.rtsLayerCompositePaintableLateInit = RTSLayerCompositePaintable.new(self)
-        end
-end
+    paint(graphics) {
+        super.paint(graphics)
+        _rtsLayerCompositePaintableLateInit.paint(graphics)
+        graphics.drawChars(_percentCompleteArray, 0, _currentTotalDigits, (this.imageX + _percentCompleteX), _costY, 0)
+        graphics.drawString(_PERCENT, _percentCompleteX2, _costY, 0)
+        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
+    }
+    
 
+    setRtsLayer(rtsLayer) {
+        _rtsLayer = rtsLayer
+    }
+    
 
-function UpgradableRTSLayerHudPaintable:updateSelectionInfo()
-        local rtsLayer = self:getRtsLayer()
-        self.rtsLayerCompositePaintableLateInit:update(rtsLayer)
-        self:setAnimationInterface(rtsLayer:getVerticleBuildAnimationInterface())
-        self:setName(rtsLayer:getName())
-end
+    getRtsLayer() {
+        return _rtsLayer
+    }
+}
 
-
-function UpgradableRTSLayerHudPaintable:updateInfo()
-        local rtsLayer = self:getRtsLayer()
-        self.percentComplete = rtsLayer:getPercentComplete()
-        if self.percentComplete < 10 then
-            self.percentCompleteX = 32
-        elseif self.percentComplete < 100 then
-            self.percentCompleteX = 24
-        else
-            self.percentCompleteX = 16
-        end
-        self.percentCompleteArray = self:getPrimitiveLongUtil():getCharArray(self.percentComplete)
-        self.currentTotalDigits = self:getPrimitiveLongUtil():getCurrentTotalDigits()
-end
-
-
-function UpgradableRTSLayerHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.rtsLayerCompositePaintableLateInit:paint(graphics)
-        graphics:drawChars(self.percentCompleteArray, 0, self.currentTotalDigits, self.imageX + self.percentCompleteX, self.costY, 0)
-        graphics:drawString(self.PERCENT, self.percentCompleteX2, self.costY, 0)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-
-function UpgradableRTSLayerHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayer = rtsLayer
-end
-
-
-function UpgradableRTSLayerHudPaintable:getRtsLayer()
-        return self.rtsLayer
-end
-
-UpgradableRTSLayerHudPaintable.instance = UpgradableRTSLayerHudPaintable.new()
-
-return UpgradableRTSLayerHudPaintable
+import "../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
+import "../../../../org/allbinary/logic/java/character/CharArrayFactory" for CharArrayFactory
+import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../org/allbinary/input/motion/button/CommonButtons" for CommonButtons
+import "./RTSLayerCompositePaintable" for RTSLayerCompositePaintable
+import "./UpgradableWideRTSLayerPaintable" for UpgradableWideRTSLayerPaintable
+import "./RTSLayer" for RTSLayer
 

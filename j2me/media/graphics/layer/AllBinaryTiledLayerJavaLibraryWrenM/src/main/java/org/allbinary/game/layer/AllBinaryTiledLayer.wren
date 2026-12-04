@@ -1,200 +1,243 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PaintableInterface = require("org.allbinary.graphics.paint.PaintableInterface")
-local Layer = require("org.allbinary.layer.Layer")
-local NamedInterface = require("org.allbinary.layer.NamedInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/layer/Layer" for Layer
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class AllBinaryTiledLayer is Layer {
+  cellWidth { _cellWidth }
+  cellWidth=(value) { _cellWidth = value }
+  cellHeight { _cellHeight }
+  cellHeight=(value) { _cellHeight = value }
+  halfWidth { _halfWidth }
+  halfWidth=(value) { _halfWidth = value }
+  halfHeight { _halfHeight }
+  halfHeight=(value) { _halfHeight = value }
+  halfCellWidth { _halfCellWidth }
+  halfCellWidth=(value) { _halfCellWidth = value }
+  halfCellHeight { _halfCellHeight }
+  halfCellHeight=(value) { _halfCellHeight = value }
+  dataId { _dataId }
+  dataId=(value) { _dataId = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AllBinaryTiledLayer() {
+    _cellWidth = 0
+    _cellHeight = 0
+    _halfWidth = 0
+    _halfHeight = 0
+    _halfCellWidth = 0
+    _halfCellHeight = 0
+    _dataId = null
+        
+        
+        
+        
+        
+        
+        
+  }
+    
 
-local AllBinaryTiledLayer = {}
-AllBinaryTiledLayer.__index = AllBinaryTiledLayer
-AllBinaryTiledLayer.className = "AllBinaryTiledLayer"
-setmetatable(AllBinaryTiledLayer, {__index = Layer})
+    construct new(dataId, width, height, cellWidth, cellHeight) {
+        super(0, 0)
+        initFields_AllBinaryTiledLayer()
+        _dataId = dataId
+        this.setLayerWidth(width)
+        this.setLayerHeight(height)
+        super.setPosition(0, 0, 0)
+        _cellWidth = cellWidth
+        _cellHeight = cellHeight
+        _halfWidth = (JR.shr(this.getWidth(), 1))
+        _halfHeight = (JR.shr(this.getHeight(), 1))
+        _halfCellWidth = (JR.shr(cellWidth, 1))
+        _halfCellHeight = (JR.shr(cellHeight, 1))
+    }
+    
 
-function AllBinaryTiledLayer:_init_fields()
-    self.cellWidth = nil
-    self.cellHeight = nil
-    self.halfWidth = nil
-    self.halfHeight = nil
-    self.halfCellWidth = nil
-    self.halfCellHeight = nil
-    self.dataId = nil
-end
+    setCells(mapTwoDArray) {
+        var stringBuffer = StringMaker.new()
+        stringBuffer.append("Start: r: ")
+        stringBuffer.appendint(mapTwoDArray.count)
+        stringBuffer.append(" c: ")
+        stringBuffer.appendint(mapTwoDArray[0].count)
+        stringBuffer.append(" rows: ")
+        stringBuffer.appendint(this.getRows())
+        stringBuffer.append(" columns: ")
+        stringBuffer.appendint(this.getColumns())
+        this.logUtil.putF(stringBuffer.toString(), this, "setCells")
+        var rows = this.getRows()
+        var columns = this.getColumns()
+        if (true) {
+            var col = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    col = JR.i32(col + 1)
+                }
+                jfirst = false
+                if (!((col < columns))) break
+            if (true) {
+                var row = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        row = JR.i32(row + 1)
+                    }
+                    jfirst = false
+                    if (!((row < rows))) break
+                this.setCell(col, row, mapTwoDArray[row][col])
+                }
+            }
+            }
+        }
+    }
+    
 
+    updateCells(mapTwoDArray, fromTileId, toTileId) {
+        var rows = this.getRows()
+        var columns = this.getColumns()
+        if (true) {
+            var col = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    col = JR.i32(col + 1)
+                }
+                jfirst = false
+                if (!((col < columns))) break
+            if (true) {
+                var row = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        row = JR.i32(row + 1)
+                    }
+                    jfirst = false
+                    if (!((row < rows))) break
+                if ((fromTileId == mapTwoDArray[row][col])) {
+                    mapTwoDArray[row][col] = toTileId
+                    this.setCell(col, row, mapTwoDArray[row][col])
+                }
+                }
+            }
+            }
+        }
+    }
+    
 
-function AllBinaryTiledLayer.new(dataId, width, height, cellWidth, cellHeight)
-    local self = setmetatable(Layer.new(0, 0), AllBinaryTiledLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self.dataId = dataId
-        self:setLayerWidth(width)
-        self:setLayerHeight(height)
-        Layer.setPosition(self, 0, 0, 0)
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.halfWidth = (((self:getWidth()) // (1 << (1))))
-        self.halfHeight = (((self:getHeight()) // (1 << (1))))
-        self.halfCellWidth = (((cellWidth) // (1 << (1))))
-        self.halfCellHeight = (((cellHeight) // (1 << (1))))
-    return self
-end
+    getName() {
+        return JR.className(this)
+    }
+    
 
+    paint(graphics) {
+    }
+    
 
-function AllBinaryTiledLayer:setCells(mapTwoDArray)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Start: r: ")
-        stringBuffer:appendint((mapTwoDArray.n or #mapTwoDArray))
-        stringBuffer:append(" c: ")
-        stringBuffer:appendint((mapTwoDArray[1].n or #mapTwoDArray[1]))
-        stringBuffer:append(" rows: ")
-        stringBuffer:appendint(self:getRows())
-        stringBuffer:append(" columns: ")
-        stringBuffer:appendint(self:getColumns())
-        self.logUtil:putF(tostring(stringBuffer), self, "setCells")
-        local rows = self:getRows()
-        local columns = self:getColumns()
-        for col = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                self:setCell(col, row, mapTwoDArray[row + 1][col + 1])
-            end
-        end
-end
+    paintThreed(graphics) {
+    }
+    
 
+    getX2() {
+        return (this.x + this.getWidth())
+    }
+    
 
-function AllBinaryTiledLayer:updateCells(mapTwoDArray, fromTileId, toTileId)
-        local rows = self:getRows()
-        local columns = self:getColumns()
-        for col = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                if fromTileId == mapTwoDArray[row + 1][col + 1] then
-                    mapTwoDArray[row + 1][col + 1] = toTileId
-                    self:setCell(col, row, mapTwoDArray[row + 1][col + 1])
-                end
-            end
-        end
-end
+    getY2() {
+        return (this.y + this.getHeight())
+    }
+    
 
+    getZ2() {
+        return JR.i32(((this.z + this.getDepth())))
+    }
+    
 
-function AllBinaryTiledLayer:getName()
-        return getmetatable(self).className
-end
+    getCellWidth() {
+        return _cellWidth
+    }
+    
 
+    getCellHeight() {
+        return _cellHeight
+    }
+    
 
-function AllBinaryTiledLayer:paint(graphics)
-end
-
-
-function AllBinaryTiledLayer:paintThreed(graphics)
-end
-
-
-function AllBinaryTiledLayer:getX2()
-        return self.x + self:getWidth()
-end
-
-
-function AllBinaryTiledLayer:getY2()
-        return self.y + self:getHeight()
-end
-
-
-function AllBinaryTiledLayer:getZ2()
-        return java_int((self.z + self:getDepth()))
-end
-
-
-function AllBinaryTiledLayer:getCellWidth()
-        return self.cellWidth
-end
-
-
-function AllBinaryTiledLayer:getCellHeight()
-        return self.cellHeight
-end
-
-
-function AllBinaryTiledLayer:getCell(col, row)
+    getCell(col, row) {
         return -1
-end
+    }
+    
 
-
-function AllBinaryTiledLayer:getColumns()
+    getColumns() {
         return -1
-end
+    }
+    
 
-
-function AllBinaryTiledLayer:getRows()
+    getRows() {
         return -1
-end
+    }
+    
 
+    setCell(col, row, tileIndex) {
+    }
+    
 
-function AllBinaryTiledLayer:setCell(col, row, tileIndex)
-end
+    getHalfWidth() {
+        return _halfWidth
+    }
+    
 
+    getHalfHeight() {
+        return _halfHeight
+    }
+    
 
-function AllBinaryTiledLayer:getHalfWidth()
-        return self.halfWidth
-end
+    getDataId() {
+        return _dataId
+    }
+    
 
+    getHalfCellWidth() {
+        return _halfCellWidth
+    }
+    
 
-function AllBinaryTiledLayer:getHalfHeight()
-        return self.halfHeight
-end
+    getHalfCellHeight() {
+        return _halfCellHeight
+    }
+    
 
-
-function AllBinaryTiledLayer:getDataId()
-        return self.dataId
-end
-
-
-function AllBinaryTiledLayer:getHalfCellWidth()
-        return self.halfCellWidth
-end
-
-
-function AllBinaryTiledLayer:getHalfCellHeight()
-        return self.halfCellHeight
-end
-
-
-function AllBinaryTiledLayer:isOnTileLayer(column, row)
-        if self:getColumns() > column and self:getRows() > row and row >= 0 and column >= 0 then
+    isOnTileLayer(column, row) {
+        if (((((this.getColumns() > column) && (this.getRows() > row)) && (row >= 0)) && (column >= 0))) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
-
-function AllBinaryTiledLayer:getAnimatedTile(animationTileIndex)
+    getAnimatedTile(animationTileIndex) {
         return animationTileIndex
-end
+    }
+}
 
-return AllBinaryTiledLayer
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../org/allbinary/graphics/paint/PaintableInterface" for PaintableInterface
+import "../../../../org/allbinary/layer/NamedInterface" for NamedInterface
+import "../../../../java/lang/Integer" for Integer
 

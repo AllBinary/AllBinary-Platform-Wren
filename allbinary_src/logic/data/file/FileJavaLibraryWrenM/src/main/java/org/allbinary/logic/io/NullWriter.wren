@@ -41,6 +41,8 @@ class NullWriter is Writer {
     
 
     write(jp1) {
+        if ((jp1 is Num)) return this.write_jo1(jp1)
+        return this.write_jo2(jp1)
     }
 
     write_jo1(c) {
@@ -48,6 +50,8 @@ class NullWriter is Writer {
     
 
     write(jp1, jp2, jp3) {
+        if ((jp1 is List) && (jp2 is Num) && (jp3 is Num)) return this.write_jo1(jp1, jp2, jp3)
+        return this.write_jo2(jp1, jp2, jp3)
     }
 
     write_jo1(cbuf, off, len) {

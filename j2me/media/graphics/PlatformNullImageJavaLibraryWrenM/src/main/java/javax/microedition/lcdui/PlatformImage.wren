@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package javax.microedition.lcdui
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 //PlatformNullImageJavaLibrary
 class PlatformImage is JObject {

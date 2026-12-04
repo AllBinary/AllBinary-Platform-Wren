@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.health
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class HealthBar is Paintable {

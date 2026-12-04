@@ -1,94 +1,83 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    isSelfUpgradeable() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isSelfUpgradeable"))
+    }
+    
 
--- Java interface
-local RTSInterface = {}
-RTSInterface.__index = RTSInterface
-RTSInterface.className = "RTSInterface"
+    isCompleted() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isCompleted"))
+    }
+    
 
+    getPercentComplete() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getPercentComplete"))
+    }
+    
 
-function RTSInterface:isSelfUpgradeable()
-    error("abstract method isSelfUpgradeable")
-end
+    getLevel() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getLevel"))
+    }
+    
 
+    getMaxLevel() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getMaxLevel"))
+    }
+    
 
-function RTSInterface:isCompleted()
-    error("abstract method isCompleted")
-end
+    getCost() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCost"))
+    }
+    
 
+    downgrade() {
+        Fiber.abort(JR.exception("AbstractMethodError", "downgrade"))
+    }
+    
 
-function RTSInterface:getPercentComplete()
-    error("abstract method getPercentComplete")
-end
+    getDowngradeCost() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getDowngradeCost"))
+    }
+    
 
+    isDowngradeable() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isDowngradeable"))
+    }
+    
 
-function RTSInterface:getLevel()
-    error("abstract method getLevel")
-end
+    getUpgradeCost() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getUpgradeCost"))
+    }
+    
 
+    isUpgradeable() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isUpgradeable"))
+    }
+    
 
-function RTSInterface:getMaxLevel()
-    error("abstract method getMaxLevel")
-end
+    upgrade() {
+        Fiber.abort(JR.exception("AbstractMethodError", "upgrade"))
+    }
+}
 
-
-function RTSInterface:getCost()
-    error("abstract method getCost")
-end
-
-
-function RTSInterface:downgrade()
-    error("abstract method downgrade")
-end
-
-
-function RTSInterface:getDowngradeCost()
-    error("abstract method getDowngradeCost")
-end
-
-
-function RTSInterface:isDowngradeable()
-    error("abstract method isDowngradeable")
-end
-
-
-function RTSInterface:getUpgradeCost()
-    error("abstract method getUpgradeCost")
-end
-
-
-function RTSInterface:isUpgradeable()
-    error("abstract method isUpgradeable")
-end
-
-
-function RTSInterface:upgrade()
-    error("abstract method upgrade")
-end
-
-return RTSInterface
 

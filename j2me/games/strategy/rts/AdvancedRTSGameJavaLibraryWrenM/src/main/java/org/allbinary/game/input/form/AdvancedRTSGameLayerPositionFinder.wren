@@ -1,60 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
 
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
-local WaypointCellPositionHistory = require("org.allbinary.game.layer.waypoint.WaypointCellPositionHistory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class AdvancedRTSGameLayerPositionFinder is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = AdvancedRTSGameLayerPositionFinder.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_AdvancedRTSGameLayerPositionFinder() {
+  }
+    
 
-local AdvancedRTSGameLayerPositionFinder = {}
-AdvancedRTSGameLayerPositionFinder.__index = AdvancedRTSGameLayerPositionFinder
-AdvancedRTSGameLayerPositionFinder.className = "AdvancedRTSGameLayerPositionFinder"
-
-
-function AdvancedRTSGameLayerPositionFinder.getInstance()
+    static getInstance() {
         return AdvancedRTSGameLayerPositionFinder.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_AdvancedRTSGameLayerPositionFinder()
+    }
+    
 
-function AdvancedRTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, AdvancedRTSGameLayerPositionFinder)
-    return self
-end
-
-
-function AdvancedRTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        local layerInterface = DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        if layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER then
-            layerInterface = WaypointCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        end
+    getLayerInterface(geographicMapCellPosition) {
+        var layerInterface = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+        if ((layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER)) {
+            layerInterface = WaypointCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+        }
         return layerInterface
-end
+    }
+}
 
-AdvancedRTSGameLayerPositionFinder.instance = AdvancedRTSGameLayerPositionFinder.new()
-
-return AdvancedRTSGameLayerPositionFinder
+import "../../../../../org/allbinary/game/input/LayerPositionFinderInterface" for LayerPositionFinderInterface
+import "../../../../../org/allbinary/game/layer/waypoint/WaypointCellPositionHistory" for WaypointCellPositionHistory
+import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory" for DropCellPositionHistory
 

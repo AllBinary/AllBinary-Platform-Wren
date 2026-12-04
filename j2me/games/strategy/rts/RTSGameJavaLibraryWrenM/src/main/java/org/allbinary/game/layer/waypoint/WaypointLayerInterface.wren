@@ -1,160 +1,143 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local CaptionAnimationHelperBase = require("org.allbinary.animation.caption.CaptionAnimationHelperBase")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointLayerInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList) {
+        Fiber.abort(JR.exception("AbstractMethodError", "init"))
+    }
+    
 
--- Java interface
-local WaypointLayerInterface = {}
-WaypointLayerInterface.__index = WaypointLayerInterface
-WaypointLayerInterface.className = "WaypointLayerInterface"
+    getMoveOutOfBuildAreaPath(geographicMapCellPosition) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getMoveOutOfBuildAreaPath"))
+    }
+    
 
+    setClosestGeographicMapCellHistory(pathsList) {
+        Fiber.abort(JR.exception("AbstractMethodError", "setClosestGeographicMapCellHistory"))
+    }
+    
 
--- throws Exception
-function WaypointLayerInterface:init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
-    error("abstract method init")
-end
+    teleportTo(geographicMapCellPosition) {
+        Fiber.abort(JR.exception("AbstractMethodError", "teleportTo"))
+    }
+    
 
+    setLoad(resource) {
+        Fiber.abort(JR.exception("AbstractMethodError", "setLoad"))
+    }
+    
 
-function WaypointLayerInterface:getMoveOutOfBuildAreaPath(geographicMapCellPosition)
-    error("abstract method getMoveOutOfBuildAreaPath")
-end
+    getSurroundingGeographicMapCellPositionList() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getSurroundingGeographicMapCellPositionList"))
+    }
+    
 
+    isSelected() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isSelected"))
+    }
+    
 
--- throws Exception
-function WaypointLayerInterface:setClosestGeographicMapCellHistory(pathsList)
-    error("abstract method setClosestGeographicMapCellHistory")
-end
+    shouldAddWaypointFromBuilding() {
+        Fiber.abort(JR.exception("AbstractMethodError", "shouldAddWaypointFromBuilding"))
+    }
+    
 
+    isShowMoreCaptionStates() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isShowMoreCaptionStates"))
+    }
+    
 
-function WaypointLayerInterface:teleportTo(geographicMapCellPosition)
-    error("abstract method teleportTo")
-end
+    trackTo(reason) {
+        Fiber.abort(JR.exception("AbstractMethodError", "trackTo"))
+    }
+    
 
+    trackToDXY(dx, dy) {
+        Fiber.abort(JR.exception("AbstractMethodError", "trackToDXY"))
+    }
+    
 
--- throws Exception
-function WaypointLayerInterface:setLoad(resource)
-    error("abstract method setLoad")
-end
+    buildingChase(allbinaryLayer, cellPosition) {
+        Fiber.abort(JR.exception("AbstractMethodError", "buildingChase"))
+    }
+    
 
+    getTrackingEvent() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getTrackingEvent"))
+    }
+    
 
--- throws Exception
-function WaypointLayerInterface:getSurroundingGeographicMapCellPositionList()
-    error("abstract method getSurroundingGeographicMapCellPositionList")
-end
+    allStop() {
+        Fiber.abort(JR.exception("AbstractMethodError", "allStop"))
+    }
+    
 
+    isWaypointListEmptyOrOnlyTargets() {
+        Fiber.abort(JR.exception("AbstractMethodError", "isWaypointListEmptyOrOnlyTargets"))
+    }
+    
 
-function WaypointLayerInterface:isSelected()
-    error("abstract method isSelected")
-end
+    getCurrentGeographicMapCellPosition() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCurrentGeographicMapCellPosition"))
+    }
+    
 
+    getTopLeftGeographicMapCellPosition() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getTopLeftGeographicMapCellPosition"))
+    }
+    
 
-function WaypointLayerInterface:shouldAddWaypointFromBuilding()
-    error("abstract method shouldAddWaypointFromBuilding")
-end
+    getCaptionAnimationHelper() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCaptionAnimationHelper"))
+    }
+    
 
+    getWaypointBehavior() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getWaypointBehavior"))
+    }
+    
 
-function WaypointLayerInterface:isShowMoreCaptionStates()
-    error("abstract method isShowMoreCaptionStates")
-end
+    getWaypointLogHelper() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getWaypointLogHelper"))
+    }
+    
 
+    getWaypoint2LogHelper() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getWaypoint2LogHelper"))
+    }
+    
 
--- throws Exception
-function WaypointLayerInterface:trackTo(reason)
-    error("abstract method trackTo")
-end
+    getWaypointRunnableLogHelper() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getWaypointRunnableLogHelper"))
+    }
+}
 
-
--- throws Exception
-function WaypointLayerInterface:trackToDXY(dx, dy)
-    error("abstract method trackToDXY")
-end
-
-
--- throws Exception
-function WaypointLayerInterface:buildingChase(allbinaryLayer, cellPosition)
-    error("abstract method buildingChase")
-end
-
-
-function WaypointLayerInterface:getTrackingEvent()
-    error("abstract method getTrackingEvent")
-end
-
-
-function WaypointLayerInterface:allStop()
-    error("abstract method allStop")
-end
-
-
-function WaypointLayerInterface:isWaypointListEmptyOrOnlyTargets()
-    error("abstract method isWaypointListEmptyOrOnlyTargets")
-end
-
-
--- throws Exception
-function WaypointLayerInterface:getCurrentGeographicMapCellPosition()
-    error("abstract method getCurrentGeographicMapCellPosition")
-end
-
-
--- throws Exception
-function WaypointLayerInterface:getTopLeftGeographicMapCellPosition()
-    error("abstract method getTopLeftGeographicMapCellPosition")
-end
-
-
-function WaypointLayerInterface:getCaptionAnimationHelper()
-    error("abstract method getCaptionAnimationHelper")
-end
-
-
-function WaypointLayerInterface:getWaypointBehavior()
-    error("abstract method getWaypointBehavior")
-end
-
-
-function WaypointLayerInterface:getWaypointLogHelper()
-    error("abstract method getWaypointLogHelper")
-end
-
-
-function WaypointLayerInterface:getWaypoint2LogHelper()
-    error("abstract method getWaypoint2LogHelper")
-end
-
-
-function WaypointLayerInterface:getWaypointRunnableLogHelper()
-    error("abstract method getWaypointRunnableLogHelper")
-end
-
-return WaypointLayerInterface
+import "../../../../../org/allbinary/animation/caption/CaptionAnimationHelperBase" for CaptionAnimationHelperBase
+import "../../../../../org/allbinary/game/layer/WaypointBehaviorBase" for WaypointBehaviorBase
+import "../../../../../org/allbinary/game/tracking/TrackingEvent" for TrackingEvent
+import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellHistory" for GeographicMapCellHistory
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "./WaypointLogHelper" for WaypointLogHelper
+import "./Waypoint2LogHelper" for Waypoint2LogHelper
+import "./WaypointRunnableLogHelper" for WaypointRunnableLogHelper
 

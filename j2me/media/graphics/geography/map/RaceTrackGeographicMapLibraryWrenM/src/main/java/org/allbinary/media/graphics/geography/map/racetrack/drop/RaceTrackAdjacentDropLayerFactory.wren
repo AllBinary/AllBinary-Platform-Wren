@@ -1,76 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack.drop
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
+import "../../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RaceTrackAdjacentDropLayerFactory is JObject {
+    static DROP_LAYER_FACTORY {
+    if (__DROP_LAYER_FACTORY_set == null) {
+      __DROP_LAYER_FACTORY_set = true
+      __DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory.new()
+    }
+    return __DROP_LAYER_FACTORY
+  }
+  static DROP_LAYER_FACTORY=(value) {
+    __DROP_LAYER_FACTORY_set = true
+    __DROP_LAYER_FACTORY = value
+  }
+  list { _list }
+  list=(value) { _list = value }
+  basicArrayListUtil { _basicArrayListUtil }
+  basicArrayListUtil=(value) { _basicArrayListUtil = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RaceTrackAdjacentDropLayerFactory() {
+    _list = null
+    _basicArrayListUtil = null
+        _list = BasicArrayListD.new()
+        _basicArrayListUtil = BasicArrayListUtil.getInstance()
+  }
+    
 
-local RaceTrackAdjacentDropLayerFactory = {}
-RaceTrackAdjacentDropLayerFactory.__index = RaceTrackAdjacentDropLayerFactory
-RaceTrackAdjacentDropLayerFactory.className = "RaceTrackAdjacentDropLayerFactory"
+    construct new() {
+    super()
+    initFields_RaceTrackAdjacentDropLayerFactory()
+    }
+    
 
-function RaceTrackAdjacentDropLayerFactory:_init_fields()
-    self.list = BasicArrayListD.new()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-end
+    clear() {
+        _list.clear()
+    }
+    
 
-
-function RaceTrackAdjacentDropLayerFactory.new()
-    local self = setmetatable({}, RaceTrackAdjacentDropLayerFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function RaceTrackAdjacentDropLayerFactory:clear()
-        self.list:clear()
-end
-
-
-function RaceTrackAdjacentDropLayerFactory.getInstance()
+    static getInstance() {
         return RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
-end
+    }
+    
 
+    getSize() {
+        return _list.size()
+    }
+    
 
-function RaceTrackAdjacentDropLayerFactory:getSize()
-        return self.list:size()
-end
+    getRandomInstance() {
+        return _basicArrayListUtil.getRandom(_list)
+    }
+    
 
+    add(layerInterfaceFactoryInterface) {
+        _list.add(layerInterfaceFactoryInterface)
+    }
+}
 
-function RaceTrackAdjacentDropLayerFactory:getRandomInstance()
-        return self.basicArrayListUtil:getRandom(self.list)
-end
-
-
-function RaceTrackAdjacentDropLayerFactory:add(layerInterfaceFactoryInterface)
-        self.list:add(layerInterfaceFactoryInterface)
-end
-
-RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory.new()
-
-return RaceTrackAdjacentDropLayerFactory
+import "../../../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
+import "../../../../../../../../org/allbinary/layer/LayerInterfaceFactoryInterface" for LayerInterfaceFactoryInterface
 

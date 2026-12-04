@@ -1,291 +1,365 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation
 
-local GraphicsStrings = require("org.allbinary.graphics.GraphicsStrings")
-local PrimitiveIntUtil = require("org.allbinary.logic.math.PrimitiveIntUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local PositionStrings = require("org.allbinary.math.PositionStrings")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local JSONArray = require("org.json.me.JSONArray")
-local JSONException = require("org.json.me.JSONException")
-local JSONObject = require("org.json.me.JSONObject")
+import "../../../allbinary_java" for JObject, JException, JR, Exception, IllegalArgumentException
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class SVGAsJSONSimpleLoader is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = SVGAsJSONSimpleLoader.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  graphicsStrings { _graphicsStrings }
+  graphicsStrings=(value) { _graphicsStrings = value }
+  shapeTypeFactory { _shapeTypeFactory }
+  shapeTypeFactory=(value) { _shapeTypeFactory = value }
+  KEY_SVG { _KEY_SVG }
+  KEY_SVG=(value) { _KEY_SVG = value }
+  KEY_X1 { _KEY_X1 }
+  KEY_X1=(value) { _KEY_X1 = value }
+  KEY_Y1 { _KEY_Y1 }
+  KEY_Y1=(value) { _KEY_Y1 = value }
+  KEY_X2 { _KEY_X2 }
+  KEY_X2=(value) { _KEY_X2 = value }
+  KEY_Y2 { _KEY_Y2 }
+  KEY_Y2=(value) { _KEY_Y2 = value }
+  KEY_CX { _KEY_CX }
+  KEY_CX=(value) { _KEY_CX = value }
+  KEY_CY { _KEY_CY }
+  KEY_CY=(value) { _KEY_CY = value }
+  KEY_R { _KEY_R }
+  KEY_R=(value) { _KEY_R = value }
+  KEY_X { _KEY_X }
+  KEY_X=(value) { _KEY_X = value }
+  KEY_Y { _KEY_Y }
+  KEY_Y=(value) { _KEY_Y = value }
+  ERROR_PARSE_SVG_JSON { _ERROR_PARSE_SVG_JSON }
+  ERROR_PARSE_SVG_JSON=(value) { _ERROR_PARSE_SVG_JSON = value }
+  ERROR_MISSING_KEY_PREFIX { _ERROR_MISSING_KEY_PREFIX }
+  ERROR_MISSING_KEY_PREFIX=(value) { _ERROR_MISSING_KEY_PREFIX = value }
+  ERROR_INVALID_NUMBER_PREFIX { _ERROR_INVALID_NUMBER_PREFIX }
+  ERROR_INVALID_NUMBER_PREFIX=(value) { _ERROR_INVALID_NUMBER_PREFIX = value }
+  ERROR_EXPECTED_OBJECT_PREFIX { _ERROR_EXPECTED_OBJECT_PREFIX }
+  ERROR_EXPECTED_OBJECT_PREFIX=(value) { _ERROR_EXPECTED_OBJECT_PREFIX = value }
+  EMPTY_POINTS { _EMPTY_POINTS }
+  EMPTY_POINTS=(value) { _EMPTY_POINTS = value }
+  SHAPE_SEPARATOR { _SHAPE_SEPARATOR }
+  SHAPE_SEPARATOR=(value) { _SHAPE_SEPARATOR = value }
+  CIRCLE_SEGMENTS { _CIRCLE_SEGMENTS }
+  CIRCLE_SEGMENTS=(value) { _CIRCLE_SEGMENTS = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_SVGAsJSONSimpleLoader() {
+    _graphicsStrings = null
+    _shapeTypeFactory = null
+    _KEY_SVG = null
+    _KEY_X1 = null
+    _KEY_Y1 = null
+    _KEY_X2 = null
+    _KEY_Y2 = null
+    _KEY_CX = null
+    _KEY_CY = null
+    _KEY_R = null
+    _KEY_X = null
+    _KEY_Y = null
+    _ERROR_PARSE_SVG_JSON = null
+    _ERROR_MISSING_KEY_PREFIX = null
+    _ERROR_INVALID_NUMBER_PREFIX = null
+    _ERROR_EXPECTED_OBJECT_PREFIX = null
+    _EMPTY_POINTS = null
+    _SHAPE_SEPARATOR = null
+    _CIRCLE_SEGMENTS = 0
+        _graphicsStrings = GraphicsStrings.getInstance()
+        _shapeTypeFactory = ShapeTypeFactory.getInstance()
+        _KEY_SVG = "svg"
+        _KEY_X1 = "x1"
+        _KEY_Y1 = "y1"
+        _KEY_X2 = "x2"
+        _KEY_Y2 = "y2"
+        _KEY_CX = "cx"
+        _KEY_CY = "cy"
+        _KEY_R = "r"
+        _KEY_X = PositionStrings.getInstance().X
+        _KEY_Y = PositionStrings.getInstance().Y
+        _ERROR_PARSE_SVG_JSON = "Unable to parse SVG JSON"
+        _ERROR_MISSING_KEY_PREFIX = "Missing key: "
+        _ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: "
+        _ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: "
+        _EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
+        _SHAPE_SEPARATOR = [1000, 1000]
+        _CIRCLE_SEGMENTS = 16
+  }
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+  construct new() {
+    super()
+    initFields_SVGAsJSONSimpleLoader()
+  }
+    
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SVGAsJSONSimpleLoader = {}
-SVGAsJSONSimpleLoader.__index = SVGAsJSONSimpleLoader
-SVGAsJSONSimpleLoader.className = "SVGAsJSONSimpleLoader"
-
-function SVGAsJSONSimpleLoader:_init_fields()
-    self.graphicsStrings = GraphicsStrings.getInstance()
-    self.shapeTypeFactory = ShapeTypeFactory.getInstance()
-    self.KEY_SVG = "svg"
-    self.KEY_X1 = "x1"
-    self.KEY_Y1 = "y1"
-    self.KEY_X2 = "x2"
-    self.KEY_Y2 = "y2"
-    self.KEY_CX = "cx"
-    self.KEY_CY = "cy"
-    self.KEY_R = "r"
-    self.KEY_X = PositionStrings.getInstance().X
-    self.KEY_Y = PositionStrings.getInstance().Y
-    self.ERROR_PARSE_SVG_JSON = "Unable to parse SVG JSON"
-    self.ERROR_MISSING_KEY_PREFIX = "Missing key: "
-    self.ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: "
-    self.ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: "
-    self.EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
-    self.SHAPE_SEPARATOR = {1000, 1000}
-    self.CIRCLE_SEGMENTS = 16
-end
-
-function SVGAsJSONSimpleLoader.new()
-    local self = setmetatable({}, SVGAsJSONSimpleLoader)
-    self:_init_fields()
-    return self
-end
-
-
-function SVGAsJSONSimpleLoader.getInstance()
+    static getInstance() {
         return SVGAsJSONSimpleLoader.instance
-end
+    }
+    
 
+    load(svgAsJson) {
+        if ((svgAsJson == null)) {
+            return _EMPTY_POINTS
+        }
+        var jerror0 = Fiber.new {
+            var root = JSONObject.new(svgAsJson)
+            var svgValue = root.opt(_KEY_SVG)
+            var svg = ((svgValue == null) ? root : this.asObject(svgValue, _KEY_SVG))
+            var pointVector = BasicArrayListD.new()
+            var objectArray = svg.keysAsArray()
+            var size = objectArray.count
+            if (true) {
+                var index = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index + 1)
+                    }
+                    jfirst = false
+                    if (!((index < size))) break
+                var key = objectArray[index]
+                var value = svg.opt(key)
+                if (_shapeTypeFactory.KEY_LINE.equals(key)) {
+                    this.addShapes(pointVector, value, _shapeTypeFactory.LINE)
+                } else if (_shapeTypeFactory.equals(key)) {
+                    this.addShapes(pointVector, value, _shapeTypeFactory.CIRCLE)
+                } else if ((_shapeTypeFactory.KEY_RECT.equals(key) || _shapeTypeFactory.KEY_RECTANGLE.equals(key))) {
+                    this.addShapes(pointVector, value, _shapeTypeFactory.RECTANGLE)
+                }
+                }
+            }
+            return this.toPoints(pointVector)
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            Fiber.abort(JR.exception("IllegalArgumentException", _ERROR_PARSE_SVG_JSON, e))
+        }
+    }
+    
 
--- throws Exception
-function SVGAsJSONSimpleLoader:load(svgAsJson)
-        if svgAsJson == nil then
-            return self.EMPTY_POINTS
-        end
-        local try_ok, try_error = pcall(function()
-            local root = JSONObject.new(svgAsJson)
-            local svgValue = root:opt(self.KEY_SVG)
-            local svg = (function() if svgValue == nil then return root else return self:asObject(svgValue, self.KEY_SVG) end end)()
-            local pointVector = BasicArrayListD.new()
-            local objectArray = svg:keysAsArray()
-            local size = (objectArray.n or #objectArray)
-            for index = 0, size - 1 do
-                local key = objectArray[index + 1]
-                local value = svg:opt(key)
-                if self.shapeTypeFactory.KEY_LINE:equals(key) then
-                    self:addShapes(pointVector, value, self.shapeTypeFactory.LINE)
-                elseif self.shapeTypeFactory:equals(key) then
-                    self:addShapes(pointVector, value, self.shapeTypeFactory.CIRCLE)
-                elseif self.shapeTypeFactory.KEY_RECT:equals(key) or self.shapeTypeFactory.KEY_RECTANGLE:equals(key) then
-                    self:addShapes(pointVector, value, self.shapeTypeFactory.RECTANGLE)
-                end
-            end
-            return self:toPoints(pointVector)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(java_exception("IllegalArgumentException", self.ERROR_PARSE_SVG_JSON, e), 0)
-        end
-end
+    addShapes(pointVector, value, shapeType) {
+        if ((value is JSONArray)) {
+            var array = value
+            var size = array.length()
+            if (true) {
+                var index = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index + 1)
+                    }
+                    jfirst = false
+                    if (!((index < size))) break
+                this.addShape(pointVector, array.opt(index), shapeType)
+                }
+            }
+        } else {
+            this.addShape(pointVector, value, shapeType)
+        }
+    }
+    
 
+    addShape(pointVector, value, shapeType) {
+        var shape = this.asObject(value, shapeType.getName())
+        if ((shapeType == _shapeTypeFactory.LINE)) {
+            this.addLine(pointVector, shape)
+        } else if ((shapeType == _shapeTypeFactory.CIRCLE)) {
+            this.addCircle(pointVector, shape)
+        } else {
+            this.addRectangle(pointVector, shape)
+        }
+    }
+    
 
--- throws Exception
-function SVGAsJSONSimpleLoader:addShapes(pointVector, value, shapeType)
-        if java_instanceof(value, JSONArray) then
-            local array = value
-            local size = array:length()
-            for index = 0, size - 1 do
-                self:addShape(pointVector, array:opt(index), shapeType)
-            end
-        else
-            self:addShape(pointVector, value, shapeType)
-        end
-end
+    addLine(pointVector, line) {
+        this.addPoint(pointVector, this.readInt(line, _KEY_X1), this.readInt(line, _KEY_Y1))
+        this.addPoint(pointVector, this.readInt(line, _KEY_X2), this.readInt(line, _KEY_Y2))
+        this.addSeparator(pointVector)
+    }
+    
 
+    addCircle(pointVector, circle) {
+        var cx = this.readInt(circle, _KEY_CX)
+        var cy = this.readInt(circle, _KEY_CY)
+        var radius = this.readInt(circle, _KEY_R)
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index <= _CIRCLE_SEGMENTS))) break
+            var angle = ((((Math.PI * 2.0) * index)) / _CIRCLE_SEGMENTS)
+            var x = JR.i32(((cx + (((angle).cos * radius)))).round)
+            var y = JR.i32(((cy + (((angle).sin * radius)))).round)
+            this.addPoint(pointVector, x, y)
+            }
+        }
+        this.addSeparator(pointVector)
+    }
+    
 
--- throws Exception
-function SVGAsJSONSimpleLoader:addShape(pointVector, value, shapeType)
-        local shape = self:asObject(value, shapeType:getName())
-        if shapeType == self.shapeTypeFactory.LINE then
-            self:addLine(pointVector, shape)
-        elseif shapeType == self.shapeTypeFactory.CIRCLE then
-            self:addCircle(pointVector, shape)
-        else
-            self:addRectangle(pointVector, shape)
-        end
-end
+    addRectangle(pointVector, rectangle) {
+        var x = this.readInt(rectangle, _KEY_X, 0)
+        var y = this.readInt(rectangle, _KEY_Y, 0)
+        var width = this.readInt(rectangle, _graphicsStrings.WIDTH)
+        var height = this.readInt(rectangle, _graphicsStrings.HEIGHT)
+        this.addPoint(pointVector, x, y)
+        this.addPoint(pointVector, JR.i32(x + width), y)
+        this.addPoint(pointVector, JR.i32(x + width), JR.i32(y + height))
+        this.addPoint(pointVector, x, JR.i32(y + height))
+        this.addPoint(pointVector, x, y)
+        this.addSeparator(pointVector)
+    }
+    
 
+    addPoint(pointVector, x, y) {
+        pointVector.add([x, y])
+    }
+    
 
--- throws Exception
-function SVGAsJSONSimpleLoader:addLine(pointVector, line)
-        self:addPoint(pointVector, self:readInt(line, self.KEY_X1), self:readInt(line, self.KEY_Y1))
-        self:addPoint(pointVector, self:readInt(line, self.KEY_X2), self:readInt(line, self.KEY_Y2))
-        self:addSeparator(pointVector)
-end
+    addSeparator(pointVector) {
+        pointVector.add([_SHAPE_SEPARATOR[0], _SHAPE_SEPARATOR[1]])
+    }
+    
 
+    readInt(anyType, key) {
+        var value = anyType.get(key)
+        if ((value == null)) {
+            Fiber.abort(JR.exception("IllegalArgumentException", _ERROR_MISSING_KEY_PREFIX + key))
+        }
+        return this.toInt(value, key)
+    }
+    
 
--- throws Exception
-function SVGAsJSONSimpleLoader:addCircle(pointVector, circle)
-        local cx = self:readInt(circle, self.KEY_CX)
-        local cy = self:readInt(circle, self.KEY_CY)
-        local radius = self:readInt(circle, self.KEY_R)
-        for index = 0, self.CIRCLE_SEGMENTS do
-            local angle = (Math.PI * 2.0 * index) / self.CIRCLE_SEGMENTS
-            local x = java_int(math.floor(cx + (math.cos(angle) * radius) + 0.5))
-            local y = java_int(math.floor(cy + (math.sin(angle) * radius) + 0.5))
-            self:addPoint(pointVector, x, y)
-        end
-        self:addSeparator(pointVector)
-end
-
-
--- throws Exception
-function SVGAsJSONSimpleLoader:addRectangle(pointVector, rectangle)
-        local x = self:readInt(rectangle, self.KEY_X, 0)
-        local y = self:readInt(rectangle, self.KEY_Y, 0)
-        local width = self:readInt(rectangle, self.graphicsStrings.WIDTH)
-        local height = self:readInt(rectangle, self.graphicsStrings.HEIGHT)
-        self:addPoint(pointVector, x, y)
-        self:addPoint(pointVector, x + width, y)
-        self:addPoint(pointVector, x + width, y + height)
-        self:addPoint(pointVector, x, y + height)
-        self:addPoint(pointVector, x, y)
-        self:addSeparator(pointVector)
-end
-
-
-function SVGAsJSONSimpleLoader:addPoint(pointVector, x, y)
-        pointVector:add({x, y})
-end
-
-
-function SVGAsJSONSimpleLoader:addSeparator(pointVector)
-        pointVector:add({self.SHAPE_SEPARATOR[1], self.SHAPE_SEPARATOR[2]})
-end
-
-
--- throws Exception
-function SVGAsJSONSimpleLoader:readInt(anyType, key)
-        local value = anyType:get(key)
-        if value == nil then
-            error(java_exception("IllegalArgumentException", self.ERROR_MISSING_KEY_PREFIX .. key), 0)
-        end
-        return self:toInt(value, key)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function SVGAsJSONSimpleLoader:readInt(anyType, key, defaultValue)
-        local try_ok, try_error = pcall(function()
-            if anyType:has(key) then
-                local value = anyType:get(key)
-                return self:toInt(value, key)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            print(debug.traceback(tostring(e)))
-        end
+    readInt(anyType, key, defaultValue) {
+        var jerror1 = Fiber.new {
+            if (anyType.has(key)) {
+                var value = anyType.get(key)
+                return this.toInt(value, key)
+            }
+        }.try()
+        if (jerror1 != null) {
+            var e = jerror1
+            e.printStackTrace()
+        }
         return defaultValue
-end
+    }
+    
 
+    toInt(value, key) {
+        if ((value is Num)) {
+            return JR.i32(((value).doubleValue()).round)
+        }
+        if ((value is String)) {
+            return JR.i32((Num.fromString(value)).round)
+        }
+        Fiber.abort(JR.exception("IllegalArgumentException", _ERROR_INVALID_NUMBER_PREFIX + key))
+    }
+    
 
-function SVGAsJSONSimpleLoader:toInt(value, key)
-        if java_instanceof(value, Number) then
-            return java_int(math.floor(((value) + 0.0) + 0.5))
-        end
-        if java_instanceof(value, String) then
-            return java_int(math.floor(tonumber(value) + 0.5))
-        end
-        error(java_exception("IllegalArgumentException", self.ERROR_INVALID_NUMBER_PREFIX .. key), 0)
-end
-
-
-function SVGAsJSONSimpleLoader:asObject(value, name)
-        if java_instanceof(value, JSONObject) then
+    asObject(value, name) {
+        if ((value is JSONObject)) {
             return value
-        end
-        error(java_exception("IllegalArgumentException", self.ERROR_EXPECTED_OBJECT_PREFIX .. name), 0)
-end
+        }
+        Fiber.abort(JR.exception("IllegalArgumentException", _ERROR_EXPECTED_OBJECT_PREFIX + name))
+    }
+    
 
-
-function SVGAsJSONSimpleLoader:toPoints(pointVector)
-        if pointVector:size() == 0 then
-            return self.EMPTY_POINTS
-        end
-        local points = java_new_array(0, pointVector:size(), 2)
-        for index = 0, pointVector:size() - 1 do
-            local point = pointVector:get(index)
-            points[index + 1] = point
-        end
+    toPoints(pointVector) {
+        if ((pointVector.size() == 0)) {
+            return _EMPTY_POINTS
+        }
+        var points = JR.listOf(pointVector.size(), Fn.new { List.filled(2, 0) })
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < pointVector.size()))) break
+            var point = pointVector.get(index)
+            points[index] = point
+            }
+        }
         return points
-end
+    }
+    
 
+    static main(args) {
+        var svgAsJson = "{\"svg\": {\n" + "    \"rect\": {\n" + "        \"width\": 20,\n" + "        \"fill\": \"#008c00\",\n" + "        \"height\": 20\n" + "    },\n" + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" + "    \"width\": 20,\n" + "    \"height\": 20\n" + "}}\n"
+        var points = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson)
+        var stringBuilder = StringMaker.new()
+        var size = points.count
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            var size2 = points[index].count
+            if (true) {
+                var index2 = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index2 = JR.i32(index2 + 1)
+                    }
+                    jfirst = false
+                    if (!((index2 < size2))) break
+                stringBuilder.appendint(JR.i32(points[index][index2]))
+                stringBuilder.append(CommonSeps.getInstance().COMMA)
+                }
+            }
+            }
+        }
+        System.print(stringBuilder.toString())
+    }
+}
 
--- throws Exception
-function SVGAsJSONSimpleLoader.main(args)
-        local svgAsJson = "{\"svg\": {\n" .. "    \"rect\": {\n" .. "        \"width\": 20,\n" .. "        \"fill\": \"#008c00\",\n" .. "        \"height\": 20\n" .. "    },\n" .. "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" .. "    \"width\": 20,\n" .. "    \"height\": 20\n" .. "}}\n"
-        local points = SVGAsJSONSimpleLoader.getInstance():load(svgAsJson)
-        local stringBuilder = StringMaker.new()
-        local size = (points.n or #points)
-        for index = 0, size - 1 do
-            local size2 = (points[index + 1].n or #points[index + 1])
-            for index2 = 0, size2 - 1 do
-                stringBuilder:appendint(java_int(points[index + 1][index2 + 1]))
-                stringBuilder:append(CommonSeps.getInstance().COMMA)
-            end
-        end
-        print(tostring(stringBuilder))
-end
-
-SVGAsJSONSimpleLoader.instance = SVGAsJSONSimpleLoader.new()
-
-return SVGAsJSONSimpleLoader
+import "../../../org/allbinary/graphics/GraphicsStrings" for GraphicsStrings
+import "../../../org/allbinary/logic/math/PrimitiveIntUtil" for PrimitiveIntUtil
+import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../org/allbinary/math/PositionStrings" for PositionStrings
+import "../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../org/json/me/JSONArray" for JSONArray
+import "../../../org/json/me/JSONException" for JSONException
+import "../../../org/json/me/JSONObject" for JSONObject
+import "../../../java/lang/System" for JSystem
+import "../../../java/lang/Double" for Double
+import "../../../java/lang/Math" for Math
+import "./ShapeTypeFactory" for ShapeTypeFactory
+import "./ShapeType" for ShapeType
 

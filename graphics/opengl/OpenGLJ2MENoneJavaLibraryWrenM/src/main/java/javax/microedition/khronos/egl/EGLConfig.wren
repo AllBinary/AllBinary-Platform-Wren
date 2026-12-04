@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.egl
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 class EGLConfig is JObject {
 

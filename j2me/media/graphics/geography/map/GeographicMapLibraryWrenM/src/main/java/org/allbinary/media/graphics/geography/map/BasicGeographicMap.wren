@@ -1,290 +1,317 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local Layer = require("org.allbinary.layer.Layer")
-local MathUtil = require("org.allbinary.logic.math.MathUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local SimpleGeographicMap = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMap")
-local GeographicMapInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapInterface")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./SimpleGeographicMap" for SimpleGeographicMap
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class BasicGeographicMap is SimpleGeographicMap {
+    static NULL_BASIC_GEOGRAPHIC_MAP_ARRAY {
+    if (__NULL_BASIC_GEOGRAPHIC_MAP_ARRAY_set == null) {
+      __NULL_BASIC_GEOGRAPHIC_MAP_ARRAY_set = true
+      __NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = List.filled(0, null)
+    }
+    return __NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+  }
+  static NULL_BASIC_GEOGRAPHIC_MAP_ARRAY=(value) {
+    __NULL_BASIC_GEOGRAPHIC_MAP_ARRAY_set = true
+    __NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = value
+  }
+  mathUtil { _mathUtil }
+  mathUtil=(value) { _mathUtil = value }
+  geographicMapCellPositionFactory { _geographicMapCellPositionFactory }
+  geographicMapCellPositionFactory=(value) { _geographicMapCellPositionFactory = value }
+  geographicMapCellPositionFactoryInterface { _geographicMapCellPositionFactoryInterface }
+  geographicMapCellPositionFactoryInterface=(value) { _geographicMapCellPositionFactoryInterface = value }
+  geographicMapCellTypeFactory { _geographicMapCellTypeFactory }
+  geographicMapCellTypeFactory=(value) { _geographicMapCellTypeFactory = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_BasicGeographicMap() {
+    _mathUtil = null
+    _geographicMapCellPositionFactory = null
+    _geographicMapCellPositionFactoryInterface = null
+    _geographicMapCellTypeFactory = null
+        _mathUtil = MathUtil.getInstance()
+        
+        
+        
+  }
+    
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    construct new(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) {
+        super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
+        initFields_BasicGeographicMap()
+        _geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
+        _geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(this)
+        _geographicMapCellTypeFactory = geographicMapCellTypeFactory
+    }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    getCellPosition(direction, oldGeographicMapCellPosition) {
+        var jswitch0 = direction
+        if (jswitch0 == 0) {
+                return _geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() - 1), oldGeographicMapCellPosition.getRow())
+        } else if (jswitch0 == 1) {
+                return _geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() + 1), oldGeographicMapCellPosition.getRow())
+        } else if (jswitch0 == 2) {
+                return _geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() - 1))
+        } else if (jswitch0 == 3) {
+                return _geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() + 1))
+        } else {
+                Fiber.abort(JR.exception("Exception", "Only Four Directions"))
+        }
+    }
+    
 
-local BasicGeographicMap = {}
-BasicGeographicMap.__index = BasicGeographicMap
-BasicGeographicMap.className = "BasicGeographicMap"
-setmetatable(BasicGeographicMap, {__index = SimpleGeographicMap})
-
-function BasicGeographicMap:_init_fields()
-    self.mathUtil = MathUtil.getInstance()
-    self.geographicMapCellPositionFactory = nil
-    self.geographicMapCellPositionFactoryInterface = nil
-    self.geographicMapCellTypeFactory = nil
-end
-
-
-function BasicGeographicMap.new(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-    local self = setmetatable(SimpleGeographicMap.new(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor), BasicGeographicMap)
-    self:_init_fields()
-        -- super(...) made self above
-        self.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
-        self.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory:getInstance(self)
-        self.geographicMapCellTypeFactory = geographicMapCellTypeFactory
-    return self
-end
-
-
--- throws Exception
-function BasicGeographicMap:getCellPosition(direction, oldGeographicMapCellPosition)
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn() - 1, oldGeographicMapCellPosition:getRow())
-            elseif switch_value == 1 then
-                return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn() + 1, oldGeographicMapCellPosition:getRow())
-            elseif switch_value == 2 then
-                return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn(), oldGeographicMapCellPosition:getRow() - 1)
-            elseif switch_value == 3 then
-                return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn(), oldGeographicMapCellPosition:getRow() + 1)
-            else
-                error(java_exception("Exception", "Only Four Directions"), 0)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMap:getCellPositionNoThrow(direction, oldGeographicMapCellPosition)
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                if oldGeographicMapCellPosition:getColumn() - 1 >= 0 then
-                    return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn() - 1, oldGeographicMapCellPosition:getRow())
-                else
+    getCellPositionNoThrow(direction, oldGeographicMapCellPosition) {
+        var jswitch1 = direction
+        if (jswitch1 == 0) {
+                if (((oldGeographicMapCellPosition.getColumn() - 1) >= 0)) {
+                    return _geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() - 1), oldGeographicMapCellPosition.getRow())
+                } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                end
-            elseif switch_value == 1 then
-                if oldGeographicMapCellPosition:getColumn() + 1 < self:getAllBinaryTiledLayer():getColumns() then
-                    return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn() + 1, oldGeographicMapCellPosition:getRow())
-                else
+                }
+        } else if (jswitch1 == 1) {
+                if (((oldGeographicMapCellPosition.getColumn() + 1) < this.getAllBinaryTiledLayer().getColumns())) {
+                    return _geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() + 1), oldGeographicMapCellPosition.getRow())
+                } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                end
-            elseif switch_value == 2 then
-                if oldGeographicMapCellPosition:getRow() - 1 >= 0 then
-                    return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn(), oldGeographicMapCellPosition:getRow() - 1)
-                else
+                }
+        } else if (jswitch1 == 2) {
+                if (((oldGeographicMapCellPosition.getRow() - 1) >= 0)) {
+                    return _geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() - 1))
+                } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                end
-            elseif switch_value == 3 then
-                if oldGeographicMapCellPosition:getRow() + 1 < self:getAllBinaryTiledLayer():getRows() then
-                    return self.geographicMapCellPositionFactory:getAt(oldGeographicMapCellPosition:getColumn(), oldGeographicMapCellPosition:getRow() + 1)
-                else
+                }
+        } else if (jswitch1 == 3) {
+                if (((oldGeographicMapCellPosition.getRow() + 1) < this.getAllBinaryTiledLayer().getRows())) {
+                    return _geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() + 1))
+                } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                end
-            else
+                }
+        } else {
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-            end
-        end
-end
+        }
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMap:isOfFourDirections(oldGeographicMapCellPosition, newGeographicMapCellPosition)
-        for index = 0, 4 - 1 do
-            if newGeographicMapCellPosition == self:getCellPositionNoThrow(index, oldGeographicMapCellPosition) then
+    isOfFourDirections(oldGeographicMapCellPosition, newGeographicMapCellPosition) {
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < 4))) break
+            if ((newGeographicMapCellPosition == this.getCellPositionNoThrow(index, oldGeographicMapCellPosition))) {
                 return true
-            end
-        end
+            }
+            }
+        }
         return false
-end
+    }
+    
 
+    getCellPositionAtXY(x, y) {
+        var allBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        var i_column = _mathUtil.abs((x / allBinaryTiledLayer.getCellHeight()))
+        var i_row = _mathUtil.abs((y / allBinaryTiledLayer.getCellWidth()))
+        return _geographicMapCellPositionFactory.getAt(i_column, i_row)
+    }
+    
 
--- throws Exception
-function BasicGeographicMap:getCellPositionAtXY(x, y)
-        local allBinaryTiledLayer = self:getAllBinaryTiledLayer()
-        local i_column = self.mathUtil:abs(x / allBinaryTiledLayer:getCellHeight())
-        local i_row = self.mathUtil:abs(y / allBinaryTiledLayer:getCellWidth())
-        return self.geographicMapCellPositionFactory:getAt(i_column, i_row)
-end
-
-
-function BasicGeographicMap:getCellPositionAtXYNoThrow(x, y)
-        local allBinaryTiledLayer = self:getAllBinaryTiledLayer()
-        local i_column = self.mathUtil:abs(x / allBinaryTiledLayer:getCellHeight())
-        local i_row = self.mathUtil:abs(y / allBinaryTiledLayer:getCellWidth())
-        if allBinaryTiledLayer:getColumns() > i_column and allBinaryTiledLayer:getRows() > i_row then
-            local try_ok, try_error = pcall(function()
-                return self.geographicMapCellPositionFactory:getAt(i_column, i_row)
-            end)
-            if not try_ok then
-                local e = try_error
+    getCellPositionAtXYNoThrow(x, y) {
+        var allBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        var i_column = _mathUtil.abs((x / allBinaryTiledLayer.getCellHeight()))
+        var i_row = _mathUtil.abs((y / allBinaryTiledLayer.getCellWidth()))
+        if (((allBinaryTiledLayer.getColumns() > i_column) && (allBinaryTiledLayer.getRows() > i_row))) {
+            var jerror0 = Fiber.new {
+                return _geographicMapCellPositionFactory.getAt(i_column, i_row)
+            }.try()
+            if (jerror0 != null) {
+                var e = jerror0
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-            end
-        else
+            }
+        } else {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        end
-end
+        }
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMap:isOnMap(geographicMapCellPosition)
-        local allBinaryTiledLayer = self:getAllBinaryTiledLayer()
-        local i_column = geographicMapCellPosition:getColumn()
-        local i_row = geographicMapCellPosition:getRow()
-        if allBinaryTiledLayer:getColumns() > i_column and allBinaryTiledLayer:getRows() > i_row then
+    isOnMap(geographicMapCellPosition) {
+        var allBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        var i_column = geographicMapCellPosition.getColumn()
+        var i_row = geographicMapCellPosition.getRow()
+        if (((allBinaryTiledLayer.getColumns() > i_column) && (allBinaryTiledLayer.getRows() > i_row))) {
             return true
-        else
+        } else {
             return false
-        end
-end
+        }
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMap:getCellPositionAtNoThrow(x, y, x2, y2, geographicMapCellPositionList)
-        geographicMapCellPositionList:clear()
-        local allBinaryTiledLayer = self:getAllBinaryTiledLayer()
-        local i_columnMin = self.mathUtil:abs(x / allBinaryTiledLayer:getCellHeight())
-        local i_rowMin = self.mathUtil:abs(y / allBinaryTiledLayer:getCellWidth())
-        local i_columnMax = self.mathUtil:abs(x2 / allBinaryTiledLayer:getCellHeight()) + 1
-        local i_rowMax = self.mathUtil:abs(y2 / allBinaryTiledLayer:getCellWidth()) + 1
-        for columnIndex = i_columnMin, i_columnMax - 1 do
-            for rowIndex = i_rowMin, i_rowMax - 1 do
-                if allBinaryTiledLayer:getColumns() > columnIndex and allBinaryTiledLayer:getRows() > rowIndex then
-                    geographicMapCellPositionList:add(self.geographicMapCellPositionFactory:getAt(columnIndex, rowIndex))
-                end
-            end
-        end
+    getCellPositionAtNoThrow(x, y, x2, y2, geographicMapCellPositionList) {
+        geographicMapCellPositionList.clear()
+        var allBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        var i_columnMin = _mathUtil.abs((x / allBinaryTiledLayer.getCellHeight()))
+        var i_rowMin = _mathUtil.abs((y / allBinaryTiledLayer.getCellWidth()))
+        var i_columnMax = (_mathUtil.abs((x2 / allBinaryTiledLayer.getCellHeight())) + 1)
+        var i_rowMax = (_mathUtil.abs((y2 / allBinaryTiledLayer.getCellWidth())) + 1)
+        if (true) {
+            var columnIndex = i_columnMin
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    columnIndex = JR.i32(columnIndex + 1)
+                }
+                jfirst = false
+                if (!((columnIndex < i_columnMax))) break
+            if (true) {
+                var rowIndex = i_rowMin
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        rowIndex = JR.i32(rowIndex + 1)
+                    }
+                    jfirst = false
+                    if (!((rowIndex < i_rowMax))) break
+                if (((allBinaryTiledLayer.getColumns() > columnIndex) && (allBinaryTiledLayer.getRows() > rowIndex))) {
+                    geographicMapCellPositionList.add(_geographicMapCellPositionFactory.getAt(columnIndex, rowIndex))
+                }
+                }
+            }
+            }
+        }
         return geographicMapCellPositionList
-end
+    }
+    
 
-
--- throws Exception
-function BasicGeographicMap:getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray)
-        local hasChanged = false
-        local size = (cellPositionArray.n or #cellPositionArray)
-        local size2 = (cellPositionArray[1].n or #cellPositionArray[1])
-        local xPortion = layer:getXP() / (size - 1)
-        local yPortion = layer:getYP() / (size - 1)
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1 do
-                local x = xPortion * index
-                local y = yPortion * index
-                cellPositionArray[index + 1][index2 + 1] = self:getCellPositionAtXY(x, y)
-                if currentCellPositionArray[index + 1][index2 + 1] ~= cellPositionArray[index + 1][index2 + 1] then
+    getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray) {
+        var hasChanged = false
+        var size = cellPositionArray.count
+        var size2 = cellPositionArray[0].count
+        var xPortion = (layer.getXP() / (JR.i32(size - 1)))
+        var yPortion = (layer.getYP() / (JR.i32(size - 1)))
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            if (true) {
+                var index2 = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index2 = JR.i32(index2 + 1)
+                    }
+                    jfirst = false
+                    if (!((index2 < size2))) break
+                var x = JR.i32(xPortion * index)
+                var y = JR.i32(yPortion * index)
+                cellPositionArray[index][index2] = this.getCellPositionAtXY(x, y)
+                if ((currentCellPositionArray[index][index2] != cellPositionArray[index][index2])) {
                     hasChanged = true
-                end
-            end
-        end
+                }
+                }
+            }
+            }
+        }
         return hasChanged
-end
+    }
+    
 
+    getCellTypeAtXY(x, y) {
+        var cellPosition = this.getCellPositionAtXY(x, y)
+        return this.getCellTypeAt(cellPosition)
+    }
+    
 
--- throws Exception
-function BasicGeographicMap:getCellTypeAtXY(x, y)
-        local cellPosition = self:getCellPositionAtXY(x, y)
-        return self:getCellTypeAt(cellPosition)
-end
+    getGeographicMapCellPositionFactory() {
+        return _geographicMapCellPositionFactory
+    }
+    
 
+    getGeographicMapCellPositionFactoryInterface() {
+        return _geographicMapCellPositionFactoryInterface
+    }
+    
 
-function BasicGeographicMap:getGeographicMapCellPositionFactory()
-        return self.geographicMapCellPositionFactory
-end
+    getGeographicMapCellTypeFactory() {
+        return _geographicMapCellTypeFactory
+    }
+    
 
+    getId() {
+        return super.getId()
+    }
+    
 
-function BasicGeographicMap:getGeographicMapCellPositionFactoryInterface()
-        return self.geographicMapCellPositionFactoryInterface
-end
+    getName() {
+        return super.getName()
+    }
+    
 
+    reset() {
+        super.reset()
+    }
+    
 
-function BasicGeographicMap:getGeographicMapCellTypeFactory()
-        return self.geographicMapCellTypeFactory
-end
+    getAllBinaryTiledLayer() {
+        return super.getAllBinaryTiledLayer()
+    }
+    
 
+    getCellTypeFromMapCellTypeInt(cellTypeId) {
+        return super.getCellTypeFromMapCellTypeInt(cellTypeId)
+    }
+    
 
-function BasicGeographicMap:getId()
-        return SimpleGeographicMap.getId(self)
-end
+    getCellTypeAt(cellPosition) {
+        return super.getCellTypeAt(cellPosition)
+    }
+    
 
+    getForegroundBasicColor() {
+        return super.getForegroundBasicColor()
+    }
+    
 
-function BasicGeographicMap:getName()
-        return SimpleGeographicMap.getName(self)
-end
+    getBackgroundBasicColor() {
+        return super.getBackgroundBasicColor()
+    }
+}
 
-
-function BasicGeographicMap:reset()
-        SimpleGeographicMap.reset(self)
-end
-
-
-function BasicGeographicMap:getAllBinaryTiledLayer()
-        return SimpleGeographicMap.getAllBinaryTiledLayer(self)
-end
-
-
-function BasicGeographicMap:getCellTypeFromMapCellTypeInt(cellTypeId)
-        return SimpleGeographicMap.getCellTypeFromMapCellTypeInt(self, cellTypeId)
-end
-
-
--- throws Exception
-function BasicGeographicMap:getCellTypeAt(cellPosition)
-        return SimpleGeographicMap.getCellTypeAt(self, cellPosition)
-end
-
-
-function BasicGeographicMap:getForegroundBasicColor()
-        return SimpleGeographicMap.getForegroundBasicColor(self)
-end
-
-
-function BasicGeographicMap:getBackgroundBasicColor()
-        return SimpleGeographicMap.getBackgroundBasicColor(self)
-end
-
-BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = java_new_array(nil, 0)
-
-return BasicGeographicMap
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../../org/allbinary/layer/Layer" for Layer
+import "../../../../../../org/allbinary/logic/math/MathUtil" for MathUtil
+import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../../java/lang/Integer" for Integer
+import "./GeographicMapInterface" for GeographicMapInterface
+import "./BasicGeographicMapCellPositionFactory" for BasicGeographicMapCellPositionFactory
+import "./GeographicMapCellPositionFactoryInterface" for GeographicMapCellPositionFactoryInterface
+import "./GeographicMapCellTypeFactory" for GeographicMapCellTypeFactory
+import "./GeographicMapCellPositionBaseFactory" for GeographicMapCellPositionBaseFactory
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./SimpleGeographicMapCellPositionFactory" for SimpleGeographicMapCellPositionFactory
+import "./GeographicMapCellType" for GeographicMapCellType
 

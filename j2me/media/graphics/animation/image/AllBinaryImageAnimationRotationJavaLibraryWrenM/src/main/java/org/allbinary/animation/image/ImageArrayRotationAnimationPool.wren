@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/cache/BasicArrayListResetablePool" for BasicArrayListResetablePool
 
 class ImageArrayRotationAnimationPool is BasicArrayListResetablePool {

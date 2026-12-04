@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.weapon.mine
 
-import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class MineLayerCircularStaticPool is JObject {
     static WEAPON_LAYER_CIRCULAR_STATIC_POOL {

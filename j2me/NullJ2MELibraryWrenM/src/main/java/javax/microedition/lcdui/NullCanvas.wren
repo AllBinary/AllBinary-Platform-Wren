@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package javax.microedition.lcdui
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 import "./Canvas" for Canvas
 
 class NullCanvas is Canvas {

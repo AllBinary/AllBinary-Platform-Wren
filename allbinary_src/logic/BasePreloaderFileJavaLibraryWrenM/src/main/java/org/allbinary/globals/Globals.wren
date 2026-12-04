@@ -85,6 +85,7 @@ import "../../../org/allbinary/logic/string/StringValidationUtil" for StringVali
 import "../../../org/allbinary/logic/system/loader/WebappClassLoaderInfo" for WebappClassLoaderInfo
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../java/lang/ClassLoader" for ClassLoader
 import "./AppUrlGlobals" for AppUrlGlobals
 import "./URLGLOBALS" for URLGLOBALS
 

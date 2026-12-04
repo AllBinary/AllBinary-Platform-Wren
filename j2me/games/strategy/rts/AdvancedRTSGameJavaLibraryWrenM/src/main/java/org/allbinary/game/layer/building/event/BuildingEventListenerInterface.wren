@@ -1,42 +1,29 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building.event
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.building.event
 
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class BuildingEventListenerInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    onBuildingEvent(event) {
+        Fiber.abort(JR.exception("AbstractMethodError", "onBuildingEvent"))
+    }
+}
 
--- Java interface
-local BuildingEventListenerInterface = {}
-BuildingEventListenerInterface.__index = BuildingEventListenerInterface
-BuildingEventListenerInterface.className = "BuildingEventListenerInterface"
-setmetatable(BuildingEventListenerInterface, {__index = EventListenerInterface})
-
-
--- throws Exception
-function BuildingEventListenerInterface:onBuildingEvent(event)
-    error("abstract method onBuildingEvent")
-end
-
-return BuildingEventListenerInterface
+import "../../../../../../org/allbinary/game/layer/RTSLayerEvent" for RTSLayerEvent
 

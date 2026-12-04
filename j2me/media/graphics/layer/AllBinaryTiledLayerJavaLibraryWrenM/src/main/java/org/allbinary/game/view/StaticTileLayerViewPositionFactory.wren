@@ -1,46 +1,39 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.view
 
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
-local ViewPositionFactoryInterface = require("org.allbinary.view.ViewPositionFactoryInterface")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class StaticTileLayerViewPositionFactory is JObject {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_StaticTileLayerViewPositionFactory() {
+  }
 
-local StaticTileLayerViewPositionFactory = {}
-StaticTileLayerViewPositionFactory.__index = StaticTileLayerViewPositionFactory
-StaticTileLayerViewPositionFactory.className = "StaticTileLayerViewPositionFactory"
+  construct new() {
+    super()
+    initFields_StaticTileLayerViewPositionFactory()
+  }
+    
 
-function StaticTileLayerViewPositionFactory.new()
-    local self = setmetatable({}, StaticTileLayerViewPositionFactory)
-    return self
-end
-
-
--- throws Exception
-function StaticTileLayerViewPositionFactory:getInstance()
+    getInstance() {
         return StaticTileLayerIntoPositionViewPosition.new()
-end
+    }
+}
 
-return StaticTileLayerViewPositionFactory
+import "../../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
+import "../../../../org/allbinary/view/ViewPositionFactoryInterface" for ViewPositionFactoryInterface
+import "./StaticTileLayerIntoPositionViewPosition" for StaticTileLayerIntoPositionViewPosition
 

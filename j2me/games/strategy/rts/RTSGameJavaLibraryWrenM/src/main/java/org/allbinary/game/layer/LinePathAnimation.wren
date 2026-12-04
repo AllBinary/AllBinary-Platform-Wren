@@ -1,53 +1,55 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local Layer = require("org.allbinary.layer.Layer")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class LinePathAnimation is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = LinePathAnimation.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_LinePathAnimation() {
+  }
 
-local LinePathAnimation = {}
-LinePathAnimation.__index = LinePathAnimation
-LinePathAnimation.className = "LinePathAnimation"
+  construct new() {
+    super()
+    initFields_LinePathAnimation()
+  }
+    
 
-function LinePathAnimation.new()
-    local self = setmetatable({}, LinePathAnimation)
-    return self
-end
-
-
-function LinePathAnimation.getInstance()
+    static getInstance() {
         return LinePathAnimation.instance
-end
+    }
+    
 
+    paint(graphics, point, nextPoint, tiledLayer) {
+        graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
+    }
+}
 
-function LinePathAnimation:paint(graphics, point, nextPoint, tiledLayer)
-        graphics:drawLine(nextPoint:getX(), nextPoint:getY(), point:getX(), point:getY())
-end
-
-LinePathAnimation.instance = LinePathAnimation.new()
-
-return LinePathAnimation
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/graphics/GPoint" for GPoint
+import "../../../../org/allbinary/layer/Layer" for Layer
 

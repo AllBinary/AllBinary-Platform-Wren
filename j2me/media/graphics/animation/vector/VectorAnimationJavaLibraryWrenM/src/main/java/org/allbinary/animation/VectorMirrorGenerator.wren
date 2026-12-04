@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class VectorMirrorGenerator is JObject {
     static instance {
@@ -54,6 +54,8 @@ class VectorMirrorGenerator is JObject {
     
 
     getInstance(jp1, jp2) {
+        if ((jp1 is List) && (jp2 is Num)) return this.getInstance_jo1(jp1, jp2)
+        return this.getInstance_jo2(jp1, jp2)
     }
 
     getInstance_jo1(points, width) {

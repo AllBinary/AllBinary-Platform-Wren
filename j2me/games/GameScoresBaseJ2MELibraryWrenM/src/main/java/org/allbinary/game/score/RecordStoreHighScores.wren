@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.score
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./HighScores" for HighScores
 
 class RecordStoreHighScores is HighScores {

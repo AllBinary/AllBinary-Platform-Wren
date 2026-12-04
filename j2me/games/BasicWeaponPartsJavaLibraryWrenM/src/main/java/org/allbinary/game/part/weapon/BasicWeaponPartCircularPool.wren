@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.part.weapon
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicWeaponPartCircularPool is JObject {
     static NULL_BASIC_WEAPON_PART_CIRCULAR_POOL {

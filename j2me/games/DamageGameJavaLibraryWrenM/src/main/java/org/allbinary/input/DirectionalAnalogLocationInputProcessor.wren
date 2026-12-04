@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.input
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/android/input/motion/AnalogLocationInputProcessor" for AnalogLocationInputProcessor
 
 class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {

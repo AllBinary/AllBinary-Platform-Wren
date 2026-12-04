@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./PickedUpLayerInterfaceFactory" for PickedUpLayerInterfaceFactory
 
 class CountedPickedUpLayerInterfaceFactory is PickedUpLayerInterfaceFactory {

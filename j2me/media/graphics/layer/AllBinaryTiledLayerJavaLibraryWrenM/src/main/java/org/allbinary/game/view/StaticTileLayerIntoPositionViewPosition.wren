@@ -1,69 +1,78 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.view
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local Layer = require("org.allbinary.layer.Layer")
-local NullLayer = require("org.allbinary.layer.NullLayer")
-local ViewPosition = require("org.allbinary.view.ViewPosition")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../org/allbinary/view/ViewPosition" for ViewPosition
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class StaticTileLayerIntoPositionViewPosition is ViewPosition {
+    static tiledLayer {
+    if (__tiledLayer_set == null) {
+      __tiledLayer_set = true
+      __tiledLayer = NullLayer.getInstance()
+    }
+    return __tiledLayer
+  }
+  static tiledLayer=(value) {
+    __tiledLayer_set = true
+    __tiledLayer = value
+  }
+    static layer {
+    if (__layer_set == null) {
+      __layer_set = true
+      __layer = AllBinaryLayer.NULL_ALLBINARY_LAYER
+    }
+    return __layer
+  }
+  static layer=(value) {
+    __layer_set = true
+    __layer = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_StaticTileLayerIntoPositionViewPosition() {
+  }
+    
 
-local StaticTileLayerIntoPositionViewPosition = {}
-StaticTileLayerIntoPositionViewPosition.__index = StaticTileLayerIntoPositionViewPosition
-StaticTileLayerIntoPositionViewPosition.className = "StaticTileLayerIntoPositionViewPosition"
-setmetatable(StaticTileLayerIntoPositionViewPosition, {__index = ViewPosition})
+    construct new() {
+        super(0, 0, 0)
+    }
+    
 
+    getX() {
+        return (super.getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP())
+    }
+    
 
-function StaticTileLayerIntoPositionViewPosition.new()
-    local self = setmetatable(ViewPosition.new(0, 0, 0), StaticTileLayerIntoPositionViewPosition)
-        -- super(...) made self above
-    return self
-end
+    getY() {
+        return (super.getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP())
+    }
+    
 
+    getZ() {
+        return (super.getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP())
+    }
+    
 
-function StaticTileLayerIntoPositionViewPosition:getX()
-        return ViewPosition.getX(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getXP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition:getY()
-        return ViewPosition.getY(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getYP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition:getZ()
-        return ViewPosition.getZ(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getZP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition.setTiledLayer(tiledLayer)
+    static setTiledLayer(tiledLayer) {
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer
-end
+    }
+}
 
-StaticTileLayerIntoPositionViewPosition.tiledLayer = NullLayer.getInstance()
-StaticTileLayerIntoPositionViewPosition.layer = AllBinaryLayer.NULL_ALLBINARY_LAYER
-
-return StaticTileLayerIntoPositionViewPosition
+import "../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../org/allbinary/layer/Layer" for Layer
+import "../../../../org/allbinary/layer/NullLayer" for NullLayer
 

@@ -1,173 +1,188 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class RaceTrackData is JObject {
+  tileSetImage { _tileSetImage }
+  tileSetImage=(value) { _tileSetImage = value }
+  miniTileSetImage { _miniTileSetImage }
+  miniTileSetImage=(value) { _miniTileSetImage = value }
+  cellWidth { _cellWidth }
+  cellWidth=(value) { _cellWidth = value }
+  cellHeight { _cellHeight }
+  cellHeight=(value) { _cellHeight = value }
+  miniCellWidth { _miniCellWidth }
+  miniCellWidth=(value) { _miniCellWidth = value }
+  miniCellHeight { _miniCellHeight }
+  miniCellHeight=(value) { _miniCellHeight = value }
+  mapArray { _mapArray }
+  mapArray=(value) { _mapArray = value }
+  cellTypeIdToGeographicMapCellTypeArray { _cellTypeIdToGeographicMapCellTypeArray }
+  cellTypeIdToGeographicMapCellTypeArray=(value) { _cellTypeIdToGeographicMapCellTypeArray = value }
+  NO_OVER_PASSES_ARRAY { _NO_OVER_PASSES_ARRAY }
+  NO_OVER_PASSES_ARRAY=(value) { _NO_OVER_PASSES_ARRAY = value }
+  overPassGeographicMapCellPositionArray { _overPassGeographicMapCellPositionArray }
+  overPassGeographicMapCellPositionArray=(value) { _overPassGeographicMapCellPositionArray = value }
+  id { _id }
+  id=(value) { _id = value }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_RaceTrackData() {
+    _tileSetImage = null
+    _miniTileSetImage = null
+    _cellWidth = 0
+    _cellHeight = 0
+    _miniCellWidth = 0
+    _miniCellHeight = 0
+    _mapArray = null
+    _cellTypeIdToGeographicMapCellTypeArray = null
+    _NO_OVER_PASSES_ARRAY = null
+    _overPassGeographicMapCellPositionArray = null
+    _id = null
+        _tileSetImage = NullImage.NULL_IMAGE
+        _miniTileSetImage = NullImage.NULL_IMAGE
+        _cellWidth = 0
+        _cellHeight = 0
+        _miniCellWidth = 0
+        _miniCellHeight = 0
+        _mapArray = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
+        _cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance().NULL_INT_ARRAY
+        _NO_OVER_PASSES_ARRAY = List.filled(0, null)
+        _overPassGeographicMapCellPositionArray = _NO_OVER_PASSES_ARRAY
+        
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    construct new(id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray) {
+    super()
+    initFields_RaceTrackData()
+        _id = id
+        _cellWidth = cellWidth
+        _cellHeight = cellHeight
+        _miniCellWidth = miniCellWidth
+        _miniCellHeight = miniCellHeight
+        _mapArray = mapArray
+        _cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+    }
+    
 
-local RaceTrackData = {}
-RaceTrackData.__index = RaceTrackData
-RaceTrackData.className = "RaceTrackData"
+    setMapArray(mapArray) {
+        _mapArray = mapArray
+    }
+    
 
-function RaceTrackData:_init_fields()
-    self.tileSetImage = NullImage.NULL_IMAGE
-    self.miniTileSetImage = NullImage.NULL_IMAGE
-    self.cellWidth = 0
-    self.cellHeight = 0
-    self.miniCellWidth = 0
-    self.miniCellHeight = 0
-    self.mapArray = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-    self.cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance().NULL_INT_ARRAY
-    self.NO_OVER_PASSES_ARRAY = java_new_array(nil, 0)
-    self.overPassGeographicMapCellPositionArray = self.NO_OVER_PASSES_ARRAY
-    self.id = nil
-end
+    getMapArray() {
+        return _mapArray
+    }
+    
 
+    setCellTypeIdToGeographicMapCellTypeArray(cellTypeIdToGeographicMapCellTypeArray) {
+        _cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+    }
+    
 
-function RaceTrackData.new(id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
-    local self = setmetatable({}, RaceTrackData)
-    self:_init_fields()
-        self.id = id
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.miniCellWidth = miniCellWidth
-        self.miniCellHeight = miniCellHeight
-        self.mapArray = mapArray
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-    return self
-end
+    getCellTypeIdToGeographicMapCellTypeArray() {
+        return _cellTypeIdToGeographicMapCellTypeArray
+    }
+    
 
+    setCellWidth(cellWidth) {
+        _cellWidth = cellWidth
+    }
+    
 
-function RaceTrackData:setMapArray(mapArray)
-        self.mapArray = mapArray
-end
+    getCellWidth() {
+        return _cellWidth
+    }
+    
 
+    setCellHeight(cellHeight) {
+        _cellHeight = cellHeight
+    }
+    
 
-function RaceTrackData:getMapArray()
-        return self.mapArray
-end
+    getCellHeight() {
+        return _cellHeight
+    }
+    
 
+    getOverPassGeographicMapCellPositionArray() {
+        return _overPassGeographicMapCellPositionArray
+    }
+    
 
-function RaceTrackData:setCellTypeIdToGeographicMapCellTypeArray(cellTypeIdToGeographicMapCellTypeArray)
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-end
+    setOverPassGeographicMapCellPositionArray(overPassGeographicMapCellPositionArray) {
+        _overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
+    }
+    
 
+    getTileSetImage() {
+        return _tileSetImage
+    }
+    
 
-function RaceTrackData:getCellTypeIdToGeographicMapCellTypeArray()
-        return self.cellTypeIdToGeographicMapCellTypeArray
-end
+    setTileSetImage(tileSetImage) {
+        _tileSetImage = tileSetImage
+    }
+    
 
+    getMiniTileSetImage() {
+        return _miniTileSetImage
+    }
+    
 
-function RaceTrackData:setCellWidth(cellWidth)
-        self.cellWidth = cellWidth
-end
+    setMiniTileSetImage(miniTileSetImage) {
+        _miniTileSetImage = miniTileSetImage
+    }
+    
 
+    getMiniCellWidth() {
+        return _miniCellWidth
+    }
+    
 
-function RaceTrackData:getCellWidth()
-        return self.cellWidth
-end
+    setMiniCellWidth(miniCellWidth) {
+        _miniCellWidth = miniCellWidth
+    }
+    
 
+    getMiniCellHeight() {
+        return _miniCellHeight
+    }
+    
 
-function RaceTrackData:setCellHeight(cellHeight)
-        self.cellHeight = cellHeight
-end
+    setMiniCellHeight(miniCellHeight) {
+        _miniCellHeight = miniCellHeight
+    }
+    
 
+    setId(id) {
+        _id = id
+    }
+    
 
-function RaceTrackData:getCellHeight()
-        return self.cellHeight
-end
+    getId() {
+        return _id
+    }
+}
 
-
-function RaceTrackData:getOverPassGeographicMapCellPositionArray()
-        return self.overPassGeographicMapCellPositionArray
-end
-
-
-function RaceTrackData:setOverPassGeographicMapCellPositionArray(overPassGeographicMapCellPositionArray)
-        self.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
-end
-
-
-function RaceTrackData:getTileSetImage()
-        return self.tileSetImage
-end
-
-
-function RaceTrackData:setTileSetImage(tileSetImage)
-        self.tileSetImage = tileSetImage
-end
-
-
-function RaceTrackData:getMiniTileSetImage()
-        return self.miniTileSetImage
-end
-
-
-function RaceTrackData:setMiniTileSetImage(miniTileSetImage)
-        self.miniTileSetImage = miniTileSetImage
-end
-
-
-function RaceTrackData:getMiniCellWidth()
-        return self.miniCellWidth
-end
-
-
-function RaceTrackData:setMiniCellWidth(miniCellWidth)
-        self.miniCellWidth = miniCellWidth
-end
-
-
-function RaceTrackData:getMiniCellHeight()
-        return self.miniCellHeight
-end
-
-
-function RaceTrackData:setMiniCellHeight(miniCellHeight)
-        self.miniCellHeight = miniCellHeight
-end
-
-
-function RaceTrackData:setId(id)
-        self.id = id
-end
-
-
-function RaceTrackData:getId()
-        return self.id
-end
-
-return RaceTrackData
+import "../../../../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../../../../javax/microedition/lcdui/NullImage" for NullImage
+import "../../../../../../../org/allbinary/graphics/CellPosition" for CellPosition
+import "../../../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../../../java/lang/Integer" for Integer
 

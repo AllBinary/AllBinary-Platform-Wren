@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./ABCustomItem" for ABCustomItem
 
 class ABCustomImageItem is ABCustomItem {

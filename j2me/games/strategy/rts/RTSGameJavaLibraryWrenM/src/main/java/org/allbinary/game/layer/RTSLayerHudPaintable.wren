@@ -1,104 +1,126 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local BasicWeaponPart = require("org.allbinary.game.part.weapon.BasicWeaponPart")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./SelectionHudPaintable" for SelectionHudPaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSLayerHudPaintable is SelectionHudPaintable {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = RTSLayerHudPaintable.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
+  weaponProperties { _weaponProperties }
+  weaponProperties=(value) { _weaponProperties = value }
+  rtsLayer { _rtsLayer }
+  rtsLayer=(value) { _rtsLayer = value }
+  costY { _costY }
+  costY=(value) { _costY = value }
+  costY1 { _costY1 }
+  costY1=(value) { _costY1 = value }
+  fontHeight { _fontHeight }
+  fontHeight=(value) { _fontHeight = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSLayerHudPaintable() {
+    _weaponProperties = null
+    _rtsLayer = null
+    _costY = 0
+    _costY1 = 0
+    _fontHeight = 0
+        _weaponProperties = StringUtil.getInstance().getArrayInstance()
+        _rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance()
+        _costY = 0
+        _costY1 = 0
+        _fontHeight = 0
+  }
+    
 
-local RTSLayerHudPaintable = {}
-RTSLayerHudPaintable.__index = RTSLayerHudPaintable
-RTSLayerHudPaintable.className = "RTSLayerHudPaintable"
-setmetatable(RTSLayerHudPaintable, {__index = SelectionHudPaintable})
-
-function RTSLayerHudPaintable:_init_fields()
-    self.weaponProperties = StringUtil.getInstance():getArrayInstance()
-    self.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-    self.costY = 0
-    self.costY1 = 0
-    self.fontHeight = 0
-end
-
-
-function RTSLayerHudPaintable.getInstance()
+    static getInstance() {
         return RTSLayerHudPaintable.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_RTSLayerHudPaintable()
+    }
+    
 
-function RTSLayerHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), RTSLayerHudPaintable)
-    self:_init_fields()
-    return self
-end
+    updateMeasurement(graphics) {
+        super.updateMeasurement(graphics)
+        var font = graphics.getFont()
+        _fontHeight = font.getHeight()
+        _costY1 = ((this.y + (JR.i32((JR.i32(_weaponProperties.count + 1)) * _fontHeight))))
+        if (!AndroidUtil.isAndroid()) {
+            _costY = _costY1
+        } else {
+            _costY = ((this.y + (JR.i32((JR.i32(_weaponProperties.count + 2)) * _fontHeight))))
+        }
+    }
+    
 
+    updateSelectionInfo() {
+        this.setName(this.getRtsLayer().getName())
+        var partInterface = this.getRtsLayer().getPartInterfaceArray()[0]
+        _weaponProperties = partInterface.getWeaponProperties().toStringArray()
+        this.myFontProcessor = this.updateMyFontProcessor
+    }
+    
 
-function RTSLayerHudPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.costY1 = (self.y + (((self.weaponProperties.n or #self.weaponProperties) + 1) * self.fontHeight))
-        if not AndroidUtil.isAndroid() then
-            self.costY = self.costY1
-        else
-            self.costY = (self.y + (((self.weaponProperties.n or #self.weaponProperties) + 2) * self.fontHeight))
-        end
-end
+    paint(graphics) {
+        super.paint(graphics)
+        var size = _weaponProperties.count
+        if (true) {
+            var index = 0
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index + 1)
+                }
+                jfirst = false
+                if (!((index < size))) break
+            graphics.drawString(_weaponProperties[index], this.textX, (this.y + (JR.i32((JR.i32(index + 1)) * _fontHeight))), 0)
+            }
+        }
+    }
+    
 
+    setRtsLayer(rtsLayer) {
+        _rtsLayer = rtsLayer
+    }
+    
 
-function RTSLayerHudPaintable:updateSelectionInfo()
-        self:setName(self:getRtsLayer():getName())
-        local partInterface = self:getRtsLayer():getPartInterfaceArray()[1]
-        self.weaponProperties = partInterface:getWeaponProperties():toStringArray()
-        self.myFontProcessor = self.updateMyFontProcessor
-end
+    getRtsLayer() {
+        return _rtsLayer
+    }
+}
 
-
-function RTSLayerHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        local size = (self.weaponProperties.n or #self.weaponProperties)
-        for index = 0, size - 1 do
-            graphics:drawString(self.weaponProperties[index + 1], self.textX, self.y + ((index + 1) * self.fontHeight), 0)
-        end
-end
-
-
-function RTSLayerHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayer = rtsLayer
-end
-
-
-function RTSLayerHudPaintable:getRtsLayer()
-        return self.rtsLayer
-end
-
-RTSLayerHudPaintable.instance = RTSLayerHudPaintable.new()
-
-return RTSLayerHudPaintable
+import "../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../org/allbinary/AndroidUtil" for AndroidUtil
+import "../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
+import "../../../../org/allbinary/game/part/weapon/BasicWeaponPart" for BasicWeaponPart
+import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
+import "./RTSLayer" for RTSLayer
 

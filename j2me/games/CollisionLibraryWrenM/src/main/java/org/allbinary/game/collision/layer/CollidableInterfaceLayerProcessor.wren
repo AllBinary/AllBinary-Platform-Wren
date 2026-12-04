@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision.layer
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/layer/LayerProcessor" for LayerProcessor
 
 class CollidableInterfaceLayerProcessor is LayerProcessor {

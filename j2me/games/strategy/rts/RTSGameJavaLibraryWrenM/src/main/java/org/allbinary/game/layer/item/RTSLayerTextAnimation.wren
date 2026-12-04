@@ -1,72 +1,72 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.item
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.item
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local Animation = require("org.allbinary.animation.Animation")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../org/allbinary/animation/Animation" for Animation
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSLayerTextAnimation is Animation {
+  image { _image }
+  image=(value) { _image = value }
+  text { _text }
+  text=(value) { _text = value }
+  myFontProcessor { _myFontProcessor }
+  myFontProcessor=(value) { _myFontProcessor = value }
+  fontHeight { _fontHeight }
+  fontHeight=(value) { _fontHeight = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSLayerTextAnimation() {
+    _image = null
+    _text = null
+    _myFontProcessor = null
+    _fontHeight = 0
+        
+        
+        _myFontProcessor = UpdateMyFontProcessor.new(this)
+        _fontHeight = 0
+  }
+    
 
-local RTSLayerTextAnimation = {}
-RTSLayerTextAnimation.__index = RTSLayerTextAnimation
-RTSLayerTextAnimation.className = "RTSLayerTextAnimation"
-setmetatable(RTSLayerTextAnimation, {__index = Animation})
+    construct new(text, image) {
+    super()
+    initFields_RTSLayerTextAnimation()
+        _text = text
+        _image = image
+    }
+    
 
-function RTSLayerTextAnimation:_init_fields()
-    self.image = nil
-    self.text = nil
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.fontHeight = 0
-end
+    updateMeasurement(graphics) {
+        var font = graphics.getFont()
+        _fontHeight = font.getHeight()
+        _myFontProcessor = MyFontProcessor.getInstance()
+    }
+    
 
+    paintXY(graphics, x, y) {
+        _myFontProcessor.process(graphics)
+        super.paintXY(graphics, x, y)
+        var adjustedCostY = (_image.getHeight() - _fontHeight)
+        graphics.drawString(_text, x, JR.i32(y + adjustedCostY), 0)
+    }
+}
 
-function RTSLayerTextAnimation.new(text, image)
-    local self = setmetatable(Animation.new(), RTSLayerTextAnimation)
-    self:_init_fields()
-        self.text = text
-        self.image = image
-    return self
-end
-
-
-function RTSLayerTextAnimation:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function RTSLayerTextAnimation:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        Animation.paintXY(self, graphics, x, y)
-        local adjustedCostY = self.image:getHeight() - self.fontHeight
-        graphics:drawString(self.text, x, y + adjustedCostY, 0)
-end
-
-return RTSLayerTextAnimation
+import "../../../../../javax/microedition/lcdui/Font" for Font
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../javax/microedition/lcdui/Image" for Image
+import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
+import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
+import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 

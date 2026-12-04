@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 
 class DiveAndDirectionalTrackingAI is BasicAI {

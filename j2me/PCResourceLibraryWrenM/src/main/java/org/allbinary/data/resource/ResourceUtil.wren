@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.data.resource
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //J2SE - PC
 class ResourceUtil is JObject {
@@ -104,4 +104,5 @@ import "../../../../org/allbinary/logic/io/StreamUtil" for StreamUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../java/lang/Integer" for Integer
+import "../../../../java/lang/ClassLoader" for ClassLoader
 

@@ -1,117 +1,108 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local Health = require("org.allbinary.game.health.Health")
-local Group = require("org.allbinary.game.identification.Group")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local AdvancedRTSProperties = require("org.allbinary.game.layer.AdvancedRTSProperties")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local AttackSound = require("org.allbinary.media.audio.AttackSound")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/game/layer/AdvancedRTSGameLayer" for AdvancedRTSGameLayer
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointLayer is AdvancedRTSGameLayer {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointLayer() {
+  }
+    
 
-local WaypointLayer = {}
-WaypointLayer.__index = WaypointLayer
-WaypointLayer.className = "WaypointLayer"
-setmetatable(WaypointLayer, {__index = AdvancedRTSGameLayer})
+    construct new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y) {
+        super([remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, Health.new(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new()])
+        this.setCollidableInferface(CollidableWaypointBehavior.new(true))
+        this.getWaypointBehavior().setWaypoint(Waypoint.new(this, AttackSound.getInstance()))
+        this.setAnimationInterface(this.indexedButShouldBeRotationAnimationInterface)
+    }
+    
 
+    construct_(rtsPlayerLayerInterface) {
+        this.percentCompleteP = 100
+        this.initVisibility(rtsPlayerLayerInterface)
+    }
+    
 
-function WaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    local self = setmetatable(AdvancedRTSGameLayer.new(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, Health.new(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new()), WaypointLayer)
-        -- super(...) made self above
-        self:setCollidableInferface(CollidableWaypointBehavior.new(true))
-        self:getWaypointBehavior():setWaypoint(Waypoint.new(self, AttackSound.getInstance()))
-        self:setAnimationInterface(self.indexedButShouldBeRotationAnimationInterface)
-    return self
-end
+    paint(graphics) {
+        if (this.isVisible()) {
+            super.paint(graphics)
+        }
+    }
+    
 
+    processTick(allBinaryLayerManager) {
+        var jerror0 = Fiber.new {
+            this.indexedButShouldBeRotationAnimationInterface.nextFrame()
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "processTick", e)
+        }
+    }
+    
 
-function WaypointLayer:construct(rtsPlayerLayerInterface)
-        self.percentCompleteP = 100
-        self:initVisibility(rtsPlayerLayerInterface)
-end
+    damage(damage, damageType) {
+    }
+    
 
-
-function WaypointLayer:paint(graphics)
-        if self:isVisible() then
-            AdvancedRTSGameLayer.paint(self, graphics)
-        end
-end
-
-
-function WaypointLayer:processTick(allBinaryLayerManager)
-        local try_ok, try_error = pcall(function()
-            self.indexedButShouldBeRotationAnimationInterface:nextFrame()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "processTick", e)
-        end
-end
-
-
-function WaypointLayer:damage(damage, damageType)
-end
-
-
--- throws Exception
-function WaypointLayer:getDamage(damageType)
+    getDamage(damageType) {
         return 0
-end
+    }
+    
 
+    setDestroyed(destroyed) {
+        super.setDestroyed(destroyed)
+        if (this.isDestroyed()) {
+            WaypointCellPositionHistory.getInstance().removeLayer(this)
+        }
+    }
+    
 
--- throws Exception
-function WaypointLayer:setDestroyed(destroyed)
-        AdvancedRTSGameLayer.setDestroyed(self, destroyed)
-        if self:isDestroyed() then
-            WaypointCellPositionHistory.getInstance():removeLayer(self)
-        end
-end
-
-
-function WaypointLayer:getType()
+    getType() {
         return WaypointLayer.getStaticType()
-end
+    }
+    
 
-
-function WaypointLayer.getStaticType()
+    static getStaticType() {
         return 4
-end
+    }
+    
 
-
-function WaypointLayer:isSelfUpgradeable()
+    isSelfUpgradeable() {
         return false
-end
+    }
+}
 
-return WaypointLayer
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/game/health/Health" for Health
+import "../../../../../org/allbinary/game/identification/Group" for Group
+import "../../../../../org/allbinary/game/input/form/NullRTSFormInputFactory" for NullRTSFormInputFactory
+import "../../../../../org/allbinary/game/layer/AdvancedRTSProperties" for AdvancedRTSProperties
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" for TileLayerPositionIntoViewPosition
+import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../../org/allbinary/game/layer/RTSPlayerLayerInterface" for RTSPlayerLayerInterface
+import "../../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" for RemoteInfo
+import "../../../../../org/allbinary/media/audio/AttackSound" for AttackSound
+import "./CollidableWaypointBehavior" for CollidableWaypointBehavior
+import "./Waypoint" for Waypoint
+import "./WaypointCellPositionHistory" for WaypointCellPositionHistory
 

@@ -1,56 +1,57 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology.event
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.rts.technology.event
 
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class TechEventHandler is BasicEventHandler {
+    static eventHandler {
+    if (__eventHandler_set == null) {
+      __eventHandler_set = true
+      __eventHandler = TechEventHandler.new()
+    }
+    return __eventHandler
+  }
+  static eventHandler=(value) {
+    __eventHandler_set = true
+    __eventHandler = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_TechEventHandler() {
+  }
+    
 
-local TechEventHandler = {}
-TechEventHandler.__index = TechEventHandler
-TechEventHandler.className = "TechEventHandler"
-setmetatable(TechEventHandler, {__index = BasicEventHandler})
+    construct new() {
+    super()
+    initFields_TechEventHandler()
+    }
+    
 
-
-function TechEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), TechEventHandler)
-    return self
-end
-
-
-function TechEventHandler.getInstance()
+    static getInstance() {
         return TechEventHandler.eventHandler
-end
+    }
+    
 
+    process(eventObject, eventListenerInterface) {
+        var techEventListenerInterface = (eventListenerInterface)
+        techEventListenerInterface.onTechEvent(eventObject)
+    }
+}
 
--- throws Exception
-function TechEventHandler:process(eventObject, eventListenerInterface)
-        local techEventListenerInterface = (eventListenerInterface)
-        techEventListenerInterface:onTechEvent(eventObject)
-end
-
-TechEventHandler.eventHandler = TechEventHandler.new()
-
-return TechEventHandler
+import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
+import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
+import "./TechEventListenerInterface" for TechEventListenerInterface
 

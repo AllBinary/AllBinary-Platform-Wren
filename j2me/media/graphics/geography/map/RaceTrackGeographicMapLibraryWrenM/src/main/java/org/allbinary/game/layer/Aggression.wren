@@ -1,80 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+import "../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class Aggression is JObject {
+  ram { _ram }
+  ram=(value) { _ram = value }
+  projectile { _projectile }
+  projectile=(value) { _projectile = value }
+  drops { _drops }
+  drops=(value) { _drops = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_Aggression() {
+    _ram = null
+    _projectile = null
+    _drops = null
+        _ram = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        _projectile = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        _drops = SmallIntegerSingletonFactory.getInstance().getAt(0)
+  }
+    
 
-local Aggression = {}
-Aggression.__index = Aggression
-Aggression.className = "Aggression"
+    construct new(ram, projectile, drops) {
+    super()
+    initFields_Aggression()
+        this.setRam(ram)
+        this.setProjectile(projectile)
+        this.setDrops(drops)
+    }
+    
 
-function Aggression:_init_fields()
-    self.ram = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.projectile = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.drops = SmallIntegerSingletonFactory.getInstance():getAt(0)
-end
+    getRam() {
+        return _ram
+    }
+    
 
+    setRam(ram) {
+        _ram = ram
+    }
+    
 
-function Aggression.new(ram, projectile, drops)
-    local self = setmetatable({}, Aggression)
-    self:_init_fields()
-        self:setRam(ram)
-        self:setProjectile(projectile)
-        self:setDrops(drops)
-    return self
-end
+    getProjectile() {
+        return _projectile
+    }
+    
 
+    setProjectile(projectile) {
+        _projectile = projectile
+    }
+    
 
-function Aggression:getRam()
-        return self.ram
-end
+    getDrops() {
+        return _drops
+    }
+    
 
+    setDrops(drops) {
+        _drops = drops
+    }
+}
 
-function Aggression:setRam(ram)
-        self.ram = ram
-end
-
-
-function Aggression:getProjectile()
-        return self.projectile
-end
-
-
-function Aggression:setProjectile(projectile)
-        self.projectile = projectile
-end
-
-
-function Aggression:getDrops()
-        return self.drops
-end
-
-
-function Aggression:setDrops(drops)
-        self.drops = drops
-end
-
-return Aggression
+import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
+import "../../../../java/lang/Integer" for Integer
 

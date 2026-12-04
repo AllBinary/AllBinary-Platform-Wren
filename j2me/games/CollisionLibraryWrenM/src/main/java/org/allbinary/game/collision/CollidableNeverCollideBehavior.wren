@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./CollidableBaseBehavior" for CollidableBaseBehavior
 
 class CollidableNeverCollideBehavior is CollidableBaseBehavior {

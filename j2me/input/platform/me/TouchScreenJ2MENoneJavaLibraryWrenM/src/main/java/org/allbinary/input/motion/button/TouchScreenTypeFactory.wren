@@ -32,11 +32,6 @@ class TouchScreenTypeFactory is JObject {
 
   initFields_TouchScreenTypeFactory() {
   }
-
-  construct new() {
-    super()
-    initFields_TouchScreenTypeFactory()
-  }
     
 
     static getInstance() {
@@ -44,7 +39,9 @@ class TouchScreenTypeFactory is JObject {
     }
     
 
-    TouchScreenTypeFactory() {
+    construct new() {
+    super()
+    initFields_TouchScreenTypeFactory()
         var touchScreenFactory = TouchScreenFactory.getInstance()
         touchScreenFactory.setTouch(false)
     }

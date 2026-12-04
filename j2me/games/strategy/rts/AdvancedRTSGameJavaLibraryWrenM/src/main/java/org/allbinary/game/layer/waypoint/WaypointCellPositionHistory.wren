@@ -1,120 +1,142 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class WaypointCellPositionHistory is JObject {
+    static SINGLETON {
+    if (__SINGLETON_set == null) {
+      __SINGLETON_set = true
+      __SINGLETON = WaypointCellPositionHistory.new()
+    }
+    return __SINGLETON
+  }
+  static SINGLETON=(value) {
+    __SINGLETON_set = true
+    __SINGLETON = value
+  }
+  positionList { _positionList }
+  positionList=(value) { _positionList = value }
+  layerList { _layerList }
+  layerList=(value) { _layerList = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_WaypointCellPositionHistory() {
+    _positionList = null
+    _layerList = null
+        _positionList = BasicArrayListD.new()
+        _layerList = BasicArrayListD.new()
+  }
 
-local WaypointCellPositionHistory = {}
-WaypointCellPositionHistory.__index = WaypointCellPositionHistory
-WaypointCellPositionHistory.className = "WaypointCellPositionHistory"
+  construct new() {
+    super()
+    initFields_WaypointCellPositionHistory()
+  }
+    
 
-function WaypointCellPositionHistory:_init_fields()
-    self.positionList = BasicArrayListD.new()
-    self.layerList = BasicArrayListD.new()
-end
-
-function WaypointCellPositionHistory.new()
-    local self = setmetatable({}, WaypointCellPositionHistory)
-    self:_init_fields()
-    return self
-end
-
-
-function WaypointCellPositionHistory.getInstance()
+    static getInstance() {
         return WaypointCellPositionHistory.SINGLETON
-end
+    }
+    
 
+    add(cellPosition, layerInterface) {
+        _positionList.add(cellPosition)
+        _layerList.add(layerInterface)
+    }
+    
 
-function WaypointCellPositionHistory:add(cellPosition, layerInterface)
-        self.positionList:add(cellPosition)
-        self.layerList:add(layerInterface)
-end
+    addList(list, layerInterface) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            this.add(list.get(index), layerInterface)
+            }
+        }
+    }
+    
 
+    remove(cellPosition) {
+        var index = _positionList.indexOf(cellPosition)
+        if ((index >= 0)) {
+            _positionList.removeAt(index)
+            _layerList.removeAt(index)
+        }
+    }
+    
 
-function WaypointCellPositionHistory:addList(list, layerInterface)
-        for index = list:size() - 1, 0, -1 do
-            self:add(list:get(index), layerInterface)
-        end
-end
+    removeLayer(layerInterface) {
+        var index = 0
+        while ((index != -1)) {
+            index = _layerList.indexOf(layerInterface)
+            if ((index >= 0)) {
+                _positionList.removeAt(index)
+                _layerList.removeAt(index)
+            }
+        }
+    }
+    
 
+    clear() {
+        _positionList.clear()
+        _layerList.clear()
+    }
+    
 
-function WaypointCellPositionHistory:remove(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            self.positionList:removeAt(index)
-            self.layerList:removeAt(index)
-        end
-end
+    isCellPositionWithDrop(cellPosition) {
+        return _positionList.contains(cellPosition)
+    }
+    
 
-
-function WaypointCellPositionHistory:removeLayer(layerInterface)
-        local index = 0
-        while index ~= -1 do
-            index = self.layerList:indexOf(layerInterface)
-            if index >= 0 then
-                self.positionList:removeAt(index)
-                self.layerList:removeAt(index)
-            end
-        end
-end
-
-
-function WaypointCellPositionHistory:clear()
-        self.positionList:clear()
-        self.layerList:clear()
-end
-
-
-function WaypointCellPositionHistory:isCellPositionWithDrop(cellPosition)
-        return self.positionList:contains(cellPosition)
-end
-
-
-function WaypointCellPositionHistory:anyCellPositionWithDrop(list)
-        for index = list:size() - 1, 0, -1 do
-            if self:isCellPositionWithDrop(list:get(index)) then
+    anyCellPositionWithDrop(list) {
+        if (true) {
+            var index = JR.i32(list.size() - 1)
+            var jfirst = true
+            while (true) {
+                if (!jfirst) {
+                    index = JR.i32(index - 1)
+                }
+                jfirst = false
+                if (!((index >= 0))) break
+            if (this.isCellPositionWithDrop(list.get(index))) {
                 return true
-            end
-        end
+            }
+            }
+        }
         return false
-end
+    }
+    
 
-
-function WaypointCellPositionHistory:getLayerInterface(cellPosition)
-        local index = self.positionList:indexOf(cellPosition)
-        if index >= 0 then
-            return self.layerList:get(index)
-        else
+    getLayerInterface(cellPosition) {
+        var index = _positionList.indexOf(cellPosition)
+        if ((index >= 0)) {
+            return _layerList.get(index)
+        } else {
             return AllBinaryLayer.NULL_ALLBINARY_LAYER
-        end
-end
+        }
+    }
+}
 
-WaypointCellPositionHistory.SINGLETON = WaypointCellPositionHistory.new()
-
-return WaypointCellPositionHistory
+import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../org/allbinary/graphics/CellPosition" for CellPosition
+import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 

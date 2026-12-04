@@ -1,67 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GameFeatureImageCacheFactory = require("org.allbinary.image.GameFeatureImageCacheFactory")
-local LockedResources = require("org.allbinary.logic.system.security.licensing.LockedResources")
-local LockedUtil = require("org.allbinary.logic.system.security.licensing.LockedUtil")
-local LockablePaintable = require("org.allbinary.graphics.form.LockablePaintable")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../org/allbinary/graphics/form/LockablePaintable" for LockablePaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class PreGameLockablePaintable is LockablePaintable {
+  halfWidth { _halfWidth }
+  halfWidth=(value) { _halfWidth = value }
+  paintableForm { _paintableForm }
+  paintableForm=(value) { _paintableForm = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_PreGameLockablePaintable() {
+    _halfWidth = 0
+    _paintableForm = null
+        
+        
+  }
+    
 
-local PreGameLockablePaintable = {}
-PreGameLockablePaintable.__index = PreGameLockablePaintable
-PreGameLockablePaintable.className = "PreGameLockablePaintable"
-setmetatable(PreGameLockablePaintable, {__index = LockablePaintable})
+    construct new(paintableForm, lockedIndex) {
+        super(lockedIndex)
+        initFields_PreGameLockablePaintable()
+        _paintableForm = paintableForm
+        _halfWidth = (GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() / 2)
+    }
+    
 
-function PreGameLockablePaintable:_init_fields()
-    self.halfWidth = nil
-    self.paintableForm = nil
-end
+    paint(graphics, currentIndex, x, y) {
+        if ((LockedUtil.getInstance().isLocked() && (this.getPaintableForm().getSelectedIndex() >= this.getLockedIndex()))) {
+            this.getAnimation().paintXY(graphics, (this.getPaintableForm().getDx() - _halfWidth), (this.getPaintableForm().getDy() + 34))
+        }
+    }
+    
 
+    getPaintableForm() {
+        return _paintableForm
+    }
+}
 
-function PreGameLockablePaintable.new(paintableForm, lockedIndex)
-    local self = setmetatable(LockablePaintable.new(lockedIndex), PreGameLockablePaintable)
-    self:_init_fields()
-        -- super(...) made self above
-        self.paintableForm = paintableForm
-        self.halfWidth = GameFeatureImageCacheFactory.getInstance():getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE):getWidth() / 2
-    return self
-end
-
-
-function PreGameLockablePaintable:paint(graphics, currentIndex, x, y)
-        if LockedUtil.getInstance():isLocked() and self:getPaintableForm():getSelectedIndex() >= self:getLockedIndex() then
-            self:getAnimation():paintXY(graphics, self:getPaintableForm():getDx() - self.halfWidth, self:getPaintableForm():getDy() + 34)
-        end
-end
-
-
-function PreGameLockablePaintable:getPaintableForm()
-        return self.paintableForm
-end
-
-return PreGameLockablePaintable
+import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../../org/allbinary/image/GameFeatureImageCacheFactory" for GameFeatureImageCacheFactory
+import "../../../../../org/allbinary/logic/system/security/licensing/LockedResources" for LockedResources
+import "../../../../../org/allbinary/logic/system/security/licensing/LockedUtil" for LockedUtil
+import "../../../../../org/allbinary/graphics/form/ScrollCurrentSelectionForm" for ScrollCurrentSelectionForm
 

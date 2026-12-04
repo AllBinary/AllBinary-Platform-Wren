@@ -1,140 +1,155 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RaceTrackInfo is JObject {
+  id { _id }
+  id=(value) { _id = value }
+  name { _name }
+  name=(value) { _name = value }
+  raceTrackFrictionProperties { _raceTrackFrictionProperties }
+  raceTrackFrictionProperties=(value) { _raceTrackFrictionProperties = value }
+  foregroundBasicColor { _foregroundBasicColor }
+  foregroundBasicColor=(value) { _foregroundBasicColor = value }
+  backgroundBasicColor { _backgroundBasicColor }
+  backgroundBasicColor=(value) { _backgroundBasicColor = value }
+  qualifyTime { _qualifyTime }
+  qualifyTime=(value) { _qualifyTime = value }
+  worstContinuePosition { _worstContinuePosition }
+  worstContinuePosition=(value) { _worstContinuePosition = value }
+  totalLaps { _totalLaps }
+  totalLaps=(value) { _totalLaps = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RaceTrackInfo() {
+    _id = null
+    _name = null
+    _raceTrackFrictionProperties = null
+    _foregroundBasicColor = null
+    _backgroundBasicColor = null
+    _qualifyTime = 0
+    _worstContinuePosition = 0
+    _totalLaps = 0
+        
+        
+        
+        
+        
+        
+        
+        
+  }
+    
 
-local RaceTrackInfo = {}
-RaceTrackInfo.__index = RaceTrackInfo
-RaceTrackInfo.className = "RaceTrackInfo"
+    construct new(id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps) {
+    super()
+    initFields_RaceTrackInfo()
+        _id = id
+        _name = name
+        _raceTrackFrictionProperties = raceTrackFrictionProperties
+        _backgroundBasicColor = backgroundBasicColor
+        _foregroundBasicColor = foregroundBasicColor
+        _qualifyTime = qualifyTime
+        _worstContinuePosition = worstContinuePosition
+        _totalLaps = totalLaps
+    }
+    
 
-function RaceTrackInfo:_init_fields()
-    self.id = nil
-    self.name = nil
-    self.raceTrackFrictionProperties = nil
-    self.foregroundBasicColor = nil
-    self.backgroundBasicColor = nil
-    self.qualifyTime = nil
-    self.worstContinuePosition = nil
-    self.totalLaps = nil
-end
+    getId() {
+        return _id
+    }
+    
 
+    setId(id) {
+        _id = id
+    }
+    
 
-function RaceTrackInfo.new(id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps)
-    local self = setmetatable({}, RaceTrackInfo)
-    self:_init_fields()
-        self.id = id
-        self.name = name
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-        self.backgroundBasicColor = backgroundBasicColor
-        self.foregroundBasicColor = foregroundBasicColor
-        self.qualifyTime = qualifyTime
-        self.worstContinuePosition = worstContinuePosition
-        self.totalLaps = totalLaps
-    return self
-end
+    getName() {
+        return _name
+    }
+    
 
+    setName(name) {
+        _name = name
+    }
+    
 
-function RaceTrackInfo:getId()
-        return self.id
-end
+    getQualifyTime() {
+        return _qualifyTime
+    }
+    
 
+    setQualifyTime(qualifyTime) {
+        _qualifyTime = qualifyTime
+    }
+    
 
-function RaceTrackInfo:setId(id)
-        self.id = id
-end
+    getWorstContinuePosition() {
+        return _worstContinuePosition
+    }
+    
 
+    setWorstContinuePosition(worstContinuePosition) {
+        _worstContinuePosition = worstContinuePosition
+    }
+    
 
-function RaceTrackInfo:getName()
-        return self.name
-end
+    getTotalLaps() {
+        return _totalLaps
+    }
+    
 
+    setTotalLaps(totalLaps) {
+        _totalLaps = totalLaps
+    }
+    
 
-function RaceTrackInfo:setName(name)
-        self.name = name
-end
+    getForegroundBasicColor() {
+        return _foregroundBasicColor
+    }
+    
 
+    setForegroundBasicColor(foregroundBasicColor) {
+        _foregroundBasicColor = foregroundBasicColor
+    }
+    
 
-function RaceTrackInfo:getQualifyTime()
-        return self.qualifyTime
-end
+    getBackgroundBasicColor() {
+        return _backgroundBasicColor
+    }
+    
 
+    setBackgroundBasicColor(backgroundBasicColor) {
+        _backgroundBasicColor = backgroundBasicColor
+    }
+    
 
-function RaceTrackInfo:setQualifyTime(qualifyTime)
-        self.qualifyTime = qualifyTime
-end
+    getRaceTrackFrictionProperties() {
+        return _raceTrackFrictionProperties
+    }
+    
 
+    setRaceTrackFrictionProperties(raceTrackFrictionProperties) {
+        _raceTrackFrictionProperties = raceTrackFrictionProperties
+    }
+}
 
-function RaceTrackInfo:getWorstContinuePosition()
-        return self.worstContinuePosition
-end
-
-
-function RaceTrackInfo:setWorstContinuePosition(worstContinuePosition)
-        self.worstContinuePosition = worstContinuePosition
-end
-
-
-function RaceTrackInfo:getTotalLaps()
-        return self.totalLaps
-end
-
-
-function RaceTrackInfo:setTotalLaps(totalLaps)
-        self.totalLaps = totalLaps
-end
-
-
-function RaceTrackInfo:getForegroundBasicColor()
-        return self.foregroundBasicColor
-end
-
-
-function RaceTrackInfo:setForegroundBasicColor(foregroundBasicColor)
-        self.foregroundBasicColor = foregroundBasicColor
-end
-
-
-function RaceTrackInfo:getBackgroundBasicColor()
-        return self.backgroundBasicColor
-end
-
-
-function RaceTrackInfo:setBackgroundBasicColor(backgroundBasicColor)
-        self.backgroundBasicColor = backgroundBasicColor
-end
-
-
-function RaceTrackInfo:getRaceTrackFrictionProperties()
-        return self.raceTrackFrictionProperties
-end
-
-
-function RaceTrackInfo:setRaceTrackFrictionProperties(raceTrackFrictionProperties)
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-end
-
-return RaceTrackInfo
+import "../../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../../../java/lang/Integer" for Integer
+import "./RaceTrackFrictionProperties" for RaceTrackFrictionProperties
 

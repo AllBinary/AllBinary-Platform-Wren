@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
 
-import "../../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasePatrolAI" for BasePatrolAI
 
 class PacePatrolAI is BasePatrolAI {
@@ -153,4 +153,5 @@ import "../../../../../../org/allbinary/logic/util/event/EventStrings" for Event
 import "../../../../../../org/allbinary/util/ABHashtable" for ABHashtable
 import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../../../java/lang/Math" for Math
 

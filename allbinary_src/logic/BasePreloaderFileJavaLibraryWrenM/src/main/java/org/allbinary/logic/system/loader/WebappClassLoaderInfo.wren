@@ -51,4 +51,5 @@ class WebappClassLoaderInfo is JObject {
 }
 
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../../java/lang/ClassLoader" for ClassLoader
 

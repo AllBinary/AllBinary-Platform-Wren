@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.mapping
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //GameInputPersistanceLibrary
 class PersistentInputMapping is JObject {

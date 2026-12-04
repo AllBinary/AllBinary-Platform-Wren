@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.graphics.hud
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicHud is JObject {
   logUtil { _logUtil }

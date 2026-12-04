@@ -1,62 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
 
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local Group = require("org.allbinary.game.identification.Group")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local WaypointLayer = require("org.allbinary.game.layer.waypoint.WaypointLayer")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./WaypointLayer" for WaypointLayer
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class VisualWaypointLayer is WaypointLayer {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_VisualWaypointLayer() {
+  }
+    
 
-local VisualWaypointLayer = {}
-VisualWaypointLayer.__index = VisualWaypointLayer
-VisualWaypointLayer.className = "VisualWaypointLayer"
-setmetatable(VisualWaypointLayer, {__index = WaypointLayer})
+    construct new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y) {
+        super(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    }
+    
 
-
-function VisualWaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    local self = setmetatable(WaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y), VisualWaypointLayer)
-        -- super(...) made self above
-    return self
-end
-
-
-function VisualWaypointLayer:createHudPaintable()
-        local rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
-        rtsLayerHudPaintable:setBasicColorP(self.allBinaryGameLayerManagerP:getForegroundBasicColor())
-        rtsLayerHudPaintable:setRtsLayer(self)
+    createHudPaintable() {
+        var rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
+        rtsLayerHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor())
+        rtsLayerHudPaintable.setRtsLayer(this)
         return rtsLayerHudPaintable
-end
+    }
+    
 
-
-function VisualWaypointLayer:getHudPaintable()
-        local rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
+    getHudPaintable() {
+        var rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
         return rtsLayerHudPaintable
-end
+    }
+}
 
-return VisualWaypointLayer
+import "../../../../../org/allbinary/game/layer/SelectionHudPaintable" for SelectionHudPaintable
+import "../../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
+import "../../../../../org/allbinary/game/identification/Group" for Group
+import "../../../../../org/allbinary/game/layer/PathFindingLayerInterface" for PathFindingLayerInterface
+import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" for RemoteInfo
+import "./WaypointInfoHudPaintableSingleton" for WaypointInfoHudPaintableSingleton
+import "./WaypointInfoHudPaintable" for WaypointInfoHudPaintable
 

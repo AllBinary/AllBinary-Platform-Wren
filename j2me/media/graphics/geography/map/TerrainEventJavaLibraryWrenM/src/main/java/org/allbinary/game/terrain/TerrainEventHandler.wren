@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.terrain
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class TerrainEventHandler is BasicEventHandler {

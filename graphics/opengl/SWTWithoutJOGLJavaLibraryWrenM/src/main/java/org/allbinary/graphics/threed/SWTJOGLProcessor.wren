@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.threed
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 //SWTWithoutJOGL
 class SWTJOGLProcessor is JObject {
@@ -35,7 +35,7 @@ class SWTJOGLProcessor is JObject {
 
   initFields_SWTJOGLProcessor() {
     _glHolder = null
-        _glHolder = GLHolder.new()
+        _glHolder = SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1.new()
   }
 
   construct new() {
@@ -136,4 +136,19 @@ import "../../../../javax/microedition/midlet/MIDlet" for MIDlet
 import "../../../../java/lang/Runnable" for Runnable
 import "./GLHolder" for GLHolder
 import "./RatioProcessor" for RatioProcessor
+
+class SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 is GLHolder {
+
+  initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1() {
+  }
+        
+
+        construct new() {
+            super()
+        }
+        
+
+        run(renderer) {
+        }
+}
 

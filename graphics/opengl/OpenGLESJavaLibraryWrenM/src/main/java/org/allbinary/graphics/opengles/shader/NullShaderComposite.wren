@@ -1,69 +1,72 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.shader
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local NullOpenGLProcessorFactory = require("org.allbinary.graphics.opengles.NullOpenGLProcessorFactory")
-local OpenGLCapabilities = require("org.allbinary.graphics.opengles.OpenGLCapabilities")
-local OpenGLProcessor = require("org.allbinary.graphics.opengles.OpenGLProcessor")
-local ShaderComposite = require("org.allbinary.graphics.opengles.shader.ShaderComposite")
+import "../../../../../allbinary_java" for JObject, JException, JR
+import "./ShaderComposite" for ShaderComposite
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+class NullShaderComposite is ShaderComposite {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = NullShaderComposite_NullShaderComposite_Anon_instance_1.new(OpenGLCapabilities.getInstance().VERSION_2_0, [Shader.new(), Shader.new()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+  initFields_NullShaderComposite() {
+  }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullShaderComposite = {}
-NullShaderComposite.__index = NullShaderComposite
-NullShaderComposite.className = "NullShaderComposite"
-setmetatable(NullShaderComposite, {__index = ShaderComposite})
-
-
-function NullShaderComposite.getInstance()
+    static getInstance() {
         return NullShaderComposite.instance
-end
+    }
+    
 
+    construct new(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor) {
+        super(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+        this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+    }
+}
 
-function NullShaderComposite.new(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
-    local self = setmetatable(ShaderComposite.new(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor), NullShaderComposite)
-        -- super(...) made self above
-        self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-    return self
-end
+import "../../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../../org/allbinary/graphics/opengles/NullOpenGLProcessorFactory" for NullOpenGLProcessorFactory
+import "../../../../../org/allbinary/graphics/opengles/OpenGLCapabilities" for OpenGLCapabilities
+import "../../../../../org/allbinary/graphics/opengles/OpenGLProcessor" for OpenGLProcessor
+import "./Shader" for Shader
+import "./CompositeShaderUpdater" for CompositeShaderUpdater
+import "./ShaderInitializer" for ShaderInitializer
+import "./ModelViewProjection" for ModelViewProjection
 
-NullShaderComposite.instance = (function()
-        local o = NullShaderComposite.new and NullShaderComposite.new(OpenGLCapabilities.getInstance().VERSION_2_0, {Shader.new(), Shader.new()}, CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) or setmetatable({}, {__index = NullShaderComposite})
+class NullShaderComposite_NullShaderComposite_Anon_instance_1 is NullShaderComposite {
+
+  initFields_NullShaderComposite_NullShaderComposite_55instance_1() {
+  }
         
 
-        function o:init(gl)
-        end
-        return o
-    end)()
+        construct new(jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7) {
+            super(jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7)
+        }
+        
 
-return NullShaderComposite
+        init(gl) {
+        }
+}
 

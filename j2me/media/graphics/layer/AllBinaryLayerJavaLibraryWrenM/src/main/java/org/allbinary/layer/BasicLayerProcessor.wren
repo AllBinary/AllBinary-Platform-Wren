@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.layer
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicLayerProcessor is JObject {
     static NULL_LAYER_PROCESSOR {

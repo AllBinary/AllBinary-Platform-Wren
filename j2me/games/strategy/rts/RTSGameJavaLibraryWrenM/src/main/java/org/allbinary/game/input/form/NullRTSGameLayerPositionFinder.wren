@@ -1,56 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
 
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
+import "../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class NullRTSGameLayerPositionFinder is JObject {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = NullRTSGameLayerPositionFinder.new()
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_NullRTSGameLayerPositionFinder() {
+  }
+    
 
-local NullRTSGameLayerPositionFinder = {}
-NullRTSGameLayerPositionFinder.__index = NullRTSGameLayerPositionFinder
-NullRTSGameLayerPositionFinder.className = "NullRTSGameLayerPositionFinder"
-
-
-function NullRTSGameLayerPositionFinder.getInstance()
+    static getInstance() {
         return NullRTSGameLayerPositionFinder.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_NullRTSGameLayerPositionFinder()
+    }
+    
 
-function NullRTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, NullRTSGameLayerPositionFinder)
-    return self
-end
-
-
-function NullRTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        local layerInterface = DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
+    getLayerInterface(geographicMapCellPosition) {
+        var layerInterface = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
         return layerInterface
-end
+    }
+}
 
-NullRTSGameLayerPositionFinder.instance = NullRTSGameLayerPositionFinder.new()
-
-return NullRTSGameLayerPositionFinder
+import "../../../../../org/allbinary/game/input/LayerPositionFinderInterface" for LayerPositionFinderInterface
+import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
+import "../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory" for DropCellPositionHistory
 

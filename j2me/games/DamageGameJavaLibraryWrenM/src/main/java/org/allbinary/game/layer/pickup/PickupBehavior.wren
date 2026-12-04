@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PickupBehavior is JObject {
     static NULL_PICKUP_BEHAVIOR {

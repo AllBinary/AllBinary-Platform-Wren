@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 class PickedUpLayerInterfaceFactoryBase is JObject {
     static NULL_PICKED_UP_LAYER_FACTORY_BASE {

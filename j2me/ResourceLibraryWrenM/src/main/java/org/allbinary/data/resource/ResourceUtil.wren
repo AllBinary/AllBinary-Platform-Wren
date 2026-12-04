@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.data.resource
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //J2SE - J2ME
 class ResourceUtil is JObject {
@@ -117,4 +117,5 @@ import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../java/lang/Integer" for Integer
 import "../../../../java/lang/Thread" for Thread
+import "../../../../java/lang/ClassLoader" for ClassLoader
 

@@ -1,75 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.renderer
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.opengles.renderer
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local InitEmulatorFactory = require("org.allbinary.emulator.InitEmulatorFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class EmulatorCustomRenderer is JObject {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  commonStrings { _commonStrings }
+  commonStrings=(value) { _commonStrings = value }
+  renderStrings { _renderStrings }
+  renderStrings=(value) { _renderStrings = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_EmulatorCustomRenderer() {
+    _logUtil = null
+    _commonStrings = null
+    _renderStrings = null
+        _logUtil = LogUtil.getInstance()
+        _commonStrings = CommonStrings.getInstance()
+        _renderStrings = RendererStrings.getInstance()
+  }
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+  construct new() {
+    super()
+    initFields_EmulatorCustomRenderer()
+  }
+    
 
-local EmulatorCustomRenderer = {}
-EmulatorCustomRenderer.__index = EmulatorCustomRenderer
-EmulatorCustomRenderer.className = "EmulatorCustomRenderer"
+    onSurfaceCreated(gl, eglConfig) {
+        _logUtil.putF(_commonStrings.START, this, _renderStrings.ON_SURFACE_CREATED)
+        var initEmulatorFactory = InitEmulatorFactory.getInstance()
+        if (!initEmulatorFactory.isInitEmulator()) {
+            var jerror0 = Fiber.new {
+                var WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
+                while (!initEmulatorFactory.isInitEmulator()) {
+                    PreLogUtil.put(WAIT_FOR_EMULATOR, this, _renderStrings.ON_SURFACE_CREATED)
+                    Thread.sleep(180)
+                }
+            }.try()
+            if (jerror0 != null) {
+                var e = jerror0
+                _logUtil.put(_commonStrings.EXCEPTION, this, _renderStrings.ON_SURFACE_CREATED, e)
+            }
+        }
+    }
+}
 
-function EmulatorCustomRenderer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.renderStrings = RendererStrings.getInstance()
-end
-
-function EmulatorCustomRenderer.new()
-    local self = setmetatable({}, EmulatorCustomRenderer)
-    self:_init_fields()
-    return self
-end
-
-
-function EmulatorCustomRenderer:onSurfaceCreated(gl, eglConfig)
-        self.logUtil:putF(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
-        local initEmulatorFactory = InitEmulatorFactory.getInstance()
-        if not initEmulatorFactory:isInitEmulator() then
-            local try_ok, try_error = pcall(function()
-                local WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
-                while not initEmulatorFactory:isInitEmulator() do
-                    PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
-                    java_sleep(180)
-                end
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-            end
-        end
-end
-
-return EmulatorCustomRenderer
+import "../../../../../javax/microedition/khronos/egl/EGLConfig" for EGLConfig
+import "../../../../../javax/microedition/khronos/opengles/GL10" for GL10
+import "../../../../../org/allbinary/emulator/InitEmulatorFactory" for InitEmulatorFactory
+import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
+import "../../../../../java/lang/Thread" for Thread
+import "./RendererStrings" for RendererStrings
 

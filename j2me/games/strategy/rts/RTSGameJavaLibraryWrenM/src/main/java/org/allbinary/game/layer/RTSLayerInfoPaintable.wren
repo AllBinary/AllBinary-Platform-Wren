@@ -1,69 +1,61 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
-local NullInitUpdatePaintable = require("org.allbinary.graphics.paint.NullInitUpdatePaintable")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSLayerInfoPaintable is InitUpdatePaintable {
+  initUpdatePaintable { _initUpdatePaintable }
+  initUpdatePaintable=(value) { _initUpdatePaintable = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSLayerInfoPaintable() {
+    _initUpdatePaintable = null
+        _initUpdatePaintable = NullInitUpdatePaintable.getInstance()
+  }
+    
 
-local RTSLayerInfoPaintable = {}
-RTSLayerInfoPaintable.__index = RTSLayerInfoPaintable
-RTSLayerInfoPaintable.className = "RTSLayerInfoPaintable"
-setmetatable(RTSLayerInfoPaintable, {__index = InitUpdatePaintable})
+    construct new() {
+    super()
+    initFields_RTSLayerInfoPaintable()
+    }
+    
 
-function RTSLayerInfoPaintable:_init_fields()
-    self.initUpdatePaintable = NullInitUpdatePaintable.getInstance()
-end
+    update() {
+        _initUpdatePaintable.update()
+    }
+    
 
+    paint(graphics) {
+        _initUpdatePaintable.paint(graphics)
+    }
+    
 
-function RTSLayerInfoPaintable.new()
-    local self = setmetatable(InitUpdatePaintable.new(), RTSLayerInfoPaintable)
-    self:_init_fields()
-    return self
-end
+    updateRTSLayerInfoInit(hudPaintable) {
+        _initUpdatePaintable = hudPaintable
+    }
+    
 
+    updateRTSLayerInfoSelection(hudPaintable) {
+        hudPaintable.updateSelectionInfo()
+        _initUpdatePaintable = hudPaintable
+    }
+}
 
-function RTSLayerInfoPaintable:update()
-        self.initUpdatePaintable:update()
-end
-
-
-function RTSLayerInfoPaintable:paint(graphics)
-        self.initUpdatePaintable:paint(graphics)
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoInit(hudPaintable)
-        self.initUpdatePaintable = hudPaintable
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoSelection(hudPaintable)
-        hudPaintable:updateSelectionInfo()
-        self.initUpdatePaintable = hudPaintable
-end
-
-return RTSLayerInfoPaintable
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/graphics/paint/NullInitUpdatePaintable" for NullInitUpdatePaintable
+import "./SelectionHudPaintable" for SelectionHudPaintable
 

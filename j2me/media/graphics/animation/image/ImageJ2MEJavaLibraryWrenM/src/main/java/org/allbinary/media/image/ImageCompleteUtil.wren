@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ImageCompleteUtil is JObject {
     static instance {

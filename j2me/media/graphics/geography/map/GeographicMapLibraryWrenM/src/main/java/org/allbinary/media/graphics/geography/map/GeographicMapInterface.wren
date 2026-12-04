@@ -1,112 +1,101 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local Layer = require("org.allbinary.layer.Layer")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeographicMapInterface is JObject {
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    getId() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getId"))
+    }
+    
 
--- Java interface
-local GeographicMapInterface = {}
-GeographicMapInterface.__index = GeographicMapInterface
-GeographicMapInterface.className = "GeographicMapInterface"
+    getName() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getName"))
+    }
+    
 
+    reset() {
+        Fiber.abort(JR.exception("AbstractMethodError", "reset"))
+    }
+    
 
-function GeographicMapInterface:getId()
-    error("abstract method getId")
-end
+    getAllBinaryTiledLayer() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getAllBinaryTiledLayer"))
+    }
+    
 
+    getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellPositionsAt"))
+    }
+    
 
-function GeographicMapInterface:getName()
-    error("abstract method getName")
-end
+    getCellPositionAtXY(x, y) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellPositionAtXY"))
+    }
+    
 
+    getCellPositionAtXYNoThrow(x, y) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellPositionAtXYNoThrow"))
+    }
+    
 
-function GeographicMapInterface:reset()
-    error("abstract method reset")
-end
+    getCellTypeFromMapCellTypeInt(cellTypeId) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellTypeFromMapCellTypeInt"))
+    }
+    
 
+    getCellTypeAtXY(x, y) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellTypeAtXY"))
+    }
+    
 
-function GeographicMapInterface:getAllBinaryTiledLayer()
-    error("abstract method getAllBinaryTiledLayer")
-end
+    getCellTypeAt(geographicMapCellPosition) {
+        Fiber.abort(JR.exception("AbstractMethodError", "getCellTypeAt"))
+    }
+    
 
+    getGeographicMapCellPositionFactory() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getGeographicMapCellPositionFactory"))
+    }
+    
 
--- throws Exception
-function GeographicMapInterface:getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray)
-    error("abstract method getCellPositionsAt")
-end
+    getGeographicMapCellPositionFactoryInterface() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getGeographicMapCellPositionFactoryInterface"))
+    }
+    
 
+    getForegroundBasicColor() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getForegroundBasicColor"))
+    }
+    
 
--- throws Exception
-function GeographicMapInterface:getCellPositionAtXY(x, y)
-    error("abstract method getCellPositionAtXY")
-end
+    getBackgroundBasicColor() {
+        Fiber.abort(JR.exception("AbstractMethodError", "getBackgroundBasicColor"))
+    }
+}
 
-
--- throws Exception
-function GeographicMapInterface:getCellPositionAtXYNoThrow(x, y)
-    error("abstract method getCellPositionAtXYNoThrow")
-end
-
-
-function GeographicMapInterface:getCellTypeFromMapCellTypeInt(cellTypeId)
-    error("abstract method getCellTypeFromMapCellTypeInt")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellTypeAtXY(x, y)
-    error("abstract method getCellTypeAtXY")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellTypeAt(geographicMapCellPosition)
-    error("abstract method getCellTypeAt")
-end
-
-
-function GeographicMapInterface:getGeographicMapCellPositionFactory()
-    error("abstract method getGeographicMapCellPositionFactory")
-end
-
-
-function GeographicMapInterface:getGeographicMapCellPositionFactoryInterface()
-    error("abstract method getGeographicMapCellPositionFactoryInterface")
-end
-
-
-function GeographicMapInterface:getForegroundBasicColor()
-    error("abstract method getForegroundBasicColor")
-end
-
-
-function GeographicMapInterface:getBackgroundBasicColor()
-    error("abstract method getBackgroundBasicColor")
-end
-
-return GeographicMapInterface
+import "../../../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
+import "../../../../../../org/allbinary/layer/Layer" for Layer
+import "../../../../../../java/lang/Integer" for Integer
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./GeographicMapCellType" for GeographicMapCellType
+import "./BasicGeographicMapCellPositionFactory" for BasicGeographicMapCellPositionFactory
+import "./GeographicMapCellPositionFactoryInterface" for GeographicMapCellPositionFactoryInterface
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NullAnimationFactory is JObject {
     static NULL_NOT_FOR_USE_ANIMATION_FACTORY {
@@ -48,7 +48,7 @@ class NullAnimationFactory is JObject {
   initFields_NullAnimationFactory() {
     _NULL_ANIMATION = null
     _EMPTY_ARRAY = null
-        _NULL_ANIMATION = Animation.new()
+        _NULL_ANIMATION = NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1.new()
         _EMPTY_ARRAY = List.filled(0, null)
   }
     
@@ -83,4 +83,19 @@ import "../../../org/allbinary/media/ScaleProperties" for ScaleProperties
 import "./AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
 import "./ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
 import "./Animation" for Animation
+
+class NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 is Animation {
+
+  initFields_NullAnimationFactory_NullAnimationFactor63NIMATION_1() {
+  }
+        
+
+        construct new() {
+            super()
+        }
+        
+
+        paintXY(graphics, x, y) {
+        }
+}
 

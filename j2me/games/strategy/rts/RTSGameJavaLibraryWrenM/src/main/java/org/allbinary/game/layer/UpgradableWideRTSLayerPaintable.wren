@@ -1,72 +1,64 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local RTSLayerCompositePaintable = require("org.allbinary.game.layer.RTSLayerCompositePaintable")
+import "../../../../allbinary_java" for JObject, JException, JR
+import "./RTSLayerCompositePaintable" for RTSLayerCompositePaintable
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class UpgradableWideRTSLayerPaintable is RTSLayerCompositePaintable {
+  cost { _cost }
+  cost=(value) { _cost = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_UpgradableWideRTSLayerPaintable() {
+    _cost = null
+        _cost = StringUtil.getInstance().EMPTY_STRING
+  }
+    
 
-local UpgradableWideRTSLayerPaintable = {}
-UpgradableWideRTSLayerPaintable.__index = UpgradableWideRTSLayerPaintable
-UpgradableWideRTSLayerPaintable.className = "UpgradableWideRTSLayerPaintable"
-setmetatable(UpgradableWideRTSLayerPaintable, {__index = RTSLayerCompositePaintable})
+    construct new(upgradableRTSLayerHudPaintable) {
+        super(upgradableRTSLayerHudPaintable)
+        initFields_UpgradableWideRTSLayerPaintable()
+    }
+    
 
-function UpgradableWideRTSLayerPaintable:_init_fields()
-    self.cost = StringUtil.getInstance().EMPTY_STRING
-end
+    update(rtsLayer) {
+        super.update(rtsLayer)
+        this.setCost(StringMaker.new().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).toString())
+    }
+    
 
+    paint(graphics) {
+        graphics.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0)
+    }
+    
 
-function UpgradableWideRTSLayerPaintable.new(upgradableRTSLayerHudPaintable)
-    local self = setmetatable(RTSLayerCompositePaintable.new(upgradableRTSLayerHudPaintable), UpgradableWideRTSLayerPaintable)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+    setCost(cost) {
+        _cost = cost
+    }
+    
 
+    getCost() {
+        return _cost
+    }
+}
 
-function UpgradableWideRTSLayerPaintable:update(rtsLayer)
-        RTSLayerCompositePaintable.update(self, rtsLayer)
-        self:setCost(tostring(StringMaker.new():append(self:getUpgradeCost()):append(CommonSeps.getInstance().SPACE):append(self:getDownGradeCost())))
-end
-
-
-function UpgradableWideRTSLayerPaintable:paint(graphics)
-        graphics:drawString(self:getCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
-end
-
-
-function UpgradableWideRTSLayerPaintable:setCost(cost)
-        self.cost = cost
-end
-
-
-function UpgradableWideRTSLayerPaintable:getCost()
-        return self.cost
-end
-
-return UpgradableWideRTSLayerPaintable
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
+import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
+import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "./UpgradableRTSLayerHudPaintable" for UpgradableRTSLayerHudPaintable
+import "./RTSLayer" for RTSLayer
 

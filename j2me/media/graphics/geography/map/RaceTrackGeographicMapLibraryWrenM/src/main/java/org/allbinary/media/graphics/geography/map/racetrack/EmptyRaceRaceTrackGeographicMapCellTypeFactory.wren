@@ -1,54 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local PathFindingNodeCostInfoData = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData")
-local RaceTrackGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
+import "../../../../../../../allbinary_java" for JObject, JException, JR
+import "./RaceTrackGeographicMapCellTypeFactory" for RaceTrackGeographicMapCellTypeFactory
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class EmptyRaceRaceTrackGeographicMapCellTypeFactory is RaceTrackGeographicMapCellTypeFactory {
+    static instanceC {
+    if (__instanceC_set == null) {
+      __instanceC_set = true
+      __instanceC = EmptyRaceRaceTrackGeographicMapCellTypeFactory.new()
+    }
+    return __instanceC
+  }
+  static instanceC=(value) {
+    __instanceC_set = true
+    __instanceC = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory() {
+  }
+    
 
-local EmptyRaceRaceTrackGeographicMapCellTypeFactory = {}
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.__index = EmptyRaceRaceTrackGeographicMapCellTypeFactory
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.className = "EmptyRaceRaceTrackGeographicMapCellTypeFactory"
-setmetatable(EmptyRaceRaceTrackGeographicMapCellTypeFactory, {__index = RaceTrackGeographicMapCellTypeFactory})
-
-
-function EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()
+    static getInstance() {
         return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory()
+        var commonStrings = CommonStrings.getInstance()
+        this.EMPTY_CELL_TYPE = RaceTrackGeographicMapCellType.new(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
+        this.EASY_CELL_TYPE = RaceTrackGeographicMapCellType.new("Easy", 19, 1, 0)
+        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+    }
+}
 
-function EmptyRaceRaceTrackGeographicMapCellTypeFactory.new()
-    local self = setmetatable(RaceTrackGeographicMapCellTypeFactory.new(), EmptyRaceRaceTrackGeographicMapCellTypeFactory)
-        local commonStrings = CommonStrings.getInstance()
-        self.EMPTY_CELL_TYPE = RaceTrackGeographicMapCellType.new(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
-        self.EASY_CELL_TYPE = RaceTrackGeographicMapCellType.new("Easy", 19, 1, 0)
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-    return self
-end
-
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC = EmptyRaceRaceTrackGeographicMapCellTypeFactory.new()
-
-return EmptyRaceRaceTrackGeographicMapCellTypeFactory
+import "../../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData" for PathFindingNodeCostInfoData
+import "./RaceTrackGeographicMapCellType" for RaceTrackGeographicMapCellType
 

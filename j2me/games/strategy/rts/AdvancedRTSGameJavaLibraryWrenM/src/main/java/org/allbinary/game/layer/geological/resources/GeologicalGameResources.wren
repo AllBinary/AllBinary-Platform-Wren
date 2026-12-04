@@ -1,79 +1,78 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.geological.resources
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local GraphicsFeatureFactory = require("org.allbinary.game.configuration.feature.GraphicsFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../../../org/allbinary/game/layer/resources/BasicGameResources" for BasicGameResources
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeologicalGameResources is BasicGameResources {
+    static instance {
+    if (__instance_set == null) {
+      __instance_set = true
+      __instance = NullUtil.getInstance().NULL_OBJECT
+    }
+    return __instance
+  }
+  static instance=(value) {
+    __instance_set = true
+    __instance = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GeologicalGameResources() {
+  }
+    
 
-local GeologicalGameResources = {}
-GeologicalGameResources.__index = GeologicalGameResources
-GeologicalGameResources.className = "GeologicalGameResources"
-setmetatable(GeologicalGameResources, {__index = BasicGameResources})
-
-
-function GeologicalGameResources.getInstance()
-        if GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT then
+    static getInstance() {
+        if ((GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT)) {
             GeologicalGameResources.instance = GeologicalGameResources.new()
-        end
+        }
         return GeologicalGameResources.instance
-end
+    }
+    
 
+    construct new() {
+    super()
+    initFields_GeologicalGameResources()
+        var ROOT = "/resource"
+        var SMALL = "_20_by_20.png"
+        var MEDIUM = SMALL
+        var SIZE_FOUR = SMALL
+        var SIZE_FIVE = SMALL
+        var SIZE_SIX = SMALL
+        var SIZE = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
+        super.init(ROOT, SIZE)
+    }
+    
 
-function GeologicalGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), GeologicalGameResources)
-        local ROOT = "/resource"
-        local SMALL = "_20_by_20.png"
-        local MEDIUM = SMALL
-        local SIZE_FOUR = SMALL
-        local SIZE_FIVE = SMALL
-        local SIZE_SIX = SMALL
-        local SIZE = {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
-        BasicGameResources.init(self, ROOT, SIZE)
-    return self
-end
+    append(ROOT, sizeString) {
+        super.append(ROOT, sizeString)
+    }
+    
 
+    getString() {
+        if (AndroidUtil.isAndroid()) {
+            return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
+        } else {
+            return super.getString()
+        }
+    }
+}
 
--- throws Exception
-function GeologicalGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-end
-
-
--- throws Exception
-function GeologicalGameResources:getString()
-        if AndroidUtil.isAndroid() then
-            return GameGraphicsResourceUtil.getInstance():getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else
-            return BasicGameResources.getString(self)
-        end
-end
-
-GeologicalGameResources.instance = NullUtil.getInstance().NULL_OBJECT
-
-return GeologicalGameResources
+import "../../../../../../org/allbinary/game/layer/resources/GameGraphicsResourceUtil" for GameGraphicsResourceUtil
+import "../../../../../../org/allbinary/AndroidUtil" for AndroidUtil
+import "../../../../../../org/allbinary/game/configuration/feature/GraphicsFeatureFactory" for GraphicsFeatureFactory
+import "../../../../../../org/allbinary/logic/NullUtil" for NullUtil
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.image.sprite
 
-import "../../../../allbinary_java" for JObject, JException, JR
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class AnimationFactorySpriteScaleUtil is JObject {
     static instance {

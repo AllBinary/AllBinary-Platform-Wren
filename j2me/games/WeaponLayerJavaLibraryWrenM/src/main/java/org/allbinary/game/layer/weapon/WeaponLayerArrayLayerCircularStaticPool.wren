@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class WeaponLayerArrayLayerCircularStaticPool is JObject {
     static instance {
@@ -48,9 +48,9 @@ class WeaponLayerArrayLayerCircularStaticPool is JObject {
     _THREE_WEAPONLAYER_ARRAY = null
         _MAX = 5
         _circularIndexUtil = CircularIndexUtil.createInstance(_MAX)
-        _WEAPONLAYER_ARRAY = null
-        _TWO_WEAPONLAYER_ARRAY = null
-        _THREE_WEAPONLAYER_ARRAY = null
+        _WEAPONLAYER_ARRAY = List.filled(JR.i32(_MAX * 2), null)
+        _TWO_WEAPONLAYER_ARRAY = List.filled(_MAX, null)
+        _THREE_WEAPONLAYER_ARRAY = List.filled(_MAX, null)
   }
 
   construct new() {
@@ -65,9 +65,6 @@ class WeaponLayerArrayLayerCircularStaticPool is JObject {
     
 
     init() {
-        var WEAPONLAYER_ARRAY = List.filled(JR.i32(_MAX * 2), null)
-        var TWO_WEAPONLAYER_ARRAY = List.filled(_MAX, null)
-        var THREE_WEAPONLAYER_ARRAY = List.filled(_MAX, null)
         if (true) {
             var index = 0
             var jfirst = true
@@ -77,14 +74,14 @@ class WeaponLayerArrayLayerCircularStaticPool is JObject {
                 }
                 jfirst = false
                 if (!((index < _MAX))) break
-            WEAPONLAYER_ARRAY[index] = List.filled(1, null)
-            TWO_WEAPONLAYER_ARRAY[index] = List.filled(2, null)
-            THREE_WEAPONLAYER_ARRAY[index] = List.filled(3, null)
+            _WEAPONLAYER_ARRAY[index] = List.filled(1, null)
+            _TWO_WEAPONLAYER_ARRAY[index] = List.filled(2, null)
+            _THREE_WEAPONLAYER_ARRAY[index] = List.filled(3, null)
             }
         }
-        _WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY
-        _TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY
-        _THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY
+        _WEAPONLAYER_ARRAY = _WEAPONLAYER_ARRAY
+        _TWO_WEAPONLAYER_ARRAY = _TWO_WEAPONLAYER_ARRAY
+        _THREE_WEAPONLAYER_ARRAY = _THREE_WEAPONLAYER_ARRAY
     }
     
 

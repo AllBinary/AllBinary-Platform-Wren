@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.event
 
-import "../../../../../allbinary_java" for JObject, JException, JR
+import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class GameFeatureEventHandler is BasicEventHandler {

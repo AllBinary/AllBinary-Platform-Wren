@@ -1,46 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
 
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
+import "../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class SimpleGeographicMapCellPositionFactory is JObject {
+    static NULL_GEOGRAPHIC_MAP_CELL_POSITION {
+    if (__NULL_GEOGRAPHIC_MAP_CELL_POSITION_set == null) {
+      __NULL_GEOGRAPHIC_MAP_CELL_POSITION_set = true
+      __NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition.new(-1, -1, -1, -1, -1, -1)
+    }
+    return __NULL_GEOGRAPHIC_MAP_CELL_POSITION
+  }
+  static NULL_GEOGRAPHIC_MAP_CELL_POSITION=(value) {
+    __NULL_GEOGRAPHIC_MAP_CELL_POSITION_set = true
+    __NULL_GEOGRAPHIC_MAP_CELL_POSITION = value
+  }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_SimpleGeographicMapCellPositionFactory() {
+  }
 
-local SimpleGeographicMapCellPositionFactory = {}
-SimpleGeographicMapCellPositionFactory.__index = SimpleGeographicMapCellPositionFactory
-SimpleGeographicMapCellPositionFactory.className = "SimpleGeographicMapCellPositionFactory"
+  construct new() {
+    super()
+    initFields_SimpleGeographicMapCellPositionFactory()
+  }
+    
 
-function SimpleGeographicMapCellPositionFactory.new()
-    local self = setmetatable({}, SimpleGeographicMapCellPositionFactory)
-    return self
-end
-
-
-function SimpleGeographicMapCellPositionFactory:getInstance(geographicMapInterface, i_column, i_row, columns, rows, width, height)
+    getInstance(geographicMapInterface, i_column, i_row, columns, rows, width, height) {
         return GeographicMapCellPosition.new(i_column, i_row, columns, rows, width, height)
-end
+    }
+}
 
-SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition.new(-1, -1, -1, -1, -1, -1)
-
-return SimpleGeographicMapCellPositionFactory
+import "./GeographicMapCellPositionFactoryInterface" for GeographicMapCellPositionFactoryInterface
+import "./GeographicMapCellPosition" for GeographicMapCellPosition
+import "./BasicGeographicMap" for BasicGeographicMap
 

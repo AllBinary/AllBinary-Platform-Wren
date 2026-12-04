@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.time
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 //NoPlatform
 class TimeStampUtil is JObject {

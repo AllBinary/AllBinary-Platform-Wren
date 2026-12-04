@@ -1,60 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local FormTypeFactory = require("org.allbinary.graphics.form.FormTypeFactory")
-local MultipleScrollSelectionHorizontalForm = require("org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local CommonButtons = require("org.allbinary.input.motion.button.CommonButtons")
-local TouchButtonLocationHelper = require("org.allbinary.input.motion.button.TouchButtonLocationHelper")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class RTSScrollSelectionFormFactory is JObject {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_RTSScrollSelectionFormFactory() {
+  }
 
-local RTSScrollSelectionFormFactory = {}
-RTSScrollSelectionFormFactory.__index = RTSScrollSelectionFormFactory
-RTSScrollSelectionFormFactory.className = "RTSScrollSelectionFormFactory"
+  construct new() {
+    super()
+    initFields_RTSScrollSelectionFormFactory()
+  }
+    
 
-function RTSScrollSelectionFormFactory.new()
-    local self = setmetatable({}, RTSScrollSelectionFormFactory)
-    return self
-end
-
-
--- throws Exception
-function RTSScrollSelectionFormFactory.getInstance(formLabel, items)
-        local basicColorFactory = BasicColorFactory.getInstance()
-        local touchButtonLocationHelper = TouchButtonLocationHelper.new()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        local menuX = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper:getColumnsRemainderHalf()
-        local width = displayInfo:getLastWidth() - (menuX * 2)
-        local menuRectangle = Rectangle.new(PointFactory.getInstance():createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE)
+    static getInstance(formLabel, items) {
+        var basicColorFactory = BasicColorFactory.getInstance()
+        var touchButtonLocationHelper = TouchButtonLocationHelper.new()
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        var menuX = (CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf())
+        var width = (displayInfo.getLastWidth() - (JR.i32(menuX * 2)))
+        var menuRectangle = Rectangle.new(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE)
         return MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE)
-end
+    }
+}
 
-return RTSScrollSelectionFormFactory
+import "../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
+import "../../../../org/allbinary/graphics/PointFactory" for PointFactory
+import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
+import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
+import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../org/allbinary/graphics/form/FormTypeFactory" for FormTypeFactory
+import "../../../../org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm" for MultipleScrollSelectionHorizontalForm
+import "../../../../org/allbinary/graphics/form/ScrollSelectionForm" for ScrollSelectionForm
+import "../../../../org/allbinary/input/motion/button/CommonButtons" for CommonButtons
+import "../../../../org/allbinary/input/motion/button/TouchButtonLocationHelper" for TouchButtonLocationHelper
 

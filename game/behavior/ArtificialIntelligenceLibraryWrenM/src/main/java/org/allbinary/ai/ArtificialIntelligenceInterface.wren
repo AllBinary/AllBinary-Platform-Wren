@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.ai
 
-import "../../../allbinary_java" for JObject, JException, JR
+import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/graphics/IdentifierInterface" for IdentifierInterface
 
 class ArtificialIntelligenceInterface is JObject {

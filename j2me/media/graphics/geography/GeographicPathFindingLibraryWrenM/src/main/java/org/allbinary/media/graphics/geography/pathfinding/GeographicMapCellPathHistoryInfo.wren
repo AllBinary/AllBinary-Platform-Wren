@@ -1,99 +1,103 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
+import "../../../../../../allbinary_java" for JObject, JException, JR
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class GeographicMapCellPathHistoryInfo is JObject {
+  previousGeographicMapCellPosition { _previousGeographicMapCellPosition }
+  previousGeographicMapCellPosition=(value) { _previousGeographicMapCellPosition = value }
+  previousOnPathGeographicMapCellPosition { _previousOnPathGeographicMapCellPosition }
+  previousOnPathGeographicMapCellPosition=(value) { _previousOnPathGeographicMapCellPosition = value }
+  nextUnvisitedOnPathGeographicMapCellPosition { _nextUnvisitedOnPathGeographicMapCellPosition }
+  nextUnvisitedOnPathGeographicMapCellPosition=(value) { _nextUnvisitedOnPathGeographicMapCellPosition = value }
+  nextOnPathGeographicMapCellPosition { _nextOnPathGeographicMapCellPosition }
+  nextOnPathGeographicMapCellPosition=(value) { _nextOnPathGeographicMapCellPosition = value }
+  nextChosenOnPathGeographicMapCellPosition { _nextChosenOnPathGeographicMapCellPosition }
+  nextChosenOnPathGeographicMapCellPosition=(value) { _nextChosenOnPathGeographicMapCellPosition = value }
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_GeographicMapCellPathHistoryInfo() {
+    _previousGeographicMapCellPosition = null
+    _previousOnPathGeographicMapCellPosition = null
+    _nextUnvisitedOnPathGeographicMapCellPosition = null
+    _nextOnPathGeographicMapCellPosition = null
+    _nextChosenOnPathGeographicMapCellPosition = null
+        _previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        _previousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        _nextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        _nextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        _nextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+  }
 
-local GeographicMapCellPathHistoryInfo = {}
-GeographicMapCellPathHistoryInfo.__index = GeographicMapCellPathHistoryInfo
-GeographicMapCellPathHistoryInfo.className = "GeographicMapCellPathHistoryInfo"
+  construct new() {
+    super()
+    initFields_GeographicMapCellPathHistoryInfo()
+  }
+    
 
-function GeographicMapCellPathHistoryInfo:_init_fields()
-    self.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.previousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.nextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
+    getPreviousGeographicMapCellPosition() {
+        return _previousGeographicMapCellPosition
+    }
+    
 
-function GeographicMapCellPathHistoryInfo.new()
-    local self = setmetatable({}, GeographicMapCellPathHistoryInfo)
-    self:_init_fields()
-    return self
-end
+    setPreviousGeographicMapCellPosition(previousGeographicMapCellPosition) {
+        _previousGeographicMapCellPosition = previousGeographicMapCellPosition
+    }
+    
 
+    getPreviousOnPathGeographicMapCellPosition() {
+        return _previousOnPathGeographicMapCellPosition
+    }
+    
 
-function GeographicMapCellPathHistoryInfo:getPreviousGeographicMapCellPosition()
-        return self.previousGeographicMapCellPosition
-end
+    setPreviousOnPathGeographicMapCellPosition(previousOnPathGeographicMapCellPosition) {
+        _previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
+    }
+    
 
+    getNextUnvisitedOnPathGeographicMapCellPosition() {
+        return _nextUnvisitedOnPathGeographicMapCellPosition
+    }
+    
 
-function GeographicMapCellPathHistoryInfo:setPreviousGeographicMapCellPosition(previousGeographicMapCellPosition)
-        self.previousGeographicMapCellPosition = previousGeographicMapCellPosition
-end
+    setNextUnvisitedOnPathGeographicMapCellPosition(nextUnvisitedOnPathGeographicMapCellPosition) {
+        _nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
+    }
+    
 
+    getNextOnPathGeographicMapCellPosition() {
+        return _nextOnPathGeographicMapCellPosition
+    }
+    
 
-function GeographicMapCellPathHistoryInfo:getPreviousOnPathGeographicMapCellPosition()
-        return self.previousOnPathGeographicMapCellPosition
-end
+    setNextOnPathGeographicMapCellPosition(nextOnPathGeographicMapCellPosition) {
+        _nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
+    }
+    
 
+    getNextChosenOnPathGeographicMapCellPosition() {
+        return _nextChosenOnPathGeographicMapCellPosition
+    }
+    
 
-function GeographicMapCellPathHistoryInfo:setPreviousOnPathGeographicMapCellPosition(previousOnPathGeographicMapCellPosition)
-        self.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
-end
+    setNextChosenOnPathGeographicMapCellPosition(nextChosenOnPathGeographicMapCellPosition) {
+        _nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
+    }
+}
 
-
-function GeographicMapCellPathHistoryInfo:getNextUnvisitedOnPathGeographicMapCellPosition()
-        return self.nextUnvisitedOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextUnvisitedOnPathGeographicMapCellPosition(nextUnvisitedOnPathGeographicMapCellPosition)
-        self.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getNextOnPathGeographicMapCellPosition()
-        return self.nextOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextOnPathGeographicMapCellPosition(nextOnPathGeographicMapCellPosition)
-        self.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:getNextChosenOnPathGeographicMapCellPosition()
-        return self.nextChosenOnPathGeographicMapCellPosition
-end
-
-
-function GeographicMapCellPathHistoryInfo:setNextChosenOnPathGeographicMapCellPosition(nextChosenOnPathGeographicMapCellPosition)
-        self.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
-end
-
-return GeographicMapCellPathHistoryInfo
+import "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" for GeographicMapCellPosition
+import "../../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory" for SimpleGeographicMapCellPositionFactory
 

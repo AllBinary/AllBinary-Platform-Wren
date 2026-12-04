@@ -1,279 +1,276 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local InputFeatureFactory = require("org.allbinary.game.configuration.feature.InputFeatureFactory")
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local ScrollMapEvent = require("org.allbinary.layer.event.ScrollMapEvent")
-local ScrollMapEventHandler = require("org.allbinary.layer.event.ScrollMapEventHandler")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PlayerGameInput = require("org.allbinary.game.input.PlayerGameInput")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "./PlayerGameInput" for PlayerGameInput
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class ScrollMapPlayerGameInput is PlayerGameInput {
+  inputProcessorArray { _inputProcessorArray }
+  inputProcessorArray=(value) { _inputProcessorArray = value }
+  border { _border }
+  border=(value) { _border = value }
+  inputList { _inputList }
+  inputList=(value) { _inputList = value }
+  isSingleKeyProcessing { _isSingleKeyProcessing }
+  isSingleKeyProcessing=(value) { _isSingleKeyProcessing = value }
+  geographicMapInterface { _geographicMapInterface }
+  geographicMapInterface=(value) { _geographicMapInterface = value }
+  maxBottom { _maxBottom }
+  maxBottom=(value) { _maxBottom = value }
+  maxRight { _maxRight }
+  maxRight=(value) { _maxRight = value }
+  scrollMapEvent { _scrollMapEvent }
+  scrollMapEvent=(value) { _scrollMapEvent = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_ScrollMapPlayerGameInput() {
+    _inputProcessorArray = null
+    _border = 0
+    _inputList = null
+    _isSingleKeyProcessing = false
+    _geographicMapInterface = null
+    _maxBottom = 0
+    _maxRight = 0
+    _scrollMapEvent = null
+        _inputProcessorArray = List.filled(InputFactory.getInstance().MAX, null)
+        _border = 150
+        
+        _isSingleKeyProcessing = (Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS))
+        
+        _maxBottom = 0
+        _maxRight = 0
+        _scrollMapEvent = ScrollMapEvent.new(this)
+  }
+    
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    construct new(geographicMapInterface, list, playerInputId) {
+        super(list, BasicArrayListD.new(), playerInputId)
+        initFields_ScrollMapPlayerGameInput()
+        this.initInputProcessors()
+        _geographicMapInterface = geographicMapInterface
+        _inputList = list
+        this.init()
+    }
+    
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    move(dx, dy) {
+        var terrainTiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        terrainTiledLayer.moveDXY(-dx, -dy)
+        _scrollMapEvent.setDxDy(-dx, -dy)
+        ScrollMapEventHandler.getInstance().fireEvent(_scrollMapEvent)
+    }
+    
 
-local ScrollMapPlayerGameInput = {}
-ScrollMapPlayerGameInput.__index = ScrollMapPlayerGameInput
-ScrollMapPlayerGameInput.className = "ScrollMapPlayerGameInput"
-setmetatable(ScrollMapPlayerGameInput, {__index = PlayerGameInput})
+    init() {
+        _maxBottom = this.getSpecialHeight()
+        _maxRight = this.getSpecialWidth()
+    }
+    
 
-function ScrollMapPlayerGameInput:_init_fields()
-    self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.border = 150
-    self.inputList = nil
-    self.isSingleKeyProcessing = Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-    self.geographicMapInterface = nil
-    self.maxBottom = 0
-    self.maxRight = 0
-    self.scrollMapEvent = ScrollMapEvent.new(self)
-end
+    scrollMiddleX() {
+        var terrainTiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        this.move(-terrainTiledLayer.getXP(), 0)
+        if ((terrainTiledLayer.getWidth() < displayInfo.getLastWidth())) {
+            var diffX = (JR.shr(((displayInfo.getLastWidth() - terrainTiledLayer.getWidth())), 1))
+            this.move(-diffX, 0)
+        } else {
+            var diffX = (JR.shr(((terrainTiledLayer.getWidth() - displayInfo.getLastWidth())), 1))
+            this.move(diffX, 0)
+        }
+    }
+    
 
+    scrollY(anchor) {
+        var terrainTiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        if ((anchor == Graphics.TOP)) {
+            this.logUtil.putF("Top", this, "scrollY")
+        } else if ((anchor == Graphics.BOTTOM)) {
+            this.logUtil.putF("Bottom", this, "scrollY")
+            var diffY = ((terrainTiledLayer.getHeight() - displayInfo.getLastHeight()))
+            this.move(0, diffY)
+        } else if ((anchor == Graphics.VCENTER)) {
+            this.logUtil.putF("Center", this, "scrollY")
+            var diffY = (((terrainTiledLayer.getHeight() - displayInfo.getLastHeight())) / 2)
+            this.move(0, diffY)
+        } else {
+            Fiber.abort(JR.exception("Exception", "No Such Anchor Supported"))
+        }
+    }
+    
 
-function ScrollMapPlayerGameInput.new(geographicMapInterface, list, playerInputId)
-    local self = setmetatable(PlayerGameInput.new(list, BasicArrayListD.new(), playerInputId), ScrollMapPlayerGameInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initInputProcessors()
-        self.geographicMapInterface = geographicMapInterface
-        self.inputList = list
-        self:init()
-    return self
-end
+    up() {
+        var y = (_geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10)
+        if (this.keepOnMapMinY(y)) {
+            this.move(0, -10)
+        }
+    }
+    
 
+    down() {
+        var y = (-_geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10)
+        if (this.keepOnMapMaxY(y)) {
+            this.move(0, 10)
+        }
+    }
+    
 
--- throws Exception
-function ScrollMapPlayerGameInput:move(dx, dy)
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        terrainTiledLayer:moveDXY(-dx, -dy)
-        self.scrollMapEvent:setDxDy(-dx, -dy)
-        ScrollMapEventHandler.getInstance():fireEvent(self.scrollMapEvent)
-end
+    right() {
+        var x = (_geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10)
+        if (this.keepOnMapMinX(x)) {
+            this.move(10, 0)
+        }
+    }
+    
 
+    left() {
+        var x = (-_geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10)
+        if (this.keepOnMapMaxX(x)) {
+            this.move(-10, 0)
+        }
+    }
+    
 
-function ScrollMapPlayerGameInput:init()
-        self.maxBottom = self:getSpecialHeight()
-        self.maxRight = self:getSpecialWidth()
-end
+    initInputProcessors() {
+        _inputProcessorArray[Canvas.UP] = ScrollMapUpGameInputProcessor.new(this)
+        _inputProcessorArray[Canvas.DOWN] = ScrollMapDownGameInputProcessor.new(this)
+        _inputProcessorArray[Canvas.KEY_NUM9] = ScrollMapRightGameInputProcessor.new(this)
+        _inputProcessorArray[Canvas.KEY_NUM7] = ScrollMapLeftGameInputProcessor.new(this)
+        GameInputProcessorUtil.init(_inputProcessorArray)
+    }
+    
 
+    processInputKey(key) {
+        _inputProcessorArray[key].processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
+    }
+    
 
--- throws Exception
-function ScrollMapPlayerGameInput:scrollMiddleX()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self:move(-terrainTiledLayer:getXP(), 0)
-        if terrainTiledLayer:getWidth() < displayInfo:getLastWidth() then
-            local diffX = ((((displayInfo:getLastWidth() - terrainTiledLayer:getWidth())) // (1 << (1))))
-            self:move(-diffX, 0)
-        else
-            local diffX = ((((terrainTiledLayer:getWidth() - displayInfo:getLastWidth())) // (1 << (1))))
-            self:move(diffX, 0)
-        end
-end
+    processInput(layerManager) {
+        var jerror0 = Fiber.new {
+            var size = _inputList.size()
+            var key = 0
+            if (true) {
+                var index = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index + 1)
+                    }
+                    jfirst = false
+                    if (!((index < size))) break
+                var gameKeyEvent = _inputList.get(index)
+                key = gameKeyEvent.getKey()
+                this.processInputKey(key)
+                }
+            }
+            if (_isSingleKeyProcessing) {
+                this.clear()
+            } else {
+                this.update()
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT, e)
+        }
+    }
+    
 
+    getSpecialHeight() {
+        var terrainTiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        if ((terrainTiledLayer.getHeight() > displayInfo.getLastHeight())) {
+            return (terrainTiledLayer.getHeight() - displayInfo.getLastHeight())
+        } else {
+            return ((displayInfo.getLastHeight() - terrainTiledLayer.getHeight()) + terrainTiledLayer.getCellHeight())
+        }
+    }
+    
 
--- throws Exception
-function ScrollMapPlayerGameInput:scrollY(anchor)
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if anchor == Graphics.TOP then
-            self.logUtil:putF("Top", self, "scrollY")
-        elseif anchor == Graphics.BOTTOM then
-            self.logUtil:putF("Bottom", self, "scrollY")
-            local diffY = (terrainTiledLayer:getHeight() - displayInfo:getLastHeight())
-            self:move(0, diffY)
-        elseif anchor == Graphics.VCENTER then
-            self.logUtil:putF("Center", self, "scrollY")
-            local diffY = (terrainTiledLayer:getHeight() - displayInfo:getLastHeight()) / 2
-            self:move(0, diffY)
-        else
-            error(java_exception("Exception", "No Such Anchor Supported"), 0)
-        end
-end
+    getSpecialWidth() {
+        var terrainTiledLayer = _geographicMapInterface.getAllBinaryTiledLayer()
+        var displayInfo = DisplayInfoSingleton.getInstance()
+        if ((terrainTiledLayer.getWidth() > displayInfo.getLastWidth())) {
+            return (terrainTiledLayer.getWidth() - displayInfo.getLastWidth())
+        } else {
+            return ((displayInfo.getLastWidth() - terrainTiledLayer.getWidth()) + terrainTiledLayer.getCellWidth())
+        }
+    }
+    
 
-
--- throws Exception
-function ScrollMapPlayerGameInput:up()
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP() - 10
-        if self:keepOnMapMinY(y) then
-            self:move(0, -10)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:down()
-        local y = -self.geographicMapInterface:getAllBinaryTiledLayer():getYP() + 10
-        if self:keepOnMapMaxY(y) then
-            self:move(0, 10)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:right()
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getYP() + 10
-        if self:keepOnMapMinX(x) then
-            self:move(10, 0)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:left()
-        local x = -self.geographicMapInterface:getAllBinaryTiledLayer():getYP() - 10
-        if self:keepOnMapMaxX(x) then
-            self:move(-10, 0)
-        end
-end
-
-
-function ScrollMapPlayerGameInput:initInputProcessors()
-        self.inputProcessorArray[Canvas.UP + 1] = ScrollMapUpGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.DOWN + 1] = ScrollMapDownGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM9 + 1] = ScrollMapRightGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM7 + 1] = ScrollMapLeftGameInputProcessor.new(self)
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:processInputKey(key)
-        self.inputProcessorArray[key + 1]:processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:processInput(layerManager)
-        local try_ok, try_error = pcall(function()
-            local size = self.inputList:size()
-            local key = 0
-            for index = 0, size - 1 do
-                local gameKeyEvent = self.inputList:get(index)
-                key = gameKeyEvent:getKey()
-                self:processInputKey(key)
-            end
-            if self.isSingleKeyProcessing then
-                self:clear()
-            else
-                self:update()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-        end
-end
-
-
-function ScrollMapPlayerGameInput:getSpecialHeight()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if terrainTiledLayer:getHeight() > displayInfo:getLastHeight() then
-            return terrainTiledLayer:getHeight() - displayInfo:getLastHeight()
-        else
-            return displayInfo:getLastHeight() - terrainTiledLayer:getHeight() + terrainTiledLayer:getCellHeight()
-        end
-end
-
-
-function ScrollMapPlayerGameInput:getSpecialWidth()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if terrainTiledLayer:getWidth() > displayInfo:getLastWidth() then
-            return terrainTiledLayer:getWidth() - displayInfo:getLastWidth()
-        else
-            return displayInfo:getLastWidth() - terrainTiledLayer:getWidth() + terrainTiledLayer:getCellWidth()
-        end
-end
-
-
-function ScrollMapPlayerGameInput:keepOnMapMaxY(newY)
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP()
-        if y > self.maxBottom + self.border then
+    keepOnMapMaxY(newY) {
+        var y = _geographicMapInterface.getAllBinaryTiledLayer().getYP()
+        if ((y > JR.i32(_maxBottom + _border))) {
             return false
-        else
+        } else {
             return true
-        end
-end
+        }
+    }
+    
 
-
-function ScrollMapPlayerGameInput:keepOnMapMinY(newY)
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP()
-        if y < -self.border then
+    keepOnMapMinY(newY) {
+        var y = _geographicMapInterface.getAllBinaryTiledLayer().getYP()
+        if ((y < -_border)) {
             return false
-        else
+        } else {
             return true
-        end
-end
+        }
+    }
+    
 
-
-function ScrollMapPlayerGameInput:keepOnMapMaxX(newX)
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getXP()
-        if x < -self.maxRight - self.border then
+    keepOnMapMaxX(newX) {
+        var x = _geographicMapInterface.getAllBinaryTiledLayer().getXP()
+        if ((x < JR.i32(-_maxRight - _border))) {
             return false
-        else
+        } else {
             return true
-        end
-end
+        }
+    }
+    
 
-
-function ScrollMapPlayerGameInput:keepOnMapMinX(newX)
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getXP()
-        if x > self.border then
+    keepOnMapMinX(newX) {
+        var x = _geographicMapInterface.getAllBinaryTiledLayer().getXP()
+        if ((x > _border)) {
             return false
-        else
+        } else {
             return true
-        end
-end
+        }
+    }
+}
 
-return ScrollMapPlayerGameInput
+import "../../../../javax/microedition/lcdui/Canvas" for Canvas
+import "../../../../javax/microedition/lcdui/Graphics" for Graphics
+import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
+import "../../../../org/allbinary/game/configuration/feature/Features" for Features
+import "../../../../org/allbinary/game/configuration/feature/InputFeatureFactory" for InputFeatureFactory
+import "../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
+import "../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
+import "../../../../org/allbinary/game/layer/AllBinaryTiledLayer" for AllBinaryTiledLayer
+import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
+import "../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
+import "../../../../org/allbinary/layer/event/ScrollMapEvent" for ScrollMapEvent
+import "../../../../org/allbinary/layer/event/ScrollMapEventHandler" for ScrollMapEventHandler
+import "../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap" for BasicGeographicMap
+import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "./GameInputProcessor" for GameInputProcessor
+import "./InputFactory" for InputFactory
+import "./ScrollMapUpGameInputProcessor" for ScrollMapUpGameInputProcessor
+import "./ScrollMapDownGameInputProcessor" for ScrollMapDownGameInputProcessor
+import "./ScrollMapRightGameInputProcessor" for ScrollMapRightGameInputProcessor
+import "./ScrollMapLeftGameInputProcessor" for ScrollMapLeftGameInputProcessor
+import "./GameInputProcessorUtil" for GameInputProcessorUtil
 

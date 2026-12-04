@@ -39,4 +39,5 @@ class ComparableObject is JObject {
 }
 
 import "../../../../../org/allbinary/TsUtil" for TsUtil
+import "../../../../../java/lang/Comparable" for Comparable
 

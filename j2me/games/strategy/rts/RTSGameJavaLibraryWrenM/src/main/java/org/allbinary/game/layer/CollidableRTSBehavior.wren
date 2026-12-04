@@ -1,79 +1,68 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
 
-local CollisionType = require("org.allbinary.game.collision.CollisionType")
-local CollisionTypeFactory = require("org.allbinary.game.collision.CollisionTypeFactory")
-local CollidableDestroyableDamageableBehavior = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception
+import "../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior" for CollidableDestroyableDamageableBehavior
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+class CollidableRTSBehavior is CollidableDestroyableDamageableBehavior {
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+  initFields_CollidableRTSBehavior() {
+  }
+    
 
-local CollidableRTSBehavior = {}
-CollidableRTSBehavior.__index = CollidableRTSBehavior
-CollidableRTSBehavior.className = "CollidableRTSBehavior"
-setmetatable(CollidableRTSBehavior, {__index = CollidableDestroyableDamageableBehavior})
+    construct new(collidable) {
+        super(collidable)
+    }
+    
 
-
-function CollidableRTSBehavior.new(collidable)
-    local self = setmetatable(CollidableDestroyableDamageableBehavior.new(collidable), CollidableRTSBehavior)
-        -- super(...) made self above
-    return self
-end
-
-
-function CollidableRTSBehavior:isCollision(ownerLayer, collidableInterfaceCompositeInterface)
-        local collisionTypeFactory = CollisionTypeFactory.getInstance()
-        local collisionType = collidableInterfaceCompositeInterface:getCollidableInferface():getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP then
-        elseif collisionType == collisionTypeFactory.COLLISION then
-            return CollidableDestroyableDamageableBehavior.isCollision(self, ownerLayer, collidableInterfaceCompositeInterface)
-        else
-            if collidableInterfaceCompositeInterface:getX2() <= ownerLayer:getXP() or collidableInterfaceCompositeInterface:getY2() <= ownerLayer:getYP() or collidableInterfaceCompositeInterface:getYP() >= ownerLayer:getY2() or collidableInterfaceCompositeInterface:getXP() >= ownerLayer:getX2() then
+    isCollision(ownerLayer, collidableInterfaceCompositeInterface) {
+        var collisionTypeFactory = CollisionTypeFactory.getInstance()
+        var collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if ((collisionType == collisionTypeFactory.PICKUP)) {
+        } else if ((collisionType == collisionTypeFactory.COLLISION)) {
+            return super.isCollision(ownerLayer, collidableInterfaceCompositeInterface)
+        } else {
+            if (((((collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP()) || (collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP())) || (collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2())) || (collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2()))) {
                 return false
-            else
+            } else {
                 return true
-            end
-        end
+            }
+        }
         return false
-end
+    }
+    
 
+    collide(ownerLayer, collidableInterfaceCompositeInterface) {
+        var collisionTypeFactory = CollisionTypeFactory.getInstance()
+        var collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if ((collisionType == collisionTypeFactory.PICKUP)) {
+        } else if ((collisionType == collisionTypeFactory.COLLISION)) {
+            super.collide(ownerLayer, collidableInterfaceCompositeInterface)
+        } else {
+            this.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
+        }
+    }
+    
 
--- throws Exception
-function CollidableRTSBehavior:collide(ownerLayer, collidableInterfaceCompositeInterface)
-        local collisionTypeFactory = CollisionTypeFactory.getInstance()
-        local collisionType = collidableInterfaceCompositeInterface:getCollidableInferface():getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP then
-        elseif collisionType == collisionTypeFactory.COLLISION then
-            CollidableDestroyableDamageableBehavior.collide(self, ownerLayer, collidableInterfaceCompositeInterface)
-        else
-            self:collideNone(ownerLayer, collidableInterfaceCompositeInterface)
-        end
-end
+    collideNone(ownerLayer, collidableInterface) {
+    }
+}
 
-
--- throws Exception
-function CollidableRTSBehavior:collideNone(ownerLayer, collidableInterface)
-end
-
-return CollidableRTSBehavior
+import "../../../../org/allbinary/game/collision/CollisionType" for CollisionType
+import "../../../../org/allbinary/game/collision/CollisionTypeFactory" for CollisionTypeFactory
+import "./CollidableCompositeLayer" for CollidableCompositeLayer
 

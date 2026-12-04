@@ -1,245 +1,270 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
 
-local ARunnable = require("org.allbinary.thread.ARunnable")
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
--- local InputStream = require("java.io.InputStream")
--- local Control = require("javax.microedition.media.Control")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local PlayerListener = require("javax.microedition.media.PlayerListener")
--- local AudioInputStream = require("javax.sound.sampled.AudioInputStream")
--- local AudioSystem = require("javax.sound.sampled.AudioSystem")
--- local Clip = require("javax.sound.sampled.Clip")
--- local FloatControl = require("javax.sound.sampled.FloatControl")
--- local LineEvent = require("javax.sound.sampled.LineEvent")
--- local LineListener = require("javax.sound.sampled.LineListener")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local MusicThreadPool = require("org.allbinary.thread.MusicThreadPool")
-local BasicPlayer = require("org.allbinary.media.audio.BasicPlayer")
+import "../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException, IllegalArgumentException
+import "./BasicPlayer" for BasicPlayer
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+class PCClipWavPlayer is BasicPlayer {
+  logUtil { _logUtil }
+  logUtil=(value) { _logUtil = value }
+  audioInputStream { _audioInputStream }
+  audioInputStream=(value) { _audioInputStream = value }
+  clip { _clip }
+  clip=(value) { _clip = value }
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+  initFields_PCClipWavPlayer() {
+    _logUtil = null
+    _audioInputStream = null
+    _clip = null
+        _logUtil = LogUtil.getInstance()
+        
+        
+  }
+    
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PCClipWavPlayer = {}
-PCClipWavPlayer.__index = PCClipWavPlayer
-PCClipWavPlayer.className = "PCClipWavPlayer"
-setmetatable(PCClipWavPlayer, {__index = BasicPlayer})
-
-function PCClipWavPlayer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.audioInputStream = nil
-    self.clip = nil
-end
-
-
-function PCClipWavPlayer.new(inputStream)
-    local self = setmetatable(BasicPlayer.new(), PCClipWavPlayer)
-    self:_init_fields()
-        local audioInputStream = AudioInputStream.new(ByteArrayInputStream.new(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
-        local clip = NullClip.new()
-        local try_ok, try_error = pcall(function()
+    construct new(inputStream) {
+    super()
+    initFields_PCClipWavPlayer()
+        var audioInputStream = AudioInputStream.new(ByteArrayInputStream.new(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
+        var clip = NullClip.new()
+        var jerror0 = Fiber.new {
             audioInputStream = AudioSystem.getAudioInputStream(inputStream)
-            clip = self:create(audioInputStream)
-            if clip == nil then
-                self.logUtil:put("Clip was null", self, self.commonStrings.CONSTRUCTOR, java_exception("Exception"))
-                error(java_exception("RuntimeException"), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-        self.audioInputStream = audioInputStream
-        self.clip = clip
-    return self
-end
+            clip = this.create(audioInputStream)
+            if ((clip == null)) {
+                _logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, JR.exception("Exception", ""))
+                Fiber.abort(JR.exception("RuntimeException", ""))
+            }
+        }.try()
+        if (jerror0 != null) {
+            var e = jerror0
+            _logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+        }
+        _audioInputStream = audioInputStream
+        _clip = clip
+    }
+    
 
+    close() {
+        MusicThreadPool.getInstance().runTask(PCClipWavPlayer_PCClipWavPlayer_Anon_close_1.new(this))
+    }
+    
 
-function PCClipWavPlayer:close()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
+    close2() {
+        _clip.drain()
+        _clip.flush()
+        _clip.close()
+    }
+    
 
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:close2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
--- throws Exception
-function PCClipWavPlayer:close2()
-        self.clip:drain()
-        self.clip:flush()
-        self.clip:close()
-end
-
-
-function PCClipWavPlayer:getContentType()
+    getContentType() {
         return StringUtil.getInstance().EMPTY_STRING
-end
+    }
+    
 
+    start() {
+        MusicThreadPool.getInstance().runTask(PCClipWavPlayer_PCClipWavPlayer_Anon_start_1.new(this))
+    }
+    
 
--- throws MediaException
-function PCClipWavPlayer:start()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
+    start2() {
+        _clip.setFramePosition(0)
+        _clip.loop(this.getLoopCount())
+        _clip.start()
+        super.start()
+    }
+    
 
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:start2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
--- throws Exception
-function PCClipWavPlayer:start2()
-        self.clip:setFramePosition(0)
-        self.clip:loop(self:getLoopCount())
-        self.clip:start()
-        BasicPlayer.start(self)
-end
-
-
--- throws Exception
-function PCClipWavPlayer:create(audioInputStream)
-        local clip = AudioSystem.getClip()
-        clip:addLineListener(self)
-        clip:open(audioInputStream)
+    create(audioInputStream) {
+        var clip = AudioSystem.getClip()
+        clip.addLineListener(this)
+        clip.open(audioInputStream)
         return clip
-end
+    }
+    
 
+    stop() {
+        MusicThreadPool.getInstance().runTask(PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1.new(this))
+    }
+    
 
--- throws MediaException
-function PCClipWavPlayer:stop()
-        MusicThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
+    stop2() {
+        _clip.stop()
+        super.stop()
+    }
+    
 
-            function o:run()
-                local try_ok, try_error = pcall(function()
-                    self:stop2()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
--- throws Exception
-function PCClipWavPlayer:stop2()
-        self.clip:stop()
-        BasicPlayer.stop(self)
-end
-
-
-function PCClipWavPlayer:getControl(controlType)
+    getControl(controlType) {
         return NullControl.new()
-end
+    }
+    
 
+    getControls() {
+        return List.filled(0, null)
+    }
+    
 
-function PCClipWavPlayer:getControls()
-        return java_new_array(nil, 0)
-end
+    setVolume(leftVolume, rightVolume) {
+        this.setVolumeF(((leftVolume) / 100.0))
+    }
+    
 
+    getVolume() {
+        var masterGainFloatControl = _clip.getControl(FloatControl.Type.MASTER_GAIN)
+        return (10).pow
+    }
+    
 
-function PCClipWavPlayer:setVolume(leftVolume, rightVolume)
-        self:setVolumeF(((leftVolume + 0.0)) / 100.0)
-end
+    setVolumeF(volume) {
+        if (((volume < 0) || (volume > 1))) {
+            Fiber.abort(JR.exception("IllegalArgumentException", "Volume: " + JR.float(volume)))
+        }
+        var masterGainFloatControl = _clip.getControl(FloatControl.Type.MASTER_GAIN)
+        masterGainFloatControl.setValue((20 * (volume).log10))
+    }
+    
 
+    getDuration() {
+        return (_clip.getMicrosecondLength() / 1000)
+    }
+    
 
-function PCClipWavPlayer:getVolume()
-        local masterGainFloatControl = self.clip:getControl(FloatControl.Type.MASTER_GAIN)
-        return (((10.0) ^ (masterGainFloatControl:getValue() / 20.0)) + 0.0)
-end
+    update(event) {
+        if (event.getType().equals(LineEvent.Type.STOP)) {
+            var size = this.listenersList.size()
+            if (true) {
+                var index = 0
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        index = JR.i32(index + 1)
+                    }
+                    jfirst = false
+                    if (!((index < size))) break
+                var listener = this.listenersList.get(size)
+                listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null)
+                }
+            }
+        }
+    }
+}
 
+import "../../../../org/allbinary/thread/ARunnable" for ARunnable
+import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
+import "../../../../java/io/InputStream" for InputStream
+import "../../../../javax/microedition/media/Control" for Control
+import "../../../../javax/microedition/media/MediaException" for MediaException
+import "../../../../javax/microedition/media/PlayerListener" for PlayerListener
+import "../../../../javax/sound/sampled/AudioInputStream" for AudioInputStream
+import "../../../../javax/sound/sampled/AudioSystem" for AudioSystem
+import "../../../../javax/sound/sampled/Clip" for Clip
+import "../../../../javax/sound/sampled/FloatControl" for FloatControl
+import "../../../../javax/sound/sampled/LineEvent" for LineEvent
+import "../../../../javax/sound/sampled/LineListener" for LineListener
+import "../../../../org/allbinary/logic/NullUtil" for NullUtil
+import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
+import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../org/allbinary/thread/MusicThreadPool" for MusicThreadPool
+import "../../../../java/lang/Math" for Math
+import "./NullAudioFormat" for NullAudioFormat
+import "./NullClip" for NullClip
+import "./NullControl" for NullControl
 
-function PCClipWavPlayer:setVolumeF(volume)
-        if volume < 0.0 or volume > 1.0 then
-            error(java_exception("IllegalArgumentException", "Volume: " .. tostring(volume)), 0)
-        end
-        local masterGainFloatControl = self.clip:getControl(FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl:setValue(20.0 * (Math.log10(volume) + 0.0))
-end
+class PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 is ARunnable {
+  jouter { _jouter }
+  jouter=(value) { _jouter = value }
 
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1() {
+    _jouter = null
+            
+  }
+        
 
-function PCClipWavPlayer:getDuration()
-        return self.clip:getMicrosecondLength() / 1000
-end
+        construct new(jouter) {
+            super()
+            initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1()
+            _jouter = jouter
+        }
+        
 
+        run() {
+            var jerror1 = Fiber.new {
+                _jouter.close2()
+            }.try()
+            if (jerror1 != null) {
+                var e = jerror1
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+            }
+        }
+}
 
-function PCClipWavPlayer:update(event)
-        if event:getType():equals(LineEvent.Type.STOP) then
-            local size = self.listenersList:size()
-            for index = 0, size - 1 do
-                local listener = self.listenersList:get(size)
-                listener:playerUpdate(self, PlayerListener.END_OF_MEDIA, nil)
-            end
-        end
-end
+class PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 is ARunnable {
+  jouter { _jouter }
+  jouter=(value) { _jouter = value }
 
-return PCClipWavPlayer
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1() {
+    _jouter = null
+            
+  }
+        
+
+        construct new(jouter) {
+            super()
+            initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1()
+            _jouter = jouter
+        }
+        
+
+        run() {
+            var jerror2 = Fiber.new {
+                _jouter.start2()
+            }.try()
+            if (jerror2 != null) {
+                var e = jerror2
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+            }
+        }
+}
+
+class PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 is ARunnable {
+  jouter { _jouter }
+  jouter=(value) { _jouter = value }
+
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1() {
+    _jouter = null
+            
+  }
+        
+
+        construct new(jouter) {
+            super()
+            initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1()
+            _jouter = jouter
+        }
+        
+
+        run() {
+            var jerror3 = Fiber.new {
+                _jouter.stop2()
+            }.try()
+            if (jerror3 != null) {
+                var e = jerror3
+                PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+            }
+        }
+}
 
