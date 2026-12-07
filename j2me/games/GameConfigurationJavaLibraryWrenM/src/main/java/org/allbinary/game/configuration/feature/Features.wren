@@ -77,15 +77,15 @@ class Features is JObject {
 
     add(gameFeature) {
         if (!_list.contains(gameFeature)) {
-            _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(gameFeature.toString()).toString(), this, _commonStrings.ADD)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(JR.objectString(gameFeature))), this, _commonStrings.ADD)
             _list.add(gameFeature)
-            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(gameFeature, gameFeature.toString()))
+            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(gameFeature, JR.objectString(gameFeature)))
         }
     }
     
 
     removeDefault(gameFeature) {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(gameFeature.toString()).toString(), this, "removeDefault")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(JR.objectString(gameFeature))), this, "removeDefault")
         this.remove(gameFeature)
         _defaultList.remove(gameFeature)
     }
@@ -95,7 +95,7 @@ class Features is JObject {
         if (_list.contains(gameFeature)) {
             _logUtil.putF(_commonStrings.START, this, _commonStrings.REMOVE)
             _list.remove(gameFeature)
-            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(gameFeature, gameFeature.toString()))
+            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(gameFeature, JR.objectString(gameFeature)))
         }
     }
     
@@ -127,7 +127,7 @@ class Features is JObject {
             this.addDefault(MainFeatureFactory.getInstance().LOAD_ONDEMAND)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.putOE(_commonStrings.EXCEPTION, this, _commonStrings.INIT, e)
         }
     }
@@ -158,13 +158,10 @@ import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/system/os/GenericOperatingSystem" for GenericOperatingSystem
 import "../../../../../org/allbinary/logic/system/os/OperatingSystemFactory" for OperatingSystemFactory
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./Feature" for Feature
 import "./GameFeatureFactory" for GameFeatureFactory
 import "./InputFeatureFactory" for InputFeatureFactory
 import "./SensorFeatureFactory" for SensorFeatureFactory

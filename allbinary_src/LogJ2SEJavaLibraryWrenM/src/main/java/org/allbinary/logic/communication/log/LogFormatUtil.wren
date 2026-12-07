@@ -104,7 +104,7 @@ class LogFormatUtil is JObject {
         stringBuffer.append(_SPECIAL_MESSAGE)
         stringBuffer.append(specialMessage)
         stringBuffer.append(_commonSeps.NEW_LINE)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -113,7 +113,7 @@ class LogFormatUtil is JObject {
         stringBuffer.append(_SPECIAL_MESSAGE)
         stringBuffer.append(specialMessage)
         stringBuffer.append(_commonSeps.NEW_LINE)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -133,7 +133,7 @@ class LogFormatUtil is JObject {
         if ((exception != _nullUtil.NULL_OBJECT)) {
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_LOG_ERROR)
-            var exceptionAsString = exception.toString()
+            var exceptionAsString = JR.objectString(exception)
             stringBuffer.append(exceptionAsString)
             stringBuffer.append(_STACK_TRACE)
             if ((exception != _nullUtil.NULL_OBJECT)) {
@@ -141,7 +141,7 @@ class LogFormatUtil is JObject {
             } else {
                 stringBuffer.append(_stringUtil.NULL_STRING)
             }
-            return stringBuffer.toString()
+            return JR.objectString(stringBuffer)
         } else {
             return StringUtil.getInstance().EMPTY_STRING
         }

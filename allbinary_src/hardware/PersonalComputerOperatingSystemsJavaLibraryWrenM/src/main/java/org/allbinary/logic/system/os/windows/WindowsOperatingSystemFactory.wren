@@ -70,26 +70,26 @@ class WindowsOperatingSystemFactory is JObject {
                 if (operatingSystems.isUnknownSpecificOSAllowed()) {
                     operatingSystemInterface = WindowsOS.new()
                 } else {
-                    Fiber.abort(JR.exception("Exception", "Specific Windows OS Not Supported: " + osName))
+                    Fiber.abort(JR.exception("Exception", "Specific Windows OS Not Supported: " + JR.str(osName)))
                 }
             }
-            return operatingSystemInterface
+            return JR.methodReturn(operatingSystemInterface)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 var commonStrings = CommonStrings.getInstance()
                 _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
             return NoOperatingSystem.NO_OPERATING_SYSTEM
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" for LogConfigTypeFactory
 import "../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes" for LogConfigTypes
-import "../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem" for GenericOperatingSystem
 import "../../../../../../org/allbinary/logic/system/os/NoOperatingSystem" for NoOperatingSystem
 import "../../../../../../org/allbinary/logic/system/os/OperatingSystems" for OperatingSystems
 import "../../../../../../org/allbinary/logic/system/os/SystemProperties" for SystemProperties

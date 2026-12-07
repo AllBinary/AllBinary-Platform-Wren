@@ -69,7 +69,7 @@ class OperatingSystemFactory is JObject {
             var osArch = systemProperties.getArch()
             var osVersion = systemProperties.getVersion()
             if (!_hasDetected) {
-                _logUtil.putF("osName: " + osName, this, _commonStrings.GET_INSTANCE)
+                _logUtil.putF("osName: " + JR.str(osName), this, _commonStrings.GET_INSTANCE)
                 _hasDetected = true
                 if ((JR.indexOf(osName, operatingSystems.LINUX) >= 0)) {
                     if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
@@ -87,25 +87,25 @@ class OperatingSystemFactory is JObject {
                     }
                     _genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
                 } else {
-                    Fiber.abort(JR.exception("Exception", StringMaker.new().append("OS Not Supported: ").append(osName).toString()))
+                    Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("OS Not Supported: ").append(osName))))
                 }
-                var log = LogFactory.getInstanceF(StringMaker.new().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(_genericOperatingSystem)).toString(), this, _commonStrings.GET_INSTANCE)
-                System.print(log.toString())
+                var log = LogFactory.getInstanceF(JR.objectString(StringMaker.new().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(_genericOperatingSystem))), this, _commonStrings.GET_INSTANCE)
+                System.print(JR.str(JR.objectString(log)))
                 _logUtil.putL(log)
             }
-            return _genericOperatingSystem
+            return JR.methodReturn(_genericOperatingSystem)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.GET_INSTANCE, e)
             }
             return NoOperatingSystem.NO_OPERATING_SYSTEM
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
-import "../../../../../org/allbinary/logic/communication/log/Log" for Log
 import "../../../../../org/allbinary/logic/communication/log/LogFactory" for LogFactory
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" for LogConfigTypeFactory
@@ -116,9 +116,7 @@ import "../../../../../org/allbinary/logic/system/os/linux/LinuxOperatingSystemF
 import "../../../../../org/allbinary/logic/system/os/solaris/SolarisOperatingSystemFactory" for SolarisOperatingSystemFactory
 import "../../../../../org/allbinary/logic/system/os/windows/WindowsOperatingSystemFactory" for WindowsOperatingSystemFactory
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/System" for JSystem
 import "./NoOperatingSystem" for NoOperatingSystem
-import "./GenericOperatingSystem" for GenericOperatingSystem
 import "./OperatingSystems" for OperatingSystems
 import "./SystemProperties" for SystemProperties
 

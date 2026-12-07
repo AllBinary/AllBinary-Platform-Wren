@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BasicUserRole is JObject {
+  javaClassName { "org.allbinary.business.user.role.BasicUserRole" }
+
   m_int_RoleId { _m_int_RoleId }
   m_int_RoleId=(value) { _m_int_RoleId = value }
   role { _role }
@@ -29,12 +31,14 @@ class BasicUserRole is JObject {
   sessionInactivityTimeout { _sessionInactivityTimeout }
   sessionInactivityTimeout=(value) { _sessionInactivityTimeout = value }
 
-  initFields_BasicUserRole() {
+  initDefaults_BasicUserRole() {
     _m_int_RoleId = 0
     _role = null
     _displayValue = null
     _sessionTimeout = 0
     _sessionInactivityTimeout = 0
+  }
+  initFields_BasicUserRole() {
         
         
         
@@ -42,15 +46,30 @@ class BasicUserRole is JObject {
         
   }
     
-
     construct new(aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout) {
-        // this(aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout): Wren constructors cannot call another constructor
+    initDefaults_BasicUserRole()
+        if (true) {
+        var jdelegated = [aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout]
+        var aRole = jdelegated[0]
+        var aDisplayValue = jdelegated[1]
+        var a_int_RoleId = jdelegated[2]
+        var aSessionTimeout = jdelegated[3]
+        var aSessionInactivityTimeout = jdelegated[4]
+        super()
+        initFields_BasicUserRole()
+        _m_int_RoleId = a_int_RoleId
+        _role = aRole
+        _displayValue = aDisplayValue
+        _sessionTimeout = aSessionTimeout
+        _sessionInactivityTimeout = aSessionInactivityTimeout
+        BasicUserRoles.getInstance().roleVector.add(this)
+    }
     }
     
-
     construct new(aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout) {
-    super()
-    initFields_BasicUserRole()
+    initDefaults_BasicUserRole()
+        super()
+        initFields_BasicUserRole()
         _m_int_RoleId = a_int_RoleId
         _role = aRole
         _displayValue = aDisplayValue
@@ -93,6 +112,5 @@ class BasicUserRole is JObject {
     }
 }
 
-import "../../../../../java/io/Serializable" for Serializable
 import "./BasicUserRoles" for BasicUserRoles
 

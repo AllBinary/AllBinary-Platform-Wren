@@ -102,7 +102,7 @@ class StringUtil is JObject {
 
     toString(anyType) {
         if ((anyType != null)) {
-            return anyType.toString()
+            return JR.objectString(anyType)
         } else {
             return _NULL_STRING
         }
