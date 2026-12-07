@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR
 
 class GameKeyCompleteMotionGestureInputEventFactory is JObject {
+  javaClassName { "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -34,14 +36,17 @@ class GameKeyCompleteMotionGestureInputEventFactory is JObject {
   eventList { _eventList }
   eventList=(value) { _eventList = value }
 
-  initFields_GameKeyCompleteMotionGestureInputEventFactory() {
+  initZeroes_GameKeyCompleteMotionGestureInputEventFactory() {
     _logUtil = null
     _eventList = null
+  }
+  initFields_GameKeyCompleteMotionGestureInputEventFactory() {
         _logUtil = LogUtil.getInstance()
         _eventList = BasicArrayListD.new()
   }
 
   construct new() {
+    initZeroes_GameKeyCompleteMotionGestureInputEventFactory()
     super()
     initFields_GameKeyCompleteMotionGestureInputEventFactory()
   }
@@ -58,7 +63,7 @@ class GameKeyCompleteMotionGestureInputEventFactory is JObject {
     
 
     updateAll() {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).appendint(_eventList.size()).toString(), this, "updateAll")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).appendint(_eventList.size())), this, "updateAll")
         if (true) {
             var index = JR.i32(_eventList.size() - 1)
             var jfirst = true
@@ -78,7 +83,5 @@ class GameKeyCompleteMotionGestureInputEventFactory is JObject {
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./GameKeyCompleteMotionGestureInputEvent" for GameKeyCompleteMotionGestureInputEvent
 

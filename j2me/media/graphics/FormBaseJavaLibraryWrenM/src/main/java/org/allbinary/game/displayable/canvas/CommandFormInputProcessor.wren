@@ -20,6 +20,8 @@ import "./BasicMenuInputProcessor" for BasicMenuInputProcessor
 
 //In general allow scrolling of the menu and selection the center item
 class CommandFormInputProcessor is BasicMenuInputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.CommandFormInputProcessor" }
+
   MOTION_GESTURE_SOURCE_ID { _MOTION_GESTURE_SOURCE_ID }
   MOTION_GESTURE_SOURCE_ID=(value) { _MOTION_GESTURE_SOURCE_ID = value }
   CLICK_DELAY { _CLICK_DELAY }
@@ -41,7 +43,7 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
   NAME_LABEL { _NAME_LABEL }
   NAME_LABEL=(value) { _NAME_LABEL = value }
 
-  initFields_CommandFormInputProcessor() {
+  initZeroes_CommandFormInputProcessor() {
     _MOTION_GESTURE_SOURCE_ID = 0
     _CLICK_DELAY = 0
     _clickTimeHelper = null
@@ -52,6 +54,8 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
     _hasPressed = false
     _PROCESS_COMMAND = null
     _NAME_LABEL = null
+  }
+  initFields_CommandFormInputProcessor() {
         _MOTION_GESTURE_SOURCE_ID = GameKeyEventFactory.getInstance().MOTION_GESTURE_SOURCE_ID
         _CLICK_DELAY = 150
         _clickTimeHelper = TimeDelayHelper.new(_CLICK_DELAY)
@@ -64,8 +68,8 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
         _NAME_LABEL = " ScrollSelectionForm: "
   }
     
-
     construct new(gameKeyEventList, playerInputId, gameCanvas, form) {
+    initZeroes_CommandFormInputProcessor()
         super(gameKeyEventList, playerInputId, gameCanvas)
         initFields_CommandFormInputProcessor()
         _form = form
@@ -88,7 +92,7 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
     processCommand() {
         var commandCurrentSelectionForm = _form
         var command = commandCurrentSelectionForm.getSelectedCommand()
-        this.logUtil.putF(command.toString(), this, _PROCESS_COMMAND)
+        this.logUtil.putF(JR.objectString(command), this, _PROCESS_COMMAND)
         var features = Features.getInstance()
         var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         if (((SWTUtil.isSWT && features.isFeature(openGLFeatureFactory.OPENGL)) && (command != GameCommandsFactory.getInstance().EXIT_COMMAND))) {
@@ -131,16 +135,17 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
             }
             this.clear()
             if (((size > 0) || (motionInputsIndex >= 0))) {
-                return 1
+                return JR.methodReturn(1)
             } else {
-                return -1
+                return JR.methodReturn(-1)
             }
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT, e)
             return -1
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -191,31 +196,23 @@ class CommandFormInputProcessor is BasicMenuInputProcessor {
     
 
     toString() {
-        return StringMaker.new().append(super.toString()).append(_NAME_LABEL).append(_form.toString()).toString()
+        return JR.objectString(StringMaker.new().append(super.toString()).append(_NAME_LABEL).append(JR.objectString(_form)))
     }
 }
 
 import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../javax/microedition/lcdui/Command" for Command
 import "../../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/configuration/feature/InputFeatureFactory" for InputFeatureFactory
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
 import "../../../../../org/allbinary/game/layer/SWTUtil" for SWTUtil
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
-import "../../../../../org/allbinary/graphics/form/CommandCurrentSelectionForm" for CommandCurrentSelectionForm
 import "../../../../../org/allbinary/graphics/form/ScrollSelectionForm" for ScrollSelectionForm
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
-import "../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
-import "../../../../../org/allbinary/input/motion/gesture/observer/MotionGestureEvent" for MotionGestureEvent
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/media/audio/PrimaryPlayerQueueFactory" for PrimaryPlayerQueueFactory
 import "../../../../../org/allbinary/media/audio/SelectSound" for SelectSound
 import "../../../../../org/allbinary/thread/PrimaryThreadPool" for PrimaryThreadPool
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "./CommandRunnable" for CommandRunnable
 

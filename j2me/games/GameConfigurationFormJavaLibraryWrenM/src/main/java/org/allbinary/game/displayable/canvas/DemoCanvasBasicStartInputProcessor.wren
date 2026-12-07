@@ -19,12 +19,16 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasicMenuInputProcessor" for BasicMenuInputProcessor
 
 class DemoCanvasBasicStartInputProcessor is BasicMenuInputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.DemoCanvasBasicStartInputProcessor" }
 
+
+  initZeroes_DemoCanvasBasicStartInputProcessor() {
+  }
   initFields_DemoCanvasBasicStartInputProcessor() {
   }
     
-
     construct new(gameKeyEventList, gameCanvas) {
+    initZeroes_DemoCanvasBasicStartInputProcessor()
         super(gameKeyEventList, -1, gameCanvas)
     }
     
@@ -43,7 +47,7 @@ class DemoCanvasBasicStartInputProcessor is BasicMenuInputProcessor {
                 jfirst = false
                 if (!((index < size))) break
             gameKeyEvent = list.objectArray[index]
-            this.logUtil.putF(StringMaker.new().append("Start GameKey: ").append(StringUtil.getInstance().toString(gameKeyEvent)).toString(), this, GameInputStrings.getInstance().PROCESS_INPUT)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append("Start GameKey: ").append(StringUtil.getInstance().toString(gameKeyEvent))), this, GameInputStrings.getInstance().PROCESS_INPUT)
             }
         }
         this.getCanvas().getCustomCommandListener().commandAction(GameCommandsFactory.getInstance().START_COMMAND, NullCanvas.NULL_CANVAS)
@@ -52,11 +56,8 @@ class DemoCanvasBasicStartInputProcessor is BasicMenuInputProcessor {
 }
 
 import "../../../../../javax/microedition/lcdui/NullCanvas" for NullCanvas
-import "../../../../../org/allbinary/canvas/RunnableCanvas" for RunnableCanvas
 import "../../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../../org/allbinary/game/input/GameInputStrings" for GameInputStrings
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

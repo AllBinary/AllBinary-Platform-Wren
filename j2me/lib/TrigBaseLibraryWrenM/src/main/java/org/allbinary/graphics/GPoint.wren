@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class GPoint is JObject {
+  javaClassName { "org.allbinary.graphics.GPoint" }
+
     static POINT_LABEL { "Point: " }
   x { _x }
   x=(value) { _x = value }
@@ -26,10 +28,12 @@ class GPoint is JObject {
   z { _z }
   z=(value) { _z = value }
 
-  initFields_GPoint() {
+  initZeroes_GPoint() {
     _x = 0
     _y = 0
     _z = 0
+  }
+  initFields_GPoint() {
         
         
         
@@ -40,10 +44,10 @@ class GPoint is JObject {
         return GPoint.new(point.getX(), point.getY(), point.getZ())
     }
     
-
     construct new(x, y, z) {
-    super()
-    initFields_GPoint()
+    initZeroes_GPoint()
+        super()
+        initFields_GPoint()
         _x = x
         _y = y
         _z = z
@@ -97,7 +101,7 @@ class GPoint is JObject {
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(positionStrings.Z_LABEL)
         stringBuffer.appendint(z)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

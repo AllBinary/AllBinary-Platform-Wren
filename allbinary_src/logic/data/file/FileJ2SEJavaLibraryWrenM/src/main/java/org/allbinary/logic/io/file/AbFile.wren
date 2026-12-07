@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class AbFile is JObject {
+  javaClassName { "org.allbinary.logic.io.file.AbFile" }
+
     static NULL_FILE {
     if (__NULL_FILE_set == null) {
       __NULL_FILE_set = true
@@ -32,8 +34,10 @@ class AbFile is JObject {
   file { _file }
   file=(value) { _file = value }
 
-  initFields_AbFile() {
+  initZeroes_AbFile() {
     _file = null
+  }
+  initFields_AbFile() {
         
   }
     
@@ -62,10 +66,10 @@ class AbFile is JObject {
         return AbFile.new(File.new(filePath))
     }
     
-
     construct new(file) {
-    super()
-    initFields_AbFile()
+    initZeroes_AbFile()
+        super()
+        initFields_AbFile()
         _file = file
     }
     
@@ -296,17 +300,12 @@ class AbFile is JObject {
     
 
     toString() {
-        return _file.toString()
+        return JR.objectString(_file)
     }
 }
 
 import "../../../../../java/io/File" for File
-import "../../../../../java/io/FileFilter" for FileFilter
-import "../../../../../java/io/FilenameFilter" for FilenameFilter
-import "../../../../../java/io/IOException" for IOException
-import "../../../../../java/net/URI" for URI
 import "../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../org/allbinary/logic/io/path/AbPath" for AbPath
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "./AbFileInterface" for AbFileInterface
 

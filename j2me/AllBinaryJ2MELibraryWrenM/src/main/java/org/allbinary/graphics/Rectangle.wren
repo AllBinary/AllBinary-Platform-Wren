@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class Rectangle is JObject {
+  javaClassName { "org.allbinary.graphics.Rectangle" }
+
   point { _point }
   point=(value) { _point = value }
   width { _width }
@@ -25,19 +27,21 @@ class Rectangle is JObject {
   height { _height }
   height=(value) { _height = value }
 
-  initFields_Rectangle() {
+  initZeroes_Rectangle() {
     _point = null
     _width = 0
     _height = 0
+  }
+  initFields_Rectangle() {
         
         
         
   }
     
-
     construct new(point, width, height) {
-    super()
-    initFields_Rectangle()
+    initZeroes_Rectangle()
+        super()
+        initFields_Rectangle()
         _point = point
         _width = width
         _height = height
@@ -55,12 +59,12 @@ class Rectangle is JObject {
     
 
     getMaxX() {
-        return (_point.getX() + _width)
+        return JR.i32(_point.getX() + _width)
     }
     
 
     getMaxY() {
-        return (_point.getY() + _height)
+        return JR.i32(_point.getY() + _height)
     }
     
 
@@ -86,7 +90,7 @@ class Rectangle is JObject {
 
     toString() {
         var stringBuffer = StringMaker.new()
-        stringBuffer.append(this.getPoint().toString())
+        stringBuffer.append(JR.objectString(this.getPoint()))
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(CommonLabels.getInstance().WIDTH_LABEL)
         stringBuffer.appendint(this.getWidth())
@@ -97,12 +101,11 @@ class Rectangle is JObject {
         stringBuffer.appendint(this.getMaxX())
         stringBuffer.append(" MaxY: ")
         stringBuffer.appendint(this.getMaxY())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./GPoint" for GPoint
 

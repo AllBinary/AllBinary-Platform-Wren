@@ -19,20 +19,26 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class LayerManagerEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.layer.event.LayerManagerEvent" }
+
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   layerInterface { _layerInterface }
   layerInterface=(value) { _layerInterface = value }
   crud { _crud }
   crud=(value) { _crud = value }
 
-  initFields_LayerManagerEvent() {
+  initZeroes_LayerManagerEvent() {
     _layerInterface = null
     _crud = null
+  }
+  initFields_LayerManagerEvent() {
         _layerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
         
   }
     
-
     construct new(layerManager, crud) {
+    initZeroes_LayerManagerEvent()
         super(layerManager)
         initFields_LayerManagerEvent()
         _crud = crud
@@ -53,14 +59,13 @@ class LayerManagerEvent is AllBinaryEventObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("LayerManagerEvent: \n")
         stringBuffer.append("LayerInterface: ")
-        stringBuffer.append(this.getLayerInterface().toString())
+        stringBuffer.append(JR.objectString(this.getLayerInterface()))
         stringBuffer.append("\nCRUD: ")
         stringBuffer.append(_crud)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../org/allbinary/layer/LayerManager" for LayerManager
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 

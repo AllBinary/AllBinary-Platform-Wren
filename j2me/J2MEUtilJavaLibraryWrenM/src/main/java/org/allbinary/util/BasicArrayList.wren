@@ -5,6 +5,8 @@ import "../../../allbinary_java" for JObject, JException, JR, IndexOutOfBoundsEx
 
 //This is a very fast and simple resizable list.
 class BasicArrayList is JObject {
+  javaClassName { "org.allbinary.util.BasicArrayList" }
+
     static SIZE { ", Size: " }
   arrayUtil { _arrayUtil }
   arrayUtil=(value) { _arrayUtil = value }
@@ -13,19 +15,21 @@ class BasicArrayList is JObject {
   currentIndex { _currentIndex }
   currentIndex=(value) { _currentIndex = value }
 
-  initFields_BasicArrayList() {
+  initZeroes_BasicArrayList() {
     _arrayUtil = null
     _objectArray = null
     _currentIndex = 0
+  }
+  initFields_BasicArrayList() {
         _arrayUtil = ArrayUtil.getInstance()
         
         _currentIndex = 0
   }
     
-
     construct new(objectArray) {
-    super()
-    initFields_BasicArrayList()
+    initZeroes_BasicArrayList()
+        super()
+        initFields_BasicArrayList()
         _objectArray = objectArray
     }
     
@@ -37,7 +41,7 @@ class BasicArrayList is JObject {
             stringBuffer.appendint(index)
             stringBuffer.append(BasicArrayList.SIZE)
             stringBuffer.appendint(_currentIndex)
-            Fiber.abort(JR.exception("IndexOutOfBoundsException", stringBuffer.toString()))
+            Fiber.abort(JR.exception("IndexOutOfBoundsException", JR.objectString(stringBuffer)))
         }
         this.ensureCapacity(JR.i32(_currentIndex + 1))
         JR.arraycopy(_objectArray, index, _objectArray, JR.i32(index + 1), JR.i32(_currentIndex - index))
@@ -64,7 +68,7 @@ return jold
             stringBuffer.appendint(index)
             stringBuffer.append(BasicArrayList.SIZE)
             stringBuffer.appendint(_currentIndex)
-            Fiber.abort(JR.exception("IndexOutOfBoundsException", stringBuffer.toString()))
+            Fiber.abort(JR.exception("IndexOutOfBoundsException", JR.objectString(stringBuffer)))
         }
         var oldValue = _objectArray[index]
         var numMoved = JR.i32(JR.i32(_currentIndex - index) - 1)
@@ -113,7 +117,7 @@ return _currentIndex
                     }
                     jfirst = false
                     if (!((index < _currentIndex))) break
-                if (((anyType == _objectArray[index]) || anyType.equals(_objectArray[index]))) {
+                if (((anyType == _objectArray[index]) || JR.objectEquals(anyType, _objectArray[index]))) {
                     var numMoved = JR.i32(JR.i32(_currentIndex - index) - 1)
                     if ((numMoved > 0)) {
                         JR.arraycopy(_objectArray, JR.i32(index + 1), _objectArray, index, numMoved)
@@ -237,7 +241,7 @@ return jold
                     }
                     jfirst = false
                     if (!((i < _currentIndex))) break
-                if (anyType.equals(_objectArray[i])) {
+                if (JR.objectEquals(anyType, _objectArray[i])) {
                     return i
                 }
                 }
@@ -273,7 +277,7 @@ return jold
                     }
                     jfirst = false
                     if (!((i >= 0))) break
-                if (anyType.equals(_objectArray[i])) {
+                if (JR.objectEquals(anyType, _objectArray[i])) {
                     return i
                 }
                 }
@@ -290,7 +294,7 @@ return jold
             stringBuffer.appendint(index)
             stringBuffer.append(BasicArrayList.SIZE)
             stringBuffer.appendint(_currentIndex)
-            Fiber.abort(JR.exception("IndexOutOfBoundsException", stringBuffer.toString()))
+            Fiber.abort(JR.exception("IndexOutOfBoundsException", JR.objectString(stringBuffer)))
         }
         return _objectArray[index]
     }
@@ -303,7 +307,7 @@ return jold
             stringBuffer.appendint(index)
             stringBuffer.append(BasicArrayList.SIZE)
             stringBuffer.appendint(_currentIndex)
-            Fiber.abort(JR.exception("IndexOutOfBoundsException", stringBuffer.toString()))
+            Fiber.abort(JR.exception("IndexOutOfBoundsException", JR.objectString(stringBuffer)))
         }
         var oldValue = _objectArray[index]
         _objectArray[index] = element
@@ -393,18 +397,17 @@ return jold
                 }
                 jfirst = false
                 if (!((index < _currentIndex))) break
-            stringBuffer.append(_objectArray[index].toString())
+            stringBuffer.append(JR.objectString(_objectArray[index]))
             stringBuffer.append(COMMA_SEP)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../java/lang/System" for JSystem
 import "./ArrayUtil" for ArrayUtil
 import "./BasicArrayListS" for BasicArrayListS
 

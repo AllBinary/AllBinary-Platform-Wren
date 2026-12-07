@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CellPositionFactory is JObject {
+  javaClassName { "org.allbinary.graphics.CellPositionFactory" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -40,17 +42,19 @@ class CellPositionFactory is JObject {
   rows { _rows }
   rows=(value) { _rows = value }
 
-  initFields_CellPositionFactory() {
+  initZeroes_CellPositionFactory() {
     _logUtil = null
     _NONE = null
     _cellPositionArray = null
     _columns = 0
     _rows = 0
+  }
+  initFields_CellPositionFactory() {
         _logUtil = LogUtil.getInstance()
         _NONE = CellPosition.new(-1, -1, -1, -1)
         _cellPositionArray = JR.listOf(0, Fn.new { List.filled(0, null) })
-        _columns = 0
-        _rows = 0
+        
+        
   }
     
 
@@ -58,10 +62,10 @@ class CellPositionFactory is JObject {
         return CellPositionFactory.SINGLETON
     }
     
-
     construct new() {
-    super()
-    initFields_CellPositionFactory()
+    initZeroes_CellPositionFactory()
+        super()
+        initFields_CellPositionFactory()
     }
     
 
@@ -72,7 +76,7 @@ class CellPositionFactory is JObject {
         stringBuffer.appendint(columns)
         stringBuffer.append(" rows: ")
         stringBuffer.appendint(rows)
-        _logUtil.putF(stringBuffer.toString(), this, commonStrings.INIT)
+        _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
         _cellPositionArray = JR.listOf(columns, Fn.new { List.filled(rows, null) })
         _columns = columns
         _rows = rows
@@ -104,14 +108,15 @@ class CellPositionFactory is JObject {
 
     getInstanceColRow(i_column, i_row) {
         var jerror0 = Fiber.new {
-            return _cellPositionArray[i_column][i_row]
+            return JR.methodReturn(_cellPositionArray[i_column][i_row])
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
-            _logUtil.put(StringMaker.new().append("columns: ").appendint(this.getColumns()).append(" rows: ").appendint(this.getRows()).append(" col: ").appendint(i_column).append(" row: ").appendint(i_row).toString(), this, commonStrings.GET_INSTANCE, e)
+            _logUtil.put(JR.objectString(StringMaker.new().append("columns: ").appendint(this.getColumns()).append(" rows: ").appendint(this.getRows()).append(" col: ").appendint(i_column).append(" row: ").appendint(i_row)), this, commonStrings.GET_INSTANCE, e)
             return _NONE
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 

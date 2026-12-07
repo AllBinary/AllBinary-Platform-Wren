@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class SmallLongFactory is JObject {
+  javaClassName { "org.allbinary.logic.math.SmallLongFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -44,7 +46,7 @@ class SmallLongFactory is JObject {
   lastNegativeMin { _lastNegativeMin }
   lastNegativeMin=(value) { _lastNegativeMin = value }
 
-  initFields_SmallLongFactory() {
+  initZeroes_SmallLongFactory() {
     _NEGATIVE_MAX = 0
     _POSITIVE_MAX = 0
     _INTEGER_ARRAY = null
@@ -52,6 +54,8 @@ class SmallLongFactory is JObject {
     _MIN = 0
     _lastMin = 0
     _lastNegativeMin = 0
+  }
+  initFields_SmallLongFactory() {
         _NEGATIVE_MAX = 500
         _POSITIVE_MAX = 0x2D1
         _INTEGER_ARRAY = List.filled(JR.i32(_NEGATIVE_MAX + _POSITIVE_MAX), null)
@@ -135,10 +139,10 @@ class SmallLongFactory is JObject {
         }
     }
     
-
     construct new() {
-    super()
-    initFields_SmallLongFactory()
+    initZeroes_SmallLongFactory()
+        super()
+        initFields_SmallLongFactory()
     }
     
 
@@ -153,11 +157,10 @@ class SmallLongFactory is JObject {
     getString(index) {
         var i = JR.i32(index + _NEGATIVE_MAX)
         if ((_STRING_ARRAY[i] == null)) {
-            _STRING_ARRAY[i] = _INTEGER_ARRAY[i].toString()
+            _STRING_ARRAY[i] = JR.objectString(_INTEGER_ARRAY[i])
         }
         return _STRING_ARRAY[i]
     }
 }
 
-import "../../../../java/lang/Long" for Long
 

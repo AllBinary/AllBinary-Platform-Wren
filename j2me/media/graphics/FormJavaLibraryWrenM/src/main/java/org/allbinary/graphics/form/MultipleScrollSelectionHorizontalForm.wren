@@ -5,6 +5,24 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./ScrollSelectionForm" for ScrollSelectionForm
 
 class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
+  javaClassName { "org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm" }
+
+  static NULL_SCROLL_SELECTION_FORM { ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM }
+  static NULL_SCROLL_SELECTION_FORM=(v) { ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM = v }
+  static NULL_SCROLL_SELECTION_HORIZONTAL_FORM { ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM }
+  static NULL_SCROLL_SELECTION_HORIZONTAL_FORM=(v) { ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM = v }
+  static INSIDE_FORM { ScrollSelectionForm.INSIDE_FORM }
+  static INSIDE_FORM=(v) { ScrollSelectionForm.INSIDE_FORM = v }
+  static IS_IN_FORM { ScrollSelectionForm.IS_IN_FORM }
+  static IS_IN_FORM=(v) { ScrollSelectionForm.IS_IN_FORM = v }
+  static GET_SELECTED_INDEX { ScrollSelectionForm.GET_SELECTED_INDEX }
+  static GET_SELECTED_INDEX=(v) { ScrollSelectionForm.GET_SELECTED_INDEX = v }
+  static NULL_PAINTABLE_FORM { ScrollSelectionForm.NULL_PAINTABLE_FORM }
+  static NULL_PAINTABLE_FORM=(v) { ScrollSelectionForm.NULL_PAINTABLE_FORM = v }
+  static NULL_SCREEN { ScrollSelectionForm.NULL_SCREEN }
+  static NULL_SCREEN=(v) { ScrollSelectionForm.NULL_SCREEN = v }
+  static SET_SELECTED_INDEX { ScrollSelectionForm.SET_SELECTED_INDEX }
+  static SET_SELECTED_INDEX=(v) { ScrollSelectionForm.SET_SELECTED_INDEX = v }
   rectPaintable { _rectPaintable }
   rectPaintable=(value) { _rectPaintable = value }
   multipleScrollSelectionHorizontalFormTypeItemIndexPaintable { _multipleScrollSelectionHorizontalFormTypeItemIndexPaintable }
@@ -18,13 +36,15 @@ class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
   fontHeight { _fontHeight }
   fontHeight=(value) { _fontHeight = value }
 
-  initFields_MultipleScrollSelectionHorizontalForm() {
+  initZeroes_MultipleScrollSelectionHorizontalForm() {
     _rectPaintable = null
     _multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = null
     _backgroundColor = 0
     _myFontProcessor = null
     _logged = false
     _fontHeight = 0
+  }
+  initFields_MultipleScrollSelectionHorizontalForm() {
         _rectPaintable = NullPaintable.getInstance()
         _multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance()
         _backgroundColor = BasicColorFactory.getInstance().TRANSPARENT_GREY.intValue()
@@ -40,8 +60,8 @@ class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
         return scrollSelectionForm
     }
     
-
     construct new(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor) {
+    initZeroes_MultipleScrollSelectionHorizontalForm()
         super(title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor)
         initFields_MultipleScrollSelectionHorizontalForm()
         if ((J2MEUtil.isJ2ME() || J2MEUtil.isHTML())) {
@@ -122,7 +142,7 @@ class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
                     if (_logged) {
                     } else {
                         _logged = true
-                        PreLogUtil.put(StringMaker.new().append("painting beyond maxx: ").appendint(JR.i32(this.rectangle.getMaxX())).toString(), this, this.canvasStrings.PAINT)
+                        PreLogUtil.put(JR.objectString(StringMaker.new().append("painting beyond maxx: ").appendint(this.rectangle.getMaxX())), this, this.canvasStrings.PAINT)
                     }
                 }
                 dx = _multipleScrollSelectionHorizontalFormTypeItemIndexPaintable.paint(graphics, index, item, dx, dy)
@@ -130,28 +150,20 @@ class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.put(this.commonStrings.EXCEPTION, this, this.canvasStrings.PAINT)
         }
     }
 }
 
-import "../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/J2MEUtil" for J2MEUtil
-import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
-import "../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
 import "../../../../org/allbinary/graphics/paint/NullPaintable" for NullPaintable
-import "../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "./ItemPaintableFactory" for ItemPaintableFactory
-import "./FormType" for FormType
 import "./ItemIndexPaintable" for ItemIndexPaintable
 import "./MultipleScrollSelectionFormRectPaintable" for MultipleScrollSelectionFormRectPaintable
 import "./FormTypeFactory" for FormTypeFactory

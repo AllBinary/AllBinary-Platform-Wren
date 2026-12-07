@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class MakeCountedPartsSingletonArrayFactory is JObject {
+  javaClassName { "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class MakeCountedPartsSingletonArrayFactory is JObject {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_MakeCountedPartsSingletonArrayFactory() {
+  initZeroes_MakeCountedPartsSingletonArrayFactory() {
     _logUtil = null
     _list = null
+  }
+  initFields_MakeCountedPartsSingletonArrayFactory() {
         _logUtil = LogUtil.getInstance()
         _list = BasicArrayListUtil.getInstance().getImmutableInstance()
   }
 
   construct new() {
+    initZeroes_MakeCountedPartsSingletonArrayFactory()
     super()
     initFields_MakeCountedPartsSingletonArrayFactory()
   }
@@ -88,7 +93,7 @@ class MakeCountedPartsSingletonArrayFactory is JObject {
         stringBuffer.append(" Counted: ")
         stringBuffer.appendint(countedBasicArrayList.size())
         var commonStrings = CommonStrings.getInstance()
-        _logUtil.putF(stringBuffer.toString(), this, commonStrings.GET_INSTANCE)
+        _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.GET_INSTANCE)
         var newPartInterfaceArray = List.filled(_list.size(), null)
         var newSize = newPartInterfaceArray.count
         if (true) {
@@ -107,14 +112,11 @@ class MakeCountedPartsSingletonArrayFactory is JObject {
     }
 }
 
-import "../../../../org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory" for CountedPickedUpLayerInterfaceFactory
 import "../../../../org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool" for CountedPickedUpLayerInterfaceFactoryPool
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 import "./CountedLayerInterfaceFactoryPart" for CountedLayerInterfaceFactoryPart
-import "./PartInterface" for PartInterface
 

@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class CircularIndexUtil is JObject {
+  javaClassName { "org.allbinary.util.CircularIndexUtil" }
+
     static NULL_CIRCULAR_INDEX_UTIL {
     if (__NULL_CIRCULAR_INDEX_UTIL_set == null) {
       __NULL_CIRCULAR_INDEX_UTIL_set = true
@@ -36,19 +38,21 @@ class CircularIndexUtil is JObject {
   size { _size }
   size=(value) { _size = value }
 
-  initFields_CircularIndexUtil() {
+  initZeroes_CircularIndexUtil() {
     _index = 0
     _lastIndex = 0
     _size = 0
+  }
+  initFields_CircularIndexUtil() {
         _index = 0
         _lastIndex = 0
         _size = 0
   }
     
-
     construct new(index, size) {
-    super()
-    initFields_CircularIndexUtil()
+    initZeroes_CircularIndexUtil()
+        super()
+        initFields_CircularIndexUtil()
         this.setSize(size)
         this.setIndex(index)
     }
@@ -110,7 +114,7 @@ class CircularIndexUtil is JObject {
     
 
     toString() {
-        return StringMaker.new().append(CommonLabels.getInstance().INDEX_LABEL).appendint(_index).append("lastIndex: ").appendint(_lastIndex).append("size: ").appendint(_size).toString()
+        return JR.objectString(StringMaker.new().append(CommonLabels.getInstance().INDEX_LABEL).appendint(_index).append("lastIndex: ").appendint(_lastIndex).append("size: ").appendint(_size))
     }
 }
 

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class TouchButton is Paintable {
+  javaClassName { "org.allbinary.input.motion.button.TouchButton" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -46,7 +48,7 @@ class TouchButton is Paintable {
   hintAnimationY { _hintAnimationY }
   hintAnimationY=(value) { _hintAnimationY = value }
 
-  initFields_TouchButton() {
+  initZeroes_TouchButton() {
     _logUtil = null
     _commonStrings = null
     _touchButtonInput = null
@@ -60,6 +62,8 @@ class TouchButton is Paintable {
     _animationX = 0
     _animationY = 0
     _hintAnimationY = 0
+  }
+  initFields_TouchButton() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
@@ -70,9 +74,9 @@ class TouchButton is Paintable {
         
         _rectangleP = RectangleFactory.SINGLETON
         
-        _animationX = 0
-        _animationY = 0
-        _hintAnimationY = 0
+        
+        
+        
   }
     
 
@@ -80,10 +84,10 @@ class TouchButton is Paintable {
         return TouchButton.new(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.RESOURCE).getInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.HINT).getInstance(0), rawRectangle, cellPosition, xBorder, yBorder)
     }
     
-
     construct new(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder) {
-    super()
-    initFields_TouchButton()
+    initZeroes_TouchButton()
+        super()
+        initFields_TouchButton()
         _touchButtonInput = touchButtonInput
         _animationInterface = animationInterface
         _hintAnimationInterface = hintAnimationInterface
@@ -92,7 +96,7 @@ class TouchButton is Paintable {
         _xBorder = xBorder
         _yBorder = yBorder
         this.updateRectangle()
-        _logUtil.putF(StringMaker.new().append("Created: ").append(this.toString()).toString(), this, _commonStrings.CONSTRUCTOR)
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Created: ").append(JR.objectString(this))), this, _commonStrings.CONSTRUCTOR)
     }
     
 
@@ -109,8 +113,8 @@ class TouchButton is Paintable {
     updateRectangle() {
         var jerror0 = Fiber.new {
             var pointFactory = PointFactory.getInstance()
-            var x = (_rawRectangle.getWidth() * _cellPositionP.getColumn())
-            var y = (_rawRectangle.getHeight() * _cellPositionP.getRow())
+            var x = JR.i32(_rawRectangle.getWidth() * _cellPositionP.getColumn())
+            var y = JR.i32(_rawRectangle.getHeight() * _cellPositionP.getRow())
             _rectangleP = Rectangle.new(pointFactory.createXY(JR.i32(x + _xBorder), JR.i32(y + _yBorder)), _rawRectangle.getWidth(), _rawRectangle.getHeight())
             var point = _rectangleP.getPoint()
             _animationX = point.getX()
@@ -118,7 +122,7 @@ class TouchButton is Paintable {
             _hintAnimationY = JR.i32(_animationY - 32)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, "updateRectangle", e)
         }
     }
@@ -150,15 +154,12 @@ class TouchButton is Paintable {
         stringBuffer.appendint(_xBorder)
         stringBuffer.append(" yBorder: ")
         stringBuffer.appendint(_yBorder)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../org/allbinary/animation/Animation" for Animation
 import "../../../../../org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory" for FeaturedAnimationInterfaceFactoryInterfaceFactory
 import "../../../../../org/allbinary/graphics/CellPosition" for CellPosition
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../../../org/allbinary/graphics/PointFactory" for PointFactory
 import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
@@ -166,6 +167,4 @@ import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUti
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./TouchButtonInput" for TouchButtonInput
-import "./TouchButtonResource" for TouchButtonResource
 

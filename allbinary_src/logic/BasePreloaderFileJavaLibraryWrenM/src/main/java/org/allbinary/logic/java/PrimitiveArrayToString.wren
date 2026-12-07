@@ -18,11 +18,16 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class PrimitiveArrayToString is JObject {
+  javaClassName { "org.allbinary.logic.java.PrimitiveArrayToString" }
 
+
+  initZeroes_PrimitiveArrayToString() {
+  }
   initFields_PrimitiveArrayToString() {
   }
 
   construct new() {
+    initZeroes_PrimitiveArrayToString()
     super()
     initFields_PrimitiveArrayToString()
   }
@@ -42,7 +47,7 @@ class PrimitiveArrayToString is JObject {
             stringBuffer.appendfloat(floats[index])
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class Group is JObject {
+  javaClassName { "org.allbinary.game.identification.Group" }
+
   name { _name }
   name=(value) { _name = value }
   teamId { _teamId }
@@ -25,19 +27,21 @@ class Group is JObject {
   string { _string }
   string=(value) { _string = value }
 
-  initFields_Group() {
+  initZeroes_Group() {
     _name = null
     _teamId = 0
     _string = null
+  }
+  initFields_Group() {
         _name = StringUtil.getInstance().EMPTY_STRING
         
         _string = StringUtil.getInstance().EMPTY_STRING
   }
     
-
     construct new(teamName, teamId) {
-    super()
-    initFields_Group()
+    initZeroes_Group()
+        super()
+        initFields_Group()
         _teamId = teamId
         this.setName(teamName)
     }
@@ -56,7 +60,7 @@ class Group is JObject {
         stringBuffer.append(_name)
         stringBuffer.append(groupCommonFactory.ID_LABEL)
         stringBuffer.appendshort(_teamId)
-        _string = stringBuffer.toString()
+        _string = JR.objectString(stringBuffer)
     }
     
 
@@ -72,6 +76,5 @@ class Group is JObject {
 
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "./GroupInterface" for GroupInterface
 import "./GroupCommonFactory" for GroupCommonFactory
 

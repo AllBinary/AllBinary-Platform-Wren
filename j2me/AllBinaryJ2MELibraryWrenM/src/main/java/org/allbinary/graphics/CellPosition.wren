@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR
 import "../../../org/allbinary/graph/V" for V
 
 class CellPosition is V {
+  javaClassName { "org.allbinary.graphics.CellPosition" }
+
   id { _id }
   id=(value) { _id = value }
   column { _column }
@@ -26,19 +28,21 @@ class CellPosition is V {
   row { _row }
   row=(value) { _row = value }
 
-  initFields_CellPosition() {
+  initZeroes_CellPosition() {
     _id = 0
     _column = 0
     _row = 0
+  }
+  initFields_CellPosition() {
         
         
         
   }
     
-
     construct new(column, row, columns, rows) {
-    super()
-    initFields_CellPosition()
+    initZeroes_CellPosition()
+        super()
+        initFields_CellPosition()
         _column = column
         _row = row
         _id = JR.i32((JR.i32(row * columns)) + column)
@@ -73,7 +77,7 @@ class CellPosition is V {
         stringBuffer.append(commonSeps.COMMA)
         stringBuffer.appendint(i_row)
         stringBuffer.append(commonSeps.PARENTHESIS_CLOSE)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 

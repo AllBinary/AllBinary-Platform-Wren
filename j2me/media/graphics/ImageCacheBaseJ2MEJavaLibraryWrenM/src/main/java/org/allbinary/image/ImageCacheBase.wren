@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class ImageCacheBase is JObject {
+  javaClassName { "org.allbinary.image.ImageCacheBase" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   imageFactory { _imageFactory }
@@ -39,7 +41,7 @@ class ImageCacheBase is JObject {
   nextIndex { _nextIndex }
   nextIndex=(value) { _nextIndex = value }
 
-  initFields_ImageCacheBase() {
+  initZeroes_ImageCacheBase() {
     _logUtil = null
     _imageFactory = null
     _hashtable = null
@@ -50,6 +52,8 @@ class ImageCacheBase is JObject {
     _availableListOfList = null
     _volume = 0
     _nextIndex = 0
+  }
+  initFields_ImageCacheBase() {
         _logUtil = LogUtil.getInstance()
         _imageFactory = ImageFactory.getInstance()
         _hashtable = StdUtil.getInstance().createHashtable()
@@ -62,10 +66,10 @@ class ImageCacheBase is JObject {
         _nextIndex = 0
   }
     
-
     construct new() {
-    super()
-    initFields_ImageCacheBase()
+    initZeroes_ImageCacheBase()
+        super()
+        initFields_ImageCacheBase()
         if (true) {
             var index = JR.i32(_listOfList.count - 1)
             var jfirst = true
@@ -116,7 +120,7 @@ class ImageCacheBase is JObject {
             _availableListOfList[index].addAllList(_listOfList[index])
             }
         }
-        _logUtil.putF(StringMaker.new().append("ImageCache: ").append(this.toString()).toString(), this, "releaseAll")
+        _logUtil.putF(JR.objectString(StringMaker.new().append("ImageCache: ").append(JR.objectString(this))), this, "releaseAll")
     }
     
 
@@ -199,7 +203,7 @@ class ImageCacheBase is JObject {
             stringBuffer.appendint(totalAvailable)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -216,16 +220,12 @@ class ImageCacheBase is JObject {
     }
 }
 
-import "../../../java/io/InputStream" for InputStream
-import "../../../javax/microedition/lcdui/Image" for Image
 import "../../../javax/microedition/lcdui/NullImage" for NullImage
 import "../../../org/allbinary/logic/StdUtil" for StdUtil
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./ImageFactory" for ImageFactory
 

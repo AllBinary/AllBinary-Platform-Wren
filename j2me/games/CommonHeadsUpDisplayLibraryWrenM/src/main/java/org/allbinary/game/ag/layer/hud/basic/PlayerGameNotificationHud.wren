@@ -19,6 +19,10 @@ import "../../../../../../../allbinary_java" for JObject, JException, JR, Except
 import "../../../../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud" for GameNotificationHud
 
 class PlayerGameNotificationHud is GameNotificationHud {
+  javaClassName { "org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud" }
+
+  static NULL_GAME_NOTIFICATION { GameNotificationHud.NULL_GAME_NOTIFICATION }
+  static NULL_GAME_NOTIFICATION=(v) { GameNotificationHud.NULL_GAME_NOTIFICATION = v }
   gameTickTimeDelayHelper { _gameTickTimeDelayHelper }
   gameTickTimeDelayHelper=(value) { _gameTickTimeDelayHelper = value }
   EMPTY_STRING { _EMPTY_STRING }
@@ -50,7 +54,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
   width { _width }
   width=(value) { _width = value }
 
-  initFields_PlayerGameNotificationHud() {
+  initZeroes_PlayerGameNotificationHud() {
     _gameTickTimeDelayHelper = null
     _EMPTY_STRING = null
     _displayInfo = null
@@ -66,6 +70,8 @@ class PlayerGameNotificationHud is GameNotificationHud {
     _string = null
     _point = null
     _width = 0
+  }
+  initFields_PlayerGameNotificationHud() {
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
         _EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
         _displayInfo = DisplayInfoSingleton.getInstance()
@@ -80,11 +86,11 @@ class PlayerGameNotificationHud is GameNotificationHud {
         _lastString = StringUtil.getInstance().EMPTY_STRING
         _string = _EMPTY_STRING
         _point = CustomGPoint.NULL_CUSTOM_POINT
-        _width = 0
+        
   }
     
-
     construct new(location, direction, bufferZone, basicColor) {
+    initZeroes_PlayerGameNotificationHud()
         super(location, direction, bufferZone, basicColor)
         initFields_PlayerGameNotificationHud()
         _circularIndexUtil = CircularIndexUtil.createInstance(0)
@@ -103,7 +109,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
             _processor = Processor.getInstance()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var logUtil = LogUtil.getInstance()
             var commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.UPDATE, e)
@@ -123,7 +129,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
         if (permanent.booleanValue()) {
             if ((_lastString != string)) {
                 _lastString = string
-                this.logUtil.putF(StringMaker.new().append(_PERMANENT_GAME_NOTIFICATION).append(string).toString(), this, this.commonStrings.ADD)
+                this.logUtil.putF(JR.objectString(StringMaker.new().append(_PERMANENT_GAME_NOTIFICATION).append(string)), this, this.commonStrings.ADD)
             }
             _permanentGameNotification.add(string, seconds, basicColor)
             _circularIndexUtil.setSize(_permanentGameNotification.getSize())
@@ -159,11 +165,11 @@ class PlayerGameNotificationHud is GameNotificationHud {
     
 
     setAndRemoveProcess() {
-        this.setX(JR.shr(((_displayInfo.getLastWidth() - _width)), 1))
+        this.setX(JR.shr((JR.i32(_displayInfo.getLastWidth() - _width)), 1))
         _point.setX(this.getX())
         _point.setY(this.getY())
         var time = _gameNotification.timeList.removeAt(0)
-        var iTime = (time.intValue() * 1000)
+        var iTime = JR.i32(time.intValue() * 1000)
         if ((iTime == 0)) {
             iTime = 500
         }
@@ -181,11 +187,11 @@ class PlayerGameNotificationHud is GameNotificationHud {
 
     setNextUnremoveableProcess() {
         var index = _circularIndexUtil.getIndex()
-        this.setX(JR.shr(((_displayInfo.getLastWidth() - _width)), 1))
+        this.setX(JR.shr((JR.i32(_displayInfo.getLastWidth() - _width)), 1))
         _point.setX(this.getX())
         _point.setY(this.getY())
         var time = _permanentGameNotification.timeList.objectArray[index]
-        _timeDelayHelper.delay = (time.intValue() * 1000)
+        _timeDelayHelper.delay = JR.i32(time.intValue() * 1000)
         this.setBasicColorP(_permanentGameNotification.colorList.objectArray[index])
         _circularIndexUtil.next()
     }
@@ -203,28 +209,19 @@ class PlayerGameNotificationHud is GameNotificationHud {
     }
 }
 
-import "../../../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../../../org/allbinary/business/advertisement/GameAdStateFactory" for GameAdStateFactory
 import "../../../../../../../org/allbinary/canvas/Processor" for Processor
-import "../../../../../../../org/allbinary/game/GameAdState" for GameAdState
 import "../../../../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotification" for GameNotification
 import "../../../../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler" for GameNotificationEventHandler
 import "../../../../../../../org/allbinary/graphics/CustomGPoint" for CustomGPoint
-import "../../../../../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
-import "../../../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
 import "../../../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
 import "../../../../../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
-import "../../../../../../../java/lang/Integer" for Integer
-import "../../../../../../../java/lang/Boolean" for Boolean
 import "./SetAndRemoveProcessor" for SetAndRemoveProcessor
 import "./NextUnremoveableProcessor" for NextUnremoveableProcessor
 

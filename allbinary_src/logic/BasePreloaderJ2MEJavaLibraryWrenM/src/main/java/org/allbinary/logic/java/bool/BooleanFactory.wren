@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BooleanFactory is JObject {
+  javaClassName { "org.allbinary.logic.java.bool.BooleanFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -42,22 +44,25 @@ class BooleanFactory is JObject {
   NO { _NO }
   NO=(value) { _NO = value }
 
-  initFields_BooleanFactory() {
+  initZeroes_BooleanFactory() {
     _TRUE = null
     _FALSE = null
     _TRUE_STRING = null
     _FALSE_STRING = null
     _YES = null
     _NO = null
+  }
+  initFields_BooleanFactory() {
         _TRUE = true
         _FALSE = false
-        _TRUE_STRING = _TRUE.toString()
-        _FALSE_STRING = _FALSE.toString()
+        _TRUE_STRING = JR.objectString(_TRUE)
+        _FALSE_STRING = JR.objectString(_FALSE)
         _YES = "yes"
         _NO = "no"
   }
 
   construct new() {
+    initZeroes_BooleanFactory()
     super()
     initFields_BooleanFactory()
   }
@@ -77,5 +82,4 @@ class BooleanFactory is JObject {
     }
 }
 
-import "../../../../../java/lang/Boolean" for Boolean
 

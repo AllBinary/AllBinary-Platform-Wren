@@ -20,20 +20,24 @@ import "../../../../org/allbinary/game/configuration/persistance/BasicPersitance
 
 //GameInputPersistanceLibrary
 class InputPersistance is BasicPersitance {
+  javaClassName { "org.allbinary.game.input.InputPersistance" }
+
   tsUtil { _tsUtil }
   tsUtil=(value) { _tsUtil = value }
   hashtableUtil { _hashtableUtil }
   hashtableUtil=(value) { _hashtableUtil = value }
 
-  initFields_InputPersistance() {
+  initZeroes_InputPersistance() {
     _tsUtil = null
     _hashtableUtil = null
+  }
+  initFields_InputPersistance() {
         _tsUtil = TsUtil.getInstance()
         _hashtableUtil = HashtableUtil.getInstance()
   }
     
-
     construct new(name) {
+    initZeroes_InputPersistance()
         super(name)
         initFields_InputPersistance()
     }
@@ -60,7 +64,7 @@ class InputPersistance is BasicPersitance {
             while (recordEnum.hasNextElement()) {
                 var id = recordEnum.nextRecordId()
                 stringBuffer.delete(0, stringBuffer.length())
-                this.logUtil.putF(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id).toString(), this, this.persistanceStrings.LOAD_ALL)
+                this.logUtil.putF(JR.objectString(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id)), this, this.persistanceStrings.LOAD_ALL)
                 recordAsBytes = _tsUtil.getRecord(recordStore, id)
                 if ((recordAsBytes != null)) {
                     byteArrayInputStream = ByteArrayInputStream.new(recordAsBytes)
@@ -83,7 +87,7 @@ class InputPersistance is BasicPersitance {
                                 stringBuffer.appendlong(inputId)
                                 stringBuffer.append(this.persistanceStrings.GAME_ACTION_INPUT)
                                 stringBuffer.appendlong(gameActionInputId)
-                                PreLogUtil.put(stringBuffer.toString(), this, this.persistanceStrings.LOAD_ALL)
+                                PreLogUtil.put(JR.objectString(stringBuffer), this, this.persistanceStrings.LOAD_ALL)
                             }
                             if ((gameActionInput == null)) {
                                 stringBuffer.delete(0, stringBuffer.length())
@@ -91,7 +95,7 @@ class InputPersistance is BasicPersitance {
                                 stringBuffer.appendlong(gameActionInputId)
                                 stringBuffer.append(this.persistanceStrings.ID)
                                 stringBuffer.appendlong(inputId)
-                                PreLogUtil.put(stringBuffer.toString(), this, this.persistanceStrings.LOAD_ALL)
+                                PreLogUtil.put(JR.objectString(stringBuffer), this, this.persistanceStrings.LOAD_ALL)
                             }
                         } else {
                         }
@@ -104,7 +108,7 @@ class InputPersistance is BasicPersitance {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
         if (true) {
@@ -120,7 +124,7 @@ class InputPersistance is BasicPersitance {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror1 = Fiber.new {
             var stringBuffer = StringMaker.new()
-            PreLogUtil.put(stringBuffer.append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable)).toString(), this, this.commonStrings.SAVE)
+            PreLogUtil.put(JR.objectString(stringBuffer.append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable))), this, this.commonStrings.SAVE)
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
             var byteArrayOutputStream = ByteArrayOutputStream.new()
             var outputStream = DataOutputStream.new(byteArrayOutputStream)
@@ -152,11 +156,11 @@ class InputPersistance is BasicPersitance {
                         }
                         jfirst = false
                         if (!((index2 < list.size()))) break
-                    var gameActionInputIdAsString = smallIntegerSingletonFactory.getAt(gameActionInput.getId()).toString()
+                    var gameActionInputIdAsString = JR.objectString(smallIntegerSingletonFactory.getAt(gameActionInput.getId()))
                     outputStream.writeUTF(gameActionInputIdAsString)
                     outputStream.writeUTF(commonSeps.EQUALS)
                     input = list.objectArray[index2]
-                    var inputIdAsString = smallIntegerSingletonFactory.getAt(input.getId()).toString()
+                    var inputIdAsString = JR.objectString(smallIntegerSingletonFactory.getAt(input.getId()))
                     outputStream.writeUTF(inputIdAsString)
                     }
                 }
@@ -166,7 +170,7 @@ class InputPersistance is BasicPersitance {
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.count)
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             Fiber.abort(e)
         }
         if (true) {
@@ -182,7 +186,6 @@ import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
 import "../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
 import "../../../../java/io/DataInputStream" for DataInputStream
 import "../../../../java/io/DataOutputStream" for DataOutputStream
-import "../../../../javax/microedition/rms/RecordEnumeration" for RecordEnumeration
 import "../../../../javax/microedition/rms/RecordStore" for RecordStore
 import "../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../org/allbinary/game/configuration/persistance/NullRecordComparator" for NullRecordComparator
@@ -192,14 +195,9 @@ import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLog
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/HashtableUtil" for HashtableUtil
 import "../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../java/lang/Integer" for Integer
-import "./Input" for Input
 import "./GameKeyMappingFactory" for GameKeyMappingFactory
 import "./InputFactory" for InputFactory
 

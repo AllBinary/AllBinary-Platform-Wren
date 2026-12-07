@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./Input" for Input
 
 class GameKey is Input {
+  javaClassName { "org.allbinary.game.input.GameKey" }
+
     static NULL_GAME_KEY {
     if (__NULL_GAME_KEY_set == null) {
       __NULL_GAME_KEY_set = true
@@ -31,17 +33,19 @@ class GameKey is Input {
     __NULL_GAME_KEY = value
   }
 
+  initZeroes_GameKey() {
+  }
   initFields_GameKey() {
   }
     
-
     construct new(key, name) {
+    initZeroes_GameKey()
         super(key, name)
     }
     
 
     toString() {
-        return StringMaker.new().append("GameKey ").append(super.toString()).toString()
+        return JR.objectString(StringMaker.new().append("GameKey ").append(super.toString()))
     }
 }
 

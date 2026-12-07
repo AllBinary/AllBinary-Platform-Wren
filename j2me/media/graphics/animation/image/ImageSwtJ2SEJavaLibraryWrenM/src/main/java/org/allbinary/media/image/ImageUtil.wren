@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ImageUtil is JObject {
+  javaClassName { "org.allbinary.media.image.ImageUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class ImageUtil is JObject {
   CREATE_BUFFERED_IMAGE { _CREATE_BUFFERED_IMAGE }
   CREATE_BUFFERED_IMAGE=(value) { _CREATE_BUFFERED_IMAGE = value }
 
-  initFields_ImageUtil() {
+  initZeroes_ImageUtil() {
     _logUtil = null
     _commonStrings = null
     _commonSeps = null
     _IIOIMAGE_POOL_NAME = null
     _CREATE_BUFFERED_IMAGE = null
+  }
+  initFields_ImageUtil() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _commonSeps = CommonSeps.getInstance()
@@ -58,15 +62,15 @@ class ImageUtil is JObject {
         return ImageUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_ImageUtil()
+    initZeroes_ImageUtil()
+        super()
+        initFields_ImageUtil()
         var jerror0 = Fiber.new {
             _logUtil.putF(_commonStrings.START, this, _commonStrings.CONSTRUCTOR)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
         }
     }
@@ -94,8 +98,8 @@ class ImageUtil is JObject {
                 if (!((index < size))) break
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            var newWidth = JR.i32((((imageData.width * percent) / 100)))
-            var newHeight = JR.i32((((imageData.height * percent) / 100)))
+            var newWidth = (JR.idiv(JR.i32(imageData.width * percent), 100))
+            var newHeight = (JR.idiv(JR.i32(imageData.height * percent), 100))
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
             }
         }
@@ -119,8 +123,8 @@ class ImageUtil is JObject {
                 if (!((index < size))) break
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            var newWidth = JR.i32(((imageData.width * percent)))
-            var newHeight = JR.i32(((imageData.height * percent)))
+            var newWidth = JR.i32(JR.d2i(((imageData.width * percent))))
+            var newHeight = JR.i32(JR.d2i(((imageData.height * percent))))
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
             }
         }
@@ -171,13 +175,13 @@ class ImageUtil is JObject {
             ratioX = widthRatio
             ratioY = heightRatio
         }
-        _logUtil.putF(StringMaker.new().appendfloat(width).append(_commonSeps.FORWARD_SLASH).appendfloat(height).append(_commonSeps.COLON).appendint(newWidth).append(_commonSeps.FORWARD_SLASH).appendint(newHeight).append(_commonSeps.COLON).appendfloat(widthRatio).append(_commonSeps.FORWARD_SLASH).appendfloat(heightRatio).toString(), this, _CREATE_BUFFERED_IMAGE)
+        _logUtil.putF(JR.objectString(StringMaker.new().appendfloat(width).append(_commonSeps.FORWARD_SLASH).appendfloat(height).append(_commonSeps.COLON).appendint(newWidth).append(_commonSeps.FORWARD_SLASH).appendint(newHeight).append(_commonSeps.COLON).appendfloat(widthRatio).append(_commonSeps.FORWARD_SLASH).appendfloat(heightRatio)), this, _CREATE_BUFFERED_IMAGE)
         var dx = 0
         var dy = 0
         if ((!scale && allowTranslate)) {
             dx = (((newWidth - width)) / 2)
             dy = (((newHeight - height)) / 2)
-            _logUtil.putF(StringMaker.new().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, _CREATE_BUFFERED_IMAGE)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy)), this, _CREATE_BUFFERED_IMAGE)
         }
         var newBufferedImage = Image.new(BareMain.shell.getDisplay(), newWidth, newHeight)
         var gc = GC.new(newBufferedImage)
@@ -206,33 +210,31 @@ class ImageUtil is JObject {
         var imageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(JR.i32(imageData.width))
+        stringBuffer.appendint(imageData.width)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(JR.i32(imageData.height))
+        stringBuffer.appendint(imageData.height)
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(JR.i32(imageData.type))
-        return stringBuffer.toString()
+        stringBuffer.appendint(imageData.type)
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/eclipse/swt/SWT" for SWT
 import "../../../../org/eclipse/swt/widgets/Canvas" for Canvas
-import "../../../../org/eclipse/swt/widgets/Composite" for Composite
 import "../../../../org/eclipse/swt/graphics/GC" for GC
-import "../../../../org/eclipse/swt/graphics/ImageData" for ImageData
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../../org/eclipse/swt/events/PaintEvent" for PaintEvent
 import "../../../../org/eclipse/swt/events/PaintListener" for PaintListener
 import "../../../../org/eclipse/swt/graphics/Transform" for Transform
-import "../../../../org/eclipse/swt/widgets/Display" for Display
 import "../../../../org/microemu/app/BareMain" for BareMain
 import "../../../../org/eclipse/swt/graphics/Image" for Image
 
 class ImageUtil_ImageUtil_Anon_drawTransformedImage_1 is PaintListener {
+  javaClassName { "org.allbinary.media.image.ImageUtil_ImageUtil_Anon_drawTransformedImage_1" }
+
   dx { _dx }
   dx=(value) { _dx = value }
   dy { _dy }
@@ -244,12 +246,14 @@ class ImageUtil_ImageUtil_Anon_drawTransformedImage_1 is PaintListener {
   height { _height }
   height=(value) { _height = value }
 
-  initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1() {
+  initZeroes_ImageUtil_ImageUtil_Anon_drawTransformedImage_1() {
     _dx = 0
     _dy = 0
     _image = null
     _width = 0
     _height = 0
+  }
+  initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1() {
             
             
             
@@ -257,8 +261,8 @@ class ImageUtil_ImageUtil_Anon_drawTransformedImage_1 is PaintListener {
             
   }
         
-
         construct new(dx, dy, image, width, height) {
+    initZeroes_ImageUtil_ImageUtil_Anon_drawTransformedImage_1()
             super()
             initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1()
             _dx = dx

@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/game/resource/FeaturedResourceFactory" for FeaturedResourceFactory
 
 class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFactory {
+  javaClassName { "org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory" }
+
     static INSTANCE {
     if (__INSTANCE_set == null) {
       __INSTANCE_set = true
@@ -31,13 +33,15 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
     __INSTANCE = value
   }
 
+  initZeroes_FeaturedAnimationInterfaceFactoryInterfaceFactory() {
+  }
   initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory() {
   }
     
-
     construct new() {
-    super()
-    initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory()
+    initZeroes_FeaturedAnimationInterfaceFactoryInterfaceFactory()
+        super()
+        initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory()
     }
     
 
@@ -69,12 +73,12 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
             if (featureInterface.isFeature()) {
                 var rectangle = featureInterface.getRectangle(resource)
                 if ((rectangle != RectangleFactory.SINGLETON)) {
-                    return Rectangle.new(pointFactory.createXY(x, y), (JR.shr(((rectangle.getWidth() * scale)), 1)), (JR.shr(((rectangle.getHeight() * scale)), 1)))
+                    return Rectangle.new(pointFactory.createXY(x, y), (JR.shr((JR.i32(rectangle.getWidth() * scale)), 1)), (JR.shr((JR.i32(rectangle.getHeight() * scale)), 1)))
                 }
             }
             }
         }
-        Fiber.abort(JR.exception("Exception", StringMaker.new().append("No rectangle available for current feature selection or Resource: ").append(resource).toString()))
+        Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("No rectangle available for current feature selection or Resource: ").append(resource))))
     }
     
 
@@ -135,7 +139,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
                     }
                     jfirst = false
                     if (!((index < size2))) break
-                stringBuffer.append(resourceTypeAvailableList.get(index).toString())
+                stringBuffer.append(JR.objectString(resourceTypeAvailableList.get(index)))
                 stringBuffer.append(CommonSeps.getInstance().COMMA_SEP)
                 }
             }
@@ -160,7 +164,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
                 }
                 }
             }
-            Fiber.abort(JR.exception("Exception", stringBuffer.toString()))
+            Fiber.abort(JR.exception("Exception", JR.objectString(stringBuffer)))
         } else {
             var stringBuffer = StringMaker.new()
             if (true) {
@@ -173,18 +177,17 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
                     jfirst = false
                     if (!((index < size))) break
                 featureInterface = list.objectArray[index]
-                stringBuffer.append(featureInterface.toString())
+                stringBuffer.append(JR.objectString(featureInterface))
                 stringBuffer.append(CommonSeps.getInstance().SPACE)
                 }
             }
-            var result = stringBuffer.toString()
+            var result = JR.objectString(stringBuffer)
             stringBuffer.delete(0, stringBuffer.length())
-            Fiber.abort(JR.exception("Exception", stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(result).toString()))
+            Fiber.abort(JR.exception("Exception", JR.objectString(stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(result))))
         }
     }
 }
 
-import "../../../org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface" for FeatureResourceAnimationInterfaceFactoryInterface
 import "../../../org/allbinary/game/configuration/GameConfigurationCentral" for GameConfigurationCentral
 import "../../../org/allbinary/graphics/PointFactory" for PointFactory
 import "../../../org/allbinary/graphics/Rectangle" for Rectangle
@@ -192,10 +195,6 @@ import "../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./ProceduralAnimationInterfaceFactoryInterface" for ProceduralAnimationInterfaceFactoryInterface
-import "./AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
-import "./BasicAnimationInterfaceFactoryInterface" for BasicAnimationInterfaceFactoryInterface
 import "./NullAnimationFactory" for NullAnimationFactory
 

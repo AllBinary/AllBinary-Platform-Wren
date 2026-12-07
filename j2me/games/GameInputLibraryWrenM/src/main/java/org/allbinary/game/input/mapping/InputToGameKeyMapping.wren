@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Throwable, E
 import "./InputMapping" for InputMapping
 
 class InputToGameKeyMapping is InputMapping {
+  javaClassName { "org.allbinary.game.input.mapping.InputToGameKeyMapping" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -39,11 +41,13 @@ class InputToGameKeyMapping is InputMapping {
   negativePlatformToGameKeyMapping { _negativePlatformToGameKeyMapping }
   negativePlatformToGameKeyMapping=(value) { _negativePlatformToGameKeyMapping = value }
 
-  initFields_InputToGameKeyMapping() {
+  initZeroes_InputToGameKeyMapping() {
     _gameKeyFactory = null
     _mappedGameKeys = null
     _platformToGameKeyMapping = null
     _negativePlatformToGameKeyMapping = null
+  }
+  initFields_InputToGameKeyMapping() {
         _gameKeyFactory = GameKeyFactory.getInstance()
         _mappedGameKeys = [_gameKeyFactory.UP, _gameKeyFactory.DOWN, _gameKeyFactory.LEFT, _gameKeyFactory.RIGHT]
         _platformToGameKeyMapping = List.filled(InputFactory.getInstance().MAX, null)
@@ -58,10 +62,10 @@ class InputToGameKeyMapping is InputMapping {
         return InputToGameKeyMapping.instance
     }
     
-
     construct new() {
-    super()
-    initFields_InputToGameKeyMapping()
+    initZeroes_InputToGameKeyMapping()
+        super()
+        initFields_InputToGameKeyMapping()
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         this.clear()
     }
@@ -132,7 +136,7 @@ class InputToGameKeyMapping is InputMapping {
     
 
     remove(input, mappedToInput) {
-        this.logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(input)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput)).toString(), this, "InputToGameKeyMapping::remove")
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(input)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput))), this, "InputToGameKeyMapping::remove")
         super.remove(input, mappedToInput)
         this.set(input, _gameKeyFactory.NONE)
     }
@@ -184,7 +188,7 @@ class InputToGameKeyMapping is InputMapping {
                 _platformToGameKeyMapping[key] = gameKey
             }
         } else {
-            PreLogUtil.putOE(StringMaker.new().append(gameKey.toString()).append(CommonSeps.getInstance().COLON_SEP).appendint(key).toString(), this, this.commonStrings.INIT, JR.exception("Exception", ""))
+            PreLogUtil.putOE(JR.objectString(StringMaker.new().append(JR.objectString(gameKey)).append(CommonSeps.getInstance().COLON_SEP).appendint(key)), this, this.commonStrings.INIT, JR.exception("Exception", ""))
         }
     }
     
@@ -249,7 +253,7 @@ return index
             }
         }.try()
         if (jerror0 != null) {
-            var t = jerror0
+            var t = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, t)
         }
     }
@@ -277,10 +281,7 @@ return index
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
-import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/InputFactory" for InputFactory
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
@@ -288,6 +289,5 @@ import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

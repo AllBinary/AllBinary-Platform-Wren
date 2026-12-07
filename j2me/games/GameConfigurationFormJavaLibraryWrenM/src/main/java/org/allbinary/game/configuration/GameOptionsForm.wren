@@ -19,16 +19,22 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
 
 class GameOptionsForm is CommandForm {
+  javaClassName { "org.allbinary.game.configuration.GameOptionsForm" }
+
+  static NULL_COMMAND_FORM { CommandForm.NULL_COMMAND_FORM }
+  static NULL_COMMAND_FORM=(v) { CommandForm.NULL_COMMAND_FORM = v }
   meUtil { _meUtil }
   meUtil=(value) { _meUtil = value }
 
-  initFields_GameOptionsForm() {
+  initZeroes_GameOptionsForm() {
     _meUtil = null
+  }
+  initFields_GameOptionsForm() {
         _meUtil = MIDPUtil.getInstance()
   }
     
-
     construct new(commandListener, title, backgrounBasicColor, foregroundBasicColor) {
+    initZeroes_GameOptionsForm()
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor)
         initFields_GameOptionsForm()
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
@@ -106,7 +112,7 @@ class GameOptionsForm is CommandForm {
                 if (!((index < size))) break
             gameConfiguration = list.objectArray[index]
             stringMaker.delete(0, stringMaker.length())
-            this.logUtil.putF(stringMaker.append(NAME).append(gameConfiguration.toString()).toString(), this, METHOD_NAME)
+            this.logUtil.putF(JR.objectString(stringMaker.append(NAME).append(JR.objectString(gameConfiguration))), this, METHOD_NAME)
             gauge = GameConfigurationGauge.new(gameConfiguration)
             gauge.setDefaultCommand(GAUGE_CHANGE)
             gauge.setItemCommandListener(GameFeatureItemCommandListener.new(this))
@@ -173,9 +179,6 @@ class GameOptionsForm is CommandForm {
 }
 
 import "../../../../javax/microedition/lcdui/Choice" for Choice
-import "../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../javax/microedition/lcdui/Item" for Item
 import "../../../../javax/microedition/lcdui/TextField" for TextField
 import "../../../../org/allbinary/MIDPUtil" for MIDPUtil
 import "../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
@@ -185,20 +188,13 @@ import "../../../../org/allbinary/game/configuration/feature/GameFeatureItemComm
 import "../../../../org/allbinary/game/configuration/feature/GameFeatureItemStateListener" for GameFeatureItemStateListener
 import "../../../../org/allbinary/game/configuration/feature/SensorFeatureFactory" for SensorFeatureFactory
 import "../../../../org/allbinary/game/configuration/persistance/GameConfigurationPersistanceSingleton" for GameConfigurationPersistanceSingleton
-import "../../../../org/allbinary/game/configuration/persistance/KeyValuePersistance" for KeyValuePersistance
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/displayable/command/MyCommandsFactory" for MyCommandsFactory
 import "../../../../org/allbinary/input/gyro/OrientationData" for OrientationData
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/HashtableUtil" for HashtableUtil
 import "../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../java/lang/Integer" for Integer
 import "./GameConfigurationTextInput" for GameConfigurationTextInput
 import "./GameConfigurationSingleton" for GameConfigurationSingleton
-import "./GameConfiguration" for GameConfiguration
 import "./GameConfigurationGauge" for GameConfigurationGauge
 import "./GameConfigurationUtil" for GameConfigurationUtil
 import "./GameConfigurationCentral" for GameConfigurationCentral

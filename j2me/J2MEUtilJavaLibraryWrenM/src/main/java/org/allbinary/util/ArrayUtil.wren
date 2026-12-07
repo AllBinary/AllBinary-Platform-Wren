@@ -4,6 +4,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class ArrayUtil is JObject {
+  javaClassName { "org.allbinary.util.ArrayUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -18,12 +20,15 @@ class ArrayUtil is JObject {
   mathUtil { _mathUtil }
   mathUtil=(value) { _mathUtil = value }
 
-  initFields_ArrayUtil() {
+  initZeroes_ArrayUtil() {
     _mathUtil = null
+  }
+  initFields_ArrayUtil() {
         _mathUtil = MathUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_ArrayUtil()
     super()
     initFields_ArrayUtil()
   }
@@ -190,7 +195,7 @@ class ArrayUtil is JObject {
             stringBuffer.append(commonSeps.NEW_LINE)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -210,7 +215,7 @@ class ArrayUtil is JObject {
             stringBuffer.append(commonSeps.COMMA_SEP)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -230,7 +235,7 @@ class ArrayUtil is JObject {
             stringBuffer.append(commonSeps.COMMA_SEP)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
@@ -238,5 +243,4 @@ import "../../../org/allbinary/logic/math/MathUtil" for MathUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../java/lang/System" for JSystem
 

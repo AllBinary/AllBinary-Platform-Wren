@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception, R
 import "../../../../../org/allbinary/game/layer/CollidableCompositeLayer" for CollidableCompositeLayer
 
 class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
+  javaClassName { "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer" }
+
     static NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER {
     if (__NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_set == null) {
       __NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_set = true
@@ -31,6 +33,14 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
     __NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = value
   }
     static READYFOREXPLOSION { "ReadyForExplosion: " }
+  static NULL_COLLIDABLE_COMPOSITE_LAYER { CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER }
+  static NULL_COLLIDABLE_COMPOSITE_LAYER=(v) { CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER = v }
+  static NULL_ALLBINARY_LAYER { CollidableCompositeLayer.NULL_ALLBINARY_LAYER }
+  static NULL_ALLBINARY_LAYER=(v) { CollidableCompositeLayer.NULL_ALLBINARY_LAYER = v }
+  static TYPE { CollidableCompositeLayer.TYPE }
+  static TYPE=(v) { CollidableCompositeLayer.TYPE = v }
+  static ID { CollidableCompositeLayer.ID }
+  static ID=(v) { CollidableCompositeLayer.ID = v }
   groupInterface { _groupInterface }
   groupInterface=(value) { _groupInterface = value }
   readyForExplosion { _readyForExplosion }
@@ -58,7 +68,7 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
   isDropped { _isDropped }
   isDropped=(value) { _isDropped = value }
 
-  initFields_CollidableDestroyableDamageableLayer() {
+  initZeroes_CollidableDestroyableDamageableLayer() {
     _groupInterface = null
     _readyForExplosion = false
     _initWidth = 0
@@ -72,13 +82,15 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
     _isDraggable = false
     _isDragged = false
     _isDropped = false
+  }
+  initFields_CollidableDestroyableDamageableLayer() {
         
-        _readyForExplosion = false
         
         
-        _initX = 0
-        _initY = 0
-        _initZ = 0
+        
+        
+        
+        
         _partInterfaceArrayP = PartInterfaceUtil.getZeroArray()
         
         _allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance()
@@ -95,8 +107,8 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
         return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
     }
     
-
     construct new(groupInterface, name, layerInfo, viewPosition) {
+    initZeroes_CollidableDestroyableDamageableLayer()
         super(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance())
         initFields_CollidableDestroyableDamageableLayer()
         _initWidth = layerInfo.getWidth()
@@ -302,14 +314,14 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
                 }
                 jfirst = false
                 if (!((index < size))) break
-            stringBuffer.append(groupInterfaceArray[index].toString())
+            stringBuffer.append(JR.objectString(groupInterfaceArray[index]))
             stringBuffer.append(commonSeps.COMMA)
             }
         }
         var pickupBehavior = this.getPickupBehavior()
         if ((pickupBehavior != null)) {
             stringBuffer.append(commonSeps.NEW_LINE)
-            stringBuffer.append(pickupBehavior.toString())
+            stringBuffer.append(JR.objectString(pickupBehavior))
         }
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(CollidableDestroyableDamageableLayer.READYFOREXPLOSION)
@@ -329,32 +341,20 @@ class CollidableDestroyableDamageableLayer is CollidableCompositeLayer {
     toString() {
         var stringBuffer = StringMaker.new()
         this.toStringAppend(stringBuffer)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory" for CollidableNeverCollideBehaviorFactory
-import "../../../../../org/allbinary/game/combat/damage/DamageableInterface" for DamageableInterface
-import "../../../../../org/allbinary/game/combat/destroy/DestroyableInterface" for DestroyableInterface
-import "../../../../../org/allbinary/game/combat/destroy/event/DestroyedEvent" for DestroyedEvent
 import "../../../../../org/allbinary/game/identification/BasicGroupFactory" for BasicGroupFactory
-import "../../../../../org/allbinary/game/identification/Group" for Group
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
-import "../../../../../org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface" for PickedUpLayerInterfaceFactoryInterface
 import "../../../../../org/allbinary/game/layer/pickup/PickupBehavior" for PickupBehavior
-import "../../../../../org/allbinary/game/layer/pickup/PickupCompositeInterface" for PickupCompositeInterface
-import "../../../../../org/allbinary/game/part/PartInterface" for PartInterface
 import "../../../../../org/allbinary/game/part/PartInterfaceUtil" for PartInterfaceUtil
-import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
-import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/math/PositionStrings" for PositionStrings
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
-import "./SpecialGameInputInterface" for SpecialGameInputInterface
 

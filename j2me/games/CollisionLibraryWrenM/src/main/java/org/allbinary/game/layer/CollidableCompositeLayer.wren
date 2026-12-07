@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./AllBinaryGameLayer" for AllBinaryGameLayer
 
 class CollidableCompositeLayer is AllBinaryGameLayer {
+  javaClassName { "org.allbinary.game.layer.CollidableCompositeLayer" }
+
     static NULL_COLLIDABLE_COMPOSITE_LAYER {
     if (__NULL_COLLIDABLE_COMPOSITE_LAYER_set == null) {
       __NULL_COLLIDABLE_COMPOSITE_LAYER_set = true
@@ -30,11 +32,19 @@ class CollidableCompositeLayer is AllBinaryGameLayer {
     __NULL_COLLIDABLE_COMPOSITE_LAYER_set = true
     __NULL_COLLIDABLE_COMPOSITE_LAYER = value
   }
+  static NULL_ALLBINARY_LAYER { AllBinaryGameLayer.NULL_ALLBINARY_LAYER }
+  static NULL_ALLBINARY_LAYER=(v) { AllBinaryGameLayer.NULL_ALLBINARY_LAYER = v }
+  static TYPE { AllBinaryGameLayer.TYPE }
+  static TYPE=(v) { AllBinaryGameLayer.TYPE = v }
+  static ID { AllBinaryGameLayer.ID }
+  static ID=(v) { AllBinaryGameLayer.ID = v }
   collidableInferface { _collidableInferface }
   collidableInferface=(value) { _collidableInferface = value }
 
-  initFields_CollidableCompositeLayer() {
+  initZeroes_CollidableCompositeLayer() {
     _collidableInferface = null
+  }
+  initFields_CollidableCompositeLayer() {
         _collidableInferface = CollidableNeverCollideBehaviorFactory.getInstance().createBehavior()
   }
     
@@ -46,8 +56,8 @@ class CollidableCompositeLayer is AllBinaryGameLayer {
         return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER
     }
     
-
     construct new(name, layerInfo, viewPosition, collidableBaseBehaviorFactory) {
+    initZeroes_CollidableCompositeLayer()
         super(name, layerInfo, viewPosition)
         initFields_CollidableCompositeLayer()
         if ((collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance())) {
@@ -81,24 +91,19 @@ class CollidableCompositeLayer is AllBinaryGameLayer {
         var commonSeps = CommonSeps.getInstance()
         super.toStringAppend(stringBuffer)
         stringBuffer.append(commonSeps.NEW_LINE)
-        stringBuffer.append(this.getCollidableInferface().toString())
+        stringBuffer.append(JR.objectString(this.getCollidableInferface()))
     }
     
 
     toString() {
         var stringBuffer = StringMaker.new()
         this.toStringAppend(stringBuffer)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/allbinary/ai/ArtificialIntelligence" for ArtificialIntelligence
-import "../../../../org/allbinary/ai/ArtificialIntelligenceInterface" for ArtificialIntelligenceInterface
-import "../../../../org/allbinary/game/collision/CollidableBaseBehavior" for CollidableBaseBehavior
-import "../../../../org/allbinary/game/collision/CollidableBaseBehaviorFactory" for CollidableBaseBehaviorFactory
-import "../../../../org/allbinary/game/collision/CollidableInterfaceCompositeInterface" for CollidableInterfaceCompositeInterface
 import "../../../../org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory" for CollidableNeverCollideBehaviorFactory
-import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
 import "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker

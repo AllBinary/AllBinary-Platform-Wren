@@ -18,22 +18,26 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class Input is JObject {
+  javaClassName { "org.allbinary.game.input.Input" }
+
   id { _id }
   id=(value) { _id = value }
   name { _name }
   name=(value) { _name = value }
 
-  initFields_Input() {
+  initZeroes_Input() {
     _id = 0
     _name = null
-        _id = 0
+  }
+  initFields_Input() {
+        
         _name = StringUtil.getInstance().EMPTY_STRING
   }
     
-
     construct new(id, name) {
-    super()
-    initFields_Input()
+    initZeroes_Input()
+        super()
+        initFields_Input()
         this.setId(id)
         this.setName(name)
     }
@@ -65,7 +69,7 @@ class Input is JObject {
         stringBuffer.append(this.getName())
         stringBuffer.append(" Id: ")
         stringBuffer.appendint(this.getId())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

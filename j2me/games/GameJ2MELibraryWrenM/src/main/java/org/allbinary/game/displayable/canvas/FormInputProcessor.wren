@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/input/InputProcessor" for InputProcessor
 
 class FormInputProcessor is InputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.FormInputProcessor" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -36,7 +38,7 @@ class FormInputProcessor is InputProcessor {
   allBinaryGameCanvas { _allBinaryGameCanvas }
   allBinaryGameCanvas=(value) { _allBinaryGameCanvas = value }
 
-  initFields_FormInputProcessor() {
+  initZeroes_FormInputProcessor() {
     _logUtil = null
     _commonStrings = null
     _gameKeyEventFactory = null
@@ -45,6 +47,8 @@ class FormInputProcessor is InputProcessor {
     _inputFactory = null
     _platformKeyFactory = null
     _allBinaryGameCanvas = null
+  }
+  initFields_FormInputProcessor() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _gameKeyEventFactory = GameKeyEventFactory.getInstance()
@@ -55,23 +59,23 @@ class FormInputProcessor is InputProcessor {
         
   }
     
-
     construct new(allBinaryGameCanvas) {
-    super()
-    initFields_FormInputProcessor()
+    initZeroes_FormInputProcessor()
+        super()
+        initFields_FormInputProcessor()
         _allBinaryGameCanvas = allBinaryGameCanvas
     }
     
 
     keyPressedByDevice(keyCode, deviceId) {
         var jerror0 = Fiber.new {
-            PreLogUtil.put(StringMaker.new().append(_inputFactory.KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().SPACE).append(_inputFactory.DEVICE_ID_LABEL).appendint(deviceId).toString(), this, this.gameInputStrings.KEY_PRESSED)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append(_inputFactory.KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().SPACE).append(_inputFactory.DEVICE_ID_LABEL).appendint(deviceId)), this, this.gameInputStrings.KEY_PRESSED)
             var input = _inputFactory.getInstanceById(keyCode)
             var gameKeyEvent = _gameKeyEventFactory.getInstanceForInput(_allBinaryGameCanvas, input)
             _downKeyEventHandler.fireEventForGameKeyEvent(gameKeyEvent)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, this.gameInputStrings.ADD_KEY_EVENT, e)
         }
     }
@@ -81,7 +85,7 @@ class FormInputProcessor is InputProcessor {
         var jerror1 = Fiber.new {
             var input = _inputFactory.getInstanceById(keyCode)
             if (_platformKeyFactory.isEnter(input)) {
-                PreLogUtil.put(StringMaker.new().append(_inputFactory.KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().SPACE).append(_inputFactory.DEVICE_ID_LABEL).appendint(deviceId).toString(), this, this.gameInputStrings.KEY_RELEASED)
+                PreLogUtil.put(JR.objectString(StringMaker.new().append(_inputFactory.KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().SPACE).append(_inputFactory.DEVICE_ID_LABEL).appendint(deviceId)), this, this.gameInputStrings.KEY_RELEASED)
                 var gameKey = GameKeyFactory.getInstance().KEY_NUM0
                 var gameKeyEventSourceInterface = canvas
                 var gameKeyEvent = _gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
@@ -90,21 +94,16 @@ class FormInputProcessor is InputProcessor {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             _logUtil.put(_commonStrings.EXCEPTION, this, this.gameInputStrings.ADD_KEY_EVENT, e)
         }
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
-import "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
-import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/InputFactory" for InputFactory
 import "../../../../../org/allbinary/game/input/PlatformKeyFactory" for PlatformKeyFactory
 import "../../../../../org/allbinary/game/input/event/DownKeyEventHandler" for DownKeyEventHandler
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
 import "../../../../../org/allbinary/game/input/event/UpGameKeyEventHandler" for UpGameKeyEventHandler
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
@@ -112,5 +111,4 @@ import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for Pre
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

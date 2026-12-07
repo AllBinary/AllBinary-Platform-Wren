@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DrawVerticalStringUtil is JObject {
+  javaClassName { "org.allbinary.graphics.draw.DrawVerticalStringUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,20 +42,23 @@ class DrawVerticalStringUtil is JObject {
   offsetXArray { _offsetXArray }
   offsetXArray=(value) { _offsetXArray = value }
 
-  initFields_DrawVerticalStringUtil() {
+  initZeroes_DrawVerticalStringUtil() {
     _EMPTY_STRING = null
     _anchor = 0
     _charHeight = 0
     _offsetY = 0
     _offsetXArray = null
+  }
+  initFields_DrawVerticalStringUtil() {
         _EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
         _anchor = Anchor.TOP_LEFT
-        _charHeight = 0
-        _offsetY = 0
+        
+        
         _offsetXArray = NullUtil.getInstance().NULL_INT_ARRAY
   }
 
   construct new() {
+    initZeroes_DrawVerticalStringUtil()
     super()
     initFields_DrawVerticalStringUtil()
   }
@@ -92,7 +97,7 @@ class DrawVerticalStringUtil is JObject {
                 if (!((index >= 0))) break
             aChar = JR.charAt(string, index)
             if (openGLFeatureUtil.isAnyThreed()) {
-                offsetXArray[index] = (font.charWidth(aChar) / 2)
+                offsetXArray[index] = JR.idiv(font.charWidth(aChar), 2)
             }
             }
         }
@@ -125,8 +130,8 @@ class DrawVerticalStringUtil is JObject {
             graphics.drawSubstring(string, offset, length, JR.i32(x - width), y, _anchor)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
-            PreLogUtil.put(StringMaker.new().append("Exception: stringLength: ").appendint(JR.length(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length).toString(), this, "drawCenterString")
+            var e = JR.caught(jerror0)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append("Exception: stringLength: ").appendint(JR.length(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), this, "drawCenterString")
         }
     }
     
@@ -180,8 +185,6 @@ return jold
     }
 }
 
-import "../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/AndroidUtil" for AndroidUtil
 import "../../../../org/allbinary/J2MEUtil" for J2MEUtil
 import "../../../../org/allbinary/graphics/Anchor" for Anchor

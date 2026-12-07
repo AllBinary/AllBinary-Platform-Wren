@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../javax/microedition/midlet/MIDlet" for MIDlet
 
 class AllBinaryMidlet is MIDlet {
+  javaClassName { "org.allbinary.midlet.AllBinaryMidlet" }
+
     static NULL_ALLBINARY_MIDLET {
     if (__NULL_ALLBINARY_MIDLET_set == null) {
       __NULL_ALLBINARY_MIDLET_set = true
@@ -47,7 +49,7 @@ class AllBinaryMidlet is MIDlet {
   midletDestroyed { _midletDestroyed }
   midletDestroyed=(value) { _midletDestroyed = value }
 
-  initFields_AllBinaryMidlet() {
+  initZeroes_AllBinaryMidlet() {
     _logUtil = null
     _commonStrings = null
     _SET_DISPLAY = null
@@ -56,6 +58,8 @@ class AllBinaryMidlet is MIDlet {
     _SETTING_NO_TITLE = null
     _hashtable = null
     _midletDestroyed = false
+  }
+  initFields_AllBinaryMidlet() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _SET_DISPLAY = "setDisplay"
@@ -63,7 +67,7 @@ class AllBinaryMidlet is MIDlet {
         _u_DISPLAY_ = " Display: "
         _SETTING_NO_TITLE = "Setting: No Title, Display: "
         _hashtable = StdUtil.getInstance().createHashtable()
-        _midletDestroyed = false
+        
   }
     
 
@@ -74,10 +78,10 @@ class AllBinaryMidlet is MIDlet {
         return AllBinaryMidlet.NULL_ALLBINARY_MIDLET
     }
     
-
     construct new() {
-    super()
-    initFields_AllBinaryMidlet()
+    initZeroes_AllBinaryMidlet()
+        super()
+        initFields_AllBinaryMidlet()
         _logUtil.putF(_commonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet")
     }
     
@@ -86,7 +90,7 @@ class AllBinaryMidlet is MIDlet {
         var title = StringUtil.getInstance().EMPTY_STRING
         if ((newDisplay != NullCanvas.NULL_CANVAS)) {
             title = newDisplay.getTitle()
-            _logUtil.putF(StringMaker.new().append(_SETTING_).append(title).append(_u_DISPLAY_).append(StringUtil.getInstance().toString(newDisplay)).toString(), this, _SET_DISPLAY)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(_SETTING_).append(title).append(_u_DISPLAY_).append(StringUtil.getInstance().toString(newDisplay))), this, _SET_DISPLAY)
         }
         var display = this.getDisplay()
         display.setCurrent(newDisplay)
@@ -135,20 +139,20 @@ class AllBinaryMidlet is MIDlet {
             this.setDestroyed(true)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, METHOD_NAME, e)
         }
     }
     
 
     setStartStateHashtable(hashtable) {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(hashtable)).toString(), this, "setStartStateHashtable")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(hashtable))), this, "setStartStateHashtable")
         _hashtable = hashtable
     }
     
 
     getStartStateHashtable() {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(_hashtable)).toString(), this, "getStartStateHashtable")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(_hashtable))), this, "getStartStateHashtable")
         return _hashtable
     }
     
@@ -163,12 +167,8 @@ class AllBinaryMidlet is MIDlet {
     }
 }
 
-import "../../../javax/microedition/lcdui/Command" for Command
-import "../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../javax/microedition/lcdui/Display" for Display
-import "../../../javax/microedition/lcdui/Displayable" for Displayable
 import "../../../javax/microedition/lcdui/NullCanvas" for NullCanvas
-import "../../../javax/microedition/midlet/MIDletStateChangeException" for MIDletStateChangeException
 import "../../../org/allbinary/logic/StdUtil" for StdUtil
 import "../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
@@ -180,5 +180,4 @@ import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../org/allbinary/system/Memory" for Memory
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
-import "../../../org/allbinary/util/ABHashtable" for ABHashtable
 

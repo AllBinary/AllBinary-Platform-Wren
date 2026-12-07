@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class ThreadFactoryUtil is JObject {
+  javaClassName { "org.allbinary.thread.ThreadFactoryUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class ThreadFactoryUtil is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_ThreadFactoryUtil() {
+  initZeroes_ThreadFactoryUtil() {
     _logUtil = null
+  }
+  initFields_ThreadFactoryUtil() {
         _logUtil = LogUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_ThreadFactoryUtil()
     super()
     initFields_ThreadFactoryUtil()
   }
@@ -63,17 +68,17 @@ class ThreadFactoryUtil is JObject {
         if (J2MEUtil.isHTML()) {
             if (((type == DemoCanvas.TYPE) || (type == AllBinaryGameCanvas.TYPE))) {
                 var demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable.new(runnable)
-                PreLogUtil.put(StringMaker.new().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable)).toString(), this, commonStrings.CONSTRUCTOR)
+                PreLogUtil.put(JR.objectString(StringMaker.new().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable))), this, commonStrings.CONSTRUCTOR)
                 var primaryThreadPool = PrimaryThreadPool.getInstance()
                 primaryThreadPool.runTask(demoGameSingleThreadStartRunnable)
             } else {
-                PreLogUtil.put(StringMaker.new().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable)).toString(), this, commonStrings.CONSTRUCTOR)
+                PreLogUtil.put(JR.objectString(StringMaker.new().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable))), this, commonStrings.CONSTRUCTOR)
                 var primaryThreadPool = PrimaryThreadPool.getInstance()
                 primaryThreadPool.runTask(runnable)
             }
         }
-        var thread = Thread.new(runnable, runnable.toString())
-        _logUtil.putF(thread.toString(), this, commonStrings.CONSTRUCTOR)
+        var thread = Thread.new(runnable, JR.objectString(runnable))
+        _logUtil.putF(JR.objectString(thread), this, commonStrings.CONSTRUCTOR)
         return thread
     }
     
@@ -84,10 +89,8 @@ class ThreadFactoryUtil is JObject {
 }
 
 import "../../../org/allbinary/J2MEUtil" for J2MEUtil
-import "../../../org/allbinary/canvas/RunnableCanvas" for RunnableCanvas
 import "../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas" for AllBinaryGameCanvas
 import "../../../org/allbinary/game/displayable/canvas/DemoCanvas" for DemoCanvas
-import "../../../org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface" for GameCanvasRunnableInterface
 import "../../../org/allbinary/game/displayable/canvas/RunnableCanvasSingleThreadStartRunnable" for RunnableCanvasSingleThreadStartRunnable
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
@@ -96,7 +99,5 @@ import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../java/lang/Thread" for Thread
 import "../../../java/lang/Runnable" for Runnable
-import "./ABRunnable" for ABRunnable
 import "./PrimaryThreadPool" for PrimaryThreadPool
-import "./ThreadPool" for ThreadPool
 

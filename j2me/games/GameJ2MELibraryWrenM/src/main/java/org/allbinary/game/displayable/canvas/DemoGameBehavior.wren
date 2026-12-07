@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DemoGameBehavior is JObject {
+  javaClassName { "org.allbinary.game.displayable.canvas.DemoGameBehavior" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class DemoGameBehavior is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_DemoGameBehavior() {
+  initZeroes_DemoGameBehavior() {
     _logUtil = null
+  }
+  initFields_DemoGameBehavior() {
         _logUtil = LogUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_DemoGameBehavior()
     super()
     initFields_DemoGameBehavior()
   }
@@ -87,7 +92,7 @@ class DemoGameBehavior is JObject {
 
     run(allBinaryGameCanvas) {
         var commonStrings = CommonStrings.getInstance()
-        _logUtil.putF(GameTypeFactory.getInstance().BOT.toString(), this, commonStrings.RUN)
+        _logUtil.putF(JR.objectString(GameTypeFactory.getInstance().BOT), this, commonStrings.RUN)
     }
     
 
@@ -98,7 +103,5 @@ class DemoGameBehavior is JObject {
 import "../../../../../org/allbinary/game/GameTypeFactory" for GameTypeFactory
 import "../../../../../org/allbinary/graphics/paint/NullPaintable" for NullPaintable
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

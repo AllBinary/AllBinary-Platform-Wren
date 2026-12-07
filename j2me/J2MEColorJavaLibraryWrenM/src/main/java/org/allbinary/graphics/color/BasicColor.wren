@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class BasicColor is JObject {
+  javaClassName { "org.allbinary.graphics.color.BasicColor" }
+
   name { _name }
   name=(value) { _name = value }
   value { _value }
@@ -39,7 +41,7 @@ class BasicColor is JObject {
   alpha { _alpha }
   alpha=(value) { _alpha = value }
 
-  initFields_BasicColor() {
+  initZeroes_BasicColor() {
     _name = null
     _value = 0
     _redComponent = 0.0
@@ -50,6 +52,8 @@ class BasicColor is JObject {
     _green = 0
     _blue = 0
     _alpha = 0
+  }
+  initFields_BasicColor() {
         
         
         
@@ -62,10 +66,10 @@ class BasicColor is JObject {
         
   }
     
-
     construct new(alphaValue, value, name) {
-    super()
-    initFields_BasicColor()
+    initZeroes_BasicColor()
+        super()
+        initFields_BasicColor()
         _name = name
         var tempValue = 0
         var basicColorUtil = BasicColorUtil.getInstance()
@@ -117,7 +121,7 @@ class BasicColor is JObject {
         stringBuffer.appendshort(_blue)
         stringBuffer.append(" Value: ")
         stringBuffer.appendint(_value)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 

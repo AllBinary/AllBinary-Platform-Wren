@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class Sounds is JObject {
+  javaClassName { "org.allbinary.media.audio.Sounds" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -27,21 +29,23 @@ class Sounds is JObject {
   soundsFactoryInterface { _soundsFactoryInterface }
   soundsFactoryInterface=(value) { _soundsFactoryInterface = value }
 
-  initFields_Sounds() {
+  initZeroes_Sounds() {
     _logUtil = null
     _commonStrings = null
     _soundStrings = null
     _soundsFactoryInterface = null
+  }
+  initFields_Sounds() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _soundStrings = SoundStrings.getInstance()
         
   }
     
-
     construct new(soundsFactoryInterface) {
-    super()
-    initFields_Sounds()
+    initZeroes_Sounds()
+        super()
+        initFields_Sounds()
         _soundsFactoryInterface = soundsFactoryInterface
     }
     
@@ -68,15 +72,15 @@ class Sounds is JObject {
             var soundInterface = soundInterfaceArray[i]
             if ((soundInterface != null)) {
                 indexInteger = smallIntegerSingletonFactory.getAt(i)
-                indexString = indexInteger.toString()
+                indexString = JR.objectString(indexInteger)
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(commonLabels.INDEX_LABEL)
                 stringBuffer.append(indexString)
                 stringBuffer.append(_soundStrings.SOUND)
                 stringBuffer.append(JR.className(soundInterface))
-                _logUtil.putF(stringBuffer.toString(), this, _commonStrings.INIT)
+                _logUtil.putF(JR.objectString(stringBuffer), this, _commonStrings.INIT)
                 soundInterface.init()
-                progressCanvas.addNormalPortion(100, StringMaker.new().append(_soundStrings.INIT_SOUND).append(indexString).toString())
+                progressCanvas.addNormalPortion(100, JR.objectString(StringMaker.new().append(_soundStrings.INIT_SOUND).append(indexString)))
             }
             }
         }
@@ -137,16 +141,11 @@ class Sounds is JObject {
     }
 }
 
-import "../../../../javax/microedition/media/Player" for Player
-import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Integer" for Integer
 import "./SoundStrings" for SoundStrings
-import "./SoundsFactoryInterface" for SoundsFactoryInterface
-import "./Sound" for Sound
 

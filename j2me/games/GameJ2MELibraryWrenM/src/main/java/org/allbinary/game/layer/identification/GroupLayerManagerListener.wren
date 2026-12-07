@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/layer/event/LayerManagerEventListener" for LayerManagerEventListener
 
 class GroupLayerManagerListener is LayerManagerEventListener {
+  javaClassName { "org.allbinary.game.layer.identification.GroupLayerManagerListener" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -35,9 +37,11 @@ class GroupLayerManagerListener is LayerManagerEventListener {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_GroupLayerManagerListener() {
+  initZeroes_GroupLayerManagerListener() {
     _logUtil = null
     _list = null
+  }
+  initFields_GroupLayerManagerListener() {
         _logUtil = LogUtil.getInstance()
         _list = BasicArrayListD.new()
   }
@@ -47,10 +51,10 @@ class GroupLayerManagerListener is LayerManagerEventListener {
         return GroupLayerManagerListener.SINGLETON
     }
     
-
     construct new() {
-    super()
-    initFields_GroupLayerManagerListener()
+    initZeroes_GroupLayerManagerListener()
+        super()
+        initFields_GroupLayerManagerListener()
         LayerManagerEventHandler.getInstance().addListener(this)
     }
     
@@ -120,7 +124,7 @@ class GroupLayerManagerListener is LayerManagerEventListener {
             if ((id != index)) {
                 var groupSize = this.getGroupSizeById(index)
                 if ((groupSize != 0)) {
-                    _logUtil.putF(StringMaker.new().append("Group Size: ").appendint(groupSize).toString(), this, "areAllOtherGroupsEmpty")
+                    _logUtil.putF(JR.objectString(StringMaker.new().append("Group Size: ").appendint(groupSize)), this, "areAllOtherGroupsEmpty")
                     return false
                 }
             }
@@ -221,7 +225,7 @@ class GroupLayerManagerListener is LayerManagerEventListener {
             id = JR.i32(groupInterfaceArray[index].getGroupId())
             groupList = _list.objectArray[id]
             if ((groupList == null)) {
-                _logUtil.putF(StringMaker.new().append("id: ").appendint(id).toString(), this, "onCreateLayerManagerEvent")
+                _logUtil.putF(JR.objectString(StringMaker.new().append("id: ").appendint(id)), this, "onCreateLayerManagerEvent")
             }
             if (!groupList.contains(layerInterface)) {
                 groupList.add(layerInterface)
@@ -279,22 +283,17 @@ class GroupLayerManagerListener is LayerManagerEventListener {
             stringBuffer.append(SPACE)
             }
         }
-        _logUtil.putF(stringBuffer.toString(), this, "log")
+        _logUtil.putF(JR.objectString(stringBuffer), this, "log")
     }
 }
 
 import "../../../../../org/allbinary/game/identification/Group" for Group
-import "../../../../../org/allbinary/game/identification/GroupInterfaceCompositeInterface" for GroupInterfaceCompositeInterface
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/layer/event/LayerManagerEvent" for LayerManagerEvent
 import "../../../../../org/allbinary/layer/event/LayerManagerEventHandler" for LayerManagerEventHandler
 import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

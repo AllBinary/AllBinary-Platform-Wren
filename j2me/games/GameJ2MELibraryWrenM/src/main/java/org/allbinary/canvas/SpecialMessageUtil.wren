@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class SpecialMessageUtil is JObject {
+  javaClassName { "org.allbinary.canvas.SpecialMessageUtil" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -30,10 +32,13 @@ class SpecialMessageUtil is JObject {
     __SINGLETON = value
   }
 
+  initZeroes_SpecialMessageUtil() {
+  }
   initFields_SpecialMessageUtil() {
   }
 
   construct new() {
+    initZeroes_SpecialMessageUtil()
     super()
     initFields_SpecialMessageUtil()
   }
@@ -48,7 +53,7 @@ class SpecialMessageUtil is JObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append(Memory.getInfo())
         stringBuffer.append(CommonSeps.getInstance().SPACE)
-        stringBuffer.append(GameStatisticsFactory.getInstance().toString())
+        stringBuffer.append(JR.objectString(GameStatisticsFactory.getInstance()))
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(" Option: ")
         if (Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT)) {
@@ -56,7 +61,7 @@ class SpecialMessageUtil is JObject {
         } else {
             stringBuffer.append(OpenGLFeatureFactory.getInstance().OPENGL_MINIMUM.getName())
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

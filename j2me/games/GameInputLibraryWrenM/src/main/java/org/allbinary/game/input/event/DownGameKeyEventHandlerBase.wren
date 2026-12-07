@@ -19,20 +19,24 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class DownGameKeyEventHandlerBase is BasicEventHandler {
+  javaClassName { "org.allbinary.game.input.event.DownGameKeyEventHandlerBase" }
+
     static TOTAL_LISTENERS { " Total PlayerGameInput Listeners: " }
     static LISTENER_LABEL { " PlayerGameInput Listener: " }
   list { _list }
   list=(value) { _list = value }
 
-  initFields_DownGameKeyEventHandlerBase() {
+  initZeroes_DownGameKeyEventHandlerBase() {
     _list = null
+  }
+  initFields_DownGameKeyEventHandlerBase() {
         _list = BasicArrayListD.new()
   }
     
-
     construct new() {
-    super()
-    initFields_DownGameKeyEventHandlerBase()
+    initZeroes_DownGameKeyEventHandlerBase()
+        super()
+        initFields_DownGameKeyEventHandlerBase()
     }
     
 
@@ -76,7 +80,7 @@ return index
                 playerGameInput.onDownGameKeyEvent(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -103,25 +107,20 @@ return index
             var jerror1 = Fiber.new {
                 eventListenerInterface = _list.get(index)
                 stringBuffer.append(DownGameKeyEventHandlerBase.LISTENER_LABEL)
-                stringBuffer.append(eventListenerInterface.toString())
+                stringBuffer.append(JR.objectString(eventListenerInterface))
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.TOSTRING, e)
             }
             index = JR.i32(index + 1)
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../org/allbinary/game/input/PlayerGameInput" for PlayerGameInput
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./GameKeyEvent" for GameKeyEvent
-import "./DownGameKeyEventListenerInterface" for DownGameKeyEventListenerInterface
 

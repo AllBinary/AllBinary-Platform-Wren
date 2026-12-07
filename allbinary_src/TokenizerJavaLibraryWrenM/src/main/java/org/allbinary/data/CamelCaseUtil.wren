@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CamelCaseUtil is JObject {
+  javaClassName { "org.allbinary.data.CamelCaseUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class CamelCaseUtil is JObject {
   commonSeps { _commonSeps }
   commonSeps=(value) { _commonSeps = value }
 
-  initFields_CamelCaseUtil() {
+  initZeroes_CamelCaseUtil() {
     _commonSeps = null
+  }
+  initFields_CamelCaseUtil() {
         _commonSeps = CommonSeps.getInstance()
   }
 
   construct new() {
+    initZeroes_CamelCaseUtil()
     super()
     initFields_CamelCaseUtil()
   }
@@ -66,11 +71,11 @@ class CamelCaseUtil is JObject {
                 jfirst = false
                 if (!((i < size))) break
             word = list.get(i)
-            word = (stringValidationUtil.isEmpty(word) ? word : StringMaker.new().appendchar(Character.toUpperCase(JR.charAt(word, 0))).append(JR.toLowerCase(JR.substring(word, 1))).toString())
+            word = (stringValidationUtil.isEmpty(word) ? word : JR.objectString(StringMaker.new().appendchar(Character.toUpperCase(JR.charAt(word, 0))).append(JR.toLowerCase(JR.substring(word, 1)))))
             stringBuilder.append(word)
             }
         }
-        return stringBuilder.toString()
+        return JR.objectString(stringBuilder)
     }
 }
 
@@ -78,7 +83,6 @@ import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringValidationUtil" for StringValidationUtil
 import "../../../org/allbinary/logic/string/tokens/Tokenizer" for Tokenizer
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../java/lang/Character" for Character
 

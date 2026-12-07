@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class GameKeyEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.game.input.event.GameKeyEvent" }
+
     static NONE {
     if (__NONE_set == null) {
       __NONE_set = true
@@ -30,6 +32,8 @@ class GameKeyEvent is AllBinaryEventObject {
     __NONE_set = true
     __NONE = value
   }
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   sourceId { _sourceId }
   sourceId=(value) { _sourceId = value }
   repeated { _repeated }
@@ -41,17 +45,19 @@ class GameKeyEvent is AllBinaryEventObject {
   originalKey { _originalKey }
   originalKey=(value) { _originalKey = value }
 
-  initFields_GameKeyEvent() {
+  initZeroes_GameKeyEvent() {
     _sourceId = 0
     _repeated = false
     _key = 0
     _gameActionKey = 0
     _originalKey = 0
+  }
+  initFields_GameKeyEvent() {
         
-        _repeated = false
         
-        _gameActionKey = 0
-        _originalKey = 0
+        
+        
+        
   }
     
 
@@ -59,8 +65,8 @@ class GameKeyEvent is AllBinaryEventObject {
         return GameKeyEvent.new(anyType, sourceId, 0, 0, key, false)
     }
     
-
     construct new(anyType, sourceId, originalKey, gameActionKey, key, repeated) {
+    initZeroes_GameKeyEvent()
         super(anyType)
         initFields_GameKeyEvent()
         _sourceId = sourceId
@@ -95,7 +101,7 @@ class GameKeyEvent is AllBinaryEventObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("\nKey: ")
         stringBuffer.appendint(this.getKey())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 

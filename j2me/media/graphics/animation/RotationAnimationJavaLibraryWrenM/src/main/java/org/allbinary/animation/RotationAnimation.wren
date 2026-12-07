@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR
 import "./IndexedAnimation" for IndexedAnimation
 
 class RotationAnimation is IndexedAnimation {
+  javaClassName { "org.allbinary.animation.RotationAnimation" }
+
   frameUtil { _frameUtil }
   frameUtil=(value) { _frameUtil = value }
   directionUtil { _directionUtil }
@@ -28,19 +30,21 @@ class RotationAnimation is IndexedAnimation {
   circularIndexUtil { _circularIndexUtil }
   circularIndexUtil=(value) { _circularIndexUtil = value }
 
-  initFields_RotationAnimation() {
+  initZeroes_RotationAnimation() {
     _frameUtil = null
     _directionUtil = null
     _angleInfo = null
     _circularIndexUtil = null
+  }
+  initFields_RotationAnimation() {
         _frameUtil = FrameUtil.getInstance()
         _directionUtil = DirectionUtil.getInstance()
         
         
   }
     
-
     construct new(angleInfo, circularIndexUtil, animationBehavior) {
+    initZeroes_RotationAnimation()
         super(animationBehavior)
         initFields_RotationAnimation()
         _angleInfo = angleInfo
@@ -118,17 +122,11 @@ class RotationAnimation is IndexedAnimation {
     
 
     toString() {
-        return StringMaker.new().append(super.toString()).append("circularIndexUtil: ").append(_circularIndexUtil.toString()).append("angleInfo: ").append(_angleInfo.toString()).toString()
+        return JR.objectString(StringMaker.new().append(super.toString()).append("circularIndexUtil: ").append(JR.objectString(_circularIndexUtil)).append("angleInfo: ").append(JR.objectString(_angleInfo)))
     }
 }
 
-import "../../../org/allbinary/direction/Direction" for Direction
 import "../../../org/allbinary/direction/DirectionUtil" for DirectionUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../org/allbinary/math/Angle" for Angle
-import "../../../org/allbinary/math/AngleInfo" for AngleInfo
 import "../../../org/allbinary/math/FrameUtil" for FrameUtil
-import "../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
-import "./RotationAnimationInterface" for RotationAnimationInterface
-import "./AnimationBehavior" for AnimationBehavior
 

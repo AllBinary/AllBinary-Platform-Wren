@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class Health is JObject {
+  javaClassName { "org.allbinary.game.health.Health" }
+
     static NULL_HEALTH {
     if (__NULL_HEALTH_set == null) {
       __NULL_HEALTH_set = true
@@ -39,19 +41,21 @@ class Health is JObject {
   healthListenerInterface { _healthListenerInterface }
   healthListenerInterface=(value) { _healthListenerInterface = value }
 
-  initFields_Health() {
+  initZeroes_Health() {
     _health = 0
     _maxHealth = 0
     _healthListenerInterface = null
-        _health = 0
-        _maxHealth = 0
+  }
+  initFields_Health() {
+        
+        
         _healthListenerInterface = NullHealthListener.NULL_HEALTH_LISTENER
   }
     
-
     construct new(maxHealth) {
-    super()
-    initFields_Health()
+    initZeroes_Health()
+        super()
+        initFields_Health()
         this.setMaxHealth(maxHealth)
         this.setHealth(maxHealth)
     }
@@ -87,8 +91,8 @@ class Health is JObject {
             stringBuffer.append("******* Trying to heal when damaging. Damage: ")
             stringBuffer.appendint(ahealth)
             stringBuffer.append(CommonSeps.getInstance().SPACE)
-            stringBuffer.append(this.toString())
-            ForcedLogUtil.log(stringBuffer.toString(), this)
+            stringBuffer.append(JR.objectString(this))
+            ForcedLogUtil.log(JR.objectString(stringBuffer), this)
             return
         }
         var health = JR.i32(this.getHealth() - ahealth)
@@ -145,14 +149,12 @@ class Health is JObject {
         stringBuffer.appendint(_health)
         stringBuffer.append(Health.MAX_HEALTH_LABEL)
         stringBuffer.appendint(_maxHealth)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./HealthInterface" for HealthInterface
 import "./NullHealthListener" for NullHealthListener
-import "./HealthListenerInterface" for HealthListenerInterface
 

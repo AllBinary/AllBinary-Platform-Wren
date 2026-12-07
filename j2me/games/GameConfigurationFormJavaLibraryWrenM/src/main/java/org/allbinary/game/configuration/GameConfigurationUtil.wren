@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameConfigurationUtil is JObject {
+  javaClassName { "org.allbinary.game.configuration.GameConfigurationUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -42,13 +44,15 @@ class GameConfigurationUtil is JObject {
   COMPETITION_VALUE { _COMPETITION_VALUE }
   COMPETITION_VALUE=(value) { _COMPETITION_VALUE = value }
 
-  initFields_GameConfigurationUtil() {
+  initZeroes_GameConfigurationUtil() {
     _logUtil = null
     _commonStrings = null
     _GAUGE_UPDATE = null
     _FROM = null
     _TO = null
     _COMPETITION_VALUE = 0
+  }
+  initFields_GameConfigurationUtil() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _GAUGE_UPDATE = "Gauge Update: "
@@ -58,6 +62,7 @@ class GameConfigurationUtil is JObject {
   }
 
   construct new() {
+    initZeroes_GameConfigurationUtil()
     super()
     initFields_GameConfigurationUtil()
   }
@@ -88,7 +93,7 @@ class GameConfigurationUtil is JObject {
         stringBuffer.appendint(JR.i32(gameConfiguration.getValue().intValue()))
         stringBuffer.append(_TO)
         stringBuffer.appendint(JR.i32(value.intValue()))
-        _logUtil.putF(stringBuffer.toString(), this, _commonStrings.UPDATE)
+        _logUtil.putF(JR.objectString(stringBuffer), this, _commonStrings.UPDATE)
         gameConfiguration.setValue(value)
     }
     
@@ -101,7 +106,7 @@ class GameConfigurationUtil is JObject {
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(_TO)
         stringBuffer.appendint(JR.i32(gameConfiguration.getDefaultValue().intValue()))
-        _logUtil.putF(stringBuffer.toString(), this, "setDefault")
+        _logUtil.putF(JR.objectString(stringBuffer), this, "setDefault")
         gauge.setValue((gameConfiguration.getDefaultValue().intValue() - gameConfiguration.getMinValue().intValue()))
         gameConfiguration.setValue(gameConfiguration.getDefaultValue())
     }
@@ -160,15 +165,11 @@ class GameConfigurationUtil is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Item" for Item
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Integer" for Integer
 import "./GameConfigurationSingleton" for GameConfigurationSingleton
-import "./GameConfiguration" for GameConfiguration
-import "./GameOptionsForm" for GameOptionsForm
 import "./GameConfigurationGauge" for GameConfigurationGauge
 import "./GameConfigurationCentral" for GameConfigurationCentral
 

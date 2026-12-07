@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NoDecimalTrigTable is JObject {
+  javaClassName { "org.allbinary.math.NoDecimalTrigTable" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class NoDecimalTrigTable is JObject {
   SCALE { _SCALE }
   SCALE=(value) { _SCALE = value }
 
-  initFields_NoDecimalTrigTable() {
+  initZeroes_NoDecimalTrigTable() {
     _mathUtil = null
     _noDecimalSin = null
     _noDecimalCos = null
     _noDecimalTan = null
     _SCALE = 0
+  }
+  initFields_NoDecimalTrigTable() {
         _mathUtil = MathUtil.getInstance()
         
         
@@ -58,10 +62,10 @@ class NoDecimalTrigTable is JObject {
         return NoDecimalTrigTable.instance
     }
     
-
     construct new() {
-    super()
-    initFields_NoDecimalTrigTable()
+    initZeroes_NoDecimalTrigTable()
+        super()
+        initFields_NoDecimalTrigTable()
         var TOTAL_ANGLE = JR.i32(AngleFactory.getInstance().TOTAL_ANGLE)
         var MAX_VALUE = (Integer.MAX_VALUE)
         _noDecimalSin = List.filled(TOTAL_ANGLE, 0)
@@ -1255,7 +1259,7 @@ class NoDecimalTrigTable is JObject {
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(PositionStrings.getInstance().DX_LABEL)
         stringBuffer.appendint(dy)
-        Fiber.abort(JR.exception("Exception", stringBuffer.toString()))
+        Fiber.abort(JR.exception("Exception", JR.objectString(stringBuffer)))
     }
     
 
@@ -1263,7 +1267,7 @@ class NoDecimalTrigTable is JObject {
         var METHOD_NAME = "antiTanDebug"
         var TARGET_ANGLE = " Targeting angle: "
         var stringMaker = StringMaker.new()
-        PreLogUtil.put(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY).toString(), this, METHOD_NAME)
+        PreLogUtil.put(JR.objectString(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY)), this, METHOD_NAME)
         var targetX2 = -targetX
         var targetY2 = -targetY
         var screenX2 = -screenX
@@ -1302,7 +1306,7 @@ class NoDecimalTrigTable is JObject {
                 angleOfTarget = this.antiTan(dx[index], dy[index2])
                 angle = angleFactory.getAt(JR.i32(angleOfTarget))
                 stringMaker.delete(0, stringMaker.length())
-                PreLogUtil.put(stringMaker.append(CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().EQUALS).appendshort(JR.i16(angle.getValue())).toString(), this, METHOD_NAME)
+                PreLogUtil.put(JR.objectString(stringMaker.append(CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().EQUALS).appendshort(angle.getValue())), this, METHOD_NAME)
                 }
             }
             }
@@ -1320,5 +1324,4 @@ import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../java/lang/Integer" for Integer
 import "./AngleFactory" for AngleFactory
 import "./PositionStrings" for PositionStrings
-import "./Angle" for Angle
 

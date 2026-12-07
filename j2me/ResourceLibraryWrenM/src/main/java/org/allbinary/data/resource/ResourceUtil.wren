@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //J2SE - J2ME
 class ResourceUtil is JObject {
+  javaClassName { "org.allbinary.data.resource.ResourceUtil" }
+
     static classLoader {
     if (__classLoader_set == null) {
       __classLoader_set = true
@@ -44,8 +46,10 @@ class ResourceUtil is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_ResourceUtil() {
+  initZeroes_ResourceUtil() {
     _logUtil = null
+  }
+  initFields_ResourceUtil() {
         _logUtil = LogUtil.getInstance()
   }
     
@@ -54,10 +58,10 @@ class ResourceUtil is JObject {
         return ResourceUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_ResourceUtil()
+    initZeroes_ResourceUtil()
+        super()
+        initFields_ResourceUtil()
     }
     
 
@@ -67,7 +71,7 @@ class ResourceUtil is JObject {
     
 
     setClassLoader(classLoader) {
-        _logUtil.putF(StringMaker.new().append("Resource Loader: ").append(JR.className(classLoader)).toString(), this, "setClassLoader")
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Resource Loader: ").append(JR.className(classLoader))), this, "setClassLoader")
         ResourceUtil.classLoader = classLoader
     }
     
@@ -77,7 +81,7 @@ class ResourceUtil is JObject {
         if ((inputStream == null)) {
             inputStream = this.getResourceAsStreamAtStart(resource, 1)
             if ((inputStream == null)) {
-                Fiber.abort(JR.exception("Exception", StringMaker.new().append("Unable to obtain: ").append(resource).toString()))
+                Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("Unable to obtain: ").append(resource))))
             }
         }
         return inputStream
@@ -109,13 +113,10 @@ class ResourceUtil is JObject {
     }
 }
 
-import "../../../../java/io/InputStream" for InputStream
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Integer" for Integer
 import "../../../../java/lang/Thread" for Thread
-import "../../../../java/lang/ClassLoader" for ClassLoader
 

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //GameInputPersistanceLibrary
 class PersistentInputMapping is JObject {
+  javaClassName { "org.allbinary.game.input.mapping.PersistentInputMapping" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -45,7 +47,7 @@ class PersistentInputMapping is JObject {
   inputMappingEvent { _inputMappingEvent }
   inputMappingEvent=(value) { _inputMappingEvent = value }
 
-  initFields_PersistentInputMapping() {
+  initZeroes_PersistentInputMapping() {
     _logUtil = null
     _commonStrings = null
     _enumerationUtil = null
@@ -53,6 +55,8 @@ class PersistentInputMapping is JObject {
     _inputMappingEventListenerInterface = null
     _inputPersistance = null
     _inputMappingEvent = null
+  }
+  initFields_PersistentInputMapping() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _enumerationUtil = EnumerationUtil.getInstance()
@@ -70,10 +74,10 @@ class PersistentInputMapping is JObject {
         return PersistentInputMapping.instance
     }
     
-
     construct new(name) {
-    super()
-    initFields_PersistentInputMapping()
+    initZeroes_PersistentInputMapping()
+        super()
+        initFields_PersistentInputMapping()
         _inputPersistance = InputPersistance.new(name)
     }
     
@@ -121,7 +125,7 @@ class PersistentInputMapping is JObject {
             _inputPersistance.loadAll(abeClientInformation)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.putOE(_commonStrings.EXCEPTION, this, _commonStrings.INIT, e)
             _inputPersistance.deleteRecoreStore(abeClientInformation)
             this.setDefault(abeClientInformation)
@@ -158,7 +162,7 @@ class PersistentInputMapping is JObject {
         stringBuffer.appendint(this.getTotalMapped())
         stringBuffer.append(" to: ")
         stringBuffer.appendint(totalMappedTo)
-        _logUtil.putF(stringBuffer.toString(), this, _commonStrings.INIT)
+        _logUtil.putF(JR.objectString(stringBuffer), this, _commonStrings.INIT)
     }
     
 
@@ -187,21 +191,15 @@ class PersistentInputMapping is JObject {
     }
 }
 
-import "../../../../../java/util/Enumeration" for Enumeration
 import "../../../../../org/allbinary/game/configuration/persistance/GamePersistanceStrings" for GamePersistanceStrings
-import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/InputPersistance" for InputPersistance
 import "../../../../../org/allbinary/game/input/mapping/event/InputMappingEvent" for InputMappingEvent
-import "../../../../../org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface" for InputMappingEventListenerInterface
 import "../../../../../org/allbinary/game/input/mapping/event/NullInputMappingEventListener" for NullInputMappingEventListener
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/EnumerationUtil" for EnumerationUtil
 import "./InputToGameKeyMapping" for InputToGameKeyMapping
 

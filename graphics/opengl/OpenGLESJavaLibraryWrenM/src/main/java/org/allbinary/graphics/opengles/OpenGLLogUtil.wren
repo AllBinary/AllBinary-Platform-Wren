@@ -4,6 +4,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class OpenGLLogUtil is JObject {
+  javaClassName { "org.allbinary.graphics.opengles.OpenGLLogUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -22,16 +24,19 @@ class OpenGLLogUtil is JObject {
   IMAGE { _IMAGE }
   IMAGE=(value) { _IMAGE = value }
 
-  initFields_OpenGLLogUtil() {
+  initZeroes_OpenGLLogUtil() {
     _MAX_TEXTURE = null
     _LOG_ERROR = null
     _IMAGE = null
+  }
+  initFields_OpenGLLogUtil() {
         _MAX_TEXTURE = " Max Texture Size: "
         _LOG_ERROR = "logError"
         _IMAGE = " Image: "
   }
 
   construct new() {
+    initZeroes_OpenGLLogUtil()
     super()
     initFields_OpenGLLogUtil()
   }
@@ -55,9 +60,9 @@ class OpenGLLogUtil is JObject {
                 stringBuffer.appendint(maxTextureSize[0])
             }
             if ((error == 1280)) {
-                PreLogUtil.put(stringBuffer.toString(), this, OpenGLStrings.getInstance().SET)
+                PreLogUtil.put(JR.objectString(stringBuffer), this, OpenGLStrings.getInstance().SET)
             } else {
-                ForcedLogUtil.log(stringBuffer.toString(), this)
+                ForcedLogUtil.log(JR.objectString(stringBuffer), this)
             }
         }
     }
@@ -76,8 +81,8 @@ class OpenGLLogUtil is JObject {
                 stringBuffer.appendint(maxTextureSize[0])
             }
             stringBuffer.append(_IMAGE)
-            stringBuffer.append(image.toString())
-            PreLogUtil.put(stringBuffer.toString(), this, _LOG_ERROR)
+            stringBuffer.append(JR.objectString(image))
+            PreLogUtil.put(JR.objectString(stringBuffer), this, _LOG_ERROR)
         }
     }
 }

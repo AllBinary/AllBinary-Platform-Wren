@@ -20,6 +20,8 @@ import "./BaseGameStatistics" for BaseGameStatistics
 
 //ActualPlatform
 class GameStatisticsFactory is BaseGameStatistics {
+  javaClassName { "org.allbinary.canvas.GameStatisticsFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,12 +36,15 @@ class GameStatisticsFactory is BaseGameStatistics {
   stringBuffer { _stringBuffer }
   stringBuffer=(value) { _stringBuffer = value }
 
-  initFields_GameStatisticsFactory() {
+  initZeroes_GameStatisticsFactory() {
     _stringBuffer = null
+  }
+  initFields_GameStatisticsFactory() {
         _stringBuffer = StringMaker.new()
   }
 
   construct new() {
+    initZeroes_GameStatisticsFactory()
     super()
     initFields_GameStatisticsFactory()
   }
@@ -60,7 +65,7 @@ class GameStatisticsFactory is BaseGameStatistics {
     
 
     toString() {
-        return StringMaker.new().append(super.toString()).append(_stringBuffer.toString()).toString()
+        return JR.objectString(StringMaker.new().append(super.toString()).append(JR.objectString(_stringBuffer)))
     }
 }
 

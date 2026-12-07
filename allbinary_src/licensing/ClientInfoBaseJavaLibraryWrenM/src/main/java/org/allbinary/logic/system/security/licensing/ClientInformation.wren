@@ -19,6 +19,8 @@ import "../../../../../../allbinary_java" for JObject, JException, JR
 
 // This is the information sent to the license server
 class ClientInformation is JObject {
+  javaClassName { "org.allbinary.logic.system.security.licensing.ClientInformation" }
+
   operatingSystemInterface { _operatingSystemInterface }
   operatingSystemInterface=(value) { _operatingSystemInterface = value }
   tsUtil { _tsUtil }
@@ -38,7 +40,7 @@ class ClientInformation is JObject {
   licenseServers { _licenseServers }
   licenseServers=(value) { _licenseServers = value }
 
-  initFields_ClientInformation() {
+  initZeroes_ClientInformation() {
     _operatingSystemInterface = null
     _tsUtil = null
     _name = null
@@ -48,6 +50,8 @@ class ClientInformation is JObject {
     _hardSale = false
     _licenseId = null
     _licenseServers = null
+  }
+  initFields_ClientInformation() {
         _operatingSystemInterface = NoOperatingSystem.NO_OPERATING_SYSTEM
         _tsUtil = TsUtil.getInstance()
         
@@ -59,14 +63,14 @@ class ClientInformation is JObject {
         _licenseServers = BasicArrayListUtil.getInstance().getImmutableInstance()
   }
     
-
     construct new(name, version, specialName, shortName) {
-    super()
-    initFields_ClientInformation()
+    initZeroes_ClientInformation()
+        super()
+        initFields_ClientInformation()
         _name = name
         _version = version
         _specialName = specialName
-        _shortName = StringMaker.new().append(shortName).append(CommonSeps.getInstance().UNDERSCORE).append(version).toString()
+        _shortName = JR.objectString(StringMaker.new().append(shortName).append(CommonSeps.getInstance().UNDERSCORE).append(version))
         this.init()
     }
     
@@ -126,9 +130,9 @@ class ClientInformation is JObject {
         clientInfoHashtable.put(abeClientInformationData.OSNAME, genericOperatingSystem.getName())
         clientInfoHashtable.put(abeClientInformationData.OSARCH, genericOperatingSystem.getArch())
         clientInfoHashtable.put(abeClientInformationData.OSVERSION, genericOperatingSystem.getVersion())
-        clientInfoHashtable.put(abeClientInformationData.OS, genericOperatingSystem.toString())
+        clientInfoHashtable.put(abeClientInformationData.OS, JR.objectString(genericOperatingSystem))
         var hardwareInterface = SystemHardwareFactory.getInstance().getInstance(genericOperatingSystem)
-        var hardwareString = hardwareInterface.toString()
+        var hardwareString = JR.objectString(hardwareInterface)
         clientInfoHashtable.put(abeClientInformationData.HARDWARE, hardwareString)
         return clientInfoHashtable
     }
@@ -213,15 +217,10 @@ class ClientInformation is JObject {
 import "../../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../../org/allbinary/logic/system/hardware/HardwareInterface" for HardwareInterface
 import "../../../../../../org/allbinary/logic/system/hardware/SystemHardwareFactory" for SystemHardwareFactory
-import "../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem" for GenericOperatingSystem
 import "../../../../../../org/allbinary/logic/system/os/NoOperatingSystem" for NoOperatingSystem
 import "../../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 import "../../../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "./AbeClientInformationInterface" for AbeClientInformationInterface
 import "./AbeClientInformationData" for AbeClientInformationData
 

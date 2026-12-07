@@ -19,20 +19,24 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./GameInput" for GameInput
 
 class PlayerGameInput is GameInput {
+  javaClassName { "org.allbinary.game.input.PlayerGameInput" }
+
   gameInputStrings { _gameInputStrings }
   gameInputStrings=(value) { _gameInputStrings = value }
   playerInputId { _playerInputId }
   playerInputId=(value) { _playerInputId = value }
 
-  initFields_PlayerGameInput() {
+  initZeroes_PlayerGameInput() {
     _gameInputStrings = null
     _playerInputId = 0
+  }
+  initFields_PlayerGameInput() {
         _gameInputStrings = GameInputStrings.getInstance()
         
   }
     
-
     construct new(gameKeyEventList, removalGameKeyEventList, playerInputId) {
+    initZeroes_PlayerGameInput()
         super(gameKeyEventList, removalGameKeyEventList)
         initFields_PlayerGameInput()
         _playerInputId = playerInputId
@@ -57,7 +61,7 @@ class PlayerGameInput is GameInput {
     
 
     onDownKey(gameKeyEvent) {
-        PreLogUtil.put(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, _gameInputStrings.ON_DOWN_GAME_KEY)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append(JR.objectString(gameKeyEvent))), this, _gameInputStrings.ON_DOWN_GAME_KEY)
     }
     
 
@@ -80,15 +84,10 @@ class PlayerGameInput is GameInput {
     }
 }
 
-import "../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
-import "../../../../org/allbinary/game/input/event/GameKeyEventListenerInterface" for GameKeyEventListenerInterface
 import "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "../../../../java/lang/Integer" for Integer
 import "./GameInputStrings" for GameInputStrings
 

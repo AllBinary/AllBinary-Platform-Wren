@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class HighScoreNamePersistanceSingleton is JObject {
+  javaClassName { "org.allbinary.game.score.HighScoreNamePersistanceSingleton" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -44,7 +46,7 @@ class HighScoreNamePersistanceSingleton is JObject {
   nameBasicArrayList { _nameBasicArrayList }
   nameBasicArrayList=(value) { _nameBasicArrayList = value }
 
-  initFields_HighScoreNamePersistanceSingleton() {
+  initZeroes_HighScoreNamePersistanceSingleton() {
     _logUtil = null
     _tsUtil = null
     _commonStrings = null
@@ -52,6 +54,8 @@ class HighScoreNamePersistanceSingleton is JObject {
     _RECORD_ID = null
     _name = null
     _nameBasicArrayList = null
+  }
+  initFields_HighScoreNamePersistanceSingleton() {
         _logUtil = LogUtil.getInstance()
         _tsUtil = TsUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
@@ -62,6 +66,7 @@ class HighScoreNamePersistanceSingleton is JObject {
   }
 
   construct new() {
+    initZeroes_HighScoreNamePersistanceSingleton()
     super()
     initFields_HighScoreNamePersistanceSingleton()
   }
@@ -104,12 +109,12 @@ class HighScoreNamePersistanceSingleton is JObject {
     delete(abeClientInformation, gameInfo, deleteId) {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror0 = Fiber.new {
-            _logUtil.putF(StringMaker.new().append("Deleting: ").appendint(deleteId).toString(), this, _commonStrings.delete)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Deleting: ").appendint(deleteId)), this, _commonStrings.delete)
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
             recordStore.deleteRecord(deleteId)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
         if (true) {
@@ -139,7 +144,7 @@ class HighScoreNamePersistanceSingleton is JObject {
                 var inputStream = null
                 while (recordEnum.hasNextElement()) {
                     var id = recordEnum.nextRecordId()
-                    _logUtil.putF(StringMaker.new().append(LOADING_ID).appendint(id).toString(), this, _commonStrings.LOAD)
+                    _logUtil.putF(JR.objectString(StringMaker.new().append(LOADING_ID).appendint(id)), this, _commonStrings.LOAD)
                     recordAsBytes = _tsUtil.getRecord(recordStore, id)
                     byteArrayInputStream = ByteArrayInputStream.new(recordAsBytes)
                     inputStream = DataInputStream.new(byteArrayInputStream)
@@ -151,9 +156,9 @@ class HighScoreNamePersistanceSingleton is JObject {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             this.save(abeClientInformation, gameInfo, _name)
-            _logUtil.putF(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(ExceptionUtil.getInstance().getStackTrace(e)).toString(), this, _commonStrings.LOAD)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(ExceptionUtil.getInstance().getStackTrace(e))), this, _commonStrings.LOAD)
         }
         if (true) {
             var jerror2 = Fiber.new {
@@ -163,7 +168,7 @@ class HighScoreNamePersistanceSingleton is JObject {
                 }
             }.try()
             if (jerror2 != null) {
-                var e = jerror2
+                var e = JR.caught(jerror2)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.LOAD, e)
             }
         }
@@ -174,7 +179,7 @@ class HighScoreNamePersistanceSingleton is JObject {
     save(abeClientInformation, gameInfo, name) {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror3 = Fiber.new {
-            _logUtil.putF(StringMaker.new().append("Saving: ").append(name).toString(), this, _commonStrings.SAVE)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Saving: ").append(name)), this, _commonStrings.SAVE)
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
             var byteArrayOutputStream = ByteArrayOutputStream.new()
             var outputStream = DataOutputStream.new(byteArrayOutputStream)
@@ -184,7 +189,7 @@ class HighScoreNamePersistanceSingleton is JObject {
             _name = name
         }.try()
         if (jerror3 != null) {
-            var e = jerror3
+            var e = JR.caught(jerror3)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.SAVE, e)
         }
         if (true) {
@@ -195,7 +200,7 @@ class HighScoreNamePersistanceSingleton is JObject {
                 }
             }.try()
             if (jerror4 != null) {
-                var e = jerror4
+                var e = JR.caught(jerror4)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.SAVE, e)
             }
         }
@@ -206,11 +211,8 @@ import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
 import "../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
 import "../../../../java/io/DataInputStream" for DataInputStream
 import "../../../../java/io/DataOutputStream" for DataOutputStream
-import "../../../../javax/microedition/rms/RecordEnumeration" for RecordEnumeration
 import "../../../../javax/microedition/rms/RecordStore" for RecordStore
-import "../../../../javax/microedition/rms/RecordStoreException" for RecordStoreException
 import "../../../../org/allbinary/TsUtil" for TsUtil
-import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/game/configuration/persistance/NullRecordComparator" for NullRecordComparator
 import "../../../../org/allbinary/game/configuration/persistance/NullRecordFilter" for NullRecordFilter
 import "../../../../org/allbinary/game/configuration/persistance/NullRecordStore" for NullRecordStore
@@ -220,10 +222,7 @@ import "../../../../org/allbinary/logic/java/exception/ExceptionUtil" for Except
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../org/allbinary/persistance/PlatformRecordIdUtil" for PlatformRecordIdUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../java/lang/Integer" for Integer
 

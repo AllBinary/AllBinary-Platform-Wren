@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DrawStringUtil is JObject {
+  javaClassName { "org.allbinary.graphics.draw.DrawStringUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class DrawStringUtil is JObject {
   anchor { _anchor }
   anchor=(value) { _anchor = value }
 
-  initFields_DrawStringUtil() {
+  initZeroes_DrawStringUtil() {
     _EMPTY_STRING = null
     _anchor = 0
+  }
+  initFields_DrawStringUtil() {
         _EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
         _anchor = Anchor.TOP_LEFT
   }
 
   construct new() {
+    initZeroes_DrawStringUtil()
     super()
     initFields_DrawStringUtil()
   }
@@ -58,8 +63,8 @@ class DrawStringUtil is JObject {
             graphics.drawSubstring(string, offset, length, JR.i32(x - width), y, _anchor)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
-            PreLogUtil.put(StringMaker.new().append("Exception: stringLength: ").appendint(JR.length(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length).toString(), this, "drawCenterString")
+            var e = JR.caught(jerror0)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append("Exception: stringLength: ").appendint(JR.length(string)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), this, "drawCenterString")
         }
     }
     
@@ -113,7 +118,6 @@ return jold
     }
 }
 
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/graphics/Anchor" for Anchor
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker

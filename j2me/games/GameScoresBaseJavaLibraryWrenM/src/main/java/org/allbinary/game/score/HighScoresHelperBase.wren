@@ -18,19 +18,24 @@
 import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 class HighScoresHelperBase is JObject {
+  javaClassName { "org.allbinary.game.score.HighScoresHelperBase" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   highScoresArrayP { _highScoresArrayP }
   highScoresArrayP=(value) { _highScoresArrayP = value }
 
-  initFields_HighScoresHelperBase() {
+  initZeroes_HighScoresHelperBase() {
     _logUtil = null
     _highScoresArrayP = null
+  }
+  initFields_HighScoresHelperBase() {
         _logUtil = LogUtil.getInstance()
         _highScoresArrayP = LastFetchHighScoresFactory.getInstance().highScoresArray
   }
 
   construct new() {
+    initZeroes_HighScoresHelperBase()
     super()
     initFields_HighScoresHelperBase()
   }
@@ -39,7 +44,7 @@ class HighScoresHelperBase is JObject {
     setHighScoresArray(highScoresArrayP) {
         if ((highScoresArrayP != null)) {
             var commonStrings = CommonStrings.getInstance()
-            _logUtil.putF(StringMaker.new().append(commonStrings.START).appendint(highScoresArrayP.count).toString(), this, "setHighScoresArray")
+            _logUtil.putF(JR.objectString(StringMaker.new().append(commonStrings.START).appendint(highScoresArrayP.count)), this, "setHighScoresArray")
         } else {
             var commonStrings = CommonStrings.getInstance()
             _logUtil.putF(commonStrings.START, this, "setHighScoresArray")
@@ -79,8 +84,6 @@ class HighScoresHelperBase is JObject {
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./HighScoresHelperBaseInterface" for HighScoresHelperBaseInterface
 import "./LastFetchHighScoresFactory" for LastFetchHighScoresFactory
-import "./HighScores" for HighScores
 import "./NullHighScoresSingletonFactory" for NullHighScoresSingletonFactory
 

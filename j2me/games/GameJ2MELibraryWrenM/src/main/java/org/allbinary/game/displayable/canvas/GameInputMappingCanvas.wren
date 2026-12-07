@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./GameCommandCanvas" for GameCommandCanvas
 
 class GameInputMappingCanvas is GameCommandCanvas {
+  javaClassName { "org.allbinary.game.displayable.canvas.GameInputMappingCanvas" }
+
     static NAME { "GameInputMappingCanvas" }
     static DISPLAY {
     if (__DISPLAY_set == null) {
@@ -42,6 +44,112 @@ class GameInputMappingCanvas is GameCommandCanvas {
     __DEFAULT_set = true
     __DEFAULT = value
   }
+  static id { GameCommandCanvas.id }
+  static id=(v) { GameCommandCanvas.id = v }
+  static UP { GameCommandCanvas.UP }
+  static UP=(v) { GameCommandCanvas.UP = v }
+  static DOWN { GameCommandCanvas.DOWN }
+  static DOWN=(v) { GameCommandCanvas.DOWN = v }
+  static LEFT { GameCommandCanvas.LEFT }
+  static LEFT=(v) { GameCommandCanvas.LEFT = v }
+  static RIGHT { GameCommandCanvas.RIGHT }
+  static RIGHT=(v) { GameCommandCanvas.RIGHT = v }
+  static FIRE { GameCommandCanvas.FIRE }
+  static FIRE=(v) { GameCommandCanvas.FIRE = v }
+  static GAME_A { GameCommandCanvas.GAME_A }
+  static GAME_A=(v) { GameCommandCanvas.GAME_A = v }
+  static GAME_B { GameCommandCanvas.GAME_B }
+  static GAME_B=(v) { GameCommandCanvas.GAME_B = v }
+  static GAME_C { GameCommandCanvas.GAME_C }
+  static GAME_C=(v) { GameCommandCanvas.GAME_C = v }
+  static GAME_D { GameCommandCanvas.GAME_D }
+  static GAME_D=(v) { GameCommandCanvas.GAME_D = v }
+  static KEY_NUM0 { GameCommandCanvas.KEY_NUM0 }
+  static KEY_NUM0=(v) { GameCommandCanvas.KEY_NUM0 = v }
+  static KEY_NUM1 { GameCommandCanvas.KEY_NUM1 }
+  static KEY_NUM1=(v) { GameCommandCanvas.KEY_NUM1 = v }
+  static KEY_NUM2 { GameCommandCanvas.KEY_NUM2 }
+  static KEY_NUM2=(v) { GameCommandCanvas.KEY_NUM2 = v }
+  static KEY_NUM3 { GameCommandCanvas.KEY_NUM3 }
+  static KEY_NUM3=(v) { GameCommandCanvas.KEY_NUM3 = v }
+  static KEY_NUM4 { GameCommandCanvas.KEY_NUM4 }
+  static KEY_NUM4=(v) { GameCommandCanvas.KEY_NUM4 = v }
+  static KEY_NUM5 { GameCommandCanvas.KEY_NUM5 }
+  static KEY_NUM5=(v) { GameCommandCanvas.KEY_NUM5 = v }
+  static KEY_NUM6 { GameCommandCanvas.KEY_NUM6 }
+  static KEY_NUM6=(v) { GameCommandCanvas.KEY_NUM6 = v }
+  static KEY_NUM7 { GameCommandCanvas.KEY_NUM7 }
+  static KEY_NUM7=(v) { GameCommandCanvas.KEY_NUM7 = v }
+  static KEY_NUM8 { GameCommandCanvas.KEY_NUM8 }
+  static KEY_NUM8=(v) { GameCommandCanvas.KEY_NUM8 = v }
+  static KEY_NUM9 { GameCommandCanvas.KEY_NUM9 }
+  static KEY_NUM9=(v) { GameCommandCanvas.KEY_NUM9 = v }
+  static KEY_STAR { GameCommandCanvas.KEY_STAR }
+  static KEY_STAR=(v) { GameCommandCanvas.KEY_STAR = v }
+  static KEY_POUND { GameCommandCanvas.KEY_POUND }
+  static KEY_POUND=(v) { GameCommandCanvas.KEY_POUND = v }
+  static TYPE { GameCommandCanvas.TYPE }
+  static TYPE=(v) { GameCommandCanvas.TYPE = v }
+  static TOOLTIP_LIMIT { GameCommandCanvas.TOOLTIP_LIMIT }
+  static TOOLTIP_LIMIT=(v) { GameCommandCanvas.TOOLTIP_LIMIT = v }
+  static DISPOSED { GameCommandCanvas.DISPOSED }
+  static DISPOSED=(v) { GameCommandCanvas.DISPOSED = v }
+  static CANVAS { GameCommandCanvas.CANVAS }
+  static CANVAS=(v) { GameCommandCanvas.CANVAS = v }
+  static KEYED_DATA { GameCommandCanvas.KEYED_DATA }
+  static KEYED_DATA=(v) { GameCommandCanvas.KEYED_DATA = v }
+  static DISABLED { GameCommandCanvas.DISABLED }
+  static DISABLED=(v) { GameCommandCanvas.DISABLED = v }
+  static HIDDEN { GameCommandCanvas.HIDDEN }
+  static HIDDEN=(v) { GameCommandCanvas.HIDDEN = v }
+  static LAYOUT_NEEDED { GameCommandCanvas.LAYOUT_NEEDED }
+  static LAYOUT_NEEDED=(v) { GameCommandCanvas.LAYOUT_NEEDED = v }
+  static LAYOUT_CHANGED { GameCommandCanvas.LAYOUT_CHANGED }
+  static LAYOUT_CHANGED=(v) { GameCommandCanvas.LAYOUT_CHANGED = v }
+  static LAYOUT_CHILD { GameCommandCanvas.LAYOUT_CHILD }
+  static LAYOUT_CHILD=(v) { GameCommandCanvas.LAYOUT_CHILD = v }
+  static THEME_BACKGROUND { GameCommandCanvas.THEME_BACKGROUND }
+  static THEME_BACKGROUND=(v) { GameCommandCanvas.THEME_BACKGROUND = v }
+  static DRAW_BACKGROUND { GameCommandCanvas.DRAW_BACKGROUND }
+  static DRAW_BACKGROUND=(v) { GameCommandCanvas.DRAW_BACKGROUND = v }
+  static PARENT_BACKGROUND { GameCommandCanvas.PARENT_BACKGROUND }
+  static PARENT_BACKGROUND=(v) { GameCommandCanvas.PARENT_BACKGROUND = v }
+  static RELEASED { GameCommandCanvas.RELEASED }
+  static RELEASED=(v) { GameCommandCanvas.RELEASED = v }
+  static DISPOSE_SENT { GameCommandCanvas.DISPOSE_SENT }
+  static DISPOSE_SENT=(v) { GameCommandCanvas.DISPOSE_SENT = v }
+  static TRACK_MOUSE { GameCommandCanvas.TRACK_MOUSE }
+  static TRACK_MOUSE=(v) { GameCommandCanvas.TRACK_MOUSE = v }
+  static FOREIGN_HANDLE { GameCommandCanvas.FOREIGN_HANDLE }
+  static FOREIGN_HANDLE=(v) { GameCommandCanvas.FOREIGN_HANDLE = v }
+  static DRAG_DETECT { GameCommandCanvas.DRAG_DETECT }
+  static DRAG_DETECT=(v) { GameCommandCanvas.DRAG_DETECT = v }
+  static MOVE_OCCURRED { GameCommandCanvas.MOVE_OCCURRED }
+  static MOVE_OCCURRED=(v) { GameCommandCanvas.MOVE_OCCURRED = v }
+  static MOVE_DEFERRED { GameCommandCanvas.MOVE_DEFERRED }
+  static MOVE_DEFERRED=(v) { GameCommandCanvas.MOVE_DEFERRED = v }
+  static RESIZE_OCCURRED { GameCommandCanvas.RESIZE_OCCURRED }
+  static RESIZE_OCCURRED=(v) { GameCommandCanvas.RESIZE_OCCURRED = v }
+  static RESIZE_DEFERRED { GameCommandCanvas.RESIZE_DEFERRED }
+  static RESIZE_DEFERRED=(v) { GameCommandCanvas.RESIZE_DEFERRED = v }
+  static IGNORE_WM_CHANGEUISTATE { GameCommandCanvas.IGNORE_WM_CHANGEUISTATE }
+  static IGNORE_WM_CHANGEUISTATE=(v) { GameCommandCanvas.IGNORE_WM_CHANGEUISTATE = v }
+  static SKIN_NEEDED { GameCommandCanvas.SKIN_NEEDED }
+  static SKIN_NEEDED=(v) { GameCommandCanvas.SKIN_NEEDED = v }
+  static DEFAULT_WIDTH { GameCommandCanvas.DEFAULT_WIDTH }
+  static DEFAULT_WIDTH=(v) { GameCommandCanvas.DEFAULT_WIDTH = v }
+  static DEFAULT_HEIGHT { GameCommandCanvas.DEFAULT_HEIGHT }
+  static DEFAULT_HEIGHT=(v) { GameCommandCanvas.DEFAULT_HEIGHT = v }
+  static LRE { GameCommandCanvas.LRE }
+  static LRE=(v) { GameCommandCanvas.LRE = v }
+  static RLE { GameCommandCanvas.RLE }
+  static RLE=(v) { GameCommandCanvas.RLE = v }
+  static MAJOR { GameCommandCanvas.MAJOR }
+  static MAJOR=(v) { GameCommandCanvas.MAJOR = v }
+  static MINOR { GameCommandCanvas.MINOR }
+  static MINOR=(v) { GameCommandCanvas.MINOR = v }
+  static isMouseButtonDown { GameCommandCanvas.isMouseButtonDown }
+  static isMouseButtonDown=(v) { GameCommandCanvas.isMouseButtonDown = v }
   paintable { _paintable }
   paintable=(value) { _paintable = value }
   helpPaintable { _helpPaintable }
@@ -61,7 +169,7 @@ class GameInputMappingCanvas is GameCommandCanvas {
   inputFactory { _inputFactory }
   inputFactory=(value) { _inputFactory = value }
 
-  initFields_GameInputMappingCanvas() {
+  initZeroes_GameInputMappingCanvas() {
     _paintable = null
     _helpPaintable = null
     _colorFillPaintable = null
@@ -71,6 +179,8 @@ class GameInputMappingCanvas is GameCommandCanvas {
     _selectedGameKey = null
     _selectedInput = null
     _inputFactory = null
+  }
+  initFields_GameInputMappingCanvas() {
         
         
         
@@ -82,8 +192,8 @@ class GameInputMappingCanvas is GameCommandCanvas {
         _inputFactory = InputFactory.getInstance()
   }
     
-
     construct new(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable) {
+    initZeroes_GameInputMappingCanvas()
         super(commandListener, GameInputMappingCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor())
         initFields_GameInputMappingCanvas()
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
@@ -139,13 +249,13 @@ class GameInputMappingCanvas is GameCommandCanvas {
 
     addGameKey(keyCode, repeated) {
         var jerror0 = Fiber.new {
-            this.logUtil.putF(StringMaker.new().append("Raw Device Key Code: ").append(Integer.toHexString(keyCode)).toString(), this, this.gameInputStrings.ADD_KEY_EVENT)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append("Raw Device Key Code: ").append(Integer.toHexString(keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT)
             var gameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this, keyCode)
             var input = _inputFactory.getInstanceById(keyCode)
             this.processInputMapping(gameKey, input)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put("Key Event Error", this, this.gameInputStrings.ADD_KEY_EVENT, e)
         }
     }
@@ -157,7 +267,7 @@ class GameInputMappingCanvas is GameCommandCanvas {
         stringBuffer.append(this.stringUtil.toString(gameKey))
         stringBuffer.append(" Input: ")
         stringBuffer.append(this.stringUtil.toString(input))
-        this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.PROCESS)
+        this.logUtil.putF(JR.objectString(stringBuffer), this, this.commonStrings.PROCESS)
         if ((_selectedGameKey != _NONE)) {
             this.gameActionCrud(gameKey, input)
         } else {
@@ -167,7 +277,7 @@ class GameInputMappingCanvas is GameCommandCanvas {
     
 
     setSelectedAction(gameKey) {
-        this.logUtil.putF(StringMaker.new().append("Selected GameKey: ").append(this.stringUtil.toString(gameKey)).toString(), this, "setSelectedAction")
+        this.logUtil.putF(JR.objectString(StringMaker.new().append("Selected GameKey: ").append(this.stringUtil.toString(gameKey))), this, "setSelectedAction")
         _selectedGameKey = gameKey
         _selectedInput = _NONE
         _helpPaintable.update(_selectedGameKey, _selectedInput)
@@ -181,12 +291,12 @@ class GameInputMappingCanvas is GameCommandCanvas {
         stringBuffer.append(this.stringUtil.toString(_selectedGameKey))
         stringBuffer.append(" Input: ")
         stringBuffer.append(this.stringUtil.toString(_selectedInput))
-        this.logUtil.putF(stringBuffer.toString(), this, "gameActionCrud")
+        this.logUtil.putF(JR.objectString(stringBuffer), this, "gameActionCrud")
         if ((_selectedInput == _NONE)) {
             var list = _inputMapping.getInputMapping().getMappedInput(_selectedGameKey)
             var isInputAlreadyMappedToSelectedAction = list.contains(input)
             if (isInputAlreadyMappedToSelectedAction) {
-                this.logUtil.putF(StringMaker.new().append("Already Mapped Input: ").append(this.stringUtil.toString(input)).toString(), this, "gameActionCrud")
+                this.logUtil.putF(JR.objectString(StringMaker.new().append("Already Mapped Input: ").append(this.stringUtil.toString(input))), this, "gameActionCrud")
                 _selectedInput = input
                 _helpPaintable.update(_selectedGameKey, _selectedInput)
                 this.repaintBehavior.onChangeRepaint(this)
@@ -211,7 +321,7 @@ class GameInputMappingCanvas is GameCommandCanvas {
             stringBuffer.append(this.stringUtil.toString(_selectedGameKey))
             stringBuffer.append(" Input: ")
             stringBuffer.append(this.stringUtil.toString(_selectedInput))
-            this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+            this.logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
             _inputMapping.getInputMapping().add(_selectedGameKey, input)
             _selectedInput = input
             this.update()
@@ -232,7 +342,7 @@ class GameInputMappingCanvas is GameCommandCanvas {
             stringBuffer.append(this.stringUtil.toString(_selectedGameKey))
             stringBuffer.append(" Input: ")
             stringBuffer.append(this.stringUtil.toString(_selectedInput))
-            this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+            this.logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
             _inputMapping.getInputMapping().remove(_selectedGameKey, _selectedInput)
             _selectedInput = _NONE
             this.update()
@@ -265,26 +375,16 @@ class GameInputMappingCanvas is GameCommandCanvas {
 }
 
 import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../../org/allbinary/game/input/GameKey" for GameKey
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
 import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/InputFactory" for InputFactory
 import "../../../../../org/allbinary/game/input/PlatformInputMappingFactory" for PlatformInputMappingFactory
-import "../../../../../org/allbinary/game/input/mapping/InputMappingInterface" for InputMappingInterface
-import "../../../../../org/allbinary/game/input/mapping/PersistentInputMapping" for PersistentInputMapping
-import "../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
-import "../../../../../org/allbinary/game/paint/ColorFillBasePaintable" for ColorFillBasePaintable
 import "../../../../../org/allbinary/game/paint/ColorFillPaintableFactory" for ColorFillPaintableFactory
-import "../../../../../org/allbinary/game/paint/help/HelpPaintable" for HelpPaintable
-import "../../../../../org/allbinary/game/paint/help/InputMappingHelpPaintable" for InputMappingHelpPaintable
 import "../../../../../org/allbinary/graphics/paint/ProcessPaintable" for ProcessPaintable
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../java/lang/Integer" for Integer
 import "./GameInputMappingInstructionsCanvas" for GameInputMappingInstructionsCanvas
 

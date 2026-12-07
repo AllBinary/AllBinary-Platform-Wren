@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class AbPath is JObject {
+  javaClassName { "org.allbinary.logic.io.path.AbPath" }
+
     static NETWORK_SEP { ":/" }
   commonSeps { _commonSeps }
   commonSeps=(value) { _commonSeps = value }
@@ -38,7 +40,7 @@ class AbPath is JObject {
   numberOfSeps { _numberOfSeps }
   numberOfSeps=(value) { _numberOfSeps = value }
 
-  initFields_AbPath() {
+  initZeroes_AbPath() {
     _commonSeps = null
     _abPathData = null
     _abPathUtil = null
@@ -48,6 +50,8 @@ class AbPath is JObject {
     _nameP = null
     _hasSchemaP = false
     _numberOfSeps = 0
+  }
+  initFields_AbPath() {
         _commonSeps = CommonSeps.getInstance()
         _abPathData = AbPathData.getInstance()
         _abPathUtil = PathUtil.getInstance()
@@ -63,18 +67,19 @@ class AbPath is JObject {
     static createAbPath() {
         var jerror0 = Fiber.new {
             var EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-            return AbPath.new(EMPTY_STRING, EMPTY_STRING)
+            return JR.methodReturn(AbPath.new(EMPTY_STRING, EMPTY_STRING))
         }.try()
-        if (jerror0 != null) {
-            var ex = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var ex = JR.caught(jerror0)
             Fiber.abort(JR.exception("RuntimeException", ""))
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
-
     construct new(aPath, name) {
-    super()
-    initFields_AbPath()
+    initZeroes_AbPath()
+        super()
+        initFields_AbPath()
         var stringValidationUtil = StringValidationUtil.getInstance()
         if (!stringValidationUtil.isEmpty(aPath)) {
             _schema = this.getSchema(aPath)
@@ -153,7 +158,7 @@ class AbPath is JObject {
         }
         stringBuffer.append(this.getPath())
         stringBuffer.append(_nameP)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -166,9 +171,9 @@ class AbPath is JObject {
             stringBuffer.append(filePathData.PATH_START)
             stringBuffer.append(FilePathUtil.adjust(this.getPath()))
             stringBuffer.append(_nameP)
-            return stringBuffer.toString()
+            return JR.objectString(stringBuffer)
         } else {
-            return JR.str(FilePathUtil.adjust(this.getPath())) + _nameP
+            return JR.str(FilePathUtil.adjust(this.getPath())) + JR.str(_nameP)
         }
     }
     

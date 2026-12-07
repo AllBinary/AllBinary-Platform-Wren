@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class OnDemandLoader is JObject {
+  javaClassName { "org.allbinary.game.layer.resources.OnDemandLoader" }
+
   onDemandResourcesFactory { _onDemandResourcesFactory }
   onDemandResourcesFactory=(value) { _onDemandResourcesFactory = value }
   gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory { _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory }
@@ -25,19 +27,21 @@ class OnDemandLoader is JObject {
   resourceAnimationInterfaceFactoryInterfaceFactory { _resourceAnimationInterfaceFactoryInterfaceFactory }
   resourceAnimationInterfaceFactoryInterfaceFactory=(value) { _resourceAnimationInterfaceFactoryInterfaceFactory = value }
 
-  initFields_OnDemandLoader() {
+  initZeroes_OnDemandLoader() {
     _onDemandResourcesFactory = null
     _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = null
     _resourceAnimationInterfaceFactoryInterfaceFactory = null
+  }
+  initFields_OnDemandLoader() {
         
         
         
   }
     
-
     construct new(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory) {
-    super()
-    initFields_OnDemandLoader()
+    initZeroes_OnDemandLoader()
+        super()
+        initFields_OnDemandLoader()
         _onDemandResourcesFactory = onDemandResourcesFactory
         _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
         _resourceAnimationInterfaceFactoryInterfaceFactory = resourceAnimationInterfaceFactoryInterfaceFactory
@@ -85,7 +89,7 @@ return onDemandIndex
         var portion = 120
         var index = 0
         var onDemandArray = layerPlacementInterfaceBasicArrayListFactoryInterface.getOnDemandResources()
-        PreLogUtil.put(StringMaker.new().append(commonStrings.START).appendint(onDemandArray.count).toString(), this, "initLevel")
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(commonStrings.START).appendint(onDemandArray.count)), this, "initLevel")
         var onDemandResources = null
         if (true) {
             var onDemandIndex = onDemandArray.count
@@ -105,16 +109,11 @@ return onDemandIndex
     }
 }
 
-import "../../../../../org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory" for BaseResourceAnimationInterfaceFactoryInterfaceFactory
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/configuration/feature/MainFeatureFactory" for MainFeatureFactory
-import "../../../../../org/allbinary/game/layer/GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory" for GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
-import "../../../../../org/allbinary/game/layer/LayerPlacementInterfaceBasicArrayListFactoryInterface" for LayerPlacementInterfaceBasicArrayListFactoryInterface
 import "../../../../../org/allbinary/game/resource/ResourceLoadingLevelFactory" for ResourceLoadingLevelFactory
-import "../../../../../org/allbinary/image/ImageCache" for ImageCache
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./OnDemandResourcesFactory" for OnDemandResourcesFactory
 import "./OnDemandResources" for OnDemandResources
 

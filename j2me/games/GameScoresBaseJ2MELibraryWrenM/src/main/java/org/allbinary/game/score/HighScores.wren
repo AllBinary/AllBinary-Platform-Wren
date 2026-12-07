@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class HighScores is JObject {
+  javaClassName { "org.allbinary.game.score.HighScores" }
+
   orderedHighScoresList { _orderedHighScoresList }
   orderedHighScoresList=(value) { _orderedHighScoresList = value }
   name { _name }
@@ -29,12 +31,14 @@ class HighScores is JObject {
   columnTwoHeading { _columnTwoHeading }
   columnTwoHeading=(value) { _columnTwoHeading = value }
 
-  initFields_HighScores() {
+  initZeroes_HighScores() {
     _orderedHighScoresList = null
     _name = null
     _heading = null
     _columnOneHeading = null
     _columnTwoHeading = null
+  }
+  initFields_HighScores() {
         _orderedHighScoresList = BasicArrayListD.new()
         
         
@@ -42,10 +46,10 @@ class HighScores is JObject {
         
   }
     
-
     construct new(name, heading, columnTwoHeading) {
-    super()
-    initFields_HighScores()
+    initZeroes_HighScores()
+        super()
+        initFields_HighScores()
         _name = name
         _heading = heading
         _columnTwoHeading = columnTwoHeading
@@ -104,15 +108,12 @@ class HighScores is JObject {
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(CommonLabels.getInstance().TOTAL_LABEL)
         stringBuffer.appendint(_orderedHighScoresList.size())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./HighScoresInterface" for HighScoresInterface
-import "./HighScore" for HighScore
 

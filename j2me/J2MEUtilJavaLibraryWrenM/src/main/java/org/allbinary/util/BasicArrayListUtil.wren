@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class BasicArrayListUtil is JObject {
+  javaClassName { "org.allbinary.util.BasicArrayListUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,16 +38,19 @@ class BasicArrayListUtil is JObject {
   immutableInstance { _immutableInstance }
   immutableInstance=(value) { _immutableInstance = value }
 
-  initFields_BasicArrayListUtil() {
+  initZeroes_BasicArrayListUtil() {
     _NULL_ARRAY_OF_ARRAY = null
     _myRandomFactory = null
     _immutableInstance = null
+  }
+  initFields_BasicArrayListUtil() {
         _NULL_ARRAY_OF_ARRAY = JR.listOf(0, Fn.new { List.filled(0, null) })
         _myRandomFactory = MyRandomFactory.getInstance()
         _immutableInstance = ImmutableBasicArrayList.new("Immutable", 0)
   }
 
   construct new() {
+    initZeroes_BasicArrayListUtil()
     super()
     initFields_BasicArrayListUtil()
   }
@@ -110,7 +115,7 @@ class BasicArrayListUtil is JObject {
             stringBuffer.appendint(usedList.size())
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -132,7 +137,7 @@ class BasicArrayListUtil is JObject {
         list.add(commonPhoneStrings.EIGHT)
         list.add(commonPhoneStrings.NINE)
         BasicArrayListUtil.getInstance().reverse(list)
-        System.print(list.toString())
+        System.print(JR.str(JR.objectString(list)))
     }
 }
 
@@ -140,8 +145,6 @@ import "../../../org/allbinary/game/rand/MyRandomFactory" for MyRandomFactory
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonPhoneStrings" for CommonPhoneStrings
-import "../../../java/lang/System" for JSystem
-import "./BasicArrayList" for BasicArrayList
 import "./ImmutableBasicArrayList" for ImmutableBasicArrayList
 import "./BasicArrayListD" for BasicArrayListD
 

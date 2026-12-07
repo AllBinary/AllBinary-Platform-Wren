@@ -19,6 +19,10 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/midlet/ProgressMidlet" for ProgressMidlet
 
 class GameMidlet is ProgressMidlet {
+  javaClassName { "org.allbinary.game.midlet.GameMidlet" }
+
+  static NULL_ALLBINARY_MIDLET { ProgressMidlet.NULL_ALLBINARY_MIDLET }
+  static NULL_ALLBINARY_MIDLET=(v) { ProgressMidlet.NULL_ALLBINARY_MIDLET = v }
   enumerationUtil { _enumerationUtil }
   enumerationUtil=(value) { _enumerationUtil = value }
   basicColorFactory { _basicColorFactory }
@@ -76,7 +80,7 @@ class GameMidlet is ProgressMidlet {
   startedBefore { _startedBefore }
   startedBefore=(value) { _startedBefore = value }
 
-  initFields_GameMidlet() {
+  initZeroes_GameMidlet() {
     _enumerationUtil = null
     _basicColorFactory = null
     _features = null
@@ -105,6 +109,8 @@ class GameMidlet is ProgressMidlet {
     _isFullScreen = false
     _resized = false
     _startedBefore = false
+  }
+  initFields_GameMidlet() {
         _enumerationUtil = EnumerationUtil.getInstance()
         _basicColorFactory = BasicColorFactory.getInstance()
         _features = Features.getInstance()
@@ -118,7 +124,7 @@ class GameMidlet is ProgressMidlet {
         _COMMAND_NAME = "command Name/Label: "
         _NO_COMMAND = "No Command"
         _NO_DISPLAYABLE = "No Displayable"
-        _COMMAND_ACTION = StringMaker.new().append("GameMidlet::").append(_midletStrings.COMMAND_ACTION).toString()
+        _COMMAND_ACTION = JR.objectString(StringMaker.new().append("GameMidlet::").append(_midletStrings.COMMAND_ACTION))
         _PAUSE_APP_BACKGROUND = "pauseAppBackground"
         _UN_PAUSE_APP_BACKGROUND = "unPauseAppBackground"
         _aboutCommandProcessor = AboutCommandProcessor.getInstance()
@@ -130,13 +136,13 @@ class GameMidlet is ProgressMidlet {
         _allbinaryGameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE
         _thread = NullThread.NULL_THREAD
         
-        _isFullScreen = false
-        _resized = false
+        
+        
         _startedBefore = false
   }
     
-
     construct new(clientInformationFactory) {
+    initZeroes_GameMidlet()
         super(clientInformationFactory)
         initFields_GameMidlet()
         SmallIntegerSingletonFactory.getInstance().initWithRange(0x291, 6)
@@ -226,7 +232,7 @@ class GameMidlet is ProgressMidlet {
     destroyApp(unconditional) {
         var METHOD_NAME = "GameMidlet::destroyApp"
         var jerror0 = Fiber.new {
-            PreLogUtil.put(GameStatisticsFactory.getInstance().toString(), this, METHOD_NAME)
+            PreLogUtil.put(JR.objectString(GameStatisticsFactory.getInstance()), this, METHOD_NAME)
             var gameAdState = _gameAdStateFactory.getCurrentInstance()
             gameAdState.getAdvertisements().stopAll()
             if (!this.isDestroyed()) {
@@ -240,7 +246,7 @@ class GameMidlet is ProgressMidlet {
             PreLogUtil.put(this.commonStrings.END, this, METHOD_NAME)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, METHOD_NAME, e)
         }
         this.logUtil.putF(this.commonStrings.END, this, METHOD_NAME)
@@ -267,7 +273,7 @@ class GameMidlet is ProgressMidlet {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "startApp", e)
             this.destroyApp(false)
             this.notifyDestroyed()
@@ -279,13 +285,13 @@ class GameMidlet is ProgressMidlet {
         var jerror2 = Fiber.new {
             var displayableAsString = _NO_DISPLAYABLE
             if ((displayable != null)) {
-                displayableAsString = displayable.toString()
+                displayableAsString = JR.objectString(displayable)
             }
             var label = _NO_COMMAND
             if ((command != null)) {
                 label = command.getLabel()
             }
-            PreLogUtil.put(StringMaker.new().append(_COMMAND_NAME).append(label).append(_DISPLAYABLE).append(displayableAsString).toString(), this, _COMMAND_ACTION)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append(_COMMAND_NAME).append(label).append(_DISPLAYABLE).append(displayableAsString)), this, _COMMAND_ACTION)
             var gameCommandsFactory = GameCommandsFactory.getInstance()
             var allbinaryGameCanvasRunnableInterface = _allbinaryGameCanvasRunnableInterface
             var gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface
@@ -430,7 +436,7 @@ class GameMidlet is ProgressMidlet {
                 stringBuffer.appendboolean(_fullScreenUtil.isScreenChange(_isFullScreen))
                 stringBuffer.append(" isResized: ")
                 stringBuffer.appendboolean(this.isResized())
-                PreLogUtil.put(stringBuffer.toString(), this, _COMMAND_ACTION)
+                PreLogUtil.put(JR.objectString(stringBuffer), this, _COMMAND_ACTION)
                 if ((this.isResized() || _fullScreenUtil.isScreenChange(_isFullScreen))) {
                     this.updateFullScreen()
                 }
@@ -455,9 +461,9 @@ class GameMidlet is ProgressMidlet {
                     this.setStartStateHashtable(keyValuePersistance.get(index))
                     var menuListener = this.getLoadGameForm()
                     menuListener.close()
-                    PreLogUtil.put(BasicMotionGesturesHandler.getInstance().toString(), this, _COMMAND_ACTION)
+                    PreLogUtil.put(JR.objectString(BasicMotionGesturesHandler.getInstance()), this, _COMMAND_ACTION)
                     this.commandAction(gameCommandsFactory.START_COMMAND, NullCanvas.NULL_CANVAS)
-                    PreLogUtil.put(BasicMotionGesturesHandler.getInstance().toString(), this, _COMMAND_ACTION)
+                    PreLogUtil.put(JR.objectString(BasicMotionGesturesHandler.getInstance()), this, _COMMAND_ACTION)
                 }
             } else if ((command == gameCommandsFactory.DELETE_FILE)) {
                 var loadGameForm = this.getLoadGameForm()
@@ -501,8 +507,8 @@ class GameMidlet is ProgressMidlet {
             }
         }.try()
         if (jerror2 != null) {
-            var e = jerror2
-            this.logUtil.put(StringMaker.new().append(this.commonStrings.EXCEPTION_LABEL).append(command.getLabel()).toString(), this, _midletStrings.COMMAND_ACTION, e)
+            var e = JR.caught(jerror2)
+            this.logUtil.put(JR.objectString(StringMaker.new().append(this.commonStrings.EXCEPTION_LABEL).append(command.getLabel())), this, _midletStrings.COMMAND_ACTION, e)
             if ((command != GameCommandsFactory.getInstance().EXIT_COMMAND)) {
                 this.exitProgress(false)
             }
@@ -554,7 +560,7 @@ class GameMidlet is ProgressMidlet {
     startGameCanvasRunnableInterface() {
         var threadFactoryUtil = ThreadFactoryUtil.getInstance()
         _thread = threadFactoryUtil.getInstanceGameCanvasRunnable(_allbinaryGameCanvasRunnableInterface)
-        this.logUtil.putF(StringMaker.new().append("Thread Priority: ").appendint(JR.i32(_thread.getPriority())).toString(), this, "startGameCanvasRunnableInterface")
+        this.logUtil.putF(JR.objectString(StringMaker.new().append("Thread Priority: ").appendint(_thread.getPriority())), this, "startGameCanvasRunnableInterface")
         _allbinaryGameCanvasRunnableInterface.setThread(_thread)
         threadFactoryUtil.start(_thread)
     }
@@ -567,7 +573,7 @@ class GameMidlet is ProgressMidlet {
         GameEventHandlerUtil.removeAllListeners()
         var gameCanvasRunnableInterface = _allbinaryGameCanvasRunnableInterface
         if ((gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)) {
-            this.logUtil.putF(StringMaker.new().append("Set Running False: ").append(gameCanvasRunnableInterface.toString()).toString(), this, _gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append("Set Running False: ").append(JR.objectString(gameCanvasRunnableInterface))), this, _gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
             gameCanvasRunnableInterface.setRunning(false)
         } else {
             this.logUtil.putF("StopGame - Could Not Stop", this, _gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
@@ -663,21 +669,16 @@ class GameMidlet is ProgressMidlet {
     }
 }
 
-import "../../../../java/util/Enumeration" for Enumeration
 import "../../../../javax/microedition/lcdui/Canvas" for Canvas
 import "../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../../javax/microedition/lcdui/Displayable" for Displayable
 import "../../../../javax/microedition/lcdui/NullCanvas" for NullCanvas
-import "../../../../javax/microedition/midlet/MIDletStateChangeException" for MIDletStateChangeException
 import "../../../../org/allbinary/J2MEUtil" for J2MEUtil
 import "../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../org/allbinary/business/advertisement/GameAdStateFactory" for GameAdStateFactory
 import "../../../../org/allbinary/canvas/FullScreenUtil" for FullScreenUtil
 import "../../../../org/allbinary/canvas/GameStatisticsFactory" for GameStatisticsFactory
 import "../../../../org/allbinary/debug/DebugFactory" for DebugFactory
-import "../../../../org/allbinary/debug/DebugInterface" for DebugInterface
-import "../../../../org/allbinary/game/GameAdState" for GameAdState
 import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/game/GameMode" for GameMode
 import "../../../../org/allbinary/game/GameStrings" for GameStrings
@@ -696,20 +697,16 @@ import "../../../../org/allbinary/game/configuration/feature/Features" for Featu
 import "../../../../org/allbinary/game/configuration/feature/GameFeatureFormUtil" for GameFeatureFormUtil
 import "../../../../org/allbinary/game/configuration/feature/MainFeatureFactory" for MainFeatureFactory
 import "../../../../org/allbinary/game/configuration/persistance/GamePersistanceSingleton" for GamePersistanceSingleton
-import "../../../../org/allbinary/game/configuration/persistance/KeyValuePersistance" for KeyValuePersistance
-import "../../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas" for AllBinaryGameCanvas
 import "../../../../org/allbinary/game/displayable/canvas/BasicPaintablesCanvas" for BasicPaintablesCanvas
 import "../../../../org/allbinary/game/displayable/canvas/DemoCanvas" for DemoCanvas
 import "../../../../org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface" for GameCanvasRunnableInterface
 import "../../../../org/allbinary/game/displayable/canvas/GameEventHandlerUtil" for GameEventHandlerUtil
 import "../../../../org/allbinary/game/displayable/canvas/GameInputMappingCanvas" for GameInputMappingCanvas
 import "../../../../org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas" for GameInputMappingInstructionsCanvas
-import "../../../../org/allbinary/game/displayable/canvas/MenuListener" for MenuListener
 import "../../../../org/allbinary/game/displayable/canvas/NullGameCanvasRunnable" for NullGameCanvasRunnable
 import "../../../../org/allbinary/game/input/TextNotificationUtil" for TextNotificationUtil
 import "../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
 import "../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler" for GameNotificationEventHandler
-import "../../../../org/allbinary/game/paint/help/HelpPaintable" for HelpPaintable
 import "../../../../org/allbinary/game/score/HighScoreCommands" for HighScoreCommands
 import "../../../../org/allbinary/game/score/HighScoreCommandsFactory" for HighScoreCommandsFactory
 import "../../../../org/allbinary/game/score/displayable/HighScoreTextBox" for HighScoreTextBox
@@ -717,12 +714,10 @@ import "../../../../org/allbinary/game/score/displayable/HighScoreUtil" for High
 import "../../../../org/allbinary/game/score/displayable/HighScoresCanvas" for HighScoresCanvas
 import "../../../../org/allbinary/game/state/GameStateFactory" for GameStateFactory
 import "../../../../org/allbinary/graphics/ResizableListenerHandler" for ResizableListenerHandler
-import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../org/allbinary/graphics/color/ColorChangeEventHandler" for ColorChangeEventHandler
 import "../../../../org/allbinary/graphics/displayable/CanvasStrings" for CanvasStrings
-import "../../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
 import "../../../../org/allbinary/graphics/displayable/command/MyCommandsFactory" for MyCommandsFactory
 import "../../../../org/allbinary/graphics/displayable/screen/AboutCommandProcessor" for AboutCommandProcessor
 import "../../../../org/allbinary/graphics/displayable/screen/AboutPaintableFactory" for AboutPaintableFactory
@@ -735,11 +730,8 @@ import "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for For
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/logic/system/security/licensing/ClientInformationFactory" for ClientInformationFactory
 import "../../../../org/allbinary/logic/system/security/licensing/InApplicationPurchaseFactory" for InApplicationPurchaseFactory
-import "../../../../org/allbinary/logic/system/security/licensing/LockableFeature" for LockableFeature
 import "../../../../org/allbinary/logic/system/security/licensing/LockableFeatureFactory" for LockableFeatureFactory
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../org/allbinary/media/audio/AllBinaryMediaManager" for AllBinaryMediaManager
 import "../../../../org/allbinary/midlet/MidletStrings" for MidletStrings
@@ -747,10 +739,8 @@ import "../../../../org/allbinary/thread/NullThread" for NullThread
 import "../../../../org/allbinary/thread/ThreadFactoryUtil" for ThreadFactoryUtil
 import "../../../../org/allbinary/thread/ThreadUtil" for ThreadUtil
 import "../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/EnumerationUtil" for EnumerationUtil
 import "../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
 import "../../../../java/lang/Thread" for Thread
 import "./GameMidletStateFactory" for GameMidletStateFactory
 import "./GameMidletEventHandler" for GameMidletEventHandler

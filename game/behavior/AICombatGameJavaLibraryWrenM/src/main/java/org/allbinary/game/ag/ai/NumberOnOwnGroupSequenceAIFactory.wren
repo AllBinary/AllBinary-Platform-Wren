@@ -18,15 +18,20 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NumberOnOwnGroupSequenceAIFactory is JObject {
+  javaClassName { "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAIFactory" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_NumberOnOwnGroupSequenceAIFactory() {
+  initZeroes_NumberOnOwnGroupSequenceAIFactory() {
     _logUtil = null
+  }
+  initFields_NumberOnOwnGroupSequenceAIFactory() {
         _logUtil = LogUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_NumberOnOwnGroupSequenceAIFactory()
     super()
     initFields_NumberOnOwnGroupSequenceAIFactory()
   }
@@ -58,7 +63,7 @@ class NumberOnOwnGroupSequenceAIFactory is JObject {
         stringBuffer.appendint(artificialIntelligenceInterface.count)
         stringBuffer.append(" + 1")
         var commonStrings = CommonStrings.getInstance()
-        _logUtil.putF(stringBuffer.toString(), this, commonStrings.GET_INSTANCE)
+        _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.GET_INSTANCE)
         if ((JR.i32(artificialIntelligenceInterface.count - 1) > list.size())) {
             Fiber.abort(JR.exception("Exception", "Not enough AI properties."))
         }
@@ -82,16 +87,10 @@ class NumberOnOwnGroupSequenceAIFactory is JObject {
     }
 }
 
-import "../../../../../org/allbinary/ai/ArtificialIntelligenceInterface" for ArtificialIntelligenceInterface
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../../java/lang/Integer" for Integer
 import "./NumberInSameGroupSequence" for NumberInSameGroupSequence
 import "./NumberOnOwnGroupSequenceAI" for NumberOnOwnGroupSequenceAI
 

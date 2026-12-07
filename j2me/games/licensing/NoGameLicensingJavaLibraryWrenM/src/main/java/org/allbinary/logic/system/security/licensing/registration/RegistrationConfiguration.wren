@@ -18,6 +18,8 @@
 import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class RegistrationConfiguration is JObject {
+  javaClassName { "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -34,17 +36,19 @@ class RegistrationConfiguration is JObject {
   NAME { _NAME }
   NAME=(value) { _NAME = value }
 
-  initFields_RegistrationConfiguration() {
+  initZeroes_RegistrationConfiguration() {
     _registrationCode = null
     _NAME = null
+  }
+  initFields_RegistrationConfiguration() {
         _registrationCode = "No Registration Code"
         _NAME = "registrationid"
   }
     
-
     construct new() {
-    super()
-    initFields_RegistrationConfiguration()
+    initZeroes_RegistrationConfiguration()
+        super()
+        initFields_RegistrationConfiguration()
     }
     
 
@@ -62,7 +66,7 @@ class RegistrationConfiguration is JObject {
     
 
     toString() {
-        return StringMaker.new().append("Registration Code: ").append(this.getRegistrationCode()).toString()
+        return JR.objectString(StringMaker.new().append("Registration Code: ").append(this.getRegistrationCode()))
     }
     
 

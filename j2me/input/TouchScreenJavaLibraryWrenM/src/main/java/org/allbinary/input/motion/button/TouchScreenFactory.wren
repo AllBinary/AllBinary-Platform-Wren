@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class TouchScreenFactory is JObject {
+  javaClassName { "org.allbinary.input.motion.button.TouchScreenFactory" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -40,29 +42,31 @@ class TouchScreenFactory is JObject {
   touchScreenType { _touchScreenType }
   touchScreenType=(value) { _touchScreenType = value }
 
-  initFields_TouchScreenFactory() {
+  initZeroes_TouchScreenFactory() {
     _logUtil = null
     _touch = false
     _multiTouch = false
     _multiTouchDistinct = false
     _touchScreenType = null
+  }
+  initFields_TouchScreenFactory() {
         _logUtil = LogUtil.getInstance()
-        _touch = false
-        _multiTouch = false
-        _multiTouchDistinct = false
+        
+        
+        
         _touchScreenType = TouchScreenTypesFactory.getInstance().NOTOUCH
   }
     
-
     construct new() {
-    super()
-    initFields_TouchScreenFactory()
+    initZeroes_TouchScreenFactory()
+        super()
+        initFields_TouchScreenFactory()
         var jerror0 = Fiber.new {
             this.setTouch(true)
             this.setMultiTouch(false)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, TouchScreenFactory.SINGLETON, commonStrings.GET_INSTANCE, e)
         }
@@ -124,7 +128,7 @@ class TouchScreenFactory is JObject {
         stringBuffer.appendboolean(this.isMultiTouchDistinct())
         stringBuffer.append(" TouchScreenType: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getTouchScreenType()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

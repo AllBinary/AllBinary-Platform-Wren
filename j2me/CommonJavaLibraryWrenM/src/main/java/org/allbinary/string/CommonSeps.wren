@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class CommonSeps is JObject {
+  javaClassName { "org.allbinary.string.CommonSeps" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -82,7 +84,7 @@ class CommonSeps is JObject {
   INDENT { _INDENT }
   INDENT=(value) { _INDENT = value }
 
-  initFields_CommonSeps() {
+  initZeroes_CommonSeps() {
     _NEW_LINE = null
     _SEMICOLON = null
     _EQUALS = null
@@ -109,6 +111,8 @@ class CommonSeps is JObject {
     _QUOTE_END = null
     _COMMENT = null
     _INDENT = null
+  }
+  initFields_CommonSeps() {
         _NEW_LINE = "\n"
         _SEMICOLON = ";"
         _EQUALS = "="
@@ -117,8 +121,8 @@ class CommonSeps is JObject {
         _COLON = ":"
         _PERIOD = "."
         _UNDERSCORE = "_"
-        _COLON_SEP = StringMaker.new().append(_COLON).append(_SPACE).toString()
-        _COMMA_SEP = StringMaker.new().append(_COMMA).append(_SPACE).toString()
+        _COLON_SEP = JR.objectString(StringMaker.new().append(_COLON).append(_SPACE))
+        _COMMA_SEP = JR.objectString(StringMaker.new().append(_COMMA).append(_SPACE))
         _PARENTHESIS_OPEN = "("
         _PARENTHESIS_CLOSE = ")"
         _BRACE_OPEN = "{"
@@ -138,6 +142,7 @@ class CommonSeps is JObject {
   }
 
   construct new() {
+    initZeroes_CommonSeps()
     super()
     initFields_CommonSeps()
   }

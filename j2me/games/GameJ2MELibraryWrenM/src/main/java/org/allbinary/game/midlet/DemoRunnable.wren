@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DemoRunnable is JObject {
+  javaClassName { "org.allbinary.game.midlet.DemoRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -27,21 +29,23 @@ class DemoRunnable is JObject {
   startDemoGameMidletEvent { _startDemoGameMidletEvent }
   startDemoGameMidletEvent=(value) { _startDemoGameMidletEvent = value }
 
-  initFields_DemoRunnable() {
+  initZeroes_DemoRunnable() {
     _logUtil = null
     _commonStrings = null
     _demoGameMidlet = null
     _startDemoGameMidletEvent = null
+  }
+  initFields_DemoRunnable() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
         
   }
     
-
     construct new(demoGameMidlet) {
-    super()
-    initFields_DemoRunnable()
+    initZeroes_DemoRunnable()
+        super()
+        initFields_DemoRunnable()
         _demoGameMidlet = demoGameMidlet
         _startDemoGameMidletEvent = DemoGameMidletEvent.new(_demoGameMidlet, DemoGameMidletStateFactory.getInstance().START_DEMO)
     }
@@ -49,7 +53,7 @@ class DemoRunnable is JObject {
 
     run() {
         var jerror0 = Fiber.new {
-            _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append("GameCanvasRunnableInterface").toString(), this, _commonStrings.RUN)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).append("GameCanvasRunnableInterface")), this, _commonStrings.RUN)
             _demoGameMidlet.commandAction(MyCommandsFactory.getInstance().SET_DISPLAYABLE, ProgressCanvasFactory.getInstance())
             _demoGameMidlet.setGameCanvasRunnableInterface(_demoGameMidlet.createDemoGameCanvasRunnableInterface())
             _demoGameMidlet.demoSetup()
@@ -59,7 +63,7 @@ class DemoRunnable is JObject {
             _logUtil.putF(_commonStrings.END_RUNNABLE, this, _commonStrings.RUN)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.RUN, e)
         }
     }
@@ -71,8 +75,6 @@ import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Runnable" for Runnable
-import "./DemoGameMidlet" for DemoGameMidlet
 import "./DemoGameMidletEvent" for DemoGameMidletEvent
 import "./DemoGameMidletStateFactory" for DemoGameMidletStateFactory
 import "./DemoGameMidletEventHandler" for DemoGameMidletEventHandler

@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException, InterruptedException
 
 class ThreadPool is JObject {
+  javaClassName { "org.allbinary.thread.ThreadPool" }
+
     static ROOT_NAME { "-PooledThread-" }
     static NORMAL_PRIORITY {
     if (__NORMAL_PRIORITY_set == null) {
@@ -55,7 +57,7 @@ class ThreadPool is JObject {
   runningTask { _runningTask }
   runningTask=(value) { _runningTask = value }
 
-  initFields_ThreadPool() {
+  initZeroes_ThreadPool() {
     _logUtil = null
     _commonStrings = null
     _NULL_RUNNABLE = null
@@ -68,6 +70,8 @@ class ThreadPool is JObject {
     _threadID = 0
     _numThreads = 0
     _runningTask = false
+  }
+  initFields_ThreadPool() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _NULL_RUNNABLE = NullRunnable.getInstance()
@@ -77,15 +81,15 @@ class ThreadPool is JObject {
         
         _isAlive = false
         _taskQueue = BasicArrayListUtil.getInstance().getImmutableInstance()
-        _threadID = 0
         
-        _runningTask = false
+        
+        
   }
     
-
     construct new(poolName, numThreads, priority) {
-    super()
-    initFields_ThreadPool()
+    initZeroes_ThreadPool()
+        super()
+        initFields_ThreadPool()
         _poolName = poolName
         _priority = priority
         _numThreads = numThreads
@@ -247,25 +251,22 @@ class ThreadPool is JObject {
     
 
     createName() {
-        return StringMaker.new().append(_poolName).append(ThreadPool.ROOT_NAME).appendint(Fn.new {
+        return JR.objectString(StringMaker.new().append(_poolName).append(ThreadPool.ROOT_NAME).appendint(Fn.new {
 var jold = _threadID
 _threadID = JR.i32(jold + 1)
 return jold
-}.call()).toString()
+}.call()))
     }
 }
 
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 import "../../../java/lang/Thread" for Thread
-import "../../../java/lang/Runnable" for Runnable
 import "./NullRunnable" for NullRunnable
 import "./ThreadPoolStrings" for ThreadPoolStrings
 import "./ThreadObjectUtil" for ThreadObjectUtil
 import "./PooledThread" for PooledThread
-import "./PriorityRunnable" for PriorityRunnable
 

@@ -19,6 +19,10 @@ import "../../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../../org/allbinary/logic/control/validate/ValidatorBase" for ValidatorBase
 
 class TextFieldItemValidator is ValidatorBase {
+  javaClassName { "org.allbinary.graphics.form.item.validation.TextFieldItemValidator" }
+
+  static instance { ValidatorBase.instance }
+  static instance=(v) { ValidatorBase.instance = v }
   textFieldItem { _textFieldItem }
   textFieldItem=(value) { _textFieldItem = value }
   min { _min }
@@ -28,21 +32,23 @@ class TextFieldItemValidator is ValidatorBase {
   allowOnEmpty { _allowOnEmpty }
   allowOnEmpty=(value) { _allowOnEmpty = value }
 
-  initFields_TextFieldItemValidator() {
+  initZeroes_TextFieldItemValidator() {
     _textFieldItem = null
     _min = 0
     _max = 0
     _allowOnEmpty = false
+  }
+  initFields_TextFieldItemValidator() {
         
         
         
         
   }
     
-
     construct new(textFieldItem, min, max, allowOnEmpty) {
-    super()
-    initFields_TextFieldItemValidator()
+    initZeroes_TextFieldItemValidator()
+        super()
+        initFields_TextFieldItemValidator()
         _textFieldItem = textFieldItem
         _min = min
         _max = max
@@ -76,19 +82,16 @@ class TextFieldItemValidator is ValidatorBase {
             var label = _textFieldItem.getLabel()
             var name = JR.substring(label, 0, JR.i32(JR.length(label) - 2))
             if ((textLength < _min)) {
-                list.add(StringMaker.new().append(name).append(" is to short").toString())
+                list.add(JR.objectString(StringMaker.new().append(name).append(" is to short")))
             } else if ((textLength > _max)) {
-                list.add(StringMaker.new().append(name).append(" is to long").toString())
+                list.add(JR.objectString(StringMaker.new().append(name).append(" is to long")))
             }
         }
         return list
     }
 }
 
-import "../../../../../../org/allbinary/graphics/form/item/ABTextFieldItem" for ABTextFieldItem
 import "../../../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../../../java/lang/Boolean" for Boolean
 

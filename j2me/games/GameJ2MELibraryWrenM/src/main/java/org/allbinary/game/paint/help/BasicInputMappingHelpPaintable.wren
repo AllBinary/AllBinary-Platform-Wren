@@ -19,20 +19,24 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "./HelpPaintable" for HelpPaintable
 
 class BasicInputMappingHelpPaintable is HelpPaintable {
+  javaClassName { "org.allbinary.game.paint.help.BasicInputMappingHelpPaintable" }
+
   gameInputMappingArray { _gameInputMappingArray }
   gameInputMappingArray=(value) { _gameInputMappingArray = value }
   NONE { _NONE }
   NONE=(value) { _NONE = value }
 
-  initFields_BasicInputMappingHelpPaintable() {
+  initZeroes_BasicInputMappingHelpPaintable() {
     _gameInputMappingArray = null
     _NONE = null
+  }
+  initFields_BasicInputMappingHelpPaintable() {
         
         _NONE = GameKeyFactory.getInstance().NONE
   }
     
-
     construct new(gameInputMappingArray, basicColor) {
+    initZeroes_BasicInputMappingHelpPaintable()
         super("Help Screen", BasicColorFactory.getInstance().BLACK, basicColor)
         initFields_BasicInputMappingHelpPaintable()
         _gameInputMappingArray = gameInputMappingArray
@@ -62,7 +66,7 @@ class BasicInputMappingHelpPaintable is HelpPaintable {
             gameKey = gameInputMapping.getGameKey()
             list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
             stringMaker.delete(0, stringMaker.length())
-            keyInfo[index] = stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(this.get(list)).toString()
+            keyInfo[index] = JR.objectString(stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(this.get(list)))
             }
         }
         super.setInputInfoP(keyInfo)
@@ -100,19 +104,13 @@ class BasicInputMappingHelpPaintable is HelpPaintable {
             }
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
-import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/PlatformInputMappingFactory" for PlatformInputMappingFactory
-import "../../../../../org/allbinary/game/input/mapping/GameInputMapping" for GameInputMapping
-import "../../../../../org/allbinary/game/input/mapping/PersistentInputMapping" for PersistentInputMapping
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameGraphicsResourceUtil is JObject {
+  javaClassName { "org.allbinary.game.layer.resources.GameGraphicsResourceUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -38,11 +40,13 @@ class GameGraphicsResourceUtil is JObject {
   name { _name }
   name=(value) { _name = value }
 
-  initFields_GameGraphicsResourceUtil() {
+  initZeroes_GameGraphicsResourceUtil() {
     _logUtil = null
     _SPRITE = null
     _QUARTER = null
     _name = null
+  }
+  initFields_GameGraphicsResourceUtil() {
         _logUtil = LogUtil.getInstance()
         _SPRITE = "_sprite"
         _QUARTER = "_quarter"
@@ -57,15 +61,15 @@ class GameGraphicsResourceUtil is JObject {
         return GameGraphicsResourceUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_GameGraphicsResourceUtil()
+    initZeroes_GameGraphicsResourceUtil()
+        super()
+        initFields_GameGraphicsResourceUtil()
         var jerror0 = Fiber.new {
             _name = this.getString()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
         }
@@ -110,7 +114,7 @@ class GameGraphicsResourceUtil is JObject {
         } else {
             Fiber.abort(JR.exception("Exception", "None/Unknown Main Image Resource Type Specified"))
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -120,7 +124,6 @@ class GameGraphicsResourceUtil is JObject {
 }
 
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
-import "../../../../../org/allbinary/game/configuration/feature/GraphicsFeature" for GraphicsFeature
 import "../../../../../org/allbinary/game/configuration/feature/GraphicsFeatureFactory" for GraphicsFeatureFactory
 import "../../../../../org/allbinary/graphics/displayable/CanvasStrings" for CanvasStrings
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil" for OpenGLFeatureUtil

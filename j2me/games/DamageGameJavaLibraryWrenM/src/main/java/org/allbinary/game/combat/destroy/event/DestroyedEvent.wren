@@ -19,20 +19,26 @@ import "../../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class DestroyedEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.game.combat.destroy.event.DestroyedEvent" }
+
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   allBinaryGameCanvas { _allBinaryGameCanvas }
   allBinaryGameCanvas=(value) { _allBinaryGameCanvas = value }
   allBinaryLayerInterface { _allBinaryLayerInterface }
   allBinaryLayerInterface=(value) { _allBinaryLayerInterface = value }
 
-  initFields_DestroyedEvent() {
+  initZeroes_DestroyedEvent() {
     _allBinaryGameCanvas = null
     _allBinaryLayerInterface = null
+  }
+  initFields_DestroyedEvent() {
         _allBinaryGameCanvas = NullGameCanvas.getInstance()
         _allBinaryLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
   }
     
-
     construct new(combatGameCanvas) {
+    initZeroes_DestroyedEvent()
         super(DestroyedEventHandler.getInstance())
         initFields_DestroyedEvent()
         this.setAllBinaryGameCanvas(combatGameCanvas)
@@ -63,14 +69,13 @@ class DestroyedEvent is AllBinaryEventObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("DestroyedEvent: \n")
         stringBuffer.append("AllBinaryLayerInterface: ")
-        stringBuffer.append(_allBinaryLayerInterface.toString())
+        stringBuffer.append(JR.objectString(_allBinaryLayerInterface))
         stringBuffer.append("\nAllBinaryGameCanvas: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getAllBinaryGameCanvas()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas" for AllBinaryGameCanvas
 import "../../../../../../org/allbinary/game/displayable/canvas/NullGameCanvas" for NullGameCanvas
 import "../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker

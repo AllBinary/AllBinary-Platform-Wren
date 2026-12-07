@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class Globals is JObject {
+  javaClassName { "org.allbinary.globals.Globals" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,8 +34,10 @@ class Globals is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_Globals() {
+  initZeroes_Globals() {
     _logUtil = null
+  }
+  initFields_Globals() {
         _logUtil = LogUtil.getInstance()
   }
     
@@ -42,10 +46,10 @@ class Globals is JObject {
         return Globals.instance
     }
     
-
     construct new() {
-    super()
-    initFields_Globals()
+    initZeroes_Globals()
+        super()
+        initFields_Globals()
     }
     
 
@@ -60,7 +64,7 @@ class Globals is JObject {
         stringBuffer.append(pathString)
         stringBuffer.append(" ClassLoader: ")
         stringBuffer.append(JR.className(classLoader))
-        _logUtil.putF(stringBuffer.toString(), this, commonStrings.INIT)
+        _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
         var stringValidationUtil = StringValidationUtil.getInstance()
         if (stringValidationUtil.isEmpty(pathString)) {
             stringBuffer.delete(0, stringBuffer.length())
@@ -70,12 +74,12 @@ class Globals is JObject {
             stringBuffer.append(CommonSeps.getInstance().EQUALS)
             stringBuffer.append(CommonSeps.getInstance().SPACE)
             stringBuffer.append(URLGLOBALS.getWebappPath())
-            _logUtil.putF(stringBuffer.toString(), this, commonStrings.INIT)
+            _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
         }
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append("Webapp Path Set To: ")
         stringBuffer.append(URLGLOBALS.getWebappPath())
-        _logUtil.putF(stringBuffer.toString(), this, commonStrings.INIT)
+        _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
     }
 }
 

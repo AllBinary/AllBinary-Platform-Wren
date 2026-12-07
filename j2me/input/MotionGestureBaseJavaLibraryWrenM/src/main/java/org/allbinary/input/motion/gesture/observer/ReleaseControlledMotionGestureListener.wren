@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ReleaseControlledMotionGestureListener is JObject {
+  javaClassName { "org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -31,13 +33,15 @@ class ReleaseControlledMotionGestureListener is JObject {
   signed { _signed }
   signed=(value) { _signed = value }
 
-  initFields_ReleaseControlledMotionGestureListener() {
+  initZeroes_ReleaseControlledMotionGestureListener() {
     _logUtil = null
     _commonStrings = null
     _currentMotionGesture = null
     _isMouseGestureOccurring = false
     _motionGestureCollection = null
     _signed = null
+  }
+  initFields_ReleaseControlledMotionGestureListener() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _currentMotionGesture = TouchMotionGestureFactory.getInstance().NO_MOTION
@@ -46,10 +50,10 @@ class ReleaseControlledMotionGestureListener is JObject {
         
   }
     
-
     construct new(signed) {
-    super()
-    initFields_ReleaseControlledMotionGestureListener()
+    initZeroes_ReleaseControlledMotionGestureListener()
+        super()
+        initFields_ReleaseControlledMotionGestureListener()
         _logUtil.putF(_commonStrings.START, this, _commonStrings.CONSTRUCTOR)
         _signed = signed
     }
@@ -114,16 +118,17 @@ class ReleaseControlledMotionGestureListener is JObject {
     released(ev) {
         var jerror0 = Fiber.new {
             if ((_isMouseGestureOccurring == false)) {
-                return
+                return JR.methodReturn(null)
             }
             _isMouseGestureOccurring = false
             _signed.onMotionGestureCompleted(_motionGestureCollection)
             _motionGestureCollection.clear()
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
-            _logUtil.put(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(ev.getMotionGesture())).toString(), this, "release", e)
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
+            _logUtil.put(JR.objectString(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(ev.getMotionGesture()))), this, "release", e)
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -145,17 +150,11 @@ class ReleaseControlledMotionGestureListener is JObject {
     }
 }
 
-import "../../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./MotionGestureEventListener" for MotionGestureEventListener
-import "./CompleteMotionGestureListenerInterface" for CompleteMotionGestureListenerInterface
-import "./MotionGestureEvent" for MotionGestureEvent
 

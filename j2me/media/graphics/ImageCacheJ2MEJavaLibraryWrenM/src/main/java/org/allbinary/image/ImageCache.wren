@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception, Runtime
 import "./ImageCacheBase" for ImageCacheBase
 
 class ImageCache is ImageCacheBase {
+  javaClassName { "org.allbinary.image.ImageCache" }
+
     static NULL_IMAGE_CACHE {
     if (__NULL_IMAGE_CACHE_set == null) {
       __NULL_IMAGE_CACHE_set = true
@@ -35,17 +37,19 @@ class ImageCache is ImageCacheBase {
   tsUtil { _tsUtil }
   tsUtil=(value) { _tsUtil = value }
 
-  initFields_ImageCache() {
+  initZeroes_ImageCache() {
     _commonStrings = null
     _tsUtil = null
+  }
+  initFields_ImageCache() {
         _commonStrings = CommonStrings.getInstance()
         _tsUtil = TsUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_ImageCache()
+    initZeroes_ImageCache()
+        super()
+        initFields_ImageCache()
     }
     
 
@@ -71,7 +75,7 @@ class ImageCache is ImageCacheBase {
             }
             }
         }
-        this.logUtil.putF(StringMaker.new().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, _commonStrings.RUN)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append("unable to find key: ").append(StringUtil.getInstance().toString(key))), this, _commonStrings.RUN)
         Fiber.abort(JR.exception("RuntimeException", ""))
     }
     
@@ -107,15 +111,15 @@ class ImageCache is ImageCacheBase {
             var resourceUtil = ResourceUtil.getInstance()
             var resourceInputStream = resourceUtil.getResourceAsStream(key)
             if ((resourceInputStream == null)) {
-                Fiber.abort(JR.exception("RuntimeException", StringMaker.new().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key)).toString()))
+                Fiber.abort(JR.exception("RuntimeException", JR.objectString(StringMaker.new().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key)))))
             }
             var jerror0 = Fiber.new {
                 image = this.createImageFromInputStream(key, resourceInputStream)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put("Exception: Trying Again After GC", this, _commonStrings.GET, e)
-                this.logUtil.putF(StringMaker.new().append("InputStream: ").append(StringUtil.getInstance().toString(resourceInputStream)).toString(), this, _commonStrings.GET)
+                this.logUtil.putF(JR.objectString(StringMaker.new().append("InputStream: ").append(StringUtil.getInstance().toString(resourceInputStream))), this, _commonStrings.GET)
                 _tsUtil.gc()
                 _tsUtil.gc()
                 this.logUtil.putF(Memory.getInfo(), this, _commonStrings.GET)

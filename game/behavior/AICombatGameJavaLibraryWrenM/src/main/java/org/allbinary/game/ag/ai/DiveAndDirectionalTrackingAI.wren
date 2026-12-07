@@ -19,6 +19,16 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 
 class DiveAndDirectionalTrackingAI is BasicAI {
+  javaClassName { "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI" }
+
+  static AI_VISITOR { BasicAI.AI_VISITOR }
+  static AI_VISITOR=(v) { BasicAI.AI_VISITOR = v }
+  static ID { BasicAI.ID }
+  static ID=(v) { BasicAI.ID = v }
+  static AI_ID { BasicAI.AI_ID }
+  static AI_ID=(v) { BasicAI.AI_ID = v }
+  static instance { BasicAI.instance }
+  static instance=(v) { BasicAI.instance = v }
   mathUtil { _mathUtil }
   mathUtil=(value) { _mathUtil = value }
   directionFactory { _directionFactory }
@@ -52,7 +62,7 @@ class DiveAndDirectionalTrackingAI is BasicAI {
   lastDirection { _lastDirection }
   lastDirection=(value) { _lastDirection = value }
 
-  initFields_DiveAndDirectionalTrackingAI() {
+  initZeroes_DiveAndDirectionalTrackingAI() {
     _mathUtil = null
     _directionFactory = null
     _gameTickTimeDelayHelper = null
@@ -69,6 +79,8 @@ class DiveAndDirectionalTrackingAI is BasicAI {
     _artificialIntelligenceInterface = null
     _aiVistor = null
     _lastDirection = null
+  }
+  initFields_DiveAndDirectionalTrackingAI() {
         _mathUtil = MathUtil.getInstance()
         _directionFactory = DirectionFactory.getInstance()
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
@@ -77,8 +89,8 @@ class DiveAndDirectionalTrackingAI is BasicAI {
         
         
         _directionToKeyMap = [Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT]
-        _initialDropped = false
-        _diveP = false
+        
+        
         _directionOfTarget = Direction.getInstance(0)
         _MIN_DISTANCE = 40
         _lastTrackingLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
@@ -87,8 +99,8 @@ class DiveAndDirectionalTrackingAI is BasicAI {
         _lastDirection = DirectionFactory.getInstance().NO_DIRECTION
   }
     
-
     construct new(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor) {
+    initZeroes_DiveAndDirectionalTrackingAI()
         super(ownerLayerInterface, gameInput)
         initFields_DiveAndDirectionalTrackingAI()
         _aiVistor = visitor
@@ -139,8 +151,8 @@ class DiveAndDirectionalTrackingAI is BasicAI {
         }
         var x = _lastTrackingLayerInterface.getXP()
         var y = _lastTrackingLayerInterface.getYP()
-        var yDistance = ((ownerLayerInterface.getYP() - y) - ownerLayerInterface.getHeight())
-        var xDistance = ((ownerLayerInterface.getXP() - x) - ownerLayerInterface.getWidth())
+        var yDistance = JR.i32(JR.i32(ownerLayerInterface.getYP() - y) - ownerLayerInterface.getHeight())
+        var xDistance = JR.i32(JR.i32(ownerLayerInterface.getXP() - x) - ownerLayerInterface.getWidth())
         var directionFactory = DirectionFactory.getInstance()
         if ((_mathUtil.abs(yDistance) > _mathUtil.abs(xDistance))) {
             if ((yDistance > _MIN_DISTANCE)) {
@@ -254,25 +266,25 @@ class DiveAndDirectionalTrackingAI is BasicAI {
 
     isBeyondTarget() {
         if ((_directionOfTarget == _directionFactory.DOWN)) {
-            if ((this.getOwnerLayerInterface().getYP() > (_lastTrackingLayerInterface.getYP() + _MIN_DISTANCE))) {
+            if ((this.getOwnerLayerInterface().getYP() > JR.i32(_lastTrackingLayerInterface.getYP() + _MIN_DISTANCE))) {
                 return true
             } else {
                 return false
             }
         } else if ((_directionOfTarget == _directionFactory.UP)) {
-            if ((this.getOwnerLayerInterface().getYP() < (_lastTrackingLayerInterface.getYP() + _MIN_DISTANCE))) {
+            if ((this.getOwnerLayerInterface().getYP() < JR.i32(_lastTrackingLayerInterface.getYP() + _MIN_DISTANCE))) {
                 return true
             } else {
                 return false
             }
         } else if ((_directionOfTarget == _directionFactory.RIGHT)) {
-            if ((this.getOwnerLayerInterface().getXP() > (_lastTrackingLayerInterface.getXP() + _MIN_DISTANCE))) {
+            if ((this.getOwnerLayerInterface().getXP() > JR.i32(_lastTrackingLayerInterface.getXP() + _MIN_DISTANCE))) {
                 return true
             } else {
                 return false
             }
         } else if ((_directionOfTarget == _directionFactory.LEFT)) {
-            if ((this.getOwnerLayerInterface().getXP() < (_lastTrackingLayerInterface.getXP() + _MIN_DISTANCE))) {
+            if ((this.getOwnerLayerInterface().getXP() < JR.i32(_lastTrackingLayerInterface.getXP() + _MIN_DISTANCE))) {
                 return true
             } else {
                 return false
@@ -334,38 +346,22 @@ class DiveAndDirectionalTrackingAI is BasicAI {
         stringBuffer.append(super.toString())
         stringBuffer.append(" LastDirection: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getLastDirection()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../org/allbinary/ai/ArtificialIntelligenceInterface" for ArtificialIntelligenceInterface
 import "../../../../../org/allbinary/direction/Direction" for Direction
 import "../../../../../org/allbinary/direction/DirectionFactory" for DirectionFactory
-import "../../../../../org/allbinary/direction/DirectionalCompositeInterface" for DirectionalCompositeInterface
-import "../../../../../org/allbinary/direction/DirectionalInterface" for DirectionalInterface
-import "../../../../../org/allbinary/game/combat/destroy/event/DestroyedEvent" for DestroyedEvent
 import "../../../../../org/allbinary/game/combat/destroy/event/DestroyedEventHandler" for DestroyedEventHandler
-import "../../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface" for DestroyedEventListenerInterface
-import "../../../../../org/allbinary/game/identification/Group" for Group
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../org/allbinary/game/physics/velocity/BasicVelocityProperties" for BasicVelocityProperties
-import "../../../../../org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface" for VelocityInterfaceCompositeInterface
-import "../../../../../org/allbinary/game/tracking/TrackingEvent" for TrackingEvent
 import "../../../../../org/allbinary/game/tracking/TrackingEventHandler" for TrackingEventHandler
-import "../../../../../org/allbinary/game/tracking/TrackingEventListenerInterface" for TrackingEventListenerInterface
 import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../org/allbinary/logic/math/MathUtil" for MathUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
-import "../../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

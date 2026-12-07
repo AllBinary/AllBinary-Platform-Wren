@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "./CurrentlyPressedTouchButtonSingleton" for CurrentlyPressedTouchButtonSingleton
 
 class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSingleton {
+  javaClassName { "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingletonDebug" }
+
     static instanceC {
     if (__instanceC_set == null) {
       __instanceC_set = true
@@ -30,6 +32,8 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
     __instanceC_set = true
     __instanceC = value
   }
+  static instance { CurrentlyPressedTouchButtonSingleton.instance }
+  static instance=(v) { CurrentlyPressedTouchButtonSingleton.instance = v }
   string { _string }
   string=(value) { _string = value }
   listString { _listString }
@@ -49,7 +53,7 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
   RELEASED_AND_NOT_FIRED { _RELEASED_AND_NOT_FIRED }
   RELEASED_AND_NOT_FIRED=(value) { _RELEASED_AND_NOT_FIRED = value }
 
-  initFields_CurrentlyPressedTouchButtonSingletonDebug() {
+  initZeroes_CurrentlyPressedTouchButtonSingletonDebug() {
     _string = null
     _listString = null
     _appendText = null
@@ -59,6 +63,8 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
     _RELEASED_AND_FIRED = null
     _RELEASED_AND_FIRED_2 = null
     _RELEASED_AND_NOT_FIRED = null
+  }
+  initFields_CurrentlyPressedTouchButtonSingletonDebug() {
         _string = StringUtil.getInstance().EMPTY_STRING
         _listString = StringUtil.getInstance().EMPTY_STRING
         _appendText = StringUtil.getInstance().EMPTY_STRING
@@ -71,6 +77,7 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
   }
 
   construct new() {
+    initZeroes_CurrentlyPressedTouchButtonSingletonDebug()
     super()
     initFields_CurrentlyPressedTouchButtonSingletonDebug()
   }
@@ -83,23 +90,23 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
 
     appendTouchButtonInput(append, touchButtonInput) {
         var stringBuffer = StringMaker.new()
-        stringBuffer.append(touchButtonInput.toString())
+        stringBuffer.append(JR.objectString(touchButtonInput))
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(append)
-        _appendText = stringBuffer.toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _appendText = JR.objectString(stringBuffer)
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
     }
     
 
     append(append) {
-        _appendText = StringMaker.new().append(_appendText).append(append).toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _appendText = JR.objectString(StringMaker.new().append(_appendText).append(append))
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
     }
     
 
     clearLog(x, y) {
-        _appendText = StringMaker.new().append(GPoint.toStringStatic(x, y, 0)).append(CommonSeps.getInstance().SPACE).toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _appendText = JR.objectString(StringMaker.new().append(GPoint.toStringStatic(x, y, 0)).append(CommonSeps.getInstance().SPACE))
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
     }
     
 
@@ -135,24 +142,24 @@ class CurrentlyPressedTouchButtonSingletonDebug is CurrentlyPressedTouchButtonSi
 
     removeAt(index) {
         var touchButtonInput = super.removeAt(index)
-        _listString = this.list.toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _listString = JR.objectString(this.list)
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
         return touchButtonInput
     }
     
 
     remove(touchButtonInput) {
         var isRemoved = super.remove(touchButtonInput)
-        _listString = this.list.toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _listString = JR.objectString(this.list)
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
         return isRemoved
     }
     
 
     add(touchButtonInput) {
         super.add(touchButtonInput)
-        _listString = this.list.toString()
-        _string = StringMaker.new().append(_listString).append(_appendText).toString()
+        _listString = JR.objectString(this.list)
+        _string = JR.objectString(StringMaker.new().append(_listString).append(_appendText))
     }
     
 
@@ -165,5 +172,4 @@ import "../../../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./TouchButtonInput" for TouchButtonInput
 

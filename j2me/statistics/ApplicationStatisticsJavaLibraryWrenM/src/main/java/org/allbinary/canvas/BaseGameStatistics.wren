@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class BaseGameStatistics is JObject {
+  javaClassName { "org.allbinary.canvas.BaseGameStatistics" }
+
   timeDelayHelper { _timeDelayHelper }
   timeDelayHelper=(value) { _timeDelayHelper = value }
   updateDelayHelper { _updateDelayHelper }
@@ -47,7 +49,7 @@ class BaseGameStatistics is JObject {
   primitiveLongSingleton { _primitiveLongSingleton }
   primitiveLongSingleton=(value) { _primitiveLongSingleton = value }
 
-  initFields_BaseGameStatistics() {
+  initZeroes_BaseGameStatistics() {
     _timeDelayHelper = null
     _updateDelayHelper = null
     _totalRefreshes = 0
@@ -62,10 +64,12 @@ class BaseGameStatistics is JObject {
     _X_CHAR = 0
     _CHAR_ARRAY = null
     _primitiveLongSingleton = null
+  }
+  initFields_BaseGameStatistics() {
         _timeDelayHelper = TimeDelayHelper.new(Integer.MAX_VALUE)
         _updateDelayHelper = TimeDelayHelper.new(2000)
-        _totalRefreshes = 0
-        _totalFrames = 0
+        
+        
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
         _DEFAULT_SCALE_FACTOR = ScaleFactorFactory.getInstance().DEFAULT_SCALE_FACTOR
         _NOT = "Not enough Time to Calculate"
@@ -78,10 +82,10 @@ class BaseGameStatistics is JObject {
         _primitiveLongSingleton = PrimitiveLongSingleton.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_BaseGameStatistics()
+    initZeroes_BaseGameStatistics()
+        super()
+        initFields_BaseGameStatistics()
     }
     
 
@@ -197,7 +201,7 @@ class BaseGameStatistics is JObject {
             stringBuffer.appendlong(JR.idiv(_totalRefreshes, totalTime))
             stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -217,9 +221,7 @@ import "../../../org/allbinary/logic/math/ScaleFactorFactory" for ScaleFactorFac
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
 import "../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
 import "../../../java/lang/Integer" for Integer
-import "../../../java/lang/Long" for Long
 

@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./Movement" for Movement
 
 class NoZBasicConstantVelocityMovement is Movement {
+  javaClassName { "org.allbinary.physics.movement.NoZBasicConstantVelocityMovement" }
+
   velocityProperties { _velocityProperties }
   velocityProperties=(value) { _velocityProperties = value }
   speedBasicDecimal { _speedBasicDecimal }
@@ -26,19 +28,21 @@ class NoZBasicConstantVelocityMovement is Movement {
   axisMathVectorUtil { _axisMathVectorUtil }
   axisMathVectorUtil=(value) { _axisMathVectorUtil = value }
 
-  initFields_NoZBasicConstantVelocityMovement() {
+  initZeroes_NoZBasicConstantVelocityMovement() {
     _velocityProperties = null
     _speedBasicDecimal = null
     _axisMathVectorUtil = null
+  }
+  initFields_NoZBasicConstantVelocityMovement() {
         
         _speedBasicDecimal = BasicDecimal.ZERO_BIGDECIMAL
         _axisMathVectorUtil = AxisMathVectorUtil.getInstance()
   }
     
-
     construct new(basicDecimal, velocityProperties) {
-    super()
-    initFields_NoZBasicConstantVelocityMovement()
+    initZeroes_NoZBasicConstantVelocityMovement()
+        super()
+        initFields_NoZBasicConstantVelocityMovement()
         this.setSpeedBasicDecimal(basicDecimal)
         _velocityProperties = velocityProperties
     }
@@ -53,8 +57,8 @@ class NoZBasicConstantVelocityMovement is Movement {
 
     moveOutsideRadius(layer, radius, angle, otherAngle) {
         var scaleFactorValue = _speedBasicDecimal.getScaledFactorValue()
-        var xVector = JR.i32(((_axisMathVectorUtil.calculateX(radius, angle) / scaleFactorValue)))
-        var yVector = JR.i32(((_axisMathVectorUtil.calculateY(radius, angle) / scaleFactorValue)))
+        var xVector = JR.i32((JR.idiv(_axisMathVectorUtil.calculateX(radius, angle), scaleFactorValue)))
+        var yVector = JR.i32((JR.idiv(_axisMathVectorUtil.calculateY(radius, angle), scaleFactorValue)))
         layer.moveDXYZ(xVector, yVector, 0)
     }
     
@@ -65,7 +69,7 @@ class NoZBasicConstantVelocityMovement is Movement {
     
 
     toString() {
-        return _velocityProperties.toString()
+        return JR.objectString(_velocityProperties)
     }
     
 
@@ -94,10 +98,6 @@ class NoZBasicConstantVelocityMovement is Movement {
     }
 }
 
-import "../../../../org/allbinary/game/layer/AllBinaryGameLayer" for AllBinaryGameLayer
-import "../../../../org/allbinary/game/physics/velocity/BasicVelocityProperties" for BasicVelocityProperties
-import "../../../../org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface" for VelocityInterfaceCompositeInterface
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../org/allbinary/logic/math/BasicDecimal" for BasicDecimal
 import "../../../../org/allbinary/logic/math/vector/AxisMathVectorUtil" for AxisMathVectorUtil
 import "../../../../org/allbinary/math/AngleFactory" for AngleFactory

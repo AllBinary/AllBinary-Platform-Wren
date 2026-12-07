@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BasicVelocityProperties is JObject {
+  javaClassName { "org.allbinary.game.physics.velocity.BasicVelocityProperties" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   velocityXBasicDecimal { _velocityXBasicDecimal }
@@ -31,13 +33,15 @@ class BasicVelocityProperties is JObject {
   directionUtil { _directionUtil }
   directionUtil=(value) { _directionUtil = value }
 
-  initFields_BasicVelocityProperties() {
+  initZeroes_BasicVelocityProperties() {
     _logUtil = null
     _velocityXBasicDecimal = null
     _velocityYBasicDecimal = null
     _velocityZBasicDecimal = null
     _axisMathVectorUtil = null
     _directionUtil = null
+  }
+  initFields_BasicVelocityProperties() {
         _logUtil = LogUtil.getInstance()
         
         
@@ -46,10 +50,10 @@ class BasicVelocityProperties is JObject {
         _directionUtil = DirectionUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_BasicVelocityProperties()
+    initZeroes_BasicVelocityProperties()
+        super()
+        initFields_BasicVelocityProperties()
         _velocityXBasicDecimal = BasicDecimal.new(0)
         _velocityYBasicDecimal = BasicDecimal.new(0)
         _velocityZBasicDecimal = BasicDecimal.new(0)
@@ -129,9 +133,9 @@ class BasicVelocityProperties is JObject {
     
 
     setVelocityi(magnitude, angle, otherAngle) {
-        var xVector = ((_axisMathVectorUtil.calculateX(magnitude, angle) / _velocityXBasicDecimal.getScaledFactorValue()))
-        var yVector = ((_axisMathVectorUtil.calculateY(magnitude, angle) / _velocityYBasicDecimal.getScaledFactorValue()))
-        var zVector = ((_axisMathVectorUtil.calculateZ(magnitude, otherAngle) / _velocityZBasicDecimal.getScaledFactorValue()))
+        var xVector = (JR.idiv(_axisMathVectorUtil.calculateX(magnitude, angle), _velocityXBasicDecimal.getScaledFactorValue()))
+        var yVector = (JR.idiv(_axisMathVectorUtil.calculateY(magnitude, angle), _velocityYBasicDecimal.getScaledFactorValue()))
+        var zVector = (JR.idiv(_axisMathVectorUtil.calculateZ(magnitude, otherAngle), _velocityZBasicDecimal.getScaledFactorValue()))
         _velocityXBasicDecimal.setlong(xVector)
         _velocityYBasicDecimal.setlong(yVector)
         _velocityZBasicDecimal.setlong(zVector)
@@ -139,9 +143,9 @@ class BasicVelocityProperties is JObject {
     
 
     addVelocityi(magnitude, angle, otherAngle) {
-        var xVector = ((_axisMathVectorUtil.calculateX(magnitude, angle) / _velocityXBasicDecimal.getScaledFactorValue()))
-        var yVector = ((_axisMathVectorUtil.calculateY(magnitude, angle) / _velocityYBasicDecimal.getScaledFactorValue()))
-        var zVector = ((_axisMathVectorUtil.calculateZ(magnitude, otherAngle) / _velocityZBasicDecimal.getScaledFactorValue()))
+        var xVector = (JR.idiv(_axisMathVectorUtil.calculateX(magnitude, angle), _velocityXBasicDecimal.getScaledFactorValue()))
+        var yVector = (JR.idiv(_axisMathVectorUtil.calculateY(magnitude, angle), _velocityYBasicDecimal.getScaledFactorValue()))
+        var zVector = (JR.idiv(_axisMathVectorUtil.calculateZ(magnitude, otherAngle), _velocityZBasicDecimal.getScaledFactorValue()))
         _velocityXBasicDecimal.addlong(xVector)
         _velocityYBasicDecimal.addlong(yVector)
         _velocityZBasicDecimal.addlong(zVector)
@@ -162,19 +166,16 @@ class BasicVelocityProperties is JObject {
         stringBuffer.append(commonSeps.SPACE)
         stringBuffer.append(positionStrings.Z_LABEL)
         stringBuffer.append(stringUtil.toString(_velocityZBasicDecimal))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../../org/allbinary/direction/Direction" for Direction
 import "../../../../../org/allbinary/direction/DirectionUtil" for DirectionUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/math/BasicDecimal" for BasicDecimal
 import "../../../../../org/allbinary/logic/math/vector/AxisMathVectorUtil" for AxisMathVectorUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/math/Angle" for Angle
 import "../../../../../org/allbinary/math/PositionStrings" for PositionStrings
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./BasicVelocityInterface" for BasicVelocityInterface
 

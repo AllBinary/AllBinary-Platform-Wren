@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
+  javaClassName { "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -33,7 +35,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
   initialized { _initialized }
   initialized=(value) { _initialized = value }
 
-  initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory() {
+  initZeroes_BaseResourceAnimationInterfaceFactoryInterfaceFactory() {
     _logUtil = null
     _commonStrings = null
     _hashtable = null
@@ -41,19 +43,21 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
     _rectangleArrayOfArraysHashtable = null
     _name = null
     _initialized = false
+  }
+  initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
         
         
         
-        _initialized = false
+        
   }
     
-
     construct new(name, hashtable, rectangleHashtable, rectangleArrayHashtable) {
-    super()
-    initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory()
+    initZeroes_BaseResourceAnimationInterfaceFactoryInterfaceFactory()
+        super()
+        initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory()
         _hashtable = hashtable
         _rectangleHashtable = rectangleHashtable
         _rectangleArrayOfArraysHashtable = rectangleArrayHashtable
@@ -68,7 +72,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
 
     init(level) {
         var commonStrings = CommonStrings.getInstance()
-        _logUtil.putF(StringMaker.new().append("Available List of Animations: ").append(_hashtable.toString()).toString(), this, commonStrings.INIT)
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Available List of Animations: ").append(JR.objectString(_hashtable))), this, commonStrings.INIT)
         this.setInitialized(true)
     }
     
@@ -79,7 +83,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
 
     add(resource, animationInterfaceFactoryInterface) {
         if (_hashtable.containsKey(resource)) {
-            Fiber.abort(JR.exception("Exception", StringMaker.new().append("Resource Already Created: ").append(resource).toString()))
+            Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("Resource Already Created: ").append(resource))))
         }
         _hashtable.put(resource, animationInterfaceFactoryInterface)
     }
@@ -140,7 +144,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
     
 
     toString() {
-        return StringMaker.new().append(JR.className(this)).append(CommonSeps.getInstance().SEMICOLON).append(CommonSeps.getInstance().SPACE).append(_name).toString()
+        return JR.objectString(StringMaker.new().append(JR.className(this)).append(CommonSeps.getInstance().SEMICOLON).append(CommonSeps.getInstance().SPACE).append(_name))
     }
     
 
@@ -169,16 +173,11 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory is JObject {
     }
 }
 
-import "../../../../org/allbinary/animation/BasicAnimationInterfaceFactoryInterface" for BasicAnimationInterfaceFactoryInterface
 import "../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
 import "../../../../org/allbinary/game/resource/ResourceLoadingLevelFactory" for ResourceLoadingLevelFactory
-import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
-import "../../../../org/allbinary/image/ImageCache" for ImageCache
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "./FeatureResourceAnimationInterfaceFactoryInterface" for FeatureResourceAnimationInterfaceFactoryInterface
 

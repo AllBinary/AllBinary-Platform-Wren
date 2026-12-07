@@ -19,17 +19,29 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/game/ag/ai/ArrayAI" for ArrayAI
 
 class SequenceAI is ArrayAI {
+  javaClassName { "org.allbinary.game.ag.ai.sequence.SequenceAI" }
+
     static SEQUENCE_AI { "Sequence AI" }
+  static AI_VISITOR { ArrayAI.AI_VISITOR }
+  static AI_VISITOR=(v) { ArrayAI.AI_VISITOR = v }
+  static ID { ArrayAI.ID }
+  static ID=(v) { ArrayAI.ID = v }
+  static AI_ID { ArrayAI.AI_ID }
+  static AI_ID=(v) { ArrayAI.AI_ID = v }
+  static instance { ArrayAI.instance }
+  static instance=(v) { ArrayAI.instance = v }
   index { _index }
   index=(value) { _index = value }
 
-  initFields_SequenceAI() {
+  initZeroes_SequenceAI() {
     _index = 0
-        _index = 0
+  }
+  initFields_SequenceAI() {
+        
   }
     
-
     construct new(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput) {
+    initZeroes_SequenceAI()
         super(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
         initFields_SequenceAI()
     }
@@ -75,16 +87,11 @@ class SequenceAI is ArrayAI {
         stringBuffer.append(super.toString())
         stringBuffer.append(" Selected AI: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getSelectedArtificialIntelligenceInterface()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../../org/allbinary/ai/ArtificialIntelligence" for ArtificialIntelligence
-import "../../../../../../org/allbinary/ai/ArtificialIntelligenceInterface" for ArtificialIntelligenceInterface
-import "../../../../../../org/allbinary/ai/ArtificialIntelligenceTransitionInterface" for ArtificialIntelligenceTransitionInterface
-import "../../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 

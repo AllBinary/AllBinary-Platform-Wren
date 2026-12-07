@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BasicTouchInputFactory is JObject {
+  javaClassName { "org.allbinary.input.motion.button.BasicTouchInputFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -62,7 +64,7 @@ class BasicTouchInputFactory is JObject {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_BasicTouchInputFactory() {
+  initZeroes_BasicTouchInputFactory() {
     _logUtil = null
     _SPECIAL_BUTTON_SEVEN_TESTING_ONLY = null
     _SPECIAL_BUTTON_EIGHT_TESTING_ONLY = null
@@ -79,6 +81,8 @@ class BasicTouchInputFactory is JObject {
     _NONE = null
     _initialized = false
     _list = null
+  }
+  initFields_BasicTouchInputFactory() {
         _logUtil = LogUtil.getInstance()
         
         
@@ -105,10 +109,10 @@ class BasicTouchInputFactory is JObject {
         return BasicTouchInputFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_BasicTouchInputFactory()
+    initZeroes_BasicTouchInputFactory()
+        super()
+        initFields_BasicTouchInputFactory()
         var MAX = InputFactory.getInstance().MAX
         _SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput.new(JR.i32(MAX - 41), "Button 7 - Testing Only May Cross Over Key Values")
         _SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput.new(JR.i32(MAX - 42), "Button 8 - Testing Only May Cross Over Key Values")
@@ -153,7 +157,7 @@ class BasicTouchInputFactory is JObject {
     
 
     updateAllFromList(list, inputToGameKeyMapping) {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).appendint(list.size()).toString(), this, "updateAll")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().START_LABEL).appendint(list.size())), this, "updateAll")
         var touchButtonInput = null
         if (true) {
             var index = JR.i32(list.size() - 1)
@@ -177,12 +181,10 @@ class BasicTouchInputFactory is JObject {
 }
 
 import "../../../../../org/allbinary/game/input/InputFactory" for InputFactory
-import "../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping" for InputToGameKeyMapping
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./TouchButtonInput" for TouchButtonInput
 

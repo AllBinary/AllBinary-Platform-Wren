@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./PaintableForm" for PaintableForm
 
 class ScrollSelectionForm is PaintableForm {
+  javaClassName { "org.allbinary.graphics.form.ScrollSelectionForm" }
+
     static NULL_SCROLL_SELECTION_FORM {
     if (__NULL_SCROLL_SELECTION_FORM_set == null) {
       __NULL_SCROLL_SELECTION_FORM_set = true
@@ -44,6 +46,12 @@ class ScrollSelectionForm is PaintableForm {
     static INSIDE_FORM { " inside form" }
     static IS_IN_FORM { "isInForm" }
     static GET_SELECTED_INDEX { "getSelectedIndexForPoint" }
+  static NULL_PAINTABLE_FORM { PaintableForm.NULL_PAINTABLE_FORM }
+  static NULL_PAINTABLE_FORM=(v) { PaintableForm.NULL_PAINTABLE_FORM = v }
+  static NULL_SCREEN { PaintableForm.NULL_SCREEN }
+  static NULL_SCREEN=(v) { PaintableForm.NULL_SCREEN = v }
+  static SET_SELECTED_INDEX { PaintableForm.SET_SELECTED_INDEX }
+  static SET_SELECTED_INDEX=(v) { PaintableForm.SET_SELECTED_INDEX = v }
   rectangleCollisionUtil { _rectangleCollisionUtil }
   rectangleCollisionUtil=(value) { _rectangleCollisionUtil = value }
   border { _border }
@@ -61,7 +69,7 @@ class ScrollSelectionForm is PaintableForm {
   adjustedExtraBorder { _adjustedExtraBorder }
   adjustedExtraBorder=(value) { _adjustedExtraBorder = value }
 
-  initFields_ScrollSelectionForm() {
+  initZeroes_ScrollSelectionForm() {
     _rectangleCollisionUtil = null
     _border = 0
     _halfBorder = 0
@@ -70,6 +78,8 @@ class ScrollSelectionForm is PaintableForm {
     _formTypeItemIndexDx = null
     _paintable = null
     _adjustedExtraBorder = 0
+  }
+  initFields_ScrollSelectionForm() {
         _rectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         
         
@@ -84,21 +94,22 @@ class ScrollSelectionForm is PaintableForm {
     static createForm(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor) {
         var jerror0 = Fiber.new {
             if ((formPaintableFactory == ItemPaintableFactory.getInstance())) {
-                return ScrollSelectionForm.new(title, items, formPaintableFactory, border, -3, backgroundBasicColor, foregroundBasicColor)
+                return JR.methodReturn(ScrollSelectionForm.new(title, items, formPaintableFactory, border, -3, backgroundBasicColor, foregroundBasicColor))
             } else {
                 var commonStrings = CommonStrings.getInstance()
                 var logUtil = LogUtil.getInstance()
                 logUtil.putF(commonStrings.EXCEPTION, logUtil, commonStrings.EXCEPTION)
-                return PaintableForm.getNullPaintableForm()
+                return JR.methodReturn(PaintableForm.getNullPaintableForm())
             }
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             var logUtil = LogUtil.getInstance()
             logUtil.put(commonStrings.EXCEPTION, logUtil, commonStrings.EXCEPTION, e)
             return PaintableForm.getNullPaintableForm()
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -117,8 +128,8 @@ class ScrollSelectionForm is PaintableForm {
         return ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM
     }
     
-
     construct new(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor) {
+    initZeroes_ScrollSelectionForm()
         super(title, items, backgroundBasicColor, foregroundBasicColor)
         initFields_ScrollSelectionForm()
         _adjustedExtraBorder = adjustedExtraBorder
@@ -235,7 +246,7 @@ class ScrollSelectionForm is PaintableForm {
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(commonLabels.TOTAL_LABEL)
         stringBuffer.appendint(size)
-        this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEX)
+        this.logUtil.putF(JR.objectString(stringBuffer), this, ScrollSelectionForm.GET_SELECTED_INDEX)
         var item = null
         var width = 0
         var height = 0
@@ -260,7 +271,7 @@ class ScrollSelectionForm is PaintableForm {
                 stringBuffer.append(CommonSeps.getInstance().SPACE)
                 stringBuffer.append(commonLabels.INDEX_LABEL)
                 stringBuffer.appendint(index)
-                this.logUtil.putF(stringBuffer.toString(), this, ScrollSelectionForm.GET_SELECTED_INDEX)
+                this.logUtil.putF(JR.objectString(stringBuffer), this, ScrollSelectionForm.GET_SELECTED_INDEX)
                 return index
             }
             if ((this.formType == formTypeFactory.HORIZONTAL_FORM)) {
@@ -318,8 +329,8 @@ class ScrollSelectionForm is PaintableForm {
     
 
     isInForm(point) {
-        if (_rectangleCollisionUtil.isInside(this.x, (this.y - _halfBorder), (this.rectangle.getMaxX() + _border), (this.rectangle.getMaxY() + _border), point.getX(), point.getY())) {
-            this.logUtil.putF(StringMaker.new().append(StringUtil.getInstance().toString(point)).append(ScrollSelectionForm.INSIDE_FORM).toString(), this, ScrollSelectionForm.IS_IN_FORM)
+        if (_rectangleCollisionUtil.isInside(this.x, (this.y - _halfBorder), JR.i32(this.rectangle.getMaxX() + _border), JR.i32(this.rectangle.getMaxY() + _border), point.getX(), point.getY())) {
+            this.logUtil.putF(JR.objectString(StringMaker.new().append(StringUtil.getInstance().toString(point)).append(ScrollSelectionForm.INSIDE_FORM)), this, ScrollSelectionForm.IS_IN_FORM)
             return true
         }
         return false
@@ -370,10 +381,6 @@ class ScrollSelectionForm is PaintableForm {
 }
 
 import "../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
@@ -387,7 +394,6 @@ import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./ItemPaintableFactory" for ItemPaintableFactory
 import "./ItemIndexPaintable" for ItemIndexPaintable
 import "./ItemIndexDx" for ItemIndexDx
-import "./ItemPaintable" for ItemPaintable
 import "./FormTypeFactory" for FormTypeFactory
 import "./ScrollSelectionFormTempHorizontalPaintable" for ScrollSelectionFormTempHorizontalPaintable
 import "./ScrollSelectionFormTempHorizontalDx" for ScrollSelectionFormTempHorizontalDx
@@ -395,5 +401,4 @@ import "./ScrollSelectionFormVerticalPaintable" for ScrollSelectionFormVerticalP
 import "./ScrollSelectionFormVericalDx" for ScrollSelectionFormVericalDx
 import "./ScrollSelectionFormHorizontalPaintable" for ScrollSelectionFormHorizontalPaintable
 import "./ScrollSelectionFormHorizontalDx" for ScrollSelectionFormHorizontalDx
-import "./FormType" for FormType
 

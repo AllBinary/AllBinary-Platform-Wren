@@ -18,15 +18,20 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BaseBasicArrayListCache is JObject {
+  javaClassName { "org.allbinary.logic.util.cache.BaseBasicArrayListCache" }
+
   list { _list }
   list=(value) { _list = value }
 
-  initFields_BaseBasicArrayListCache() {
+  initZeroes_BaseBasicArrayListCache() {
     _list = null
+  }
+  initFields_BaseBasicArrayListCache() {
         _list = BasicArrayListD.new()
   }
 
   construct new() {
+    initZeroes_BaseBasicArrayListCache()
     super()
     initFields_BaseBasicArrayListCache()
   }
@@ -36,11 +41,10 @@ class BaseBasicArrayListCache is JObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("S: ")
         stringBuffer.appendint(_list.size())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

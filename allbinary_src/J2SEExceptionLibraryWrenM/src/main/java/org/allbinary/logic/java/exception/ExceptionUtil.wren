@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Throwable, E
 
 //ActualPlatform
 class ExceptionUtil is JObject {
+  javaClassName { "org.allbinary.logic.java.exception.ExceptionUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -44,8 +46,10 @@ class ExceptionUtil is JObject {
   NONE { _NONE }
   NONE=(value) { _NONE = value }
 
-  initFields_ExceptionUtil() {
+  initZeroes_ExceptionUtil() {
     _NONE = null
+  }
+  initFields_ExceptionUtil() {
         _NONE = "No Stack Trace"
   }
     
@@ -54,10 +58,10 @@ class ExceptionUtil is JObject {
         return ExceptionUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_ExceptionUtil()
+    initZeroes_ExceptionUtil()
+        super()
+        initFields_ExceptionUtil()
     }
     
 
@@ -66,7 +70,7 @@ class ExceptionUtil is JObject {
             var byteArrayOutputStream = ByteArrayOutputStream.new()
             var printStream = PrintStream.new(byteArrayOutputStream)
             e.printStackTrace(printStream)
-            var output = byteArrayOutputStream.toString()
+            var output = JR.objectString(byteArrayOutputStream)
             return output
         }
         return _NONE

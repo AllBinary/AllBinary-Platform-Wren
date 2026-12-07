@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class SmallIntegerSingletonFactory is JObject {
+  javaClassName { "org.allbinary.logic.math.SmallIntegerSingletonFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -44,7 +46,7 @@ class SmallIntegerSingletonFactory is JObject {
   lastNegativeMin { _lastNegativeMin }
   lastNegativeMin=(value) { _lastNegativeMin = value }
 
-  initFields_SmallIntegerSingletonFactory() {
+  initZeroes_SmallIntegerSingletonFactory() {
     _NEGATIVE_MAX = 0
     _POSITIVE_MAX = 0
     _INTEGER_ARRAY = null
@@ -52,6 +54,8 @@ class SmallIntegerSingletonFactory is JObject {
     _MIN = 0
     _lastMin = 0
     _lastNegativeMin = 0
+  }
+  initFields_SmallIntegerSingletonFactory() {
         _NEGATIVE_MAX = 500
         _POSITIVE_MAX = 0x2D1
         _INTEGER_ARRAY = List.filled(JR.i32(_NEGATIVE_MAX + _POSITIVE_MAX), null)
@@ -73,11 +77,11 @@ class SmallIntegerSingletonFactory is JObject {
             if (J2MEUtil.isJ2ME()) {
             } else if (AndroidUtil.isAndroid()) {
                 var logUtil = LogUtil.getInstance()
-                logUtil.putF(StringMaker.new().append("Android InputFactory was initialized before GameMidlet: ").appendint(_MIN).toString(), this, "getMin")
+                logUtil.putF(JR.objectString(StringMaker.new().append("Android InputFactory was initialized before GameMidlet: ").appendint(_MIN)), this, "getMin")
                 this.initWithRange(0x291, 6)
             } else {
                 var logUtil = LogUtil.getInstance()
-                logUtil.putF(StringMaker.new().append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").appendint(_MIN).toString(), this, "getMin")
+                logUtil.putF(JR.objectString(StringMaker.new().append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").appendint(_MIN)), this, "getMin")
                 this.initWithRange(0x2D0, 6)
             }
         }
@@ -169,10 +173,10 @@ class SmallIntegerSingletonFactory is JObject {
         }
     }
     
-
     construct new() {
-    super()
-    initFields_SmallIntegerSingletonFactory()
+    initZeroes_SmallIntegerSingletonFactory()
+        super()
+        initFields_SmallIntegerSingletonFactory()
         this.initWithRange(23, 0)
     }
     
@@ -202,7 +206,7 @@ class SmallIntegerSingletonFactory is JObject {
     getString(index) {
         var i = JR.i32(index + _NEGATIVE_MAX)
         if ((_STRING_ARRAY[i] == null)) {
-            _STRING_ARRAY[i] = _INTEGER_ARRAY[i].toString()
+            _STRING_ARRAY[i] = JR.objectString(_INTEGER_ARRAY[i])
         }
         return _STRING_ARRAY[i]
     }
@@ -212,5 +216,4 @@ import "../../../../org/allbinary/AndroidUtil" for AndroidUtil
 import "../../../../org/allbinary/J2MEUtil" for J2MEUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../java/lang/Integer" for Integer
 

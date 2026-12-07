@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class TimeDelayHelper is JObject {
+  javaClassName { "org.allbinary.time.TimeDelayHelper" }
+
   startTime { _startTime }
   startTime=(value) { _startTime = value }
   elapsedTimeAtPause { _elapsedTimeAtPause }
@@ -25,19 +27,21 @@ class TimeDelayHelper is JObject {
   delay { _delay }
   delay=(value) { _delay = value }
 
-  initFields_TimeDelayHelper() {
+  initZeroes_TimeDelayHelper() {
     _startTime = 0
     _elapsedTimeAtPause = 0
     _delay = 0
+  }
+  initFields_TimeDelayHelper() {
         _startTime = -1
         _elapsedTimeAtPause = Long.MIN_VALUE
         
   }
     
-
     construct new(delay) {
-    super()
-    initFields_TimeDelayHelper()
+    initZeroes_TimeDelayHelper()
+        super()
+        initFields_TimeDelayHelper()
         _delay = delay
         this.setStartTimeTNT()
     }
@@ -154,7 +158,7 @@ class TimeDelayHelper is JObject {
         if ((elapsed > 0)) {
             var commonLabels = CommonLabels.getInstance()
             var elapsedAsString = JR.str(elapsed)
-            return StringMaker.new().append(commonLabels.START).appendlong(_startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString).toString()
+            return JR.objectString(StringMaker.new().append(commonLabels.START).appendlong(_startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString))
         } else {
             return StringUtil.getInstance().EMPTY_STRING
         }
@@ -167,7 +171,7 @@ class TimeDelayHelper is JObject {
         if ((elapsed > 0)) {
             var commonLabels = CommonLabels.getInstance()
             var elapsedAsString = JR.str(elapsed)
-            return StringMaker.new().append(commonLabels.START).appendlong(_startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString).toString()
+            return JR.objectString(StringMaker.new().append(commonLabels.START).appendlong(_startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString))
         } else {
             return StringUtil.getInstance().EMPTY_STRING
         }
@@ -177,6 +181,5 @@ class TimeDelayHelper is JObject {
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../java/lang/System" for JSystem
 import "../../../java/lang/Long" for Long
 

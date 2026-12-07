@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameConfiguration is JObject {
+  javaClassName { "org.allbinary.game.configuration.GameConfiguration" }
+
     static MIN_VALUE {
     if (__MIN_VALUE_set == null) {
       __MIN_VALUE_set = true
@@ -42,13 +44,15 @@ class GameConfiguration is JObject {
   modifiable { _modifiable }
   modifiable=(value) { _modifiable = value }
 
-  initFields_GameConfiguration() {
+  initZeroes_GameConfiguration() {
     _name = null
     _defaultValue = null
     _value = null
     _minValue = null
     _maxValue = null
     _modifiable = null
+  }
+  initFields_GameConfiguration() {
         _name = StringUtil.getInstance().EMPTY_STRING
         _defaultValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
         _value = GameConfiguration.MIN_VALUE
@@ -57,10 +61,10 @@ class GameConfiguration is JObject {
         _modifiable = BooleanFactory.getInstance().TRUE
   }
     
-
     construct new(name, defaultValue, minValue, maxValue) {
-    super()
-    initFields_GameConfiguration()
+    initZeroes_GameConfiguration()
+        super()
+        initFields_GameConfiguration()
         this.setName(name)
         this.setDefaultValue(defaultValue)
         _value = this.getDefaultValue()
@@ -74,7 +78,7 @@ class GameConfiguration is JObject {
         if ((_value != value)) {
             var oldValue = _value
             _value = value
-            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(this, StringMaker.new().append(_name).append(" value: from: ").appendint(JR.i32(oldValue.intValue())).append(" to ").appendint(JR.i32(_value.intValue())).toString()))
+            GameFeatureEventHandler.getInstance().fireEvent(GameFeatureEvent.new(this, JR.objectString(StringMaker.new().append(_name).append(" value: from: ").appendint(JR.i32(JR.intValue(oldValue))).append(" to ").appendint(JR.i32(JR.intValue(_value))))))
         }
     }
     
@@ -134,16 +138,16 @@ class GameConfiguration is JObject {
         stringBuffer.append("Name: ")
         stringBuffer.append(_name)
         stringBuffer.append(" Min: ")
-        stringBuffer.appendint(JR.i32(this.getMinValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(this.getMinValue())))
         stringBuffer.append(" Max: ")
-        stringBuffer.appendint(JR.i32(this.getMaxValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(this.getMaxValue())))
         stringBuffer.append(" Value: ")
-        stringBuffer.appendint(JR.i32(this.getValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(this.getValue())))
         stringBuffer.append(" Default: ")
-        stringBuffer.appendint(JR.i32(this.getDefaultValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(this.getDefaultValue())))
         stringBuffer.append(" Modifiable: ")
-        stringBuffer.appendboolean(this.isModifiable().booleanValue())
-        return stringBuffer.toString()
+        stringBuffer.appendboolean(JR.booleanValue(this.isModifiable()))
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -164,6 +168,5 @@ import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for S
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../java/lang/Integer" for Integer
-import "../../../../java/lang/Boolean" for Boolean
 import "./GameConfigurationSingleton" for GameConfigurationSingleton
 

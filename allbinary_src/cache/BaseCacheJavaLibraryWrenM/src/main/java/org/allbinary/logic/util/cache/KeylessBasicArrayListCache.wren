@@ -19,22 +19,26 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./IndexedBasicArrayListCache" for IndexedBasicArrayListCache
 
 class KeylessBasicArrayListCache is IndexedBasicArrayListCache {
+  javaClassName { "org.allbinary.logic.util.cache.KeylessBasicArrayListCache" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   basicArrayListUtil { _basicArrayListUtil }
   basicArrayListUtil=(value) { _basicArrayListUtil = value }
 
-  initFields_KeylessBasicArrayListCache() {
+  initZeroes_KeylessBasicArrayListCache() {
     _logUtil = null
     _basicArrayListUtil = null
+  }
+  initFields_KeylessBasicArrayListCache() {
         _logUtil = LogUtil.getInstance()
         _basicArrayListUtil = BasicArrayListUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_KeylessBasicArrayListCache()
+    initZeroes_KeylessBasicArrayListCache()
+        super()
+        initFields_KeylessBasicArrayListCache()
     }
     
 
@@ -48,13 +52,14 @@ var jold = this.index
 this.index = JR.i32(jold + 1)
 return jold
 }.call())
-            return list
+            return JR.methodReturn(list)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             _logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET, e)
             return _basicArrayListUtil.getImmutableInstance()
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -97,12 +102,11 @@ return jold
             stringBuffer.appendint(basicArrayList.size())
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //Used to correct user input for paths
 class PathUtil is JObject {
+  javaClassName { "org.allbinary.logic.io.path.PathUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -35,9 +37,11 @@ class PathUtil is JObject {
   filePathData { _filePathData }
   filePathData=(value) { _filePathData = value }
 
-  initFields_PathUtil() {
+  initZeroes_PathUtil() {
     _abPathData = null
     _filePathData = null
+  }
+  initFields_PathUtil() {
         _abPathData = AbPathData.getInstance()
         _filePathData = FilePathData.getInstance()
   }
@@ -47,30 +51,30 @@ class PathUtil is JObject {
         return PathUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_PathUtil()
+    initZeroes_PathUtil()
+        super()
+        initFields_PathUtil()
     }
     
 
     getExtensionWithAbFilePath(abFilePath) {
-        return _abPathData.getExtension(abFilePath.toString())
+        return _abPathData.getExtension(JR.objectString(abFilePath))
     }
     
 
     getExtensionWithAbPath(abPath) {
-        return _abPathData.getExtension(abPath.toString())
+        return _abPathData.getExtension(JR.objectString(abPath))
     }
     
 
     getWithoutExtensionWithAbFilePath(abFilePath) {
-        return this.getWithoutExtension(abFilePath.toString())
+        return this.getWithoutExtension(JR.objectString(abFilePath))
     }
     
 
     getWithoutExtensionWithAbPath(abPath) {
-        return this.getWithoutExtension(abPath.toString())
+        return this.getWithoutExtension(JR.objectString(abPath))
     }
     
 
@@ -118,7 +122,7 @@ class PathUtil is JObject {
 
     adjustStart(path) {
         if (!this.isValidStart(path)) {
-            path = JR.str(_abPathData.SEPARATOR) + path
+            path = JR.str(_abPathData.SEPARATOR) + JR.str(path)
         }
         return path
     }
@@ -126,7 +130,7 @@ class PathUtil is JObject {
 
     adjustEnd(path) {
         if (!this.isValidEnd(path)) {
-            path = path + JR.str(_abPathData.SEPARATOR)
+            path = JR.str(path) + JR.str(_abPathData.SEPARATOR)
         }
         return path
     }
@@ -165,6 +169,5 @@ import "../../../../../org/allbinary/logic/io/file/FilePathData" for FilePathDat
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/logic/string/StringValidationUtil" for StringValidationUtil
 import "./AbPathData" for AbPathData
-import "./AbFilePath" for AbFilePath
 import "./AbPath" for AbPath
 

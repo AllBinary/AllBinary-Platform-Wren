@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class AngleIncrementInfo is JObject {
+  javaClassName { "org.allbinary.math.AngleIncrementInfo" }
+
     static INCREMENT { "Inc: " }
   angleIncrement { _angleIncrement }
   angleIncrement=(value) { _angleIncrement = value }
@@ -32,13 +34,15 @@ class AngleIncrementInfo is JObject {
   frameUtil { _frameUtil }
   frameUtil=(value) { _frameUtil = value }
 
-  initFields_AngleIncrementInfo() {
+  initZeroes_AngleIncrementInfo() {
     _angleIncrement = 0
     _DOWN_FRAME = null
     _UP_FRAME = null
     _LEFT_FRAME = null
     _RIGHT_FRAME = null
     _frameUtil = null
+  }
+  initFields_AngleIncrementInfo() {
         
         
         
@@ -47,17 +51,17 @@ class AngleIncrementInfo is JObject {
         _frameUtil = FrameUtil.getInstance()
   }
     
-
     construct new(angleIncrement) {
-    super()
-    initFields_AngleIncrementInfo()
+    initZeroes_AngleIncrementInfo()
+        super()
+        initFields_AngleIncrementInfo()
         _angleIncrement = angleIncrement
         var angleFactory = AngleFactory.getInstance()
         var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        _DOWN_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.DOWN.getValue() / _angleIncrement))
+        _DOWN_FRAME = smallIntegerSingletonFactory.getAt(JR.idiv(angleFactory.DOWN.getValue(), _angleIncrement))
         _UP_FRAME = smallIntegerSingletonFactory.getAt(JR.i32(angleFactory.UP.getValue()))
-        _LEFT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.LEFT.getValue() / _angleIncrement))
-        _RIGHT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.RIGHT.getValue() / _angleIncrement))
+        _LEFT_FRAME = smallIntegerSingletonFactory.getAt(JR.idiv(angleFactory.LEFT.getValue(), _angleIncrement))
+        _RIGHT_FRAME = smallIntegerSingletonFactory.getAt(JR.idiv(angleFactory.RIGHT.getValue(), _angleIncrement))
     }
     
 
@@ -72,7 +76,7 @@ class AngleIncrementInfo is JObject {
     
 
     toString() {
-        return StringMaker.new().append(AngleIncrementInfo.INCREMENT).appendshort(_angleIncrement).toString()
+        return JR.objectString(StringMaker.new().append(AngleIncrementInfo.INCREMENT).appendshort(_angleIncrement))
     }
     
 
@@ -96,7 +100,6 @@ class AngleIncrementInfo is JObject {
 
 import "../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../java/lang/Integer" for Integer
 import "./AngleFactory" for AngleFactory
 import "./FrameUtil" for FrameUtil
 

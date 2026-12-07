@@ -19,12 +19,16 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./Input" for Input
 
 class PCGameKey is Input {
+  javaClassName { "org.allbinary.game.input.PCGameKey" }
 
+
+  initZeroes_PCGameKey() {
+  }
   initFields_PCGameKey() {
   }
     
-
     construct new(keyCode, name) {
+    initZeroes_PCGameKey()
         super(keyCode, name)
         var id = this.getId()
         if ((id >= 0)) {
@@ -34,7 +38,7 @@ class PCGameKey is Input {
     
 
     toString() {
-        return "PCGameKey: " + super.toString()
+        return "PCGameKey: " + JR.str(super.toString())
     }
     
 

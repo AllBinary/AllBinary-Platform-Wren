@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameFeatureFormUtil is JObject {
+  javaClassName { "org.allbinary.game.configuration.feature.GameFeatureFormUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class GameFeatureFormUtil is JObject {
   meUtil { _meUtil }
   meUtil=(value) { _meUtil = value }
 
-  initFields_GameFeatureFormUtil() {
+  initZeroes_GameFeatureFormUtil() {
     _logUtil = null
     _meUtil = null
+  }
+  initFields_GameFeatureFormUtil() {
         _logUtil = LogUtil.getInstance()
         _meUtil = MIDPUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_GameFeatureFormUtil()
     super()
     initFields_GameFeatureFormUtil()
   }
@@ -71,8 +76,8 @@ class GameFeatureFormUtil is JObject {
                 if (!((index < size))) break
             var gameFeature = list.objectArray[index]
             stringMaker.delete(0, stringMaker.length())
-            _logUtil.putF(stringMaker.append(name).append(ADD_CHOICE).append(gameFeature.toString()).toString(), this, GET_CHOICE_GROUP)
-            choiceGroup.append(gameFeature.toString(), NullImage.NULL_IMAGE)
+            _logUtil.putF(JR.objectString(stringMaker.append(name).append(ADD_CHOICE).append(JR.objectString(gameFeature))), this, GET_CHOICE_GROUP)
+            choiceGroup.append(JR.objectString(gameFeature), NullImage.NULL_IMAGE)
             if (features.isFeature(gameFeature)) {
                 choiceGroup.setSelectedIndex(index, true)
             }
@@ -100,7 +105,7 @@ class GameFeatureFormUtil is JObject {
                 if (!((index < size))) break
             name = objectArray[index]
             stringMaker.delete(0, stringMaker.length())
-            _logUtil.putF(stringMaker.append(ADDING_CHOICE_GROUP).append(name).toString(), this, ADD_CHOICE_GROUP)
+            _logUtil.putF(JR.objectString(stringMaker.append(ADDING_CHOICE_GROUP).append(name)), this, ADD_CHOICE_GROUP)
             _meUtil.appendItem(form, this.getChoiceGroup(hashtable, name, option))
             }
         }
@@ -130,19 +135,14 @@ class GameFeatureFormUtil is JObject {
 }
 
 import "../../../../../javax/microedition/lcdui/ChoiceGroup" for ChoiceGroup
-import "../../../../../javax/microedition/lcdui/Item" for Item
 import "../../../../../javax/microedition/lcdui/NullImage" for NullImage
 import "../../../../../org/allbinary/MIDPUtil" for MIDPUtil
 import "../../../../../org/allbinary/game/configuration/GameConfigurationGauge" for GameConfigurationGauge
 import "../../../../../org/allbinary/game/configuration/GameConfigurationUtil" for GameConfigurationUtil
-import "../../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/HashtableUtil" for HashtableUtil
 import "./Features" for Features
-import "./Feature" for Feature
 import "./GameFeatureUtil" for GameFeatureUtil
 

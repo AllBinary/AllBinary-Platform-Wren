@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class PATH_GLOBALS is JObject {
+  javaClassName { "org.allbinary.globals.PATH_GLOBALS" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class PATH_GLOBALS is JObject {
   BACKUP_PATH { _BACKUP_PATH }
   BACKUP_PATH=(value) { _BACKUP_PATH = value }
 
-  initFields_PATH_GLOBALS() {
+  initZeroes_PATH_GLOBALS() {
     _DATA_PATH = null
     _INIT_PATH = null
     _VIEWS_PATH = null
     _LOG_PATH = null
     _BACKUP_PATH = null
+  }
+  initFields_PATH_GLOBALS() {
         
         
         
@@ -58,35 +62,35 @@ class PATH_GLOBALS is JObject {
         return PATH_GLOBALS.instance
     }
     
-
     construct new() {
-    super()
-    initFields_PATH_GLOBALS()
+    initZeroes_PATH_GLOBALS()
+        super()
+        initFields_PATH_GLOBALS()
         var stringBuffer = StringMaker.new()
         var abPathData = AbPathData.getInstance()
         stringBuffer.append("data")
         stringBuffer.append(abPathData.SEPARATOR)
-        _DATA_PATH = stringBuffer.toString()
+        _DATA_PATH = JR.objectString(stringBuffer)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(_DATA_PATH)
         stringBuffer.append(CommonStrings.getInstance().INIT)
         stringBuffer.append(abPathData.SEPARATOR)
-        _INIT_PATH = stringBuffer.toString()
+        _INIT_PATH = JR.objectString(stringBuffer)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(_DATA_PATH)
         stringBuffer.append("log")
         stringBuffer.append(abPathData.SEPARATOR)
-        _LOG_PATH = stringBuffer.toString()
+        _LOG_PATH = JR.objectString(stringBuffer)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(_DATA_PATH)
         stringBuffer.append("backup")
         stringBuffer.append(abPathData.SEPARATOR)
-        _BACKUP_PATH = stringBuffer.toString()
+        _BACKUP_PATH = JR.objectString(stringBuffer)
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(_INIT_PATH)
         stringBuffer.append("views")
         stringBuffer.append(abPathData.SEPARATOR)
-        _VIEWS_PATH = stringBuffer.toString()
+        _VIEWS_PATH = JR.objectString(stringBuffer)
     }
 }
 

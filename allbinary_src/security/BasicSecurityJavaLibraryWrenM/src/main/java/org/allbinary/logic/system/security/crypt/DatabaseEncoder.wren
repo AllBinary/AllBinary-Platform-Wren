@@ -18,14 +18,18 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DatabaseEncoder is JObject {
+  javaClassName { "org.allbinary.logic.system.security.crypt.DatabaseEncoder" }
 
+
+  initZeroes_DatabaseEncoder() {
+  }
   initFields_DatabaseEncoder() {
   }
     
-
     construct new() {
-    super()
-    initFields_DatabaseEncoder()
+    initZeroes_DatabaseEncoder()
+        super()
+        initFields_DatabaseEncoder()
     }
     
 
@@ -42,20 +46,21 @@ class DatabaseEncoder is JObject {
                     }
                     jfirst = false
                     if (!((index < array.count))) break
-                stringBuffer.append(array[index].toString())
+                stringBuffer.append(JR.objectString(array[index]))
                 if ((index < JR.i32(array.count - 1))) {
                     stringBuffer.append(CommonSeps.getInstance().SPACE)
                 }
                 }
             }
-            return stringBuffer.toString()
+            return JR.methodReturn(JR.objectString(stringBuffer))
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return StringUtil.getInstance().EMPTY_STRING
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -79,14 +84,15 @@ class DatabaseEncoder is JObject {
                 decode[index] = Byte.parseByte(byteOfData)
                 }
             }
-            return decode
+            return JR.methodReturn(decode)
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putSE(commonStrings.EXCEPTION, "DatabaseEncoder", "decode", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
 }
 
@@ -97,7 +103,6 @@ import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../../org/allbinary/logic/string/tokens/Tokenizer" for Tokenizer
 import "../../../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../../../java/lang/Byte" for Byte
 

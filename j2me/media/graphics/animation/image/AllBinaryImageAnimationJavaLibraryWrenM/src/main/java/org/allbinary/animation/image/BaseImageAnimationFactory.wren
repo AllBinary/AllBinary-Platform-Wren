@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BaseImageAnimationFactory is JObject {
+  javaClassName { "org.allbinary.animation.image.BaseImageAnimationFactory" }
+
   animationFactoryImageScaleUtil { _animationFactoryImageScaleUtil }
   animationFactoryImageScaleUtil=(value) { _animationFactoryImageScaleUtil = value }
   image { _image }
@@ -31,13 +33,15 @@ class BaseImageAnimationFactory is JObject {
   scaleProperties { _scaleProperties }
   scaleProperties=(value) { _scaleProperties = value }
 
-  initFields_BaseImageAnimationFactory() {
+  initZeroes_BaseImageAnimationFactory() {
     _animationFactoryImageScaleUtil = null
     _image = null
     _animationBehaviorFactory = null
     _sequenceArray = null
     _animationFactoryInitializationVisitor = null
     _scaleProperties = null
+  }
+  initFields_BaseImageAnimationFactory() {
         _animationFactoryImageScaleUtil = AnimationFactoryImageScaleUtil.getInstance()
         
         
@@ -51,10 +55,10 @@ class BaseImageAnimationFactory is JObject {
         return BaseImageAnimationFactory.new(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory)
     }
     
-
     construct new(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory) {
-    super()
-    initFields_BaseImageAnimationFactory()
+    initZeroes_BaseImageAnimationFactory()
+        super()
+        initFields_BaseImageAnimationFactory()
         _animationFactoryInitializationVisitor = AnimationFactoryInitializationVisitor.new()
         _image = image
         _animationFactoryInitializationVisitor.width = width
@@ -84,8 +88,8 @@ class BaseImageAnimationFactory is JObject {
     setInitialScale(scaleProperties) {
         _scaleProperties = scaleProperties
         if (_scaleProperties.shouldScale) {
-            _scaleProperties.scaleWidth = JR.i32(((_animationFactoryInitializationVisitor.width * _scaleProperties.scaleX)))
-            _scaleProperties.scaleHeight = JR.i32(((_animationFactoryInitializationVisitor.height * _scaleProperties.scaleY)))
+            _scaleProperties.scaleWidth = JR.i32(JR.d2i(((_animationFactoryInitializationVisitor.width * _scaleProperties.scaleX))))
+            _scaleProperties.scaleHeight = JR.i32(JR.d2i(((_animationFactoryInitializationVisitor.height * _scaleProperties.scaleY))))
         } else {
         }
     }
@@ -107,17 +111,13 @@ class BaseImageAnimationFactory is JObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append(super.toString())
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(JR.i32(_image.getHeight()))
+        stringBuffer.appendint(_image.getHeight())
         stringBuffer.append(commonSeps.SPACE)
-        stringBuffer.append(_animationFactoryInitializationVisitor.toString())
-        return stringBuffer.toString()
+        stringBuffer.append(JR.objectString(_animationFactoryInitializationVisitor))
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../javax/microedition/lcdui/Image" for Image
-import "../../../../org/allbinary/animation/Animation" for Animation
-import "../../../../org/allbinary/animation/AnimationBehaviorFactory" for AnimationBehaviorFactory
-import "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface" for AnimationInterfaceFactoryInterface
 import "../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
 import "../../../../org/allbinary/image/AnimationFactoryImageScaleUtil" for AnimationFactoryImageScaleUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker

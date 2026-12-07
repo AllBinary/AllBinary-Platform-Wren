@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class LocalPlayerInputIdFactory is JObject {
+  javaClassName { "org.allbinary.game.input.LocalPlayerInputIdFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -44,7 +46,7 @@ class LocalPlayerInputIdFactory is JObject {
   totalDevicesMapped { _totalDevicesMapped }
   totalDevicesMapped=(value) { _totalDevicesMapped = value }
 
-  initFields_LocalPlayerInputIdFactory() {
+  initZeroes_LocalPlayerInputIdFactory() {
     _logUtil = null
     _MAX_NUMBER_OF_PLAYERS = 0
     _MAX_FAST_DEVICEID = 0
@@ -52,6 +54,8 @@ class LocalPlayerInputIdFactory is JObject {
     _playerIdToDeviceId = null
     _playersInPlay = null
     _totalDevicesMapped = 0
+  }
+  initFields_LocalPlayerInputIdFactory() {
         _logUtil = LogUtil.getInstance()
         _MAX_NUMBER_OF_PLAYERS = 6
         _MAX_FAST_DEVICEID = 65
@@ -61,10 +65,10 @@ class LocalPlayerInputIdFactory is JObject {
         _totalDevicesMapped = 0
   }
     
-
     construct new() {
-    super()
-    initFields_LocalPlayerInputIdFactory()
+    initZeroes_LocalPlayerInputIdFactory()
+        super()
+        initFields_LocalPlayerInputIdFactory()
         if (true) {
             var index = JR.i32(_deviceIdToplayerId.count - 1)
             var jfirst = true
@@ -117,12 +121,12 @@ class LocalPlayerInputIdFactory is JObject {
         if ((deviceId < _MAX_FAST_DEVICEID)) {
             _deviceIdToplayerId[deviceId] = index
         } else {
-            _logUtil.putF(StringMaker.new().append("Added DeviceId: ").appendint(deviceId).append(" beyond fast Id list").toString(), this, "getPlayerForDevice")
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Added DeviceId: ").appendint(deviceId).append(" beyond fast Id list")), this, "getPlayerForDevice")
         }
         _playerIdToDeviceId[index] = deviceId
         AnalogLocationInputFactory.getInstance().addPlayer(_totalDevicesMapped)
         _totalDevicesMapped = JR.i32(_totalDevicesMapped + 1)
-        _logUtil.putF(StringMaker.new().append("Added DeviceId: ").appendint(deviceId).append(" at: ").appendint(index).append(" Total: ").appendint(_totalDevicesMapped).toString(), this, "getPlayerForDevice")
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Added DeviceId: ").appendint(deviceId).append(" at: ").appendint(index).append(" Total: ").appendint(_totalDevicesMapped)), this, "getPlayerForDevice")
         return index
     }
     
@@ -153,13 +157,13 @@ class LocalPlayerInputIdFactory is JObject {
     
 
     setPlayerInPlay(playerInputId) {
-        _logUtil.putF(StringMaker.new().append("Setting PlayerInPlay with playerInputId: ").appendint(playerInputId).toString(), this, "setPlayerInPlay")
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Setting PlayerInPlay with playerInputId: ").appendint(playerInputId)), this, "setPlayerInPlay")
         _playersInPlay[playerInputId] = true
     }
     
 
     setPlayerOutOfPlay(playerInputId) {
-        _logUtil.putF(StringMaker.new().append("Setting PlayerOutOfPlay with playerInputId: ").appendint(playerInputId).toString(), this, "setPlayerOutOfPlay")
+        _logUtil.putF(JR.objectString(StringMaker.new().append("Setting PlayerOutOfPlay with playerInputId: ").appendint(playerInputId)), this, "setPlayerOutOfPlay")
         _playersInPlay[playerInputId] = false
     }
     

@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./HighScores" for HighScores
 
 class RecordStoreHighScores is HighScores {
+  javaClassName { "org.allbinary.game.score.RecordStoreHighScores" }
+
     static hashTable {
     if (__hashTable_set == null) {
       __hashTable_set = true
@@ -49,7 +51,7 @@ class RecordStoreHighScores is HighScores {
   recordComparatorInterface { _recordComparatorInterface }
   recordComparatorInterface=(value) { _recordComparatorInterface = value }
 
-  initFields_RecordStoreHighScores() {
+  initZeroes_RecordStoreHighScores() {
     _logUtil = null
     _commonStrings = null
     _platformRecordIdUtil = null
@@ -59,6 +61,8 @@ class RecordStoreHighScores is HighScores {
     _gameInfo = null
     _abeClientInformation = null
     _recordComparatorInterface = null
+  }
+  initFields_RecordStoreHighScores() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _platformRecordIdUtil = PlatformRecordIdUtil.getInstance()
@@ -70,8 +74,8 @@ class RecordStoreHighScores is HighScores {
         
   }
     
-
     construct new(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface) {
+    initZeroes_RecordStoreHighScores()
         super(name, heading, columnTwoHeading)
         initFields_RecordStoreHighScores()
         _abeClientInformation = abeClientInformation
@@ -93,14 +97,14 @@ class RecordStoreHighScores is HighScores {
     
 
     getRecordId(abeClientInformation) {
-        return _platformRecordIdUtil.getRecordId(abeClientInformation, StringMaker.new().append(CommonSeps.getInstance().UNDERSCORE).append(this.getName()).append(_RECORD_ID).toString())
+        return _platformRecordIdUtil.getRecordId(abeClientInformation, JR.objectString(StringMaker.new().append(CommonSeps.getInstance().UNDERSCORE).append(this.getName()).append(_RECORD_ID)))
     }
     
 
     addHighScore(newHighScore) {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror0 = Fiber.new {
-            _logUtil.putF(StringMaker.new().append("Adding HighScore: ").appendlong(newHighScore.getScore()).toString(), this, _commonStrings.ADD)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Adding HighScore: ").appendlong(newHighScore.getScore())), this, _commonStrings.ADD)
             if (this.isTooManyHighScores()) {
                 _logUtil.putF("Removing Lowest Score", this, _commonStrings.ADD)
                 this.removeLowestHighScore()
@@ -111,7 +115,7 @@ class RecordStoreHighScores is HighScores {
             this.load()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.ADD, e)
         }
         if (true) {
@@ -122,7 +126,7 @@ class RecordStoreHighScores is HighScores {
                 }
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.ADD, e)
             }
         }
@@ -154,12 +158,12 @@ class RecordStoreHighScores is HighScores {
                 }
             }
             if ((bestHighScore.getId() != -1)) {
-                _logUtil.putF(StringMaker.new().append("Removing Lowest HighScore: ").appendlong(bestHighScore.getScore()).toString(), this, _commonStrings.LOAD)
+                _logUtil.putF(JR.objectString(StringMaker.new().append("Removing Lowest HighScore: ").appendlong(bestHighScore.getScore())), this, _commonStrings.LOAD)
                 recordStore.deleteRecord(bestHighScore.getId())
             }
         }.try()
         if (jerror2 != null) {
-            var e = jerror2
+            var e = JR.caught(jerror2)
             _logUtil.put(_commonStrings.EXCEPTION, this, "removeLowestHighScore", e)
         }
         if (true) {
@@ -170,7 +174,7 @@ class RecordStoreHighScores is HighScores {
                 }
             }.try()
             if (jerror3 != null) {
-                var e = jerror3
+                var e = JR.caught(jerror3)
                 _logUtil.put(_commonStrings.EXCEPTION, this, "removeLowestHighScore", e)
             }
         }
@@ -218,7 +222,7 @@ class RecordStoreHighScores is HighScores {
                         list.addAt(lastIndex, newHighScore)
                     }.try()
                     if (jerror6 != null) {
-                        var e = jerror6
+                        var e = JR.caught(jerror6)
                         _logUtil.put("EOF", this, _commonStrings.LOAD, e)
                         Fiber.abort(e)
                     }
@@ -226,7 +230,7 @@ class RecordStoreHighScores is HighScores {
             }
         }.try()
         if (jerror4 != null) {
-            var e = jerror4
+            var e = JR.caught(jerror4)
             _logUtil.put("No High Scores", this, _commonStrings.LOAD, e)
         }
         if (true) {
@@ -237,7 +241,7 @@ class RecordStoreHighScores is HighScores {
                 }
             }.try()
             if (jerror5 != null) {
-                var e = jerror5
+                var e = JR.caught(jerror5)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.LOAD, e)
             }
         }
@@ -248,7 +252,7 @@ class RecordStoreHighScores is HighScores {
         if (((this.getList() != null) && (this.getList().size() < _MAXHIGHSCORES))) {
             return false
         } else {
-            _logUtil.putF(StringMaker.new().append("HighScores RecordStore Max Reached: ").appendint(_MAXHIGHSCORES).toString(), this, "isTooManyHighScores")
+            _logUtil.putF(JR.objectString(StringMaker.new().append("HighScores RecordStore Max Reached: ").appendint(_MAXHIGHSCORES)), this, "isTooManyHighScores")
             return true
         }
     }
@@ -258,7 +262,7 @@ class RecordStoreHighScores is HighScores {
         var jerror7 = Fiber.new {
             if (!this.isTooManyHighScores()) {
                 _logUtil.putF("Slot Available for a High Score", this, "isBestScore")
-                return true
+                return JR.methodReturn(true)
             } else {
                 var list = this.getList()
                 var size = list.size()
@@ -274,19 +278,20 @@ class RecordStoreHighScores is HighScores {
                     var highScore = list.objectArray[index]
                     if ((_recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == RecordComparator.FOLLOWS)) {
                         _logUtil.putF("Obtained a High Score", this, "isBestScore")
-                        return true
+                        return JR.methodReturn(true)
                     }
                     }
                 }
             }
             _logUtil.putF("Not a High Score", this, "isBestScore")
-            return false
+            return JR.methodReturn(false)
         }.try()
-        if (jerror7 != null) {
-            var e = jerror7
+        if (jerror7 != null && !JR.isMethodReturn(jerror7)) {
+            var e = JR.caught(jerror7)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.ADD, e)
             Fiber.abort(e)
         }
+        if (JR.isMethodReturn(jerror7)) return jerror7.value
     }
     
 
@@ -309,19 +314,14 @@ class RecordStoreHighScores is HighScores {
             stringBuffer.append(CommonSeps.getInstance().COMMA_SEP)
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
 import "../../../../java/io/DataInputStream" for DataInputStream
-import "../../../../java/io/EOFException" for EOFException
-import "../../../../java/io/IOException" for IOException
 import "../../../../javax/microedition/rms/RecordComparator" for RecordComparator
-import "../../../../javax/microedition/rms/RecordEnumeration" for RecordEnumeration
 import "../../../../javax/microedition/rms/RecordStore" for RecordStore
-import "../../../../javax/microedition/rms/RecordStoreException" for RecordStoreException
-import "../../../../javax/microedition/rms/RecordStoreNotFoundException" for RecordStoreNotFoundException
 import "../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/game/configuration/persistance/NullRecordComparator" for NullRecordComparator
@@ -331,13 +331,9 @@ import "../../../../org/allbinary/logic/StdUtil" for StdUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../org/allbinary/persistance/PlatformRecordIdUtil" for PlatformRecordIdUtil
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./HighScore" for HighScore
-import "./ScoreComparator" for ScoreComparator
 

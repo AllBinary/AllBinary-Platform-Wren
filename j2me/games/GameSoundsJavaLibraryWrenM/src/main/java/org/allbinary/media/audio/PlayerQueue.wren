@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PlayerQueue is JObject {
+  javaClassName { "org.allbinary.media.audio.PlayerQueue" }
+
     static TOTAL { "Sounds In Queue: " }
   commonStrings { _commonStrings }
   commonStrings=(value) { _commonStrings = value }
@@ -26,19 +28,21 @@ class PlayerQueue is JObject {
   max { _max }
   max=(value) { _max = value }
 
-  initFields_PlayerQueue() {
+  initZeroes_PlayerQueue() {
     _commonStrings = null
     _list = null
     _max = 0
+  }
+  initFields_PlayerQueue() {
         _commonStrings = CommonStrings.getInstance()
         _list = BasicArrayListD.new()
         
   }
     
-
     construct new(max) {
-    super()
-    initFields_PlayerQueue()
+    initZeroes_PlayerQueue()
+        super()
+        initFields_PlayerQueue()
         _max = max
     }
     
@@ -50,7 +54,7 @@ class PlayerQueue is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.ADD)
         }
     }
@@ -70,17 +74,18 @@ class PlayerQueue is JObject {
                 }
                 played = true
             }
-            return played
+            return JR.methodReturn(played)
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             var resource = StringUtil.getInstance().EMPTY_STRING
             if ((sound != null)) {
                 resource = sound.getResource()
             }
-            PreLogUtil.put(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(resource).toString(), this, _commonStrings.PROCESS)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(resource)), this, _commonStrings.PROCESS)
             return false
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
     
 
@@ -90,7 +95,7 @@ class PlayerQueue is JObject {
     
 
     toString() {
-        return StringMaker.new().append(PlayerQueue.TOTAL).appendint(_list.size()).toString()
+        return JR.objectString(StringMaker.new().append(PlayerQueue.TOTAL).appendint(_list.size()))
     }
 }
 
@@ -98,8 +103,6 @@ import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLog
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./Sound" for Sound
 import "./NoSound" for NoSound
 

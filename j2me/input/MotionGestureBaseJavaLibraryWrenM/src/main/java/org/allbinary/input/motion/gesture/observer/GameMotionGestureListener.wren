@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameMotionGestureListener is JObject {
+  javaClassName { "org.allbinary.input.motion.gesture.observer.GameMotionGestureListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -29,12 +31,14 @@ class GameMotionGestureListener is JObject {
   signed { _signed }
   signed=(value) { _signed = value }
 
-  initFields_GameMotionGestureListener() {
+  initZeroes_GameMotionGestureListener() {
     _logUtil = null
     _commonStrings = null
     _motionGestureCollection = null
     _touchGestureCollection = null
     _signed = null
+  }
+  initFields_GameMotionGestureListener() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _motionGestureCollection = BasicArrayListD.new()
@@ -42,10 +46,10 @@ class GameMotionGestureListener is JObject {
         
   }
     
-
     construct new(signed) {
-    super()
-    initFields_GameMotionGestureListener()
+    initZeroes_GameMotionGestureListener()
+        super()
+        initFields_GameMotionGestureListener()
         _logUtil.putF(_commonStrings.START, this, _commonStrings.CONSTRUCTOR)
         _signed = signed
     }
@@ -108,11 +112,11 @@ class GameMotionGestureListener is JObject {
             _touchGestureCollection.clear()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))
-            _logUtil.put(stringBuffer.toString(), this, "release", e)
+            _logUtil.put(JR.objectString(stringBuffer), this, "release", e)
         }
     }
     
@@ -136,26 +140,20 @@ class GameMotionGestureListener is JObject {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))
-            _logUtil.put(stringBuffer.toString(), this, "onMotionGestureEvent", e)
+            _logUtil.put(JR.objectString(stringBuffer), this, "onMotionGestureEvent", e)
         }
     }
 }
 
-import "../../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./MotionGestureEventListener" for MotionGestureEventListener
-import "./CompleteMotionGestureListenerInterface" for CompleteMotionGestureListenerInterface
-import "./MotionGestureEvent" for MotionGestureEvent
 

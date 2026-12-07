@@ -19,7 +19,11 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory" for BaseResourceAnimationInterfaceFactoryInterfaceFactory
 
 class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory is BaseResourceAnimationInterfaceFactoryInterfaceFactory {
+  javaClassName { "org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" }
 
+
+  initZeroes_TouchButtonResourceAnimationInterfaceFac60aceFactory() {
+  }
   initFields_TouchButtonResourceAnimationInterfaceFac60aceFactory() {
   }
     
@@ -28,8 +32,8 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory is BaseResour
         return TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.new("TouchButton Animations")
     }
     
-
     construct new(name) {
+    initZeroes_TouchButtonResourceAnimationInterfaceFac60aceFactory()
         super(name, StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable())
     }
     
@@ -44,7 +48,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory is BaseResour
             return
         }
         var portion = 140
-        var loadingString = StringMaker.new().append(this.toString()).append(" Loading: ").toString()
+        var loadingString = JR.objectString(StringMaker.new().append(JR.objectString(this)).append(" Loading: "))
         var index = 0
         var progressCanvas = ProgressCanvasFactory.getInstance()
         progressCanvas.addPortion(portion, loadingString, Fn.new {
@@ -180,23 +184,19 @@ return jold
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Image" for Image
 import "../../../../../org/allbinary/animation/AnimationBehaviorFactory" for AnimationBehaviorFactory
 import "../../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
 import "../../../../../org/allbinary/animation/image/sprite/OneRowSpriteIndexedAnimationFactory" for OneRowSpriteIndexedAnimationFactory
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/resource/ResourceLoadingLevelFactory" for ResourceLoadingLevelFactory
-import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
-import "../../../../../org/allbinary/image/ImageCache" for ImageCache
 import "../../../../../org/allbinary/image/ImageCacheFactory" for ImageCacheFactory
 import "../../../../../org/allbinary/logic/StdUtil" for StdUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/system/os/OperatingSystemFactory" for OperatingSystemFactory
 import "../../../../../org/allbinary/media/image/ImageCompleteUtil" for ImageCompleteUtil
 import "./TouchButtonBlankResource" for TouchButtonBlankResource
-import "./TouchButtonResource" for TouchButtonResource
 import "./TouchButtonGenericActionResource" for TouchButtonGenericActionResource
 import "./TouchButtonStartResource" for TouchButtonStartResource
 import "./TouchButtonUpResource" for TouchButtonUpResource

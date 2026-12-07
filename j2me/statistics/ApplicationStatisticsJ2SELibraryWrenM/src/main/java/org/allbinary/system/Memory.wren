@@ -19,11 +19,16 @@ import "../../../allbinary_java" for JObject, JException, JR
 
 //ActualPlatform
 class Memory is JObject {
+  javaClassName { "org.allbinary.system.Memory" }
 
+
+  initZeroes_Memory() {
+  }
   initFields_Memory() {
   }
 
   construct new() {
+    initZeroes_Memory()
     super()
     initFields_Memory()
   }
@@ -37,7 +42,7 @@ class Memory is JObject {
         stringBuffer.appendlong(Runtime.getRuntime().maxMemory())
         stringBuffer.append(" Total: ")
         stringBuffer.appendlong(Runtime.getRuntime().totalMemory())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

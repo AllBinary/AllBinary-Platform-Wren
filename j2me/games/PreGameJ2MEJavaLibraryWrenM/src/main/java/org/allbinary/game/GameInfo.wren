@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class GameInfo is JObject {
+  javaClassName { "org.allbinary.game.GameInfo" }
+
     static NONE {
     if (__NONE_set == null) {
       __NONE_set = true
@@ -51,7 +53,7 @@ class GameInfo is JObject {
   NEXT_GAME_LEVEL { _NEXT_GAME_LEVEL }
   NEXT_GAME_LEVEL=(value) { _NEXT_GAME_LEVEL = value }
 
-  initFields_GameInfo() {
+  initZeroes_GameInfo() {
     _logUtil = null
     _gameInfoData = null
     _gameType = null
@@ -62,22 +64,24 @@ class GameInfo is JObject {
     _NEW_LEVEL = null
     _SET_CURRENT_LEVEL = null
     _NEXT_GAME_LEVEL = null
+  }
+  initFields_GameInfo() {
         _logUtil = LogUtil.getInstance()
         _gameInfoData = GameInfoData.getInstance()
         
         
         
-        _highestLevel = 0
+        
         
         _NEW_LEVEL = "New Level: "
         _SET_CURRENT_LEVEL = "setCurrentLevel"
         _NEXT_GAME_LEVEL = "nextGameLevel"
   }
     
-
     construct new(gameType, gameMode, playerType, highestLevel, currentLevel) {
-    super()
-    initFields_GameInfo()
+    initZeroes_GameInfo()
+        super()
+        initFields_GameInfo()
         _gameType = gameType
         _gameMode = gameMode
         this.setHighestLevel(highestLevel)
@@ -118,7 +122,7 @@ class GameInfo is JObject {
 
     setCurrentLevel(currentLevel) {
         _currentLevel = currentLevel
-        _logUtil.putF(StringMaker.new().append(_NEW_LEVEL).appendint(this.getCurrentLevel()).toString(), this, _SET_CURRENT_LEVEL)
+        _logUtil.putF(JR.objectString(StringMaker.new().append(_NEW_LEVEL).appendint(this.getCurrentLevel())), this, _SET_CURRENT_LEVEL)
     }
     
 
@@ -126,7 +130,7 @@ class GameInfo is JObject {
         if ((this.getCurrentLevel() < this.getHighestLevel())) {
             _currentLevel = JR.i32(_currentLevel + 1)
         }
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().NEXT).append(CommonSeps.getInstance().SPACE).append(_NEW_LEVEL).appendint(this.getCurrentLevel()).toString(), this, _NEXT_GAME_LEVEL)
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().NEXT).append(CommonSeps.getInstance().SPACE).append(_NEW_LEVEL).appendint(this.getCurrentLevel())), this, _NEXT_GAME_LEVEL)
     }
     
 
@@ -148,9 +152,9 @@ class GameInfo is JObject {
 
     toHashtable() {
         var hashtable = StdUtil.getInstance().createHashtable()
-        hashtable.put(_gameInfoData.GAME_TYPE, this.getGameType().toString())
-        hashtable.put(_gameInfoData.GAME_MODE, _gameMode.toString())
-        hashtable.put(_gameInfoData.PLAYER_TYPE, _playerType.toString())
+        hashtable.put(_gameInfoData.GAME_TYPE, JR.objectString(this.getGameType()))
+        hashtable.put(_gameInfoData.GAME_MODE, JR.objectString(_gameMode))
+        hashtable.put(_gameInfoData.PLAYER_TYPE, JR.objectString(_playerType))
         hashtable.put(_gameInfoData.HIGHEST_LEVEL, JR.str(this.getHighestLevel()))
         hashtable.put(_gameInfoData.CURRENT_LEVEL, JR.str(_currentLevel))
         return hashtable
@@ -162,11 +166,11 @@ class GameInfo is JObject {
         var commonSeps = CommonSeps.getInstance()
         stringBuffer.append(_gameInfoData.GAME_TYPE)
         stringBuffer.append(commonSeps.EQUALS)
-        stringBuffer.append(this.getGameType().toString())
+        stringBuffer.append(JR.objectString(this.getGameType()))
         stringBuffer.append(commonSeps.COMMA_SEP)
         stringBuffer.append(_gameInfoData.GAME_MODE)
         stringBuffer.append(commonSeps.EQUALS)
-        stringBuffer.append(_gameMode.toString())
+        stringBuffer.append(JR.objectString(_gameMode))
         stringBuffer.append(commonSeps.COMMA_SEP)
         stringBuffer.append(_gameInfoData.PLAYER_TYPE)
         stringBuffer.append(commonSeps.EQUALS)
@@ -179,7 +183,7 @@ class GameInfo is JObject {
         stringBuffer.append(_gameInfoData.CURRENT_LEVEL)
         stringBuffer.append(commonSeps.EQUALS)
         stringBuffer.appendint(_currentLevel)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
@@ -189,12 +193,8 @@ import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../org/allbinary/logic/StdUtil" for StdUtil
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../java/lang/Integer" for Integer
 import "./GameTypeFactory" for GameTypeFactory
 import "./GameMode" for GameMode
 import "./PlayerTypesFactory" for PlayerTypesFactory
 import "./GameInfoData" for GameInfoData
-import "./GameType" for GameType
-import "./PlayerType" for PlayerType
 

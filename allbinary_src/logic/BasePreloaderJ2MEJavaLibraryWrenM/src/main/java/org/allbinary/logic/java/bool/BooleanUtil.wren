@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BooleanUtil is JObject {
+  javaClassName { "org.allbinary.logic.java.bool.BooleanUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,8 +34,10 @@ class BooleanUtil is JObject {
   tsUtil { _tsUtil }
   tsUtil=(value) { _tsUtil = value }
 
-  initFields_BooleanUtil() {
+  initZeroes_BooleanUtil() {
     _tsUtil = null
+  }
+  initFields_BooleanUtil() {
         _tsUtil = TsUtil.getInstance()
   }
     
@@ -42,10 +46,10 @@ class BooleanUtil is JObject {
         return BooleanUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_BooleanUtil()
+    initZeroes_BooleanUtil()
+        super()
+        initFields_BooleanUtil()
     }
     
 
@@ -91,7 +95,7 @@ class BooleanUtil is JObject {
             stringMaker.appendboolean(booleanArray[index])
             }
         }
-        return stringMaker.toString()
+        return JR.objectString(stringMaker)
     }
 }
 

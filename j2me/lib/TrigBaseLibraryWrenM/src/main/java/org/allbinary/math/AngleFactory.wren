@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, RuntimeException
 
 class AngleFactory is JObject {
+  javaClassName { "org.allbinary.math.AngleFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -52,7 +54,7 @@ class AngleFactory is JObject {
   frameUtil { _frameUtil }
   frameUtil=(value) { _frameUtil = value }
 
-  initFields_AngleFactory() {
+  initZeroes_AngleFactory() {
     _logUtil = null
     _TOTAL_ANGLE = 0
     _QUARTER_TOTAL_ANGLE = 0
@@ -64,6 +66,8 @@ class AngleFactory is JObject {
     _LEFT = null
     _RIGHT = null
     _frameUtil = null
+  }
+  initFields_AngleFactory() {
         _logUtil = LogUtil.getInstance()
         _TOTAL_ANGLE = 360
         _QUARTER_TOTAL_ANGLE = 90
@@ -82,10 +86,10 @@ class AngleFactory is JObject {
         return AngleFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_AngleFactory()
+    initZeroes_AngleFactory()
+        super()
+        initFields_AngleFactory()
         var commonPhoneStrings = CommonPhoneStrings.getInstance()
         var total = JR.i16(_angleArray.count)
         _UP = NamedAngle.new(JR.i16(0), commonPhoneStrings.UP)
@@ -148,7 +152,7 @@ class AngleFactory is JObject {
     
 
     getAt(index) {
-        var adjustedIndex = JR.i32(_frameUtil.adjustAngleToFrameAngle(index))
+        var adjustedIndex = _frameUtil.adjustAngleToFrameAngle(index)
         return _angleArray[adjustedIndex]
     }
     
@@ -184,10 +188,10 @@ class AngleFactory is JObject {
                 }
                 jfirst = false
                 if (!((index < 360))) break
-            stringMaker.appendint(index).append(CommonSeps.getInstance().FORWARD_SLASH).appendshort(JR.i16(angleFactory.getClosestDirection(index).getValue())).append(CommonSeps.getInstance().NEW_LINE)
+            stringMaker.appendint(index).append(CommonSeps.getInstance().FORWARD_SLASH).appendshort(angleFactory.getClosestDirection(index).getValue()).append(CommonSeps.getInstance().NEW_LINE)
             }
         }
-        LogUtil.getInstance().putF(stringMaker.toString(), "main", "main")
+        LogUtil.getInstance().putF(JR.objectString(stringMaker), "main", "main")
     }
 }
 

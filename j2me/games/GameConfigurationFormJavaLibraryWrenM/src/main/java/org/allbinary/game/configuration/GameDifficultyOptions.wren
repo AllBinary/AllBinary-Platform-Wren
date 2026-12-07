@@ -19,20 +19,26 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
 
 class GameDifficultyOptions is CommandForm {
+  javaClassName { "org.allbinary.game.configuration.GameDifficultyOptions" }
+
+  static NULL_COMMAND_FORM { CommandForm.NULL_COMMAND_FORM }
+  static NULL_COMMAND_FORM=(v) { CommandForm.NULL_COMMAND_FORM = v }
   meUtil { _meUtil }
   meUtil=(value) { _meUtil = value }
   list { _list }
   list=(value) { _list = value }
 
-  initFields_GameDifficultyOptions() {
+  initZeroes_GameDifficultyOptions() {
     _meUtil = null
     _list = null
+  }
+  initFields_GameDifficultyOptions() {
         _meUtil = MIDPUtil.getInstance()
         
   }
     
-
     construct new(commandListener, title, list, backgrounBasicColor, foregroundBasicColor) {
+    initZeroes_GameDifficultyOptions()
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor)
         initFields_GameDifficultyOptions()
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
@@ -101,8 +107,8 @@ class GameDifficultyOptions is CommandForm {
                 jfirst = false
                 if (!((index < size))) break
             anyType = list.objectArray[index]
-            this.logUtil.putF(StringMaker.new().append(NAME).append(anyType.toString()).toString(), this, METHOD_NAME)
-            choiceGroup.append(anyType.toString(), NullImage.NULL_IMAGE)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append(NAME).append(JR.objectString(anyType))), this, METHOD_NAME)
+            choiceGroup.append(JR.objectString(anyType), NullImage.NULL_IMAGE)
             }
         }
         return choiceGroup
@@ -130,14 +136,10 @@ class GameDifficultyOptions is CommandForm {
 
 import "../../../../javax/microedition/lcdui/Choice" for Choice
 import "../../../../javax/microedition/lcdui/ChoiceGroup" for ChoiceGroup
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../../javax/microedition/lcdui/NullImage" for NullImage
 import "../../../../org/allbinary/MIDPUtil" for MIDPUtil
 import "../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../org/allbinary/game/configuration/persistance/GameDifficultyFactory" for GameDifficultyFactory
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "../../../../java/lang/Integer" for Integer
 

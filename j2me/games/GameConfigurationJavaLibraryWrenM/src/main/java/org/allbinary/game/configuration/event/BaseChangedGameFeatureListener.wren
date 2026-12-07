@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class BaseChangedGameFeatureListener is JObject {
+  javaClassName { "org.allbinary.game.configuration.event.BaseChangedGameFeatureListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   gameFeatureUtil { _gameFeatureUtil }
@@ -27,11 +29,13 @@ class BaseChangedGameFeatureListener is JObject {
   changed { _changed }
   changed=(value) { _changed = value }
 
-  initFields_BaseChangedGameFeatureListener() {
+  initZeroes_BaseChangedGameFeatureListener() {
     _logUtil = null
     _gameFeatureUtil = null
     _list = null
     _changed = false
+  }
+  initFields_BaseChangedGameFeatureListener() {
         _logUtil = LogUtil.getInstance()
         _gameFeatureUtil = GameFeatureUtil.getInstance()
         _list = BasicArrayListD.new()
@@ -39,6 +43,7 @@ class BaseChangedGameFeatureListener is JObject {
   }
 
   construct new() {
+    initZeroes_BaseChangedGameFeatureListener()
     super()
     initFields_BaseChangedGameFeatureListener()
   }
@@ -50,7 +55,7 @@ class BaseChangedGameFeatureListener is JObject {
     
 
     onGameFeatureChange(gameFeatureEvent) {
-        _logUtil.putF(StringMaker.new().append(_gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged()).toString(), this, _gameFeatureUtil.ON_GAME_FEATURE_CHANGE)
+        _logUtil.putF(JR.objectString(StringMaker.new().append(_gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged())), this, _gameFeatureUtil.ON_GAME_FEATURE_CHANGE)
         _list.add(gameFeatureEvent.getGameOption())
         this.setChanged(true)
     }
@@ -83,7 +88,7 @@ class BaseChangedGameFeatureListener is JObject {
         stringBuffer.appendboolean(Features.getInstance().isFeature(gameFeature))
         stringBuffer.append(" isChanged: ")
         stringBuffer.appendboolean(isChanged)
-        _logUtil.putF(stringBuffer.toString(), this, "isChanged")
+        _logUtil.putF(JR.objectString(stringBuffer), this, "isChanged")
         return isChanged
     }
     
@@ -93,17 +98,12 @@ class BaseChangedGameFeatureListener is JObject {
     }
 }
 
-import "../../../../../org/allbinary/game/configuration/feature/Feature" for Feature
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/configuration/feature/GameFeatureUtil" for GameFeatureUtil
 import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./GameFeatureListenerInterface" for GameFeatureListenerInterface
-import "./GameFeatureEvent" for GameFeatureEvent
 

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class HighScoreUtil is JObject {
+  javaClassName { "org.allbinary.game.score.displayable.HighScoreUtil" }
+
     static SUBMIT_TEXTBOX_COMMAND {
     if (__SUBMIT_TEXTBOX_COMMAND_set == null) {
       __SUBMIT_TEXTBOX_COMMAND_set = true
@@ -48,7 +50,7 @@ class HighScoreUtil is JObject {
   firstTime { _firstTime }
   firstTime=(value) { _firstTime = value }
 
-  initFields_HighScoreUtil() {
+  initZeroes_HighScoreUtil() {
     _logUtil = null
     _commonStrings = null
     _highScoresFactoryInterface = null
@@ -58,6 +60,8 @@ class HighScoreUtil is JObject {
     _gameInfo = null
     _highScoresHelper = null
     _firstTime = false
+  }
+  initFields_HighScoreUtil() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
@@ -69,10 +73,10 @@ class HighScoreUtil is JObject {
         _firstTime = true
   }
     
-
     construct new(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore) {
-    super()
-    initFields_HighScoreUtil()
+    initZeroes_HighScoreUtil()
+        super()
+        initFields_HighScoreUtil()
         _highScoresFactoryInterface = highScoresFactoryInterface
         _highScoresHelper = highScoresHelper
         _highScoresArray = _highScoresHelper.getHighScoresArray()
@@ -96,7 +100,7 @@ class HighScoreUtil is JObject {
     
 
     saveHighScore() {
-        _logUtil.putF(StringMaker.new().append(_commonStrings.START).append(StringUtil.getInstance().toString(_highScore)).toString(), this, "saveHighScore")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(_commonStrings.START).append(StringUtil.getInstance().toString(_highScore))), this, "saveHighScore")
         var size = _highScoresArray.count
         if ((_firstTime && (size == 0))) {
             _logUtil.putF("Games canvas did not give us any HighScores", this, "saveHighScore")
@@ -116,8 +120,8 @@ class HighScoreUtil is JObject {
                 if (!((index < size))) break
             highScores = _highScoresArray[index]
             highScores.addHighScore(_highScore)
-            highScoresAsString = highScores.toString()
-            _logUtil.putF(StringMaker.new().append("Added/Adding Score: ").append(highScoresAsString).toString(), this, "saveHighScore")
+            highScoresAsString = JR.objectString(highScores)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Added/Adding Score: ").append(highScoresAsString)), this, "saveHighScore")
             }
         }
         _highScoresHelper.setHighScoresArray(_highScoresArray)
@@ -131,18 +135,10 @@ class HighScoreUtil is JObject {
 }
 
 import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../../org/allbinary/game/GameInfo" for GameInfo
-import "../../../../../org/allbinary/game/score/HighScore" for HighScore
 import "../../../../../org/allbinary/game/score/HighScoreNamePersistanceSingleton" for HighScoreNamePersistanceSingleton
 import "../../../../../org/allbinary/game/score/HighScores" for HighScores
-import "../../../../../org/allbinary/game/score/HighScoresFactoryInterface" for HighScoresFactoryInterface
-import "../../../../../org/allbinary/game/score/HighScoresHelperBaseInterface" for HighScoresHelperBaseInterface
-import "../../../../../org/allbinary/game/score/HighScoresResultsListener" for HighScoresResultsListener
-import "../../../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 

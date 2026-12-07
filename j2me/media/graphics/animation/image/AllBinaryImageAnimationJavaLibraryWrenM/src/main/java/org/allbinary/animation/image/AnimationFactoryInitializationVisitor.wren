@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class AnimationFactoryInitializationVisitor is JObject {
+  javaClassName { "org.allbinary.animation.image.AnimationFactoryInitializationVisitor" }
+
   width { _width }
   width=(value) { _width = value }
   height { _height }
@@ -31,22 +33,25 @@ class AnimationFactoryInitializationVisitor is JObject {
   originalDy { _originalDy }
   originalDy=(value) { _originalDy = value }
 
-  initFields_AnimationFactoryInitializationVisitor() {
+  initZeroes_AnimationFactoryInitializationVisitor() {
     _width = 0
     _height = 0
     _dx = 0
     _dy = 0
     _originalDx = 0
     _originalDy = 0
-        _width = 0
-        _height = 0
-        _dx = 0
-        _dy = 0
-        _originalDx = 0
-        _originalDy = 0
+  }
+  initFields_AnimationFactoryInitializationVisitor() {
+        
+        
+        
+        
+        
+        
   }
 
   construct new() {
+    initZeroes_AnimationFactoryInitializationVisitor()
     super()
     initFields_AnimationFactoryInitializationVisitor()
   }
@@ -67,7 +72,7 @@ class AnimationFactoryInitializationVisitor is JObject {
         stringBuffer.append(commonSeps.SPACE)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
         stringBuffer.appendint(_height)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

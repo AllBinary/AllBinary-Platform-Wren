@@ -19,12 +19,16 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./Input" for Input
 
 class J2MEGameKey is Input {
+  javaClassName { "org.allbinary.game.input.J2MEGameKey" }
 
+
+  initZeroes_J2MEGameKey() {
+  }
   initFields_J2MEGameKey() {
   }
     
-
     construct new(key, keyName) {
+    initZeroes_J2MEGameKey()
         super(key, keyName)
         var id = this.getId()
         if ((id >= 0)) {
@@ -35,7 +39,7 @@ class J2MEGameKey is Input {
     
 
     toString() {
-        return StringMaker.new().append("J2MEGameKey: ").append(super.toString()).toString()
+        return JR.objectString(StringMaker.new().append("J2MEGameKey: ").append(super.toString()))
     }
     
 

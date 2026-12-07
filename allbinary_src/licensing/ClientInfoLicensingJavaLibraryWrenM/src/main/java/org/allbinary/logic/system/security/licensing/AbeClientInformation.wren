@@ -20,16 +20,20 @@ import "./ClientInformation" for ClientInformation
 
 // This is the information sent to the license server
 class AbeClientInformation is ClientInformation {
+  javaClassName { "org.allbinary.logic.system.security.licensing.AbeClientInformation" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_AbeClientInformation() {
+  initZeroes_AbeClientInformation() {
     _logUtil = null
+  }
+  initFields_AbeClientInformation() {
         _logUtil = LogUtil.getInstance()
   }
     
-
     construct new(name, version, specialName, shortName) {
+    initZeroes_AbeClientInformation()
         super(name, version, specialName, shortName)
         initFields_AbeClientInformation()
     }
@@ -47,10 +51,10 @@ class AbeClientInformation is ClientInformation {
                 this.setLicenseId(NONE)
             }
             var commonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(StringMaker.new().append("Special Name: ").append(this.getSpecialName()).toString(), this, commonStrings.CONSTRUCTOR)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append("Special Name: ").append(this.getSpecialName())), this, commonStrings.CONSTRUCTOR)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var logUtil = LogUtil.getInstance()
             var commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
@@ -58,7 +62,6 @@ class AbeClientInformation is ClientInformation {
     }
 }
 
-import "../../../../../../org/allbinary/business/init/LicenseInitInfo" for LicenseInitInfo
 import "../../../../../../org/allbinary/business/init/LicenseInitInfoUtil" for LicenseInitInfoUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CollidableBaseBehavior is JObject {
+  javaClassName { "org.allbinary.game.collision.CollidableBaseBehavior" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -27,21 +29,23 @@ class CollidableBaseBehavior is JObject {
   collidable { _collidable }
   collidable=(value) { _collidable = value }
 
-  initFields_CollidableBaseBehavior() {
+  initZeroes_CollidableBaseBehavior() {
     _logUtil = null
     _commonStrings = null
     _layerCollisionUtil = null
     _collidable = false
+  }
+  initFields_CollidableBaseBehavior() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _layerCollisionUtil = LayerCollisionUtil.getInstance()
         _collidable = true
   }
     
-
     construct new(collidable) {
-    super()
-    initFields_CollidableBaseBehavior()
+    initZeroes_CollidableBaseBehavior()
+        super()
+        initFields_CollidableBaseBehavior()
         _collidable = collidable
     }
     
@@ -66,7 +70,7 @@ class CollidableBaseBehavior is JObject {
     
 
     collide(ownerLayer, allbinaryCollidableLayer) {
-        Fiber.abort(JR.exception("Exception", StringMaker.new().append(_commonStrings.NOT_IMPLEMENTED).append(CommonLabels.getInstance().COLON_SEP).append(JR.className(this)).toString()))
+        Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append(_commonStrings.NOT_IMPLEMENTED).append(CommonLabels.getInstance().COLON_SEP).append(JR.className(this)))))
     }
     
 
@@ -94,16 +98,10 @@ class CollidableBaseBehavior is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../org/allbinary/game/layer/CollidableCompositeLayer" for CollidableCompositeLayer
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./CollidableInterface" for CollidableInterface
 import "./LayerCollisionUtil" for LayerCollisionUtil
-import "./CollidableInterfaceCompositeInterface" for CollidableInterfaceCompositeInterface
 import "./CollisionTypeFactory" for CollisionTypeFactory
-import "./CollisionType" for CollisionType
 

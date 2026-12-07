@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, RuntimeExceptio
 
 //Do not use in client code for money related things.
 class MyRandomFactory is JObject {
+  javaClassName { "org.allbinary.game.rand.MyRandomFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -35,9 +37,11 @@ class MyRandomFactory is JObject {
   rand { _rand }
   rand=(value) { _rand = value }
 
-  initFields_MyRandomFactory() {
+  initZeroes_MyRandomFactory() {
     _mathUtil = null
     _rand = null
+  }
+  initFields_MyRandomFactory() {
         _mathUtil = MathUtil.getInstance()
         
   }
@@ -47,10 +51,10 @@ class MyRandomFactory is JObject {
         return MyRandomFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_MyRandomFactory()
+    initZeroes_MyRandomFactory()
+        super()
+        initFields_MyRandomFactory()
         _rand = Random.new(JR.currentTimeMillis())
     }
     
@@ -159,7 +163,7 @@ class MyRandomFactory is JObject {
             stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps.COMMA)
             }
         }
-        System.print(stringBuilder.toString())
+        System.print(JR.str(JR.objectString(stringBuilder)))
         stringBuilder.delete(0, stringBuilder.length())
         var intArray = List.filled(52, 0)
         var intArray2 = List.filled(52, 0)
@@ -190,7 +194,7 @@ class MyRandomFactory is JObject {
             stringBuilder.appendint(intArray[index]).append(commonSeps.COMMA)
             }
         }
-        System.print(stringBuilder.toString())
+        System.print(JR.str(JR.objectString(stringBuilder)))
         stringBuilder.delete(0, stringBuilder.length())
         if (true) {
             var index = 0
@@ -204,7 +208,7 @@ class MyRandomFactory is JObject {
             stringBuilder.appendint(intArray2[index]).append(commonSeps.COMMA)
             }
         }
-        System.print(stringBuilder.toString())
+        System.print(JR.str(JR.objectString(stringBuilder)))
         var found = false
         if (true) {
             var index = 0
@@ -242,6 +246,5 @@ import "../../../../java/util/Random" for Random
 import "../../../../org/allbinary/logic/math/MathUtil" for MathUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../java/lang/System" for JSystem
 import "../../../../java/lang/Integer" for Integer
 

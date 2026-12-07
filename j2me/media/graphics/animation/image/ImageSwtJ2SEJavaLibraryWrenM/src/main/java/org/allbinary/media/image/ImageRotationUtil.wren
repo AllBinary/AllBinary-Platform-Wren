@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ImageRotationUtil is JObject {
+  javaClassName { "org.allbinary.media.image.ImageRotationUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,9 +36,11 @@ class ImageRotationUtil is JObject {
   features { _features }
   features=(value) { _features = value }
 
-  initFields_ImageRotationUtil() {
+  initZeroes_ImageRotationUtil() {
     _imageSwtRotationUtil = null
     _features = null
+  }
+  initFields_ImageRotationUtil() {
         _imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
         _features = Features.getInstance()
   }
@@ -46,10 +50,10 @@ class ImageRotationUtil is JObject {
         return ImageRotationUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_ImageRotationUtil()
+    initZeroes_ImageRotationUtil()
+        super()
+        initFields_ImageRotationUtil()
     }
     
 
@@ -61,7 +65,7 @@ class ImageRotationUtil is JObject {
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 return
             } else {
-                PreLogUtil.put("OpenGL but image is: " + JR.str(image) + " type: " + JR.str(image.getType()), this, "rotateImage")
+                PreLogUtil.put(JR.str(JR.str("OpenGL but image is: " + JR.str(image)) + " type: ") + JR.str(image.getType()), this, "rotateImage")
             }
         }
         var originalSwtImage = (originalImage2.getImage())
@@ -73,7 +77,7 @@ class ImageRotationUtil is JObject {
             gc = swtImage.getGc()
             _imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         } else {
-            PreLogUtil.put("No rotation for: " + image.toString(), this, "rotateImage")
+            PreLogUtil.put("No rotation for: " + JR.str(JR.objectString(image)), this, "rotateImage")
         }
     }
     
@@ -83,13 +87,10 @@ class ImageRotationUtil is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Image" for Image
 import "../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
 import "../../../../org/allbinary/image/opengles/OpenGLESImage" for OpenGLESImage
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
-import "../../../../org/eclipse/swt/graphics/GC" for GC
-import "../../../../org/microemu/device/swt/SwtMutableImage" for SwtMutableImage
 import "./ImageSwtRotationUtil" for ImageSwtRotationUtil
 import "./SwtOpenGLESImageBridge" for SwtOpenGLESImageBridge
 

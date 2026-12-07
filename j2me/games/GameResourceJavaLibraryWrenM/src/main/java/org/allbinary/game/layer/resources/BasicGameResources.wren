@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicGameResources is JObject {
+  javaClassName { "org.allbinary.game.layer.resources.BasicGameResources" }
+
     static stringBuffer {
     if (__stringBuffer_set == null) {
       __stringBuffer_set = true
@@ -36,19 +38,21 @@ class BasicGameResources is JObject {
   RESOURCE_DESTROY { _RESOURCE_DESTROY }
   RESOURCE_DESTROY=(value) { _RESOURCE_DESTROY = value }
 
-  initFields_BasicGameResources() {
+  initZeroes_BasicGameResources() {
     _logUtil = null
     _RESOURCE = null
     _RESOURCE_DESTROY = null
+  }
+  initFields_BasicGameResources() {
         _logUtil = LogUtil.getInstance()
         _RESOURCE = StringUtil.getInstance().EMPTY_STRING
         _RESOURCE_DESTROY = StringUtil.getInstance().EMPTY_STRING
   }
     
-
     construct new() {
-    super()
-    initFields_BasicGameResources()
+    initZeroes_BasicGameResources()
+        super()
+        initFields_BasicGameResources()
     }
     
 
@@ -58,11 +62,11 @@ class BasicGameResources is JObject {
             if (((scale > 1) && (JR.i32(scale - 1) < SIZE.count))) {
                 this.append(ROOT, SIZE[JR.i32(scale - 1)])
             } else {
-                Fiber.abort(JR.exception("Exception", StringMaker.new().append("Invalid Value: ").appendint(scale).toString()))
+                Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("Invalid Value: ").appendint(scale))))
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
         }
@@ -76,13 +80,13 @@ class BasicGameResources is JObject {
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(sizeString)
-        _RESOURCE = BasicGameResources.stringBuffer.toString()
+        _RESOURCE = JR.objectString(BasicGameResources.stringBuffer)
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(DESTROY)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(sizeString)
-        _RESOURCE_DESTROY = BasicGameResources.stringBuffer.toString()
+        _RESOURCE_DESTROY = JR.objectString(BasicGameResources.stringBuffer)
     }
     
 

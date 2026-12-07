@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameFeatureItemStateListener is JObject {
+  javaClassName { "org.allbinary.game.configuration.feature.GameFeatureItemStateListener" }
+
     static toggleList {
     if (__toggleList_set == null) {
       __toggleList_set = true
@@ -34,17 +36,19 @@ class GameFeatureItemStateListener is JObject {
   gameOptionsForm { _gameOptionsForm }
   gameOptionsForm=(value) { _gameOptionsForm = value }
 
-  initFields_GameFeatureItemStateListener() {
+  initZeroes_GameFeatureItemStateListener() {
     _logUtil = null
     _gameOptionsForm = null
+  }
+  initFields_GameFeatureItemStateListener() {
         _logUtil = LogUtil.getInstance()
         
   }
     
-
     construct new(gameOptionsForm) {
-    super()
-    initFields_GameFeatureItemStateListener()
+    initZeroes_GameFeatureItemStateListener()
+        super()
+        initFields_GameFeatureItemStateListener()
         _gameOptionsForm = gameOptionsForm
         var gameFeatureFactory = GameFeatureFactory.getInstance()
         GameFeatureItemStateListener.add(gameFeatureFactory.ARTIFICIAL_INTELLEGENCE_PROCESSOR)
@@ -68,7 +72,7 @@ class GameFeatureItemStateListener is JObject {
     itemStateChanged(item) {
         var jerror0 = Fiber.new {
             var itemLabel = item.getLabel()
-            _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged")
+            _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel)), this, "itemStateChanged")
             if ((item is GameConfigurationGauge)) {
                 GameConfigurationUtil.getInstance().change(_gameOptionsForm, item)
             } else if ((item is ChoiceGroup)) {
@@ -81,7 +85,7 @@ class GameFeatureItemStateListener is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "itemStateChanged", e)
         }
@@ -89,18 +93,13 @@ class GameFeatureItemStateListener is JObject {
 }
 
 import "../../../../../javax/microedition/lcdui/ChoiceGroup" for ChoiceGroup
-import "../../../../../javax/microedition/lcdui/Item" for Item
-import "../../../../../javax/microedition/lcdui/ItemStateListener" for ItemStateListener
 import "../../../../../org/allbinary/game/configuration/GameConfigurationGauge" for GameConfigurationGauge
 import "../../../../../org/allbinary/game/configuration/GameConfigurationUtil" for GameConfigurationUtil
-import "../../../../../org/allbinary/game/configuration/GameOptionsForm" for GameOptionsForm
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./GameFeatureFactory" for GameFeatureFactory
-import "./GameFeature" for GameFeature
 import "./GameFeatureUtil" for GameFeatureUtil
 

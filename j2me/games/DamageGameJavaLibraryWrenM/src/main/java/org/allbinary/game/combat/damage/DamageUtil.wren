@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DamageUtil is JObject {
+  javaClassName { "org.allbinary.game.combat.damage.DamageUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,9 +36,11 @@ class DamageUtil is JObject {
   COLLIDE { _COLLIDE }
   COLLIDE=(value) { _COLLIDE = value }
 
-  initFields_DamageUtil() {
+  initZeroes_DamageUtil() {
     _logUtil = null
     _COLLIDE = null
+  }
+  initFields_DamageUtil() {
         _logUtil = LogUtil.getInstance()
         _COLLIDE = "collide"
   }
@@ -46,10 +50,10 @@ class DamageUtil is JObject {
         return DamageUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_DamageUtil()
+    initZeroes_DamageUtil()
+        super()
+        initFields_DamageUtil()
     }
     
 
@@ -64,19 +68,16 @@ class DamageUtil is JObject {
         if ((damage > 20000)) {
             var stringBuffer = StringMaker.new()
             stringBuffer.append("Collision ")
-            stringBuffer.append(collidableInterfaceCompositeInterface1.toString())
+            stringBuffer.append(JR.objectString(collidableInterfaceCompositeInterface1))
             stringBuffer.append(" with: ")
-            stringBuffer.append(collidableInterfaceCompositeInterface.toString())
+            stringBuffer.append(JR.objectString(collidableInterfaceCompositeInterface))
             stringBuffer.append(" damage: ")
             stringBuffer.appendint(damage)
-            _logUtil.putF(stringBuffer.toString(), collidableInterfaceCompositeInterface1, _COLLIDE)
+            _logUtil.putF(JR.objectString(stringBuffer), collidableInterfaceCompositeInterface1, _COLLIDE)
         }
     }
 }
 
-import "../../../../../org/allbinary/game/layer/CollidableCompositeLayer" for CollidableCompositeLayer
-import "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "./DamageableInterface" for DamageableInterface
 

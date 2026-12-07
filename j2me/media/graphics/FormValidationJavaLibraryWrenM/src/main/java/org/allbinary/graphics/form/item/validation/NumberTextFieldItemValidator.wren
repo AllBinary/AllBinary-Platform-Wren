@@ -19,6 +19,10 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, NumberFor
 import "../../../../../../org/allbinary/logic/control/validate/ValidatorBase" for ValidatorBase
 
 class NumberTextFieldItemValidator is ValidatorBase {
+  javaClassName { "org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator" }
+
+  static instance { ValidatorBase.instance }
+  static instance=(v) { ValidatorBase.instance = v }
   textFieldItem { _textFieldItem }
   textFieldItem=(value) { _textFieldItem = value }
   min { _min }
@@ -28,21 +32,23 @@ class NumberTextFieldItemValidator is ValidatorBase {
   maxChars { _maxChars }
   maxChars=(value) { _maxChars = value }
 
-  initFields_NumberTextFieldItemValidator() {
+  initZeroes_NumberTextFieldItemValidator() {
     _textFieldItem = null
     _min = 0
     _max = 0
     _maxChars = 0
+  }
+  initFields_NumberTextFieldItemValidator() {
         
         
         
         
   }
     
-
     construct new(textFieldItem, maxChars, min, max) {
-    super()
-    initFields_NumberTextFieldItemValidator()
+    initZeroes_NumberTextFieldItemValidator()
+        super()
+        initFields_NumberTextFieldItemValidator()
         _textFieldItem = textFieldItem
         _min = min
         _max = max
@@ -69,7 +75,7 @@ class NumberTextFieldItemValidator is ValidatorBase {
                 Num.fromString(_textFieldItem.getString())
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 result = BooleanFactory.getInstance().FALSE
             }
         } else {
@@ -96,36 +102,32 @@ class NumberTextFieldItemValidator is ValidatorBase {
                 var number = smallIntegerSingletonFactory.createInstance(Num.fromString(_textFieldItem.getString()))
                 if ((number.intValue() > _min)) {
                     stringMaker.delete(0, stringMaker.length())
-                    list.add(stringMaker.append(name).append(" is to small").toString())
+                    list.add(JR.objectString(stringMaker.append(name).append(" is to small")))
                 } else if ((number.intValue() > _max)) {
                     stringMaker.delete(0, stringMaker.length())
-                    list.add(stringMaker.append(name).append(" is to large").toString())
+                    list.add(JR.objectString(stringMaker.append(name).append(" is to large")))
                 }
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 stringMaker.delete(0, stringMaker.length())
-                list.add(stringMaker.append(name).append(" is not a number").toString())
+                list.add(JR.objectString(stringMaker.append(name).append(" is not a number")))
             }
         } else {
             if ((textLength < 1)) {
                 stringMaker.delete(0, stringMaker.length())
-                list.add(stringMaker.append(name).append(" is to short").toString())
+                list.add(JR.objectString(stringMaker.append(name).append(" is to short")))
             } else if ((textLength > _maxChars)) {
                 stringMaker.delete(0, stringMaker.length())
-                list.add(stringMaker.append(name).append(" is to long").toString())
+                list.add(JR.objectString(stringMaker.append(name).append(" is to long")))
             }
         }
         return list
     }
 }
 
-import "../../../../../../org/allbinary/graphics/form/item/ABTextFieldItem" for ABTextFieldItem
 import "../../../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
 import "../../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../../../java/lang/Integer" for Integer
-import "../../../../../../java/lang/Boolean" for Boolean
 

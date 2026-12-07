@@ -18,22 +18,26 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameFeatureItemCommandListener is JObject {
+  javaClassName { "org.allbinary.game.configuration.feature.GameFeatureItemCommandListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   gameOptionsForm { _gameOptionsForm }
   gameOptionsForm=(value) { _gameOptionsForm = value }
 
-  initFields_GameFeatureItemCommandListener() {
+  initZeroes_GameFeatureItemCommandListener() {
     _logUtil = null
     _gameOptionsForm = null
+  }
+  initFields_GameFeatureItemCommandListener() {
         _logUtil = LogUtil.getInstance()
         
   }
     
-
     construct new(gameOptionsForm) {
-    super()
-    initFields_GameFeatureItemCommandListener()
+    initZeroes_GameFeatureItemCommandListener()
+        super()
+        initFields_GameFeatureItemCommandListener()
         _gameOptionsForm = gameOptionsForm
     }
     
@@ -41,25 +45,21 @@ class GameFeatureItemCommandListener is JObject {
     commandAction(command, item) {
         var jerror0 = Fiber.new {
             var itemLabel = item.getLabel()
-            _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, MidletStrings.getInstance().COMMAND_ACTION)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel)), this, MidletStrings.getInstance().COMMAND_ACTION)
             if ((item is GameConfigurationGauge)) {
                 GameConfigurationUtil.getInstance().change(_gameOptionsForm, item)
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, MidletStrings.getInstance().COMMAND_ACTION, e)
         }
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/Item" for Item
-import "../../../../../javax/microedition/lcdui/ItemCommandListener" for ItemCommandListener
 import "../../../../../org/allbinary/game/configuration/GameConfigurationGauge" for GameConfigurationGauge
 import "../../../../../org/allbinary/game/configuration/GameConfigurationUtil" for GameConfigurationUtil
-import "../../../../../org/allbinary/game/configuration/GameOptionsForm" for GameOptionsForm
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/midlet/MidletStrings" for MidletStrings

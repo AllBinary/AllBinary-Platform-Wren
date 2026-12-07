@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class PropertyInitUtil is JObject {
+  javaClassName { "org.allbinary.logic.PropertyInitUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -30,10 +32,13 @@ class PropertyInitUtil is JObject {
     __instance = value
   }
 
+  initZeroes_PropertyInitUtil() {
+  }
   initFields_PropertyInitUtil() {
   }
 
   construct new() {
+    initZeroes_PropertyInitUtil()
     super()
     initFields_PropertyInitUtil()
   }
@@ -42,7 +47,7 @@ class PropertyInitUtil is JObject {
     static getInstance(value) {
         var commonStrings = CommonStrings.getInstance()
         var logUtil = LogUtil.getInstance()
-        logUtil.putF(StringMaker.new().append("PropertyInitUtil: ").appendint(value).toString(), logUtil, commonStrings.CONSTRUCTOR)
+        logUtil.putF(JR.objectString(StringMaker.new().append("PropertyInitUtil: ").appendint(value)), logUtil, commonStrings.CONSTRUCTOR)
         return PropertyInitUtil.instance
     }
 }

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class TouchButtonLocationHelper is JObject {
+  javaClassName { "org.allbinary.input.motion.button.TouchButtonLocationHelper" }
+
   totalColumns { _totalColumns }
   totalColumns=(value) { _totalColumns = value }
   totalRows { _totalRows }
@@ -31,13 +33,15 @@ class TouchButtonLocationHelper is JObject {
   rowsRemainderHalf { _rowsRemainderHalf }
   rowsRemainderHalf=(value) { _rowsRemainderHalf = value }
 
-  initFields_TouchButtonLocationHelper() {
+  initZeroes_TouchButtonLocationHelper() {
     _totalColumns = 0
     _totalRows = 0
     _columnsRemainder = 0
     _rowsRemainder = 0
     _columnsRemainderHalf = 0
     _rowsRemainderHalf = 0
+  }
+  initFields_TouchButtonLocationHelper() {
         
         
         
@@ -46,10 +50,10 @@ class TouchButtonLocationHelper is JObject {
         
   }
     
-
     construct new() {
-    super()
-    initFields_TouchButtonLocationHelper()
+    initZeroes_TouchButtonLocationHelper()
+        super()
+        initFields_TouchButtonLocationHelper()
         var buttonSize = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         var displayInfo = DisplayInfoSingleton.getInstance()
         _totalColumns = ((displayInfo.getLastWidth() / buttonSize)).round
@@ -105,12 +109,11 @@ class TouchButtonLocationHelper is JObject {
         stringBuffer.appendint(_columnsRemainderHalf)
         stringBuffer.append(" rowsRemainderHalf: ")
         stringBuffer.appendint(_rowsRemainderHalf)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../java/lang/Math" for Math
 import "./CommonButtons" for CommonButtons
 

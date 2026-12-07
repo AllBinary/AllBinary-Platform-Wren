@@ -19,8 +19,12 @@ import "../../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class MotionGestureEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.input.motion.gesture.observer.MotionGestureEvent" }
+
     static PREVIOUS { " Previous: " }
     static HASHCODE { " hashcode: " }
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   motionGesture { _motionGesture }
   motionGesture=(value) { _motionGesture = value }
   id { _id }
@@ -32,12 +36,14 @@ class MotionGestureEvent is AllBinaryEventObject {
   commonLabels { _commonLabels }
   commonLabels=(value) { _commonLabels = value }
 
-  initFields_MotionGestureEvent() {
+  initZeroes_MotionGestureEvent() {
     _motionGesture = null
     _id = 0
     _previousPoint = null
     _currentPoint = null
     _commonLabels = null
+  }
+  initFields_MotionGestureEvent() {
         _motionGesture = TouchMotionGestureFactory.getInstance().NO_MOTION
         
         _previousPoint = PointFactory.getInstance().ZERO_ZERO
@@ -45,8 +51,8 @@ class MotionGestureEvent is AllBinaryEventObject {
         _commonLabels = CommonLabels.getInstance()
   }
     
-
     construct new(source, id, motionGesture) {
+    initZeroes_MotionGestureEvent()
         super(source)
         initFields_MotionGestureEvent()
         _id = id
@@ -93,8 +99,8 @@ class MotionGestureEvent is AllBinaryEventObject {
         stringBuffer.append(MotionGestureEvent.PREVIOUS)
         stringBuffer.append(stringUtil.toString(_previousPoint))
         stringBuffer.append(MotionGestureEvent.HASHCODE)
-        stringBuffer.appendint(JR.i32(TsUtil.getInstance().hashCode(this)))
-        return stringBuffer.toString()
+        stringBuffer.appendint(TsUtil.getInstance().hashCode(this))
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -103,9 +109,7 @@ class MotionGestureEvent is AllBinaryEventObject {
     }
 }
 
-import "../../../../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../../../../org/allbinary/graphics/PointFactory" for PointFactory
-import "../../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "../../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../../org/allbinary/logic/string/StringMaker" for StringMaker

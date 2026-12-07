@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class Vertex is JObject {
+  javaClassName { "org.allbinary.logic.math.vector.Vertex" }
+
   x { _x }
   x=(value) { _x = value }
   y { _y }
@@ -25,19 +27,21 @@ class Vertex is JObject {
   z { _z }
   z=(value) { _z = value }
 
-  initFields_Vertex() {
+  initZeroes_Vertex() {
     _x = null
     _y = null
     _z = null
+  }
+  initFields_Vertex() {
         _x = BasicDecimal.new(0)
         _y = BasicDecimal.new(0)
         _z = BasicDecimal.new(0)
   }
     
-
     construct new() {
-    super()
-    initFields_Vertex()
+    initZeroes_Vertex()
+        super()
+        initFields_Vertex()
     }
     
 
@@ -45,14 +49,14 @@ class Vertex is JObject {
         var stringBuffer = StringMaker.new()
         var positionStrings = PositionStrings.getInstance()
         stringBuffer.append(positionStrings.X_LABEL)
-        stringBuffer.append(_x.toString())
+        stringBuffer.append(JR.objectString(_x))
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(positionStrings.Y_LABEL)
-        stringBuffer.append(_y.toString())
+        stringBuffer.append(JR.objectString(_y))
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(positionStrings.Z_LABEL)
-        stringBuffer.append(_z.toString())
-        return stringBuffer.toString()
+        stringBuffer.append(JR.objectString(_z))
+        return JR.objectString(stringBuffer)
     }
 }
 

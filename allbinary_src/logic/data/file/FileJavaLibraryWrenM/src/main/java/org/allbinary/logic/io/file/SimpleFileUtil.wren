@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class SimpleFileUtil is JObject {
+  javaClassName { "org.allbinary.logic.io.file.SimpleFileUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -42,13 +44,15 @@ class SimpleFileUtil is JObject {
   streamUtil { _streamUtil }
   streamUtil=(value) { _streamUtil = value }
 
-  initFields_SimpleFileUtil() {
+  initZeroes_SimpleFileUtil() {
     _logUtil = null
     _NULL_WRITER = null
     _NULL_READER = null
     _commonStrings = null
     _nullUtil = null
     _streamUtil = null
+  }
+  initFields_SimpleFileUtil() {
         _logUtil = LogUtil.getInstance()
         _NULL_WRITER = SimpleFileUtil.nullWriter()
         _NULL_READER = SimpleFileUtil.nullReader()
@@ -58,6 +62,7 @@ class SimpleFileUtil is JObject {
   }
 
   construct new() {
+    initZeroes_SimpleFileUtil()
     super()
     initFields_SimpleFileUtil()
   }
@@ -100,7 +105,7 @@ class SimpleFileUtil is JObject {
             _streamUtil.close(inputStream)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _streamUtil.close(inputStream)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.ADD, e)
         }
@@ -146,15 +151,11 @@ class SimpleFileUtil is JObject {
             stringMaker.append(stringArray[index])
             }
         }
-        return stringMaker.toString()
+        return JR.objectString(stringMaker)
     }
 }
 
 import "../../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
-import "../../../../../java/io/InputStream" for InputStream
-import "../../../../../java/io/OutputStream" for OutputStream
-import "../../../../../java/io/Reader" for Reader
-import "../../../../../java/io/Writer" for Writer
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/io/NullOutputStream" for NullOutputStream
@@ -163,6 +164,5 @@ import "../../../../../org/allbinary/logic/io/NullWriter" for NullWriter
 import "../../../../../org/allbinary/logic/io/StreamUtil" for StreamUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

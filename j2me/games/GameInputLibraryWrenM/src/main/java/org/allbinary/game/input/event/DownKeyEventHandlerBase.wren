@@ -19,20 +19,24 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class DownKeyEventHandlerBase is BasicEventHandler {
+  javaClassName { "org.allbinary.game.input.event.DownKeyEventHandlerBase" }
+
     static TOTAL_LISTENERS { " Total PlayerGameInput Listeners: " }
     static LISTENER_LABEL { " PlayerGameInput Listener: " }
   list { _list }
   list=(value) { _list = value }
 
-  initFields_DownKeyEventHandlerBase() {
+  initZeroes_DownKeyEventHandlerBase() {
     _list = null
+  }
+  initFields_DownKeyEventHandlerBase() {
         _list = BasicArrayListD.new()
   }
     
-
     construct new() {
-    super()
-    initFields_DownKeyEventHandlerBase()
+    initZeroes_DownKeyEventHandlerBase()
+        super()
+        initFields_DownKeyEventHandlerBase()
     }
     
 
@@ -76,7 +80,7 @@ return index
                 playerGameInput.onDownKey(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -89,7 +93,7 @@ return index
                 this.processI(eventObject, eventListenerInterface)
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             index = JR.i32(index + 1)
@@ -113,7 +117,7 @@ return index
                 playerGameInput.onDownKeyEvent(eventObject)
             }.try()
             if (jerror2 != null) {
-                var e = jerror2
+                var e = JR.caught(jerror2)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -126,7 +130,7 @@ return index
                 this.processEvent(eventObject, eventListenerInterface)
             }.try()
             if (jerror3 != null) {
-                var e = jerror3
+                var e = JR.caught(jerror3)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             index = JR.i32(index + 1)
@@ -164,25 +168,20 @@ return index
             var jerror4 = Fiber.new {
                 eventListenerInterface = _list.get(index)
                 stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABEL)
-                stringBuffer.append(eventListenerInterface.toString())
+                stringBuffer.append(JR.objectString(eventListenerInterface))
             }.try()
             if (jerror4 != null) {
-                var e = jerror4
+                var e = JR.caught(jerror4)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.TOSTRING, e)
             }
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../../org/allbinary/game/input/PlayerGameInput" for PlayerGameInput
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../../java/lang/Integer" for Integer
-import "./GameKeyEvent" for GameKeyEvent
-import "./DownKeyEventListenerInterface" for DownKeyEventListenerInterface
 

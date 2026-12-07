@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Throwable, E
 import "../../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
 
 class SpriteIndexedAnimation is IndexedAnimation {
+  javaClassName { "org.allbinary.animation.image.sprite.SpriteIndexedAnimation" }
+
   sprite { _sprite }
   sprite=(value) { _sprite = value }
   image { _image }
@@ -26,24 +28,26 @@ class SpriteIndexedAnimation is IndexedAnimation {
   basicColorArray { _basicColorArray }
   basicColorArray=(value) { _basicColorArray = value }
 
-  initFields_SpriteIndexedAnimation() {
+  initZeroes_SpriteIndexedAnimation() {
     _sprite = null
     _image = null
     _basicColorArray = null
+  }
+  initFields_SpriteIndexedAnimation() {
         
         
         
   }
     
-
     construct new(sprite, image, basicColorArray, animationBehavior) {
+    initZeroes_SpriteIndexedAnimation()
         super(animationBehavior)
         initFields_SpriteIndexedAnimation()
         _sprite = sprite
         _image = image
         _basicColorArray = basicColorArray
         if (((_basicColorArray.count != 0) && (this.getSize() != _basicColorArray.count))) {
-            Fiber.abort(JR.exception("Exception", StringMaker.new().append(CommonLabels.getInstance().TOTAL_LABEL).appendint(this.getSize()).append("!=").appendint(_basicColorArray.count).toString()))
+            Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append(CommonLabels.getInstance().TOTAL_LABEL).appendint(this.getSize()).append("!=").appendint(_basicColorArray.count))))
         }
     }
     
@@ -155,13 +159,7 @@ class SpriteIndexedAnimation is IndexedAnimation {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../javax/microedition/lcdui/Image" for Image
-import "../../../../../javax/microedition/lcdui/game/Sprite" for Sprite
-import "../../../../../org/allbinary/animation/AnimationBehavior" for AnimationBehavior
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../../org/allbinary/graphics/color/ColorCompositeInterface" for ColorCompositeInterface
 import "../../../../../org/allbinary/logic/math/PrimitiveIntUtil" for PrimitiveIntUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels

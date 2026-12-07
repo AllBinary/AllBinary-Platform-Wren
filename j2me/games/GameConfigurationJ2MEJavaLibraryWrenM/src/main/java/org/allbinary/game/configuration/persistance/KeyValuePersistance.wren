@@ -19,16 +19,20 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasicPersitance" for BasicPersitance
 
 class KeyValuePersistance is BasicPersitance {
+  javaClassName { "org.allbinary.game.configuration.persistance.KeyValuePersistance" }
+
   tsUtil { _tsUtil }
   tsUtil=(value) { _tsUtil = value }
 
-  initFields_KeyValuePersistance() {
+  initZeroes_KeyValuePersistance() {
     _tsUtil = null
+  }
+  initFields_KeyValuePersistance() {
         _tsUtil = TsUtil.getInstance()
   }
     
-
     construct new(recordId) {
+    initZeroes_KeyValuePersistance()
         super(recordId)
         initFields_KeyValuePersistance()
     }
@@ -55,7 +59,7 @@ class KeyValuePersistance is BasicPersitance {
             while (recordEnum.hasNextElement()) {
                 var id = recordEnum.nextRecordId()
                 stringBuffer.delete(0, stringBuffer.length())
-                this.logUtil.putF(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id).toString(), this, this.persistanceStrings.LOAD_ALL)
+                this.logUtil.putF(JR.objectString(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id)), this, this.persistanceStrings.LOAD_ALL)
                 recordAsBytes = _tsUtil.getRecord(recordStore, id)
                 if ((recordAsBytes != null)) {
                     byteArrayInputStream = ByteArrayInputStream.new(recordAsBytes)
@@ -82,7 +86,7 @@ class KeyValuePersistance is BasicPersitance {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
         if (true) {
@@ -97,7 +101,7 @@ class KeyValuePersistance is BasicPersitance {
     save(abeClientInformation, hashtable) {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror1 = Fiber.new {
-            this.logUtil.putF(StringMaker.new().append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable)).toString(), this, this.commonStrings.SAVE)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable))), this, this.commonStrings.SAVE)
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
             var byteArrayOutputStream = ByteArrayOutputStream.new()
             var outputStream = DataOutputStream.new(byteArrayOutputStream)
@@ -123,11 +127,11 @@ class KeyValuePersistance is BasicPersitance {
                 }
             }
             var tsUtil = TsUtil.getInstance()
-            var savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.toString())
+            var savedGameBytes = tsUtil.getByteArray(JR.objectString(byteArrayOutputStream))
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.count)
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             Fiber.abort(e)
         }
         if (true) {
@@ -149,14 +153,12 @@ import "../../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
 import "../../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
 import "../../../../../java/io/DataInputStream" for DataInputStream
 import "../../../../../java/io/DataOutputStream" for DataOutputStream
-import "../../../../../javax/microedition/rms/RecordEnumeration" for RecordEnumeration
 import "../../../../../javax/microedition/rms/RecordStore" for RecordStore
 import "../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
 import "../../../../../org/allbinary/util/HashtableUtil" for HashtableUtil

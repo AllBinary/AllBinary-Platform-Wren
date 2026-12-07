@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class HighScore is JObject {
+  javaClassName { "org.allbinary.game.score.HighScore" }
+
   id { _id }
   id=(value) { _id = value }
   name { _name }
@@ -29,12 +31,14 @@ class HighScore is JObject {
   scoreString { _scoreString }
   scoreString=(value) { _scoreString = value }
 
-  initFields_HighScore() {
+  initZeroes_HighScore() {
     _id = 0
     _name = null
     _gameInfo = null
     _score = 0
     _scoreString = null
+  }
+  initFields_HighScore() {
         
         
         
@@ -42,10 +46,10 @@ class HighScore is JObject {
         
   }
     
-
     construct new(id, name, gameInfo, score) {
-    super()
-    initFields_HighScore()
+    initZeroes_HighScore()
+        super()
+        initFields_HighScore()
         _id = id
         _name = name
         _gameInfo = gameInfo
@@ -95,14 +99,12 @@ class HighScore is JObject {
 
     toString() {
         var commonSeps = CommonSeps.getInstance()
-        return StringMaker.new().append(_name).append(commonSeps.COLON).appendlong(_score).append(commonSeps.FORWARD_SLASH).append(_scoreString).toString()
+        return JR.objectString(StringMaker.new().append(_name).append(commonSeps.COLON).appendlong(_score).append(commonSeps.FORWARD_SLASH).append(_scoreString))
     }
 }
 
 import "../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
 import "../../../../java/io/DataOutputStream" for DataOutputStream
-import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "../../../../java/lang/Long" for Long
 

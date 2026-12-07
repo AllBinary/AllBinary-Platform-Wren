@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class PlatformRecordIdUtil is JObject {
+  javaClassName { "org.allbinary.persistance.PlatformRecordIdUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class PlatformRecordIdUtil is JObject {
   PLATFORM_SHORT_NAME { _PLATFORM_SHORT_NAME }
   PLATFORM_SHORT_NAME=(value) { _PLATFORM_SHORT_NAME = value }
 
-  initFields_PlatformRecordIdUtil() {
+  initZeroes_PlatformRecordIdUtil() {
     _PLATFORM_SHORT_NAME = null
+  }
+  initFields_PlatformRecordIdUtil() {
         _PLATFORM_SHORT_NAME = "JSE"
   }
 
   construct new() {
+    initZeroes_PlatformRecordIdUtil()
     super()
     initFields_PlatformRecordIdUtil()
   }
@@ -49,11 +54,10 @@ class PlatformRecordIdUtil is JObject {
     
 
     getRecordId(abeClientInformation, baseRecordId) {
-        return StringMaker.new().append(abeClientInformation.toShortString()).append(CommonSeps.getInstance().UNDERSCORE).append(_PLATFORM_SHORT_NAME).append(baseRecordId).toString()
+        return JR.objectString(StringMaker.new().append(abeClientInformation.toShortString()).append(CommonSeps.getInstance().UNDERSCORE).append(_PLATFORM_SHORT_NAME).append(baseRecordId))
     }
 }
 
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 

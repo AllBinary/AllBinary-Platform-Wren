@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class InputMapping is JObject {
+  javaClassName { "org.allbinary.game.input.mapping.InputMapping" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -27,21 +29,23 @@ class InputMapping is JObject {
   mappedList { _mappedList }
   mappedList=(value) { _mappedList = value }
 
-  initFields_InputMapping() {
+  initZeroes_InputMapping() {
     _logUtil = null
     _commonStrings = null
     _hashtable = null
     _mappedList = null
+  }
+  initFields_InputMapping() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _hashtable = StdUtil.getInstance().createHashtable()
         _mappedList = BasicArrayListD.new()
   }
     
-
     construct new() {
-    super()
-    initFields_InputMapping()
+    initZeroes_InputMapping()
+        super()
+        initFields_InputMapping()
     }
     
 
@@ -73,7 +77,7 @@ class InputMapping is JObject {
         stringBuffer.append(stringUtil.toString(input))
         stringBuffer.append(" == ")
         stringBuffer.append(stringUtil.toString(mappedToInput))
-        _logUtil.putF(stringBuffer.toString(), this, "InputMapping::remove")
+        _logUtil.putF(JR.objectString(stringBuffer), this, "InputMapping::remove")
         var list = this.getMappedInput(input)
         if (list.contains(mappedToInput)) {
             list.remove(mappedToInput)
@@ -83,14 +87,14 @@ class InputMapping is JObject {
             stringBuffer.append(stringUtil.toString(input))
             stringBuffer.append(" == ")
             stringBuffer.append(stringUtil.toString(mappedToInput))
-            _logUtil.putF(stringBuffer.toString(), this, "InputMapping::remove")
+            _logUtil.putF(JR.objectString(stringBuffer), this, "InputMapping::remove")
         } else {
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Not Deleted: ")
             stringBuffer.append(stringUtil.toString(input))
             stringBuffer.append(" == ")
             stringBuffer.append(stringUtil.toString(mappedToInput))
-            _logUtil.putF(stringBuffer.toString(), this, "InputMapping::remove")
+            _logUtil.putF(JR.objectString(stringBuffer), this, "InputMapping::remove")
         }
     }
     
@@ -130,15 +134,12 @@ class InputMapping is JObject {
     }
 }
 
-import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
 import "./InputToGameKeyMapping" for InputToGameKeyMapping
 

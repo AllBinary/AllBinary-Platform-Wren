@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class Orientation is JObject {
+  javaClassName { "org.allbinary.logic.math.Orientation" }
+
     static NONE {
     if (__NONE_set == null) {
       __NONE_set = true
@@ -47,10 +49,12 @@ class Orientation is JObject {
   roll { _roll }
   roll=(value) { _roll = value }
 
-  initFields_Orientation() {
+  initZeroes_Orientation() {
     _yaw = null
     _pitch = null
     _roll = null
+  }
+  initFields_Orientation() {
         _yaw = BasicDecimal.new(0)
         _pitch = BasicDecimal.new(0)
         _roll = BasicDecimal.new(0)
@@ -64,10 +68,10 @@ class Orientation is JObject {
         return Orientation.SINGLETON
     }
     
-
     construct new(yaw, pitch, roll) {
-    super()
-    initFields_Orientation()
+    initZeroes_Orientation()
+        super()
+        initFields_Orientation()
         _yaw.setint(yaw)
         _pitch.setint(pitch)
         _roll.setint(roll)
@@ -77,12 +81,12 @@ class Orientation is JObject {
     toString() {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("Y: ")
-        stringBuffer.append(_yaw.toString())
+        stringBuffer.append(JR.objectString(_yaw))
         stringBuffer.append(" P: ")
-        stringBuffer.append(_pitch.toString())
+        stringBuffer.append(JR.objectString(_pitch))
         stringBuffer.append(" R: ")
-        stringBuffer.append(_roll.toString())
-        return stringBuffer.toString()
+        stringBuffer.append(JR.objectString(_roll))
+        return JR.objectString(stringBuffer)
     }
 }
 

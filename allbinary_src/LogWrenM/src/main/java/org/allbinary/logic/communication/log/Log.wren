@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class Log is JObject {
+  javaClassName { "org.allbinary.logic.communication.log.Log" }
+
   logFormatUtil { _logFormatUtil }
   logFormatUtil=(value) { _logFormatUtil = value }
   specialMessage { _specialMessage }
@@ -29,12 +31,14 @@ class Log is JObject {
   exception { _exception }
   exception=(value) { _exception = value }
 
-  initFields_Log() {
+  initZeroes_Log() {
     _logFormatUtil = null
     _specialMessage = null
     _anyType = null
     _functionName = null
     _exception = null
+  }
+  initFields_Log() {
         _logFormatUtil = LogFormatUtil.getInstance()
         
         
@@ -42,10 +46,10 @@ class Log is JObject {
         
   }
     
-
     construct new(specialMessage, anyType, functionName, exception) {
-    super()
-    initFields_Log()
+    initZeroes_Log()
+        super()
+        initFields_Log()
         _specialMessage = specialMessage
         _anyType = anyType
         _functionName = functionName
@@ -76,8 +80,8 @@ class Log is JObject {
     toString() {
         var className = CommonStrings.getInstance().EMPTY
         var clazz = JR.className(_anyType)
-        if ((clazz.getName() != null)) {
-            className = clazz.getName()
+        if ((clazz != null)) {
+            className = clazz
         }
         return _logFormatUtil.get(className, _functionName, _specialMessage, _exception)
     }

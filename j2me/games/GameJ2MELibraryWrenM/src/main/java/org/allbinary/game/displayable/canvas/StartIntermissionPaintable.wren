@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 
 class StartIntermissionPaintable is InitUpdatePaintable {
+  javaClassName { "org.allbinary.game.displayable.canvas.StartIntermissionPaintable" }
+
   fontDebugFactory { _fontDebugFactory }
   fontDebugFactory=(value) { _fontDebugFactory = value }
   basicSetColorUtil { _basicSetColorUtil }
@@ -54,7 +56,7 @@ class StartIntermissionPaintable is InitUpdatePaintable {
   EMPTY_STRING { _EMPTY_STRING }
   EMPTY_STRING=(value) { _EMPTY_STRING = value }
 
-  initFields_StartIntermissionPaintable() {
+  initZeroes_StartIntermissionPaintable() {
     _fontDebugFactory = null
     _basicSetColorUtil = null
     _gameCanvas = null
@@ -72,6 +74,8 @@ class StartIntermissionPaintable is InitUpdatePaintable {
     _fontHeightP = 0
     _BEGIN_LEVEL = null
     _EMPTY_STRING = null
+  }
+  initFields_StartIntermissionPaintable() {
         _fontDebugFactory = FontDebugFactory.getInstance()
         _basicSetColorUtil = BasicColorSetUtil.getInstance()
         
@@ -86,15 +90,15 @@ class StartIntermissionPaintable is InitUpdatePaintable {
         _lineYOffsetArray = NullUtil.getInstance().NULL_INT_ARRAY
         _hasChanged = true
         _anchor = Anchor.TOP_LEFT
-        _fontHeightP = 0
+        
         _BEGIN_LEVEL = "Begin Level "
         _EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
   }
     
-
     construct new(gameCanvas, stringArray, basicColor, font) {
-    super()
-    initFields_StartIntermissionPaintable()
+    initZeroes_StartIntermissionPaintable()
+        super()
+        initFields_StartIntermissionPaintable()
         _gameCanvas = gameCanvas
         _stringArray = stringArray
         _lastWidth = List.filled(_stringArray.count, 0)
@@ -132,7 +136,7 @@ class StartIntermissionPaintable is InitUpdatePaintable {
                 _lastWidth[index] = (JR.shr(graphics.getFont().stringWidth(_stringArray[index]), 1))
             }
             beginWidth = _lastWidth[index]
-            graphics.drawString(_stringArray[index], (displayInfo.getLastHalfWidth() - beginWidth), (displayInfo.getLastHalfHeight() - _lineYOffsetArray[index]), _anchor)
+            graphics.drawString(_stringArray[index], JR.i32(displayInfo.getLastHalfWidth() - beginWidth), JR.i32(displayInfo.getLastHalfHeight() - _lineYOffsetArray[index]), _anchor)
             }
         }
         _hasChanged = false
@@ -142,7 +146,7 @@ class StartIntermissionPaintable is InitUpdatePaintable {
 
     update() {
         var level = _gameCanvas.getLayerManager().getGameInfo().getCurrentLevel()
-        _stringArray[0] = StringMaker.new().append(_BEGIN_LEVEL).appendint(level).toString()
+        _stringArray[0] = JR.objectString(StringMaker.new().append(_BEGIN_LEVEL).appendint(level))
         if (true) {
             var index = JR.i32(_stringArray.count - 1)
             var jfirst = true
@@ -168,19 +172,14 @@ class StartIntermissionPaintable is InitUpdatePaintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/color/BasicColorSetUtil" for BasicColorSetUtil
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../../org/allbinary/graphics/font/FontDebugFactory" for FontDebugFactory
 import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

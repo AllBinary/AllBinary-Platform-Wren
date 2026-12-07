@@ -4,6 +4,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class StupidTimer is JObject {
+  javaClassName { "org.allbinary.time.StupidTimer" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -13,11 +15,13 @@ class StupidTimer is JObject {
   threadObjectUtil { _threadObjectUtil }
   threadObjectUtil=(value) { _threadObjectUtil = value }
 
-  initFields_StupidTimer() {
+  initZeroes_StupidTimer() {
     _logUtil = null
     _commonStrings = null
     _nullUtil = null
     _threadObjectUtil = null
+  }
+  initFields_StupidTimer() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _nullUtil = NullUtil.getInstance()
@@ -25,6 +29,7 @@ class StupidTimer is JObject {
   }
 
   construct new() {
+    initZeroes_StupidTimer()
     super()
     initFields_StupidTimer()
   }
@@ -40,11 +45,11 @@ class StupidTimer is JObject {
     visit(visitorInterface, timeDelayHelper) {
         var tookTooLong = false
         var WAITING_FOR = "Waiting for: "
-        PreLogUtil.put(StringMaker.new().append(WAITING_FOR).append(StringUtil.getInstance().toString(visitorInterface)).toString(), this, _commonStrings.VISIT)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(WAITING_FOR).append(StringUtil.getInstance().toString(visitorInterface))), this, _commonStrings.VISIT)
         var index = 0
         while (this.visitBool(visitorInterface)) {
             if (((index % 10) == 0)) {
-                PreLogUtil.put(StringMaker.new().append(WAITING_FOR).appendint(index).toString(), this, _commonStrings.VISIT)
+                PreLogUtil.put(JR.objectString(StringMaker.new().append(WAITING_FOR).appendint(index)), this, _commonStrings.VISIT)
             }
             index = JR.i32(index + 1)
             if (true) {
@@ -56,9 +61,9 @@ class StupidTimer is JObject {
             }
         }
         if (tookTooLong) {
-            _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.VISIT, JR.exception("Exception", StringMaker.new().append("Took Too Long: ").append(StringUtil.getInstance().toString(visitorInterface)).toString()))
+            _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.VISIT, JR.exception("Exception", JR.objectString(StringMaker.new().append("Took Too Long: ").append(StringUtil.getInstance().toString(visitorInterface)))))
         } else {
-            PreLogUtil.put(timeDelayHelper.toString(), this, _commonStrings.VISIT)
+            PreLogUtil.put(JR.objectString(timeDelayHelper), this, _commonStrings.VISIT)
         }
     }
     
@@ -75,9 +80,6 @@ import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../org/allbinary/thread/ThreadObjectUtil" for ThreadObjectUtil
-import "../../../java/lang/Boolean" for Boolean
-import "./TimeDelayHelper" for TimeDelayHelper
 

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/input/InputProcessor" for InputProcessor
 
 class GameCanvasInputProcessor is InputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.GameCanvasInputProcessor" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   allBinaryGameCanvas { _allBinaryGameCanvas }
@@ -38,7 +40,7 @@ class GameCanvasInputProcessor is InputProcessor {
   gameKeyEventFactory { _gameKeyEventFactory }
   gameKeyEventFactory=(value) { _gameKeyEventFactory = value }
 
-  initFields_GameCanvasInputProcessor() {
+  initZeroes_GameCanvasInputProcessor() {
     _logUtil = null
     _allBinaryGameCanvas = null
     _downGameKeyEventHandler = null
@@ -48,6 +50,8 @@ class GameCanvasInputProcessor is InputProcessor {
     _inputToGameKeyMapping = null
     _NONE = null
     _gameKeyEventFactory = null
+  }
+  initFields_GameCanvasInputProcessor() {
         _logUtil = LogUtil.getInstance()
         
         _downGameKeyEventHandler = DownGameKeyEventHandler.getInstance()
@@ -59,10 +63,10 @@ class GameCanvasInputProcessor is InputProcessor {
         _gameKeyEventFactory = GameKeyEventFactory.getInstance()
   }
     
-
     construct new(allBinaryGameCanvas) {
-    super()
-    initFields_GameCanvasInputProcessor()
+    initZeroes_GameCanvasInputProcessor()
+        super()
+        initFields_GameCanvasInputProcessor()
         _allBinaryGameCanvas = allBinaryGameCanvas
         _inputToGameKeyMapping.init(_allBinaryGameCanvas)
     }
@@ -76,14 +80,14 @@ class GameCanvasInputProcessor is InputProcessor {
                 _downGameKeyEventHandler.fireEvent(gameKeyEvent)
                 _downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             } else {
-                _logUtil.putF(StringMaker.new().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.ADD_KEY_EVENT)
+                _logUtil.putF(JR.objectString(StringMaker.new().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT)
             }
             var keyCodeAsInteger = _smallIntegerSingletonFactory.getAtNoThrow(keyCode)
             _downKeyEventHandler.fireEventI(keyCodeAsInteger)
             _downKeyEventHandler.getInstanceForDevice(deviceId).fireEventI(keyCodeAsInteger)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put("Key Event Error", this, this.gameInputStrings.ADD_KEY_EVENT, e)
         }
     }
@@ -103,30 +107,23 @@ class GameCanvasInputProcessor is InputProcessor {
                 _upGameKeyEventHandler.fireEvent(gameKeyEvent)
                 _upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             } else {
-                _logUtil.putF(StringMaker.new().append(this.gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, this.gameInputStrings.REMOVE_KEY_EVENT)
+                _logUtil.putF(JR.objectString(StringMaker.new().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT)
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             _logUtil.put("Key Event Error", this, this.gameInputStrings.REMOVE_KEY_EVENT, e)
         }
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
-import "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
 import "../../../../../org/allbinary/game/input/PlatformInputMappingFactory" for PlatformInputMappingFactory
 import "../../../../../org/allbinary/game/input/event/DownGameKeyEventHandler" for DownGameKeyEventHandler
 import "../../../../../org/allbinary/game/input/event/DownKeyEventHandler" for DownKeyEventHandler
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
 import "../../../../../org/allbinary/game/input/event/UpGameKeyEventHandler" for UpGameKeyEventHandler
-import "../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping" for InputToGameKeyMapping
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../java/lang/Integer" for Integer
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

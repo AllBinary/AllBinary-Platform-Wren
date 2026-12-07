@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class GameKeyEventHandler is JObject {
+  javaClassName { "org.allbinary.game.input.event.GameKeyEventHandler" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class GameKeyEventHandler is JObject {
   downGameKeyEventHandler { _downGameKeyEventHandler }
   downGameKeyEventHandler=(value) { _downGameKeyEventHandler = value }
 
-  initFields_GameKeyEventHandler() {
+  initZeroes_GameKeyEventHandler() {
     _logUtil = null
     _commonStrings = null
     _pressGameKeyEventHandler = null
     _upGameKeyEventHandler = null
     _downGameKeyEventHandler = null
+  }
+  initFields_GameKeyEventHandler() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _pressGameKeyEventHandler = PressGameKeyEventHandler.getInstance()
@@ -54,6 +58,7 @@ class GameKeyEventHandler is JObject {
   }
 
   construct new() {
+    initZeroes_GameKeyEventHandler()
     super()
     initFields_GameKeyEventHandler()
   }
@@ -72,7 +77,7 @@ class GameKeyEventHandler is JObject {
     
 
     addListenerForPlayer(eventListenerInterface, playerInputId) {
-        _logUtil.putF(eventListenerInterface.toString(), this, _commonStrings.ADD_LISTENER)
+        _logUtil.putF(JR.objectString(eventListenerInterface), this, _commonStrings.ADD_LISTENER)
         _pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         _upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
         _downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
@@ -80,7 +85,7 @@ class GameKeyEventHandler is JObject {
     
 
     addListener(eventListenerInterface) {
-        _logUtil.putF(eventListenerInterface.toString(), this, _commonStrings.ADD_LISTENER)
+        _logUtil.putF(JR.objectString(eventListenerInterface), this, _commonStrings.ADD_LISTENER)
         _pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         _upGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         _downGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
@@ -88,7 +93,7 @@ class GameKeyEventHandler is JObject {
     
 
     removeListener(eventListenerInterface) {
-        _logUtil.putF(eventListenerInterface.toString(), this, _commonStrings.REMOVE_LISTENER)
+        _logUtil.putF(JR.objectString(eventListenerInterface), this, _commonStrings.REMOVE_LISTENER)
         _pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         _upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         _downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
@@ -96,7 +101,6 @@ class GameKeyEventHandler is JObject {
 }
 
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./PressGameKeyEventHandler" for PressGameKeyEventHandler
 import "./UpGameKeyEventHandler" for UpGameKeyEventHandler

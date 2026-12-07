@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "./SimpleWeaponProperties" for SimpleWeaponProperties
 
 class WeaponProperties is SimpleWeaponProperties {
+  javaClassName { "org.allbinary.game.combat.weapon.WeaponProperties" }
+
     static NULL_WEAPON_PROPERTIES {
     if (__NULL_WEAPON_PROPERTIES_set == null) {
       __NULL_WEAPON_PROPERTIES_set = true
@@ -55,27 +57,29 @@ class WeaponProperties is SimpleWeaponProperties {
   ZERO { _ZERO }
   ZERO=(value) { _ZERO = value }
 
-  initFields_WeaponProperties() {
+  initZeroes_WeaponProperties() {
     _reloadTime = 0
     _targetingTime = 0
     _speed = null
     _MAX = 0
     _ZERO = 0
-        _reloadTime = 0
-        _targetingTime = 0
+  }
+  initFields_WeaponProperties() {
+        
+        
         _speed = BasicDecimal.ZERO_BIGDECIMAL
         _MAX = 10240
         _ZERO = 0
   }
     
-
     construct new(reloadTime, targetingTime, speed, damage, dissipation) {
-    super()
-    initFields_WeaponProperties()
+    initZeroes_WeaponProperties()
+        super()
+        initFields_WeaponProperties()
         if ((((speed < _MAX) && (speed != 0)) && !WeaponProperties.messageSent)) {
             var MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
             var commonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(StringMaker.new().append(MESSAGE).appendlong(speed).toString(), this, commonStrings.CONSTRUCTOR)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append(MESSAGE).appendlong(speed)), this, commonStrings.CONSTRUCTOR)
             WeaponProperties.messageSent = true
         }
         this.setReloadTime(reloadTime)
@@ -84,8 +88,8 @@ class WeaponProperties is SimpleWeaponProperties {
         this.setDissipation(dissipation)
         this.setSpeed(BasicDecimal.new(speed))
         if ((dissipation != _ZERO)) {
-            var unscaledDamage = (_speed.getUnscaled() * damage)
-            var scaledDissipation = (dissipation * _speed.getScaledFactorValue())
+            var unscaledDamage = JR.i32(_speed.getUnscaled() * damage)
+            var scaledDissipation = JR.i32(JR.i32(dissipation) * _speed.getScaledFactorValue())
             var value = (JR.idiv(unscaledDamage, scaledDissipation))
             this.setRange(JR.idiv(JR.i32((JR.i32(value * 9))), 10))
         }
@@ -123,7 +127,7 @@ class WeaponProperties is SimpleWeaponProperties {
     
 
     getDamageI(range) {
-        return (this.getDamage() - ((((this.getDissipation() * range)) / _speed.getScaled())))
+        return JR.i32(this.getDamage() - (JR.idiv((JR.i32(JR.i32(this.getDissipation()) * range)), _speed.getScaled())))
     }
     
 
@@ -135,31 +139,31 @@ class WeaponProperties is SimpleWeaponProperties {
 var jold = index
 index = JR.i32(jold + 1)
 return jold
-}.call()] = stringBuffer.append(WeaponProperties.DAMAGE).appendint(JR.i32(this.getDamage())).toString()
+}.call()] = JR.objectString(stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage()))
         stringBuffer.delete(0, stringBuffer.length())
         stringArray[Fn.new {
 var jold = index
 index = JR.i32(jold + 1)
 return jold
-}.call()] = stringBuffer.append(WeaponProperties.RANGE).appendint(JR.i32(this.getRange())).toString()
+}.call()] = JR.objectString(stringBuffer.append(WeaponProperties.RANGE).appendint(this.getRange()))
         stringBuffer.delete(0, stringBuffer.length())
         stringArray[Fn.new {
 var jold = index
 index = JR.i32(jold + 1)
 return jold
-}.call()] = stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime()).toString()
+}.call()] = JR.objectString(stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime()))
         return stringArray
     }
     
 
     toString() {
         var stringBuffer = StringMaker.new()
-        stringBuffer.append(WeaponProperties.DAMAGE).appendint(JR.i32(this.getDamage()))
+        stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage())
         stringBuffer.append(CommonSeps.getInstance().SPACE)
-        stringBuffer.append(WeaponProperties.RANGE).appendint(JR.i32(this.getRange()))
+        stringBuffer.append(WeaponProperties.RANGE).appendint(this.getRange())
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

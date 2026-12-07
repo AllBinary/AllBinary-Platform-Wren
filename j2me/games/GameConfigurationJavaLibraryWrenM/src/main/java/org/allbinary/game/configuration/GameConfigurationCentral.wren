@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameConfigurationCentral is JObject {
+  javaClassName { "org.allbinary.game.configuration.GameConfigurationCentral" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -64,7 +66,7 @@ class GameConfigurationCentral is JObject {
   gameControlFidelity { _gameControlFidelity }
   gameControlFidelity=(value) { _gameControlFidelity = value }
 
-  initFields_GameConfigurationCentral() {
+  initZeroes_GameConfigurationCentral() {
     _logUtil = null
     _SCALE = null
     _ORIENTATION = null
@@ -82,6 +84,8 @@ class GameConfigurationCentral is JObject {
     _MAX_GAME_OBJECTS = null
     _MAX_LAYERS = null
     _gameControlFidelity = 0
+  }
+  initFields_GameConfigurationCentral() {
         _logUtil = LogUtil.getInstance()
         
         
@@ -109,10 +113,10 @@ class GameConfigurationCentral is JObject {
         return GameConfigurationCentral.SINGLETON
     }
     
-
     construct new() {
-    super()
-    initFields_GameConfigurationCentral()
+    initZeroes_GameConfigurationCentral()
+        super()
+        initFields_GameConfigurationCentral()
         var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         _SCALE = GameConfiguration.new("Scale", smallIntegerSingletonFactory.getAt(2), smallIntegerSingletonFactory.getAt(2), smallIntegerSingletonFactory.getAt(3))
         _ORIENTATION = GameConfiguration.new("Orientation", smallIntegerSingletonFactory.getAt(0), smallIntegerSingletonFactory.getAt(0), smallIntegerSingletonFactory.getAt(8))
@@ -144,13 +148,13 @@ class GameConfigurationCentral is JObject {
                 var hashtable = keyValuePersistance.get(0)
                 var anyType = _SCALE.getName()
                 var value = hashtable.get(anyType)
-                _SCALE.setValue(smallIntegerSingletonFactory.getAt(value.intValue()))
+                _SCALE.setValue(smallIntegerSingletonFactory.getAt(JR.str(value).intValue()))
             } else {
                 _logUtil.putF("No Game Configuration To Load", this, commonStrings.LOAD)
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.LOAD, e)
         }
     }
@@ -221,21 +225,16 @@ class GameConfigurationCentral is JObject {
         stringBuffer.append(_MAX_LAYERS.getName())
         stringBuffer.append(commonStrings.EQUALS)
         stringBuffer.appendint(JR.i32(_MAX_LAYERS.getValue().intValue()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../../org/allbinary/game/configuration/persistance/GameConfigurationPersistanceSingleton" for GameConfigurationPersistanceSingleton
-import "../../../../org/allbinary/game/configuration/persistance/KeyValuePersistance" for KeyValuePersistance
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "../../../../java/lang/Integer" for Integer
 import "./GameConfiguration" for GameConfiguration
 

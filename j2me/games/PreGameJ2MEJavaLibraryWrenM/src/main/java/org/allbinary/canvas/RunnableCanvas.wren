@@ -19,6 +19,112 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
 
 class RunnableCanvas is MyCanvas {
+  javaClassName { "org.allbinary.canvas.RunnableCanvas" }
+
+  static UP { MyCanvas.UP }
+  static UP=(v) { MyCanvas.UP = v }
+  static DOWN { MyCanvas.DOWN }
+  static DOWN=(v) { MyCanvas.DOWN = v }
+  static LEFT { MyCanvas.LEFT }
+  static LEFT=(v) { MyCanvas.LEFT = v }
+  static RIGHT { MyCanvas.RIGHT }
+  static RIGHT=(v) { MyCanvas.RIGHT = v }
+  static FIRE { MyCanvas.FIRE }
+  static FIRE=(v) { MyCanvas.FIRE = v }
+  static GAME_A { MyCanvas.GAME_A }
+  static GAME_A=(v) { MyCanvas.GAME_A = v }
+  static GAME_B { MyCanvas.GAME_B }
+  static GAME_B=(v) { MyCanvas.GAME_B = v }
+  static GAME_C { MyCanvas.GAME_C }
+  static GAME_C=(v) { MyCanvas.GAME_C = v }
+  static GAME_D { MyCanvas.GAME_D }
+  static GAME_D=(v) { MyCanvas.GAME_D = v }
+  static KEY_NUM0 { MyCanvas.KEY_NUM0 }
+  static KEY_NUM0=(v) { MyCanvas.KEY_NUM0 = v }
+  static KEY_NUM1 { MyCanvas.KEY_NUM1 }
+  static KEY_NUM1=(v) { MyCanvas.KEY_NUM1 = v }
+  static KEY_NUM2 { MyCanvas.KEY_NUM2 }
+  static KEY_NUM2=(v) { MyCanvas.KEY_NUM2 = v }
+  static KEY_NUM3 { MyCanvas.KEY_NUM3 }
+  static KEY_NUM3=(v) { MyCanvas.KEY_NUM3 = v }
+  static KEY_NUM4 { MyCanvas.KEY_NUM4 }
+  static KEY_NUM4=(v) { MyCanvas.KEY_NUM4 = v }
+  static KEY_NUM5 { MyCanvas.KEY_NUM5 }
+  static KEY_NUM5=(v) { MyCanvas.KEY_NUM5 = v }
+  static KEY_NUM6 { MyCanvas.KEY_NUM6 }
+  static KEY_NUM6=(v) { MyCanvas.KEY_NUM6 = v }
+  static KEY_NUM7 { MyCanvas.KEY_NUM7 }
+  static KEY_NUM7=(v) { MyCanvas.KEY_NUM7 = v }
+  static KEY_NUM8 { MyCanvas.KEY_NUM8 }
+  static KEY_NUM8=(v) { MyCanvas.KEY_NUM8 = v }
+  static KEY_NUM9 { MyCanvas.KEY_NUM9 }
+  static KEY_NUM9=(v) { MyCanvas.KEY_NUM9 = v }
+  static KEY_STAR { MyCanvas.KEY_STAR }
+  static KEY_STAR=(v) { MyCanvas.KEY_STAR = v }
+  static KEY_POUND { MyCanvas.KEY_POUND }
+  static KEY_POUND=(v) { MyCanvas.KEY_POUND = v }
+  static TYPE { MyCanvas.TYPE }
+  static TYPE=(v) { MyCanvas.TYPE = v }
+  static TOOLTIP_LIMIT { MyCanvas.TOOLTIP_LIMIT }
+  static TOOLTIP_LIMIT=(v) { MyCanvas.TOOLTIP_LIMIT = v }
+  static DISPOSED { MyCanvas.DISPOSED }
+  static DISPOSED=(v) { MyCanvas.DISPOSED = v }
+  static CANVAS { MyCanvas.CANVAS }
+  static CANVAS=(v) { MyCanvas.CANVAS = v }
+  static KEYED_DATA { MyCanvas.KEYED_DATA }
+  static KEYED_DATA=(v) { MyCanvas.KEYED_DATA = v }
+  static DISABLED { MyCanvas.DISABLED }
+  static DISABLED=(v) { MyCanvas.DISABLED = v }
+  static HIDDEN { MyCanvas.HIDDEN }
+  static HIDDEN=(v) { MyCanvas.HIDDEN = v }
+  static LAYOUT_NEEDED { MyCanvas.LAYOUT_NEEDED }
+  static LAYOUT_NEEDED=(v) { MyCanvas.LAYOUT_NEEDED = v }
+  static LAYOUT_CHANGED { MyCanvas.LAYOUT_CHANGED }
+  static LAYOUT_CHANGED=(v) { MyCanvas.LAYOUT_CHANGED = v }
+  static LAYOUT_CHILD { MyCanvas.LAYOUT_CHILD }
+  static LAYOUT_CHILD=(v) { MyCanvas.LAYOUT_CHILD = v }
+  static THEME_BACKGROUND { MyCanvas.THEME_BACKGROUND }
+  static THEME_BACKGROUND=(v) { MyCanvas.THEME_BACKGROUND = v }
+  static DRAW_BACKGROUND { MyCanvas.DRAW_BACKGROUND }
+  static DRAW_BACKGROUND=(v) { MyCanvas.DRAW_BACKGROUND = v }
+  static PARENT_BACKGROUND { MyCanvas.PARENT_BACKGROUND }
+  static PARENT_BACKGROUND=(v) { MyCanvas.PARENT_BACKGROUND = v }
+  static RELEASED { MyCanvas.RELEASED }
+  static RELEASED=(v) { MyCanvas.RELEASED = v }
+  static DISPOSE_SENT { MyCanvas.DISPOSE_SENT }
+  static DISPOSE_SENT=(v) { MyCanvas.DISPOSE_SENT = v }
+  static TRACK_MOUSE { MyCanvas.TRACK_MOUSE }
+  static TRACK_MOUSE=(v) { MyCanvas.TRACK_MOUSE = v }
+  static FOREIGN_HANDLE { MyCanvas.FOREIGN_HANDLE }
+  static FOREIGN_HANDLE=(v) { MyCanvas.FOREIGN_HANDLE = v }
+  static DRAG_DETECT { MyCanvas.DRAG_DETECT }
+  static DRAG_DETECT=(v) { MyCanvas.DRAG_DETECT = v }
+  static MOVE_OCCURRED { MyCanvas.MOVE_OCCURRED }
+  static MOVE_OCCURRED=(v) { MyCanvas.MOVE_OCCURRED = v }
+  static MOVE_DEFERRED { MyCanvas.MOVE_DEFERRED }
+  static MOVE_DEFERRED=(v) { MyCanvas.MOVE_DEFERRED = v }
+  static RESIZE_OCCURRED { MyCanvas.RESIZE_OCCURRED }
+  static RESIZE_OCCURRED=(v) { MyCanvas.RESIZE_OCCURRED = v }
+  static RESIZE_DEFERRED { MyCanvas.RESIZE_DEFERRED }
+  static RESIZE_DEFERRED=(v) { MyCanvas.RESIZE_DEFERRED = v }
+  static IGNORE_WM_CHANGEUISTATE { MyCanvas.IGNORE_WM_CHANGEUISTATE }
+  static IGNORE_WM_CHANGEUISTATE=(v) { MyCanvas.IGNORE_WM_CHANGEUISTATE = v }
+  static SKIN_NEEDED { MyCanvas.SKIN_NEEDED }
+  static SKIN_NEEDED=(v) { MyCanvas.SKIN_NEEDED = v }
+  static DEFAULT_WIDTH { MyCanvas.DEFAULT_WIDTH }
+  static DEFAULT_WIDTH=(v) { MyCanvas.DEFAULT_WIDTH = v }
+  static DEFAULT_HEIGHT { MyCanvas.DEFAULT_HEIGHT }
+  static DEFAULT_HEIGHT=(v) { MyCanvas.DEFAULT_HEIGHT = v }
+  static LRE { MyCanvas.LRE }
+  static LRE=(v) { MyCanvas.LRE = v }
+  static RLE { MyCanvas.RLE }
+  static RLE=(v) { MyCanvas.RLE = v }
+  static MAJOR { MyCanvas.MAJOR }
+  static MAJOR=(v) { MyCanvas.MAJOR = v }
+  static MINOR { MyCanvas.MINOR }
+  static MINOR=(v) { MyCanvas.MINOR = v }
+  static isMouseButtonDown { MyCanvas.isMouseButtonDown }
+  static isMouseButtonDown=(v) { MyCanvas.isMouseButtonDown = v }
   nullUtil { _nullUtil }
   nullUtil=(value) { _nullUtil = value }
   stdUtil { _stdUtil }
@@ -62,7 +168,7 @@ class RunnableCanvas is MyCanvas {
   notified { _notified }
   notified=(value) { _notified = value }
 
-  initFields_RunnableCanvas() {
+  initZeroes_RunnableCanvas() {
     _nullUtil = null
     _stdUtil = null
     _systemWrapper = null
@@ -84,13 +190,15 @@ class RunnableCanvas is MyCanvas {
     _PROCESS_LOOP_SLEEP = null
     _pauseWait = 0
     _notified = false
+  }
+  initFields_RunnableCanvas() {
         _nullUtil = NullUtil.getInstance()
         _stdUtil = StdUtil.getInstance()
         _systemWrapper = ABSystemWrapper.getInstance()
         _tsUtil = TsUtil.getInstance()
         _thread = NullThread.NULL_THREAD
         _currentThread = NullThread.NULL_THREAD
-        _running = false
+        
         _loopTimeHelper = TimeDelayHelper.new(NullWaitGameRunnable.getInstance().WAIT)
         _runnableCanvasRefreshHelper = Processor.getInstance()
         _commonLabels = CommonLabels.getInstance()
@@ -107,11 +215,11 @@ class RunnableCanvas is MyCanvas {
         _notified = false
   }
     
-
     construct new(commandListener, childNameList, hasParam) {
+    initZeroes_RunnableCanvas()
         super(CommonStrings.getInstance().UNKNOWN, childNameList)
         initFields_RunnableCanvas()
-        this.logUtil.putF(StringMaker.new().append("RunnableCanvas delay: ").appendint(JR.i32(_loopTimeHelper.delay)).toString(), this, this.commonStrings.CONSTRUCTOR)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append("RunnableCanvas delay: ").appendint(_loopTimeHelper.delay)), this, this.commonStrings.CONSTRUCTOR)
         _runnableCanvasRefreshHelper = RunnableCanvasRefreshHelper.new(this)
         if ((commandListener != null)) {
             this.initCommands(commandListener)
@@ -148,7 +256,7 @@ class RunnableCanvas is MyCanvas {
                 _threadObjectUtil.notifyObject(this)
             }
         }
-        this.logUtil.putF(StringMaker.new().append(_IS_RUNNING).appendboolean(_running).toString(), this, _SET_RUNNING)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(_IS_RUNNING).appendboolean(_running)), this, _SET_RUNNING)
     }
     
 
@@ -159,13 +267,13 @@ class RunnableCanvas is MyCanvas {
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_THREAD)
             if ((_thread != null)) {
-                stringBuffer.append(_thread.toString())
+                stringBuffer.append(JR.objectString(_thread))
             }
             stringBuffer.append(_NOT_EQUAL)
             if ((_currentThread != null)) {
                 stringBuffer.append(StringUtil.getInstance().toString(_currentThread))
             }
-            this.logUtil.putF(stringBuffer.toString(), this, _IS_RUNNING)
+            this.logUtil.putF(JR.objectString(stringBuffer), this, _IS_RUNNING)
             return false
         }
     }
@@ -179,7 +287,7 @@ class RunnableCanvas is MyCanvas {
     setWait(wait) {
         _loopTimeHelper.delay = wait
         _pauseWait = JR.i32(wait * 3)
-        this.logUtil.putF(StringMaker.new().append("setWait - delay: ").appendint(JR.i32(_loopTimeHelper.delay)).toString(), this, this.commonStrings.CONSTRUCTOR)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append("setWait - delay: ").appendint(_loopTimeHelper.delay)), this, this.commonStrings.CONSTRUCTOR)
     }
     
 
@@ -203,7 +311,7 @@ class RunnableCanvas is MyCanvas {
             this.stopWaiting()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "showNotify", e)
         }
     }
@@ -251,12 +359,12 @@ class RunnableCanvas is MyCanvas {
             if ((this.isRunning() && !this.isSingleThread())) {
                 stringMaker.delete(0, stringMaker.length())
                 var currentTimeMillis = _systemWrapper.currentTimeMillis()
-                this.logUtil.putF(stringMaker.append(_START_PAUSE).appendlong(currentTimeMillis).append(_PAUSE_SLEEP).appendlong(_pauseWait).toString(), this, _PROCESS_LOOP_SLEEP)
+                this.logUtil.putF(JR.objectString(stringMaker.append(_START_PAUSE).appendlong(currentTimeMillis).append(_PAUSE_SLEEP).appendlong(_pauseWait)), this, _PROCESS_LOOP_SLEEP)
                 while (((this.isPaused() && this.isRunning()) && !this.isSingleThread())) {
                     this.processSleep()
                     if (!this.isPausable()) {
                         stringMaker.delete(0, stringMaker.length())
-                        this.logUtil.putF(stringMaker.append(_END_PAUSE).appendlong(currentTimeMillis).toString(), this, _PROCESS_LOOP_SLEEP)
+                        this.logUtil.putF(JR.objectString(stringMaker.append(_END_PAUSE).appendlong(currentTimeMillis)), this, _PROCESS_LOOP_SLEEP)
                         return
                     }
                 }
@@ -291,7 +399,6 @@ class RunnableCanvas is MyCanvas {
     }
 }
 
-import "../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../org/allbinary/TsUtil" for TsUtil
 import "../../../org/allbinary/game/displayable/canvas/NullWaitGameRunnable" for NullWaitGameRunnable
 import "../../../org/allbinary/logic/ABSystemWrapper" for ABSystemWrapper
@@ -302,10 +409,8 @@ import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../org/allbinary/thread/NullThread" for NullThread
-import "../../../org/allbinary/thread/RunnableInterface" for RunnableInterface
 import "../../../org/allbinary/thread/ThreadObjectUtil" for ThreadObjectUtil
 import "../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../java/lang/Thread" for Thread
 import "./Processor" for Processor
 import "./RunnableCanvasRefreshHelper" for RunnableCanvasRefreshHelper

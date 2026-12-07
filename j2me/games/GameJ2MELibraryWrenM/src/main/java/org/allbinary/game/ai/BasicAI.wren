@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/ai/ArtificialIntelligence" for ArtificialIntelligence
 
 class BasicAI is ArtificialIntelligence {
+  javaClassName { "org.allbinary.game.ai.BasicAI" }
+
     static AI_VISITOR {
     if (__AI_VISITOR_set == null) {
       __AI_VISITOR_set = true
@@ -41,6 +43,10 @@ class BasicAI is ArtificialIntelligence {
     __ID_set = true
     __ID = value
   }
+  static AI_ID { ArtificialIntelligence.AI_ID }
+  static AI_ID=(v) { ArtificialIntelligence.AI_ID = v }
+  static instance { ArtificialIntelligence.instance }
+  static instance=(v) { ArtificialIntelligence.instance = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -54,13 +60,15 @@ class BasicAI is ArtificialIntelligence {
   lastKey { _lastKey }
   lastKey=(value) { _lastKey = value }
 
-  initFields_BasicAI() {
+  initZeroes_BasicAI() {
     _logUtil = null
     _commonStrings = null
     _gameKeyEventFactory = null
     _ownerLayerInterface = null
     _gameInput = null
     _lastKey = 0
+  }
+  initFields_BasicAI() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _gameKeyEventFactory = GameKeyEventFactory.getInstance()
@@ -69,10 +77,10 @@ class BasicAI is ArtificialIntelligence {
         _lastKey = -1
   }
     
-
     construct new(ownerLayerInterface, gameInput) {
-    super()
-    initFields_BasicAI()
+    initZeroes_BasicAI()
+        super()
+        initFields_BasicAI()
         _ownerLayerInterface = ownerLayerInterface
         _gameInput = gameInput
     }
@@ -121,7 +129,7 @@ class BasicAI is ArtificialIntelligence {
         stringBuffer.append(this.getName())
         stringBuffer.append(" LastKey: ")
         stringBuffer.append(CanvasUtil.getKeyName(this.getLastKey()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -131,15 +139,10 @@ class BasicAI is ArtificialIntelligence {
 }
 
 import "../../../../org/allbinary/game/displayable/canvas/CanvasUtil" for CanvasUtil
-import "../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Integer" for Integer
 

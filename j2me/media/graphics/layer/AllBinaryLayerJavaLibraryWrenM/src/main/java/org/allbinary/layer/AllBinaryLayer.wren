@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./Layer" for Layer
 
 class AllBinaryLayer is Layer {
+  javaClassName { "org.allbinary.layer.AllBinaryLayer" }
+
     static NULL_ALLBINARY_LAYER {
     if (__NULL_ALLBINARY_LAYER_set == null) {
       __NULL_ALLBINARY_LAYER_set = true
@@ -31,6 +33,8 @@ class AllBinaryLayer is Layer {
     __NULL_ALLBINARY_LAYER = value
   }
     static TYPE { "Type: " }
+  static ID { Layer.ID }
+  static ID=(v) { Layer.ID = v }
   viewPositionEvent { _viewPositionEvent }
   viewPositionEvent=(value) { _viewPositionEvent = value }
   halfWidth { _halfWidth }
@@ -42,25 +46,27 @@ class AllBinaryLayer is Layer {
   viewPosition { _viewPosition }
   viewPosition=(value) { _viewPosition = value }
 
-  initFields_AllBinaryLayer() {
+  initZeroes_AllBinaryLayer() {
     _viewPositionEvent = null
     _halfWidth = 0
     _halfHeight = 0
     _name = null
     _viewPosition = null
+  }
+  initFields_AllBinaryLayer() {
         _viewPositionEvent = ViewPositionEvent.new(this)
-        _halfWidth = 0
-        _halfHeight = 0
+        
+        
         
         _viewPosition = ViewPositionBase.NULL_VIEW_POSITION
   }
     
-
     construct new(name, rectangle, viewPosition) {
+    initZeroes_AllBinaryLayer()
         super(rectangle.getWidth(), rectangle.getHeight())
         initFields_AllBinaryLayer()
         var localName = null
-        localName = StringMaker.new().append(name).append(CommonSeps.getInstance().COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(this))).toString()
+        localName = JR.objectString(StringMaker.new().append(name).append(CommonSeps.getInstance().COLON).append(Integer.toHexString(TsUtil.getInstance().hashCode(this))))
         _name = localName
         var point = rectangle.getPoint()
         this.setPosition(point.getX(), point.getY(), point.getZ())
@@ -140,7 +146,7 @@ class AllBinaryLayer is Layer {
     
 
     getZ2() {
-        return JR.i32(((this.getZP() + this.getDepth())))
+        return JR.i32((JR.i32(this.getZP() + this.getDepth())))
     }
     
 
@@ -253,15 +259,11 @@ class AllBinaryLayer is Layer {
     toString() {
         var stringBuffer = StringMaker.new()
         this.toStringAppend(stringBuffer)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../org/allbinary/game/identification/BasicGroupFactory" for BasicGroupFactory
-import "../../../org/allbinary/game/identification/Group" for Group
-import "../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../org/allbinary/graphics/RectangleFactory" for RectangleFactory
 import "../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil" for OpenGLFeatureUtil
 import "../../../org/allbinary/TsUtil" for TsUtil
@@ -273,5 +275,4 @@ import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
 import "../../../org/allbinary/view/event/ViewPositionEvent" for ViewPositionEvent
 import "../../../java/lang/Integer" for Integer
-import "./LayerInterface" for LayerInterface
 

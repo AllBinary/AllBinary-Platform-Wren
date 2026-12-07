@@ -19,16 +19,22 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class TrackingEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.game.tracking.TrackingEvent" }
+
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   layerInterface { _layerInterface }
   layerInterface=(value) { _layerInterface = value }
 
-  initFields_TrackingEvent() {
+  initZeroes_TrackingEvent() {
     _layerInterface = null
+  }
+  initFields_TrackingEvent() {
         _layerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER
   }
     
-
     construct new(allBinaryLayerInterface) {
+    initZeroes_TrackingEvent()
         super(allBinaryLayerInterface)
         initFields_TrackingEvent()
         if ((allBinaryLayerInterface != TrackingEventHandler.getInstance())) {
@@ -61,8 +67,8 @@ class TrackingEvent is AllBinaryEventObject {
         var stringBuffer = StringMaker.new()
         stringBuffer.append("TrackingEvent: \n")
         stringBuffer.append("LayerInterface: ")
-        stringBuffer.append(_layerInterface.toString())
-        return stringBuffer.toString()
+        stringBuffer.append(JR.objectString(_layerInterface))
+        return JR.objectString(stringBuffer)
     }
 }
 

@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class DirectionFactory is JObject {
+  javaClassName { "org.allbinary.direction.DirectionFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -58,7 +60,7 @@ class DirectionFactory is JObject {
   ALL_DIRECTION { _ALL_DIRECTION }
   ALL_DIRECTION=(value) { _ALL_DIRECTION = value }
 
-  initFields_DirectionFactory() {
+  initZeroes_DirectionFactory() {
     _NAME = null
     _LEFT = null
     _RIGHT = null
@@ -73,6 +75,8 @@ class DirectionFactory is JObject {
     _TOP = null
     _BOTTOM = null
     _ALL_DIRECTION = null
+  }
+  initFields_DirectionFactory() {
         _NAME = "DIRECTION"
         _LEFT = Direction.new(CommonPhoneStrings.getInstance().LEFT, "WEST", 0, 1)
         _RIGHT = Direction.new(CommonPhoneStrings.getInstance().RIGHT, "EAST", 1, 0)
@@ -94,19 +98,19 @@ class DirectionFactory is JObject {
         return DirectionFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_DirectionFactory()
+    initZeroes_DirectionFactory()
+        super()
+        initFields_DirectionFactory()
         var stringBuffer = StringMaker.new()
         var commonSeps = CommonSeps.getInstance()
-        _UP_LEFT = Direction.new("UP LEFT", stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName()).toString(), 4, 0)
+        _UP_LEFT = Direction.new("UP LEFT", JR.objectString(stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName())), 4, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        _UP_RIGHT = Direction.new("UP RIGHT", stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName()).toString(), 5, 0)
+        _UP_RIGHT = Direction.new("UP RIGHT", JR.objectString(stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName())), 5, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        _DOWN_LEFT = Direction.new("DOWN LEFT", stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName()).toString(), 6, 0)
+        _DOWN_LEFT = Direction.new("DOWN LEFT", JR.objectString(stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName())), 6, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        _DOWN_RIGHT = Direction.new("DOWN RIGHT", stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName()).toString(), 7, 0)
+        _DOWN_RIGHT = Direction.new("DOWN RIGHT", JR.objectString(stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName())), 7, 0)
     }
 }
 

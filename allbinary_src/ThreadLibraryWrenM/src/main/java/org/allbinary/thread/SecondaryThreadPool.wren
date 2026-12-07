@@ -20,6 +20,8 @@ import "./ThreadPool" for ThreadPool
 
 //This is mainly for network communications.
 class SecondaryThreadPool is ThreadPool {
+  javaClassName { "org.allbinary.thread.SecondaryThreadPool" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -31,7 +33,13 @@ class SecondaryThreadPool is ThreadPool {
     __instance_set = true
     __instance = value
   }
+  static ROOT_NAME { ThreadPool.ROOT_NAME }
+  static ROOT_NAME=(v) { ThreadPool.ROOT_NAME = v }
+  static NORMAL_PRIORITY { ThreadPool.NORMAL_PRIORITY }
+  static NORMAL_PRIORITY=(v) { ThreadPool.NORMAL_PRIORITY = v }
 
+  initZeroes_SecondaryThreadPool() {
+  }
   initFields_SecondaryThreadPool() {
   }
     
@@ -40,30 +48,28 @@ class SecondaryThreadPool is ThreadPool {
         return SecondaryThreadPool.instance
     }
     
-
     construct new(poolName, numThreads, priority) {
+    initZeroes_SecondaryThreadPool()
         super(poolName, numThreads, priority)
     }
     
 
     runTask(task) {
-        this.logUtil.putF(StringMaker.new().append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis()).toString(), this, this.threadPoolStrings.ADD_TASK)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis())), this, this.threadPoolStrings.ADD_TASK)
         super.runTask(task)
     }
     
 
     startTask(task) {
-        this.logUtil.putF(StringMaker.new().append(this.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis()).toString(), this, this.commonStrings.RUN)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(this.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis())), this, this.commonStrings.RUN)
     }
     
 
     completedTask(task) {
-        this.logUtil.putF(StringMaker.new().append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis()).toString(), this, this.commonStrings.RUN)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).appendlong(JR.currentTimeMillis())), this, this.commonStrings.RUN)
     }
 }
 
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../java/lang/System" for JSystem
-import "../../../java/lang/Runnable" for Runnable
 

@@ -4,6 +4,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class GameMidletStateFactory is JObject {
+  javaClassName { "org.allbinary.game.midlet.GameMidletStateFactory" }
+
     static INSTANCE {
     if (__INSTANCE_set == null) {
       __INSTANCE_set = true
@@ -20,17 +22,19 @@ class GameMidletStateFactory is JObject {
   currentGameState { _currentGameState }
   currentGameState=(value) { _currentGameState = value }
 
-  initFields_GameMidletStateFactory() {
+  initZeroes_GameMidletStateFactory() {
     _logUtil = null
     _currentGameState = null
+  }
+  initFields_GameMidletStateFactory() {
         _logUtil = LogUtil.getInstance()
         _currentGameState = GameStateFactory.getInstance().NO_GAME_STATE
   }
     
-
     construct new() {
-    super()
-    initFields_GameMidletStateFactory()
+    initZeroes_GameMidletStateFactory()
+        super()
+        initFields_GameMidletStateFactory()
     }
     
 
@@ -45,7 +49,7 @@ class GameMidletStateFactory is JObject {
     
 
     setCurrentGameState(currentGameState) {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().CURRENT).append(" GameState: ").append(StringUtil.getInstance().toString(currentGameState)).toString(), this, "setCurrentGameState")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().CURRENT).append(" GameState: ").append(StringUtil.getInstance().toString(currentGameState))), this, "setCurrentGameState")
         _currentGameState = currentGameState
     }
 }

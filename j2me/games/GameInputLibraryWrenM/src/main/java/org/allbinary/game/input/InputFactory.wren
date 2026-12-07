@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class InputFactory is JObject {
+  javaClassName { "org.allbinary.game.input.InputFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -44,7 +46,7 @@ class InputFactory is JObject {
   NO_INPUT { _NO_INPUT }
   NO_INPUT=(value) { _NO_INPUT = value }
 
-  initFields_InputFactory() {
+  initZeroes_InputFactory() {
     _logUtil = null
     _commonStrings = null
     _KEY_CODE_LABEL = null
@@ -52,6 +54,8 @@ class InputFactory is JObject {
     _MAX = 0
     _inputIntegerArray = null
     _NO_INPUT = null
+  }
+  initFields_InputFactory() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _KEY_CODE_LABEL = "KeyCode: "
@@ -69,10 +73,10 @@ class InputFactory is JObject {
         return InputFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_InputFactory()
+    initZeroes_InputFactory()
+        super()
+        initFields_InputFactory()
         var size = _inputIntegerArray.count
         if (true) {
             var index = 0
@@ -99,7 +103,7 @@ class InputFactory is JObject {
             id = -id
         }
         if ((id > _inputIntegerArray.count)) {
-            _logUtil.putF(StringMaker.new().append("Warning id: ").appendint(id).toString(), this, _commonStrings.GET_INSTANCE)
+            _logUtil.putF(JR.objectString(StringMaker.new().append("Warning id: ").appendint(id)), this, _commonStrings.GET_INSTANCE)
             return _NO_INPUT
         }
         return _inputIntegerArray[id]

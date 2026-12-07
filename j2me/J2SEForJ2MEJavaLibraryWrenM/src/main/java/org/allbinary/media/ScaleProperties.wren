@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class ScaleProperties is JObject {
+  javaClassName { "org.allbinary.media.ScaleProperties" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,27 +42,30 @@ class ScaleProperties is JObject {
   shouldScale { _shouldScale }
   shouldScale=(value) { _shouldScale = value }
 
-  initFields_ScaleProperties() {
+  initZeroes_ScaleProperties() {
     _scaleX = 0.0
     _scaleY = 0.0
     _scaleWidth = 0
     _scaleHeight = 0
     _shouldScale = false
-        _scaleX = 0.0
-        _scaleY = 0.0
-        _scaleWidth = 0
-        _scaleHeight = 0
-        _shouldScale = false
+  }
+  initFields_ScaleProperties() {
+        
+        
+        
+        
+        
   }
 
   construct new() {
+    initZeroes_ScaleProperties()
     super()
     initFields_ScaleProperties()
   }
     
 
     toString() {
-        return StringMaker.new().append(CommonLabels.getInstance().COLON_SEP).appendboolean(_shouldScale).append("scaleX: ").appendfloat(_scaleX).append("scaleY: ").appendfloat(_scaleY).append("scaleWidth: ").appendint(_scaleWidth).append("scaleHeight: ").appendint(_scaleHeight).toString()
+        return JR.objectString(StringMaker.new().append(CommonLabels.getInstance().COLON_SEP).appendboolean(_shouldScale).append("scaleX: ").appendfloat(_scaleX).append("scaleY: ").appendfloat(_scaleY).append("scaleWidth: ").appendint(_scaleWidth).append("scaleHeight: ").appendint(_scaleHeight))
     }
 }
 

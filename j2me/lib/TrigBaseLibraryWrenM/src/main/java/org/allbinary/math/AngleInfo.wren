@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class AngleInfo is JObject {
+  javaClassName { "org.allbinary.math.AngleInfo" }
+
     static ANGLE { "Angle: " }
   angleIncrementInfo { _angleIncrementInfo }
   angleIncrementInfo=(value) { _angleIncrementInfo = value }
@@ -26,10 +28,12 @@ class AngleInfo is JObject {
   frameUtil { _frameUtil }
   frameUtil=(value) { _frameUtil = value }
 
-  initFields_AngleInfo() {
+  initZeroes_AngleInfo() {
     _angleIncrementInfo = null
     _angle = 0
     _frameUtil = null
+  }
+  initFields_AngleInfo() {
         
         _angle = 0
         _frameUtil = FrameUtil.getInstance()
@@ -40,16 +44,16 @@ class AngleInfo is JObject {
         return AngleInfo.new(AngleIncrementInfoFactory.getInstance().getAt(angleIncrement))
     }
     
-
     construct new(angleIncrementInfo) {
-    super()
-    initFields_AngleInfo()
+    initZeroes_AngleInfo()
+        super()
+        initFields_AngleInfo()
         _angleIncrementInfo = angleIncrementInfo
     }
     
 
     adjustAngle(frame) {
-        var newAngle = ((_angleIncrementInfo.getAngleIncrement() * frame) - 90)
+        var newAngle = JR.i32(JR.i32(JR.i32(_angleIncrementInfo.getAngleIncrement()) * frame) - 90)
         this.setAngle(JR.i16(_frameUtil.adjustAngleToFrameAngle(newAngle)))
     }
     
@@ -75,14 +79,13 @@ class AngleInfo is JObject {
         stringBuffer.appendshort(_angle)
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(StringUtil.getInstance().toString(this.getAngleIncrementInfo()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./AngleIncrementInfo" for AngleIncrementInfo
 import "./AngleIncrementInfoFactory" for AngleIncrementInfoFactory
 import "./FrameUtil" for FrameUtil
 

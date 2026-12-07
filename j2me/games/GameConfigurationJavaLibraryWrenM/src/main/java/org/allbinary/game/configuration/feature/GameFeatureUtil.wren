@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameFeatureUtil is JObject {
+  javaClassName { "org.allbinary.game.configuration.feature.GameFeatureUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class GameFeatureUtil is JObject {
   GAME_FEATURE_CHANGED { _GAME_FEATURE_CHANGED }
   GAME_FEATURE_CHANGED=(value) { _GAME_FEATURE_CHANGED = value }
 
-  initFields_GameFeatureUtil() {
+  initZeroes_GameFeatureUtil() {
     _logUtil = null
     _tsUtil = null
     _enumerationUtil = null
     _ON_GAME_FEATURE_CHANGE = null
     _GAME_FEATURE_CHANGED = null
+  }
+  initFields_GameFeatureUtil() {
         _logUtil = LogUtil.getInstance()
         _tsUtil = TsUtil.getInstance()
         _enumerationUtil = EnumerationUtil.getInstance()
@@ -54,6 +58,7 @@ class GameFeatureUtil is JObject {
   }
 
   construct new() {
+    initZeroes_GameFeatureUtil()
     super()
     initFields_GameFeatureUtil()
   }
@@ -73,7 +78,7 @@ class GameFeatureUtil is JObject {
         var total = choiceGroup.getSelectedFlags(selectedArray_return)
         stringBuffer.append("Multiple Total Choices: ")
         stringBuffer.appendint(total)
-        _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+        _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
         var features = Features.getInstance()
         if (true) {
             var index = 0
@@ -90,7 +95,7 @@ class GameFeatureUtil is JObject {
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)
             stringBuffer.appendboolean(isSelected)
-            _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+            _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
             var selectedChoiceLabel = choiceGroup.getString(index)
             var gameFeature = Feature.getInstance(selectedChoiceLabel)
             if (features.isDefault(gameFeature)) {
@@ -114,7 +119,7 @@ class GameFeatureUtil is JObject {
         var total = choiceGroup.getSelectedFlags(selectedArray_return)
         stringBuffer.append("Multiple Total Choices: ")
         stringBuffer.appendint(total)
-        _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+        _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
         var features = Features.getInstance()
         if (true) {
             var index = 0
@@ -131,7 +136,7 @@ class GameFeatureUtil is JObject {
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)
             stringBuffer.appendboolean(isSelected)
-            _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+            _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
             var selectedChoiceLabel = choiceGroup.getString(index)
             var gameFeature = Feature.getInstance(selectedChoiceLabel)
             if ((!isSelected && features.isFeature(gameFeature))) {
@@ -153,7 +158,7 @@ class GameFeatureUtil is JObject {
         var total = choiceGroup.getSelectedFlags(selectedArray_return)
         stringBuffer.append("Exclusive Total Choices: 1==")
         stringBuffer.appendint(total)
-        _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+        _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
         if (true) {
             var index = 0
             var jfirst = true
@@ -169,7 +174,7 @@ class GameFeatureUtil is JObject {
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)
             stringBuffer.appendboolean(isSelected)
-            _logUtil.putF(stringBuffer.toString(), this, METHOD_NAME)
+            _logUtil.putF(JR.objectString(stringBuffer), this, METHOD_NAME)
             if (isSelected) {
                 var selectedChoiceLabel = choiceGroup.getString(index)
                 this.updateExclusive(selectedChoiceLabel)
@@ -193,7 +198,7 @@ class GameFeatureUtil is JObject {
     
 
     updateExclusive(selectedChoiceLabel) {
-        _logUtil.putF(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(selectedChoiceLabel).toString(), this, "updateExclusive")
+        _logUtil.putF(JR.objectString(StringMaker.new().append(CommonLabels.getInstance().ITEM_LABEL).append(selectedChoiceLabel)), this, "updateExclusive")
         var gameFeature = Feature.getInstance(selectedChoiceLabel)
         var hashtable = GameFeatureChoiceGroups.getExclusiveInstance().get()
         var objectArray = HashtableUtil.getInstance().getKeysAsArray(hashtable)
@@ -242,14 +247,10 @@ class GameFeatureUtil is JObject {
     }
 }
 
-import "../../../../../java/util/Enumeration" for Enumeration
-import "../../../../../javax/microedition/lcdui/ChoiceGroup" for ChoiceGroup
 import "../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/EnumerationUtil" for EnumerationUtil
 import "../../../../../org/allbinary/util/HashtableUtil" for HashtableUtil
 import "./Features" for Features

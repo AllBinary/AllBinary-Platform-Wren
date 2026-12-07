@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./FeaturedResourceFactory" for FeaturedResourceFactory
 
 class FeaturedResourceRelativeRelationshipFactory is FeaturedResourceFactory {
+  javaClassName { "org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory" }
+
     static INSTANCE {
     if (__INSTANCE_set == null) {
       __INSTANCE_set = true
@@ -33,15 +35,17 @@ class FeaturedResourceRelativeRelationshipFactory is FeaturedResourceFactory {
   basicArrayListUtil { _basicArrayListUtil }
   basicArrayListUtil=(value) { _basicArrayListUtil = value }
 
-  initFields_FeaturedResourceRelativeRelationshipFactory() {
+  initZeroes_FeaturedResourceRelativeRelationshipFactory() {
     _basicArrayListUtil = null
+  }
+  initFields_FeaturedResourceRelativeRelationshipFactory() {
         _basicArrayListUtil = BasicArrayListUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_FeaturedResourceRelativeRelationshipFactory()
+    initZeroes_FeaturedResourceRelativeRelationshipFactory()
+        super()
+        initFields_FeaturedResourceRelativeRelationshipFactory()
     }
     
 
@@ -71,7 +75,7 @@ class FeaturedResourceRelativeRelationshipFactory is FeaturedResourceFactory {
             }
             }
         }
-        Fiber.abort(JR.exception("Exception", StringMaker.new().append("Not available for current feature selection or Resource: ").append(resource).toString()))
+        Fiber.abort(JR.exception("Exception", JR.objectString(StringMaker.new().append("Not available for current feature selection or Resource: ").append(resource))))
     }
     
 
@@ -97,12 +101,8 @@ class FeaturedResourceRelativeRelationshipFactory is FeaturedResourceFactory {
 }
 
 import "../../../../org/allbinary/graphics/PointFactory" for PointFactory
-import "../../../../org/allbinary/graphics/RelativeRelationship" for RelativeRelationship
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../org/allbinary/layer/relationship/RelativeLayerRelationship" for RelativeLayerRelationship
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
-import "./ResourceRelativeRelationshipFactoryInterface" for ResourceRelativeRelationshipFactoryInterface
 

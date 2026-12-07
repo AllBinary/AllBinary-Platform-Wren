@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicPersitance is JObject {
+  javaClassName { "org.allbinary.game.configuration.persistance.BasicPersitance" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -33,7 +35,7 @@ class BasicPersitance is JObject {
   idList { _idList }
   idList=(value) { _idList = value }
 
-  initFields_BasicPersitance() {
+  initZeroes_BasicPersitance() {
     _logUtil = null
     _commonStrings = null
     _persistanceStrings = null
@@ -41,6 +43,8 @@ class BasicPersitance is JObject {
     _recordId = null
     _valueList = null
     _idList = null
+  }
+  initFields_BasicPersitance() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _persistanceStrings = PersistanceStrings.getInstance()
@@ -50,10 +54,10 @@ class BasicPersitance is JObject {
         _idList = BasicArrayListD.new()
   }
     
-
     construct new(recordId) {
-    super()
-    initFields_BasicPersitance()
+    initZeroes_BasicPersitance()
+        super()
+        initFields_BasicPersitance()
         _recordId = recordId
     }
     
@@ -85,12 +89,12 @@ class BasicPersitance is JObject {
     delete(abeClientInformation, deleteId) {
         var recordStore = NullRecordStore.NULL_RECORD_STORE
         var jerror0 = Fiber.new {
-            _logUtil.putF(StringMaker.new().append(_persistanceStrings.DELETING_WITH_ID).appendint(deleteId).toString(), this, _commonStrings.delete)
+            _logUtil.putF(JR.objectString(StringMaker.new().append(_persistanceStrings.DELETING_WITH_ID).appendint(deleteId)), this, _commonStrings.delete)
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
             recordStore.deleteRecord(deleteId)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
         if (true) {
@@ -127,12 +131,9 @@ import "../../../../../javax/microedition/rms/RecordStore" for RecordStore
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/persistance/PlatformRecordIdUtil" for PlatformRecordIdUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "../../../../../java/lang/Integer" for Integer
 import "./PersistanceStrings" for PersistanceStrings
 import "./NullRecordStore" for NullRecordStore
 

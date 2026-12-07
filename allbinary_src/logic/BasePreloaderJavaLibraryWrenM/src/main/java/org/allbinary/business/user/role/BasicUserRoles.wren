@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicUserRoles is JObject {
+  javaClassName { "org.allbinary.business.user.role.BasicUserRoles" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class BasicUserRoles is JObject {
   roleVector { _roleVector }
   roleVector=(value) { _roleVector = value }
 
-  initFields_BasicUserRoles() {
+  initZeroes_BasicUserRoles() {
     _roleVector = null
+  }
+  initFields_BasicUserRoles() {
         _roleVector = BasicArrayListD.new()
   }
 
   construct new() {
+    initZeroes_BasicUserRoles()
     super()
     initFields_BasicUserRoles()
   }
@@ -61,7 +66,7 @@ class BasicUserRoles is JObject {
                 jfirst = false
                 if (!((index < size))) break
             var userRole = roleVector.get(index)
-            if ((JR.compareTo(role, userRole.toString()) == 0)) {
+            if ((JR.compareTo(role, JR.objectString(userRole)) == 0)) {
                 return userRole
             }
             }
@@ -75,7 +80,5 @@ class BasicUserRoles is JObject {
     }
 }
 
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./BasicUserRole" for BasicUserRole
 

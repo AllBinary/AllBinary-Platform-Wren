@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class RawKeyEventHandler is JObject {
+  javaClassName { "org.allbinary.game.input.event.RawKeyEventHandler" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,9 +38,11 @@ class RawKeyEventHandler is JObject {
   eventListenerInterfaceList { _eventListenerInterfaceList }
   eventListenerInterfaceList=(value) { _eventListenerInterfaceList = value }
 
-  initFields_RawKeyEventHandler() {
+  initZeroes_RawKeyEventHandler() {
     _logUtil = null
     _eventListenerInterfaceList = null
+  }
+  initFields_RawKeyEventHandler() {
         _logUtil = LogUtil.getInstance()
         
   }
@@ -48,10 +52,10 @@ class RawKeyEventHandler is JObject {
         return RawKeyEventHandler.instance
     }
     
-
     construct new() {
-    super()
-    initFields_RawKeyEventHandler()
+    initZeroes_RawKeyEventHandler()
+        super()
+        initFields_RawKeyEventHandler()
         _eventListenerInterfaceList = BasicArrayListD.new()
     }
     
@@ -113,7 +117,7 @@ class RawKeyEventHandler is JObject {
                 this.process(keyCode, deviceId, repeated, eventListenerInterface)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 var commonStrings = CommonStrings.getInstance()
                 _logUtil.put(commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
@@ -142,16 +146,16 @@ class RawKeyEventHandler is JObject {
             var jerror1 = Fiber.new {
                 eventListenerInterface = _eventListenerInterfaceList.get(index)
                 stringBuffer.append(RawKeyEventHandler.LISTENER_LABEL)
-                stringBuffer.append(eventListenerInterface.toString())
+                stringBuffer.append(JR.objectString(eventListenerInterface))
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 var commonStrings = CommonStrings.getInstance()
                 _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e)
             }
             index = JR.i32(index + 1)
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
@@ -159,7 +163,5 @@ import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUti
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./RawKeyEventListener" for RawKeyEventListener
 

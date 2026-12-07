@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class GroupFactory is JObject {
+  javaClassName { "org.allbinary.game.identification.GroupFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -38,11 +40,13 @@ class GroupFactory is JObject {
   index { _index }
   index=(value) { _index = value }
 
-  initFields_GroupFactory() {
+  initZeroes_GroupFactory() {
     _logUtil = null
     _NULL_GROUP_ARRAY = null
     _list = null
     _index = 0
+  }
+  initFields_GroupFactory() {
         _logUtil = LogUtil.getInstance()
         _NULL_GROUP_ARRAY = List.filled(0, null)
         _list = BasicArrayListD.new()
@@ -50,6 +54,7 @@ class GroupFactory is JObject {
   }
 
   construct new() {
+    initZeroes_GroupFactory()
     super()
     initFields_GroupFactory()
   }
@@ -88,7 +93,7 @@ class GroupFactory is JObject {
                 name = nameArray[size]
             } else {
                 stringMaker.delete(0, stringMaker.length())
-                name = stringMaker.append(TEAM).appendint(size).toString()
+                name = JR.objectString(stringMaker.append(TEAM).appendint(size))
             }
             _list.add(Group.new(name, JR.i16((JR.i32(size + 3)))))
             size = JR.i32(size + 1)
@@ -99,7 +104,6 @@ class GroupFactory is JObject {
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./Group" for Group
 

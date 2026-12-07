@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class OpenGLConfiguration is JObject {
+  javaClassName { "org.allbinary.graphics.opengles.OpenGLConfiguration" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -48,7 +50,7 @@ class OpenGLConfiguration is JObject {
   versionSelector { _versionSelector }
   versionSelector=(value) { _versionSelector = value }
 
-  initFields_OpenGLConfiguration() {
+  initZeroes_OpenGLConfiguration() {
     _logUtil = null
     _FILE = null
     _commonStrings = null
@@ -58,6 +60,8 @@ class OpenGLConfiguration is JObject {
     _imageColor = null
     _color = null
     _versionSelector = null
+  }
+  initFields_OpenGLConfiguration() {
         _logUtil = LogUtil.getInstance()
         _FILE = "OpenGLConfiguration.dat"
         _commonStrings = CommonStrings.getInstance()
@@ -77,10 +81,10 @@ class OpenGLConfiguration is JObject {
         return OpenGLConfiguration.instance
     }
     
-
     construct new() {
-    super()
-    initFields_OpenGLConfiguration()
+    initZeroes_OpenGLConfiguration()
+        super()
+        initFields_OpenGLConfiguration()
         var jerror0 = Fiber.new {
             if (FileFactory.getInstance().isFile(_FILE)) {
                 this.read()
@@ -89,7 +93,7 @@ class OpenGLConfiguration is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
         }
     }
@@ -114,7 +118,7 @@ class OpenGLConfiguration is JObject {
         } else if ((_tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0)) {
             this.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
         } else {
-            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading version selector: " + version))
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading version selector: " + JR.str(version)))
         }
         var type = dataInputStream.readUTF()
         if ((_tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0)) {
@@ -132,7 +136,7 @@ class OpenGLConfiguration is JObject {
         } else if ((_tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0)) {
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
         } else {
-            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading image color: " + imageColor))
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading image color: " + JR.str(imageColor)))
         }
         var color = dataInputStream.readUTF()
         if ((_tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0)) {
@@ -142,16 +146,16 @@ class OpenGLConfiguration is JObject {
         } else if ((_tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0)) {
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
         } else {
-            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading color: " + color))
+            Fiber.abort(JR.exception("Exception", "OpenGLConfiguration: Error reading color: " + JR.str(color)))
         }
-        PreLogUtil.put("Read Configuration: " + this.toString(), this, "read")
+        PreLogUtil.put("Read Configuration: " + JR.str(JR.objectString(this)), this, "read")
     }
     
 
     write() {
         var closeable = NullCloseable.NULL_CLOSEABLE
         var jerror1 = Fiber.new {
-            PreLogUtil.put("Write Configuration: " + this.toString(), this, "write")
+            PreLogUtil.put("Write Configuration: " + JR.str(JR.objectString(this)), this, "write")
             var fileInputStreamFactory = FileStreamFactory.getInstance()
             var fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, _FILE)
             var dataOutputStream = AbDataOutputStream.new(fileOutputStream)
@@ -168,7 +172,7 @@ class OpenGLConfiguration is JObject {
             dataOutputStream.flush()
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             Fiber.abort(e)
         }
         if (true) {
@@ -206,7 +210,7 @@ class OpenGLConfiguration is JObject {
                 PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", this, _commonStrings.INIT)
             }
         }
-        PreLogUtil.put(this.toString(), this, _commonStrings.INIT)
+        PreLogUtil.put(JR.objectString(this), this, _commonStrings.INIT)
     }
     
 
@@ -335,14 +339,11 @@ class OpenGLConfiguration is JObject {
         stringBuffer.append(stringUtil.toString(this.getImageColor()))
         stringBuffer.append(" Color: ")
         stringBuffer.append(stringUtil.toString(this.getColor()))
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 
-import "../../../../java/io/Closeable" for Closeable
 import "../../../../java/io/DataInputStream" for DataInputStream
-import "../../../../java/io/InputStream" for InputStream
-import "../../../../java/io/OutputStream" for OutputStream
 import "../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../org/allbinary/logic/io/AbDataOutputStream" for AbDataOutputStream
 import "../../../../org/allbinary/logic/io/FileStreamFactory" for FileStreamFactory
@@ -360,5 +361,4 @@ import "../../../../org/allbinary/game/configuration/feature/MainFeatureFactory"
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/io/NullCloseable" for NullCloseable
 import "./OpenGLFeatureFactory" for OpenGLFeatureFactory
-import "./OpenGLFeature" for OpenGLFeature
 

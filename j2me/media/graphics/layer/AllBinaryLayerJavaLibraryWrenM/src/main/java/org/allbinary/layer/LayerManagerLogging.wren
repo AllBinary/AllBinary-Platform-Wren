@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./LayerManagerLoggingBase" for LayerManagerLoggingBase
 
 class LayerManagerLogging is LayerManagerLoggingBase {
+  javaClassName { "org.allbinary.layer.LayerManagerLogging" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -62,7 +64,7 @@ class LayerManagerLogging is LayerManagerLoggingBase {
   CLEAR { _CLEAR }
   CLEAR=(value) { _CLEAR = value }
 
-  initFields_LayerManagerLogging() {
+  initZeroes_LayerManagerLogging() {
     _logUtil = null
     _stringBuilder = null
     _APPEND = null
@@ -73,6 +75,8 @@ class LayerManagerLogging is LayerManagerLoggingBase {
     _REMOVE = null
     _DID_NOT_REMOVE = null
     _CLEAR = null
+  }
+  initFields_LayerManagerLogging() {
         _logUtil = LogUtil.getInstance()
         _stringBuilder = StringMaker.new()
         _APPEND = "append"
@@ -86,6 +90,7 @@ class LayerManagerLogging is LayerManagerLoggingBase {
   }
 
   construct new() {
+    initZeroes_LayerManagerLogging()
     super()
     initFields_LayerManagerLogging()
   }
@@ -98,23 +103,23 @@ class LayerManagerLogging is LayerManagerLoggingBase {
 
     append(layerInterface) {
         _stringBuilder.delete(0, _stringBuilder.length())
-        _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_APPEND_).append(layerInterface.getName()).toString(), this, _APPEND)
+        _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_APPEND_).append(layerInterface.getName())), this, _APPEND)
     }
     
 
     appendAt(layerInterface, index) {
         _stringBuilder.delete(0, _stringBuilder.length())
-        _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_APPEND_).append(layerInterface.getName()).append(_u_AT_).appendint(index).toString(), this, _APPEND)
+        _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_APPEND_).append(layerInterface.getName()).append(_u_AT_).appendint(index)), this, _APPEND)
     }
     
 
     remove(layerInterface) {
         if ((layerInterface == null)) {
             _stringBuilder.delete(0, _stringBuilder.length())
-            _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString(layerInterface)).toString(), this, _REMOVE)
+            _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), this, _REMOVE)
         } else {
             _stringBuilder.delete(0, _stringBuilder.length())
-            _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_ATTEMPT_REMOVE_).append(layerInterface.getName()).toString(), this, _REMOVE)
+            _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_ATTEMPT_REMOVE_).append(layerInterface.getName())), this, _REMOVE)
         }
     }
     
@@ -122,15 +127,15 @@ class LayerManagerLogging is LayerManagerLoggingBase {
     removeResult(layerManager, layerInterface, result) {
         if ((layerInterface == null)) {
             _stringBuilder.delete(0, _stringBuilder.length())
-            _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_REMOVE_).append(StringUtil.getInstance().toString(layerInterface)).toString(), this, _REMOVE)
+            _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), this, _REMOVE)
         } else if (result) {
             if (LayerManagerLogging.removeFailed) {
                 _stringBuilder.delete(0, _stringBuilder.length())
-                _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_REMOVE_).append(layerInterface.getName()).toString(), this, _REMOVE)
+                _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_REMOVE_).append(layerInterface.getName())), this, _REMOVE)
             }
         } else {
             _stringBuilder.delete(0, _stringBuilder.length())
-            _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_DID_NOT_REMOVE).append(layerInterface.getName()).toString(), this, _REMOVE)
+            _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_DID_NOT_REMOVE).append(layerInterface.getName())), this, _REMOVE)
             LayerManagerLogging.removeFailed = true
         }
     }
@@ -156,13 +161,13 @@ class LayerManagerLogging is LayerManagerLoggingBase {
             _stringBuilder.append(allBinaryLayer.getName()).append(commonSeps.COMMA)
             }
         }
-        _logUtil.putF(_stringBuilder.toString(), this, _REMOVE)
+        _logUtil.putF(JR.objectString(_stringBuilder), this, _REMOVE)
     }
     
 
     clear() {
         _stringBuilder.delete(0, _stringBuilder.length())
-        _logUtil.putF(_stringBuilder.appendint(JR.i32(TsUtil.getInstance().hashCode(this))).append(_CLEAR).toString(), this, _CLEAR)
+        _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_CLEAR)), this, _CLEAR)
     }
 }
 
@@ -172,6 +177,4 @@ import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../java/lang/Integer" for Integer
-import "./AllBinaryLayer" for AllBinaryLayer
-import "./LayerManager" for LayerManager
 

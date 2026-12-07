@@ -19,18 +19,22 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/thread/ARunnable" for ARunnable
 
 class HighScoreRunnable is ARunnable {
+  javaClassName { "org.allbinary.game.score.displayable.HighScoreRunnable" }
+
   highScoresCanvas { _highScoresCanvas }
   highScoresCanvas=(value) { _highScoresCanvas = value }
 
-  initFields_HighScoreRunnable() {
+  initZeroes_HighScoreRunnable() {
     _highScoresCanvas = null
+  }
+  initFields_HighScoreRunnable() {
         
   }
     
-
     construct new(highScoresCanvas) {
-    super()
-    initFields_HighScoreRunnable()
+    initZeroes_HighScoreRunnable()
+        super()
+        initFields_HighScoreRunnable()
         _highScoresCanvas = highScoresCanvas
     }
     
@@ -49,18 +53,18 @@ class HighScoreRunnable is ARunnable {
             var stringMaker = StringMaker.new()
             var systemWrapper = ABSystemWrapper.getInstance()
             var currentTimeMillis = systemWrapper.currentTimeMillis()
-            logUtil.putF(stringMaker.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis).toString(), this, commonStrings.RUN)
+            logUtil.putF(JR.objectString(stringMaker.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis)), this, commonStrings.RUN)
             highScoresCanvas.repaintBehavior.onChangeRepaint(highScoresCanvas)
             if (!isHTML) {
                 while (!highScoresCanvas.hasPainted) {
                 }
             }
             stringMaker.delete(0, stringMaker.length())
-            logUtil.putF(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis).toString(), this, commonStrings.RUN)
+            logUtil.putF(JR.objectString(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), this, commonStrings.RUN)
             highScoresCanvas.executeUpdate()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
         }
     }

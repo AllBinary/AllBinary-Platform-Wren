@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class CurrentDisplayableFactory is JObject {
+  javaClassName { "org.allbinary.graphics.opengles.CurrentDisplayableFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -58,7 +60,7 @@ class CurrentDisplayableFactory is JObject {
   usedRunnable { _usedRunnable }
   usedRunnable=(value) { _usedRunnable = value }
 
-  initFields_CurrentDisplayableFactory() {
+  initZeroes_CurrentDisplayableFactory() {
     _commonStrings = null
     _canvasStrings = null
     _stringUtil = null
@@ -73,6 +75,8 @@ class CurrentDisplayableFactory is JObject {
     _openGlReadydisplayable = null
     _runnable = null
     _usedRunnable = null
+  }
+  initFields_CurrentDisplayableFactory() {
         _commonStrings = CommonStrings.getInstance()
         _canvasStrings = CanvasStrings.getInstance()
         _stringUtil = StringUtil.getInstance()
@@ -94,10 +98,10 @@ class CurrentDisplayableFactory is JObject {
         return CurrentDisplayableFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_CurrentDisplayableFactory()
+    initZeroes_CurrentDisplayableFactory()
+        super()
+        initFields_CurrentDisplayableFactory()
         _DEFAULT_CHILD_NAME_LIST.add(_canvasStrings.ABOUT)
         _DEFAULT_CHILD_NAME_LIST.add(_canvasStrings.OPTIONS)
         _DEFAULT_CHILD_NAME_LIST.add(GameInputMappingCanvas.NAME)
@@ -109,7 +113,7 @@ class CurrentDisplayableFactory is JObject {
     setMyCanvas(displayable) {
         if ((_displayable is MyCanvas)) {
             if (displayable.hasChild(_displayable)) {
-                PreLogUtil.put(StringMaker.new().append("Child Displayable is already set for: ").append(_stringUtil.toString(displayable)).toString(), this, _SET_DISPLAYABLE)
+                PreLogUtil.put(JR.objectString(StringMaker.new().append("Child Displayable is already set for: ").append(_stringUtil.toString(displayable))), this, _SET_DISPLAYABLE)
                 return
             }
         }
@@ -135,18 +139,18 @@ class CurrentDisplayableFactory is JObject {
     
 
     setRunnable(runnable) {
-        PreLogUtil.put(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(runnable)).toString(), this, _SET_RUNNABLE)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(runnable))), this, _SET_RUNNABLE)
         _runnable = runnable
         if ((_usedRunnable != _runnable)) {
             this.update()
         } else {
-            PreLogUtil.put(StringMaker.new().append(_RUNNABLE_WAS_ALREADY_IN_USE).append(_stringUtil.toString(runnable)).toString(), this, _SET_RUNNABLE)
+            PreLogUtil.put(JR.objectString(StringMaker.new().append(_RUNNABLE_WAS_ALREADY_IN_USE).append(_stringUtil.toString(runnable))), this, _SET_RUNNABLE)
         }
     }
     
 
     clearRunnable() {
-        PreLogUtil.put(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance())).toString(), this, _CLEAR_RUNNABLE)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance()))), this, _CLEAR_RUNNABLE)
         this.setUsedRunnable(NullWaitGameRunnable.getInstance())
     }
     
@@ -158,16 +162,16 @@ class CurrentDisplayableFactory is JObject {
             var stringMaker = StringMaker.new()
             stringMaker.append(_stringUtil.toString(_openGlReadydisplayable))
             if ((SWTUtil.isSWT && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(SWTUtil.SWT).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance())).toString(), this, _commonStrings.UPDATE)
+                PreLogUtil.put(JR.objectString(stringMaker.append(commonSeps.SPACE).append(SWTUtil.SWT).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance()))), this, _commonStrings.UPDATE)
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance())
             } else if (J2MEUtil.isHTML()) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(GraphicsStrings.getInstance().HTML).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(_runnable)).toString(), this, _commonStrings.UPDATE)
+                PreLogUtil.put(JR.objectString(stringMaker.append(commonSeps.SPACE).append(GraphicsStrings.getInstance().HTML).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(_runnable))), this, _commonStrings.UPDATE)
                 this.setUsedRunnable(_runnable)
             } else if ((((_openGlReadydisplayable is DemoCanvas) || (_openGlReadydisplayable is AllBinaryGameCanvas)) || features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(OpenGLFeatureFactory.getInstance().OPENGL.toString()).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(_runnable)).toString(), this, _commonStrings.UPDATE)
+                PreLogUtil.put(JR.objectString(stringMaker.append(commonSeps.SPACE).append(JR.objectString(OpenGLFeatureFactory.getInstance().OPENGL)).append(commonSeps.SPACE).append(_RUNNABLE).append(_stringUtil.toString(_runnable))), this, _commonStrings.UPDATE)
                 this.setUsedRunnable(_runnable)
             } else {
-                PreLogUtil.put(stringMaker.append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance())).toString(), this, _commonStrings.UPDATE)
+                PreLogUtil.put(JR.objectString(stringMaker.append(_RUNNABLE).append(_stringUtil.toString(NullRunnable.getInstance()))), this, _commonStrings.UPDATE)
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance())
             }
         }
@@ -185,7 +189,7 @@ class CurrentDisplayableFactory is JObject {
     
 
     setUsedRunnable(usedRunnable) {
-        PreLogUtil.put(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(_runnable)).append(CommonSeps.getInstance().COLON_SEP).append(_stringUtil.toString(usedRunnable)).toString(), this, _SET_USED_RUNNABLE)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(_RUNNABLE).append(_stringUtil.toString(_runnable)).append(CommonSeps.getInstance().COLON_SEP).append(_stringUtil.toString(usedRunnable))), this, _SET_USED_RUNNABLE)
         _usedRunnable = usedRunnable
     }
 }
@@ -197,7 +201,6 @@ import "../../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas" f
 import "../../../../org/allbinary/game/displayable/canvas/DemoCanvas" for DemoCanvas
 import "../../../../org/allbinary/game/displayable/canvas/GameInputMappingCanvas" for GameInputMappingCanvas
 import "../../../../org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas" for GameInputMappingInstructionsCanvas
-import "../../../../org/allbinary/game/displayable/canvas/GameRunnable" for GameRunnable
 import "../../../../org/allbinary/game/displayable/canvas/NullDisplayable" for NullDisplayable
 import "../../../../org/allbinary/game/displayable/canvas/NullWaitGameRunnable" for NullWaitGameRunnable
 import "../../../../org/allbinary/game/layer/SWTUtil" for SWTUtil
@@ -211,7 +214,6 @@ import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../org/allbinary/thread/NullRunnable" for NullRunnable
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./OpenGLFeatureFactory" for OpenGLFeatureFactory
 

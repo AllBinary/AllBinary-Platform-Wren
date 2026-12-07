@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class SoftwareInformation is JObject {
+  javaClassName { "org.allbinary.logic.system.SoftwareInformation" }
+
   name { _name }
   name=(value) { _name = value }
   shortName { _shortName }
@@ -25,22 +27,24 @@ class SoftwareInformation is JObject {
   version { _version }
   version=(value) { _version = value }
 
-  initFields_SoftwareInformation() {
+  initZeroes_SoftwareInformation() {
     _name = null
     _shortName = null
     _version = null
+  }
+  initFields_SoftwareInformation() {
         
         
         
   }
     
-
     construct new(name, version, shortName) {
-    super()
-    initFields_SoftwareInformation()
+    initZeroes_SoftwareInformation()
+        super()
+        initFields_SoftwareInformation()
         _name = name
         _version = version
-        _shortName = StringMaker.new().append(shortName).append(KotlinUtil.getShortName()).toString()
+        _shortName = JR.objectString(StringMaker.new().append(shortName).append(KotlinUtil.getShortName()))
     }
     
 
@@ -68,7 +72,7 @@ class SoftwareInformation is JObject {
         stringBuffer.append(CommonSeps.getInstance().SPACE)
         stringBuffer.append(VERSION)
         stringBuffer.append(this.getVersion())
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

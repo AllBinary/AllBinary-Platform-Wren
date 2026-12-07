@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception, Interru
 import "../../../java/lang/Thread" for Thread
 
 class PooledThread is Thread {
+  javaClassName { "org.allbinary.thread.PooledThread" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -30,12 +32,14 @@ class PooledThread is Thread {
   INTERRUPT_EXCEPTION { _INTERRUPT_EXCEPTION }
   INTERRUPT_EXCEPTION=(value) { _INTERRUPT_EXCEPTION = value }
 
-  initFields_PooledThread() {
+  initZeroes_PooledThread() {
     _logUtil = null
     _commonStrings = null
     _threadObjectUtil = null
     _threadPool = null
     _INTERRUPT_EXCEPTION = null
+  }
+  initFields_PooledThread() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _threadObjectUtil = ThreadObjectUtil.getInstance()
@@ -43,8 +47,8 @@ class PooledThread is Thread {
         _INTERRUPT_EXCEPTION = "Exit InterruptedException"
   }
     
-
     construct new(threadPool) {
+    initZeroes_PooledThread()
         super(threadPool.createName())
         initFields_PooledThread()
         _logUtil.putF(_commonStrings.CONSTRUCTOR, this, _commonStrings.CONSTRUCTOR)
@@ -62,7 +66,7 @@ class PooledThread is Thread {
                 _threadPool.startTask(task2)
             }.try()
             if (jerror0 != null) {
-                var ex = jerror0
+                var ex = JR.caught(jerror0)
                 var logUtil = LogUtil.getInstance()
                 logUtil.putF(_INTERRUPT_EXCEPTION, this, _commonStrings.RUN)
                 break
@@ -76,9 +80,9 @@ class PooledThread is Thread {
                 _threadPool.runningTask = false
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 var logUtil = LogUtil.getInstance()
-                logUtil.put(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(task2)).toString(), this, _commonStrings.RUN, e)
+                logUtil.put(JR.objectString(StringMaker.new().append(_commonStrings.EXCEPTION_LABEL).append(StringUtil.getInstance().toString(task2))), this, _commonStrings.RUN, e)
             }
         }
         _threadPool.threadStopped()
@@ -89,7 +93,5 @@ import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../java/lang/Runnable" for Runnable
 import "./ThreadObjectUtil" for ThreadObjectUtil
-import "./ThreadPool" for ThreadPool
 

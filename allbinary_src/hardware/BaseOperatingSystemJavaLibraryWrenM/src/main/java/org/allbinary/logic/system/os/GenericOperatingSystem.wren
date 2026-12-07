@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR
 
 class GenericOperatingSystem is JObject {
+  javaClassName { "org.allbinary.logic.system.os.GenericOperatingSystem" }
+
   osName { _osName }
   osName=(value) { _osName = value }
   osArch { _osArch }
@@ -29,23 +31,25 @@ class GenericOperatingSystem is JObject {
   scalable { _scalable }
   scalable=(value) { _scalable = value }
 
-  initFields_GenericOperatingSystem() {
+  initZeroes_GenericOperatingSystem() {
     _osName = null
     _osArch = null
     _osVersion = null
     _characterSet = null
     _scalable = false
-        _osName = null
-        _osArch = null
-        _osVersion = null
+  }
+  initFields_GenericOperatingSystem() {
+        
+        
+        
         _characterSet = CharacterSet.new()
         _scalable = false
   }
     
-
     construct new() {
-    super()
-    initFields_GenericOperatingSystem()
+    initZeroes_GenericOperatingSystem()
+        super()
+        initFields_GenericOperatingSystem()
         var systemProperties = SystemProperties.getInstance()
         var stringValidationUtil = StringValidationUtil.getInstance()
         var EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
@@ -124,7 +128,7 @@ class GenericOperatingSystem is JObject {
         osBuffer.append(NEW_LINE)
         osBuffer.append(StringUtil.getInstance().toString(this.getCharacterSet()))
         osBuffer.append(NEW_LINE)
-        return osBuffer.toString()
+        return JR.objectString(osBuffer)
     }
 }
 
@@ -133,6 +137,5 @@ import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/logic/string/StringValidationUtil" for StringValidationUtil
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
-import "./OperatingSystemInterface" for OperatingSystemInterface
 import "./SystemProperties" for SystemProperties
 

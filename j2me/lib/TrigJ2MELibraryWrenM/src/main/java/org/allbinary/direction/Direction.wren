@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class Direction is JObject {
+  javaClassName { "org.allbinary.direction.Direction" }
+
     static directionArray {
     if (__directionArray_set == null) {
       __directionArray_set = true
@@ -38,21 +40,23 @@ class Direction is JObject {
   frameFactor { _frameFactor }
   frameFactor=(value) { _frameFactor = value }
 
-  initFields_Direction() {
+  initZeroes_Direction() {
     _name = null
     _otherName = null
     _value = 0
     _frameFactor = 0
+  }
+  initFields_Direction() {
         
         
         
         
   }
     
-
     construct new(name, otherName, value, frameFactor) {
-    super()
-    initFields_Direction()
+    initZeroes_Direction()
+        super()
+        initFields_Direction()
         _name = name
         _otherName = otherName
         _value = value
@@ -94,7 +98,7 @@ class Direction is JObject {
         stringBuffer.append(this.getOtherName())
         stringBuffer.append(" Value: ")
         stringBuffer.appendint(_value)
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
 }
 

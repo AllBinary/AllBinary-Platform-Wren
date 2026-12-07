@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class OpenGLImageSpecificFactory is JObject {
+  javaClassName { "org.allbinary.image.opengles.OpenGLImageSpecificFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class OpenGLImageSpecificFactory is JObject {
   updating { _updating }
   updating=(value) { _updating = value }
 
-  initFields_OpenGLImageSpecificFactory() {
+  initZeroes_OpenGLImageSpecificFactory() {
     _imageFactory = null
     _updating = false
+  }
+  initFields_OpenGLImageSpecificFactory() {
         _imageFactory = OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY
         _updating = false
   }
 
   construct new() {
+    initZeroes_OpenGLImageSpecificFactory()
     super()
     initFields_OpenGLImageSpecificFactory()
   }
@@ -54,7 +59,7 @@ class OpenGLImageSpecificFactory is JObject {
 
     setImageFactory(imageFactory) {
         _imageFactory = imageFactory
-        PreLogUtil.put(StringMaker.new().append("Selected Image Factory: ").append(StringUtil.getInstance().toString(_imageFactory)).toString(), this, "setImageFactory")
+        PreLogUtil.put(JR.objectString(StringMaker.new().append("Selected Image Factory: ").append(StringUtil.getInstance().toString(_imageFactory))), this, "setImageFactory")
     }
     
 

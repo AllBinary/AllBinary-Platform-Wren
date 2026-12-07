@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "./HelpPaintable" for HelpPaintable
 
 class InputMappingHelpPaintable is HelpPaintable {
+  javaClassName { "org.allbinary.game.paint.help.InputMappingHelpPaintable" }
+
     static AND { " and " }
     static SEP { ", " }
     static MORE_THAN_TWO_IN_LIST_AND { ", and " }
@@ -49,7 +51,7 @@ class InputMappingHelpPaintable is HelpPaintable {
   updateMyFontProperties { _updateMyFontProperties }
   updateMyFontProperties=(value) { _updateMyFontProperties = value }
 
-  initFields_InputMappingHelpPaintable() {
+  initZeroes_InputMappingHelpPaintable() {
     _logUtil = null
     _commonStrings = null
     _commonSeps = null
@@ -63,6 +65,8 @@ class InputMappingHelpPaintable is HelpPaintable {
     _inputBasicColorArray = null
     _selectedBasicColor = null
     _updateMyFontProperties = null
+  }
+  initFields_InputMappingHelpPaintable() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _commonSeps = CommonSeps.getInstance()
@@ -74,12 +78,12 @@ class InputMappingHelpPaintable is HelpPaintable {
         _keyMappingArray = List.filled(0, null)
         _actionBasicColor = BasicColorUtil.getInstance().ZERO_ARRAY
         _inputBasicColorArray = JR.listOf(0, Fn.new { List.filled(0, null) })
-        _selectedBasicColor = null
+        
         _updateMyFontProperties = UpdateMyFontProperties.new()
   }
     
-
     construct new(gameInputMappingArray, backgroundBasicColor, basicColor) {
+    initZeroes_InputMappingHelpPaintable()
         super("Input Mapping", backgroundBasicColor, basicColor)
         initFields_InputMappingHelpPaintable()
         _gameInputMappingArray = gameInputMappingArray
@@ -122,10 +126,10 @@ class InputMappingHelpPaintable is HelpPaintable {
             list = _keyMappingArray[index]
             keyMappings = this.get(list)
             stringMaker.delete(0, stringMaker.length())
-            actionString = stringMaker.append(inputInfo[index]).append(_commonSeps.COLON).append(_commonSeps.SPACE).append(_commonSeps.SPACE).toString()
+            actionString = JR.objectString(stringMaker.append(inputInfo[index]).append(_commonSeps.COLON).append(_commonSeps.SPACE).append(_commonSeps.SPACE))
             updateMyFontProperties.actionStringArray[index] = actionString
             stringMaker.delete(0, stringMaker.length())
-            updateMyFontProperties.keymappingBeginWidthArray[index] = (JR.shr(font.stringWidth(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings).toString()), 1))
+            updateMyFontProperties.keymappingBeginWidthArray[index] = (JR.shr(font.stringWidth(JR.objectString(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings))), 1))
             updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString)
             size2 = list.size()
             updateMyFontProperties.inputDeltaXArray[index] = List.filled(size2, 0)
@@ -168,7 +172,7 @@ class InputMappingHelpPaintable is HelpPaintable {
 
     update(selectedGameKey, selectedInput) {
         var stringMaker = StringMaker.new()
-        _logUtil.putF(stringMaker.append(CommonLabels.getInstance().START_LABEL).append("selected GameKey: ").append(_stringUtil.toString(selectedGameKey)).append(" Input: ").append(_stringUtil.toString(selectedInput)).toString(), this, _commonStrings.UPDATE)
+        _logUtil.putF(JR.objectString(stringMaker.append(CommonLabels.getInstance().START_LABEL).append("selected GameKey: ").append(_stringUtil.toString(selectedGameKey)).append(" Input: ").append(_stringUtil.toString(selectedInput))), this, _commonStrings.UPDATE)
         var gameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance()
         var size = _gameInputMappingArray.count
         var keyInfo = List.filled(size, null)
@@ -206,12 +210,12 @@ class InputMappingHelpPaintable is HelpPaintable {
             }
             if ((gameKey == selectedGameKey)) {
                 stringMaker.delete(0, stringMaker.length())
-                _logUtil.putF(stringMaker.append("Found: selected GameKey: ").append(_stringUtil.toString(selectedGameKey)).toString(), this, _commonStrings.UPDATE)
+                _logUtil.putF(JR.objectString(stringMaker.append("Found: selected GameKey: ").append(_stringUtil.toString(selectedGameKey))), this, _commonStrings.UPDATE)
                 actionBasicColor[index] = _selectedBasicColor
                 var indexOfSelectedInput = list.indexOf(selectedInput)
                 if ((indexOfSelectedInput >= 0)) {
                     stringMaker.delete(0, stringMaker.length())
-                    _logUtil.putF(stringMaker.append("Found: selected Input: ").append(_stringUtil.toString(selectedInput)).toString(), this, _commonStrings.UPDATE)
+                    _logUtil.putF(JR.objectString(stringMaker.append("Found: selected Input: ").append(_stringUtil.toString(selectedInput))), this, _commonStrings.UPDATE)
                     inputBasicColorArray[index][indexOfSelectedInput] = _selectedBasicColor
                 }
             } else {
@@ -257,7 +261,7 @@ class InputMappingHelpPaintable is HelpPaintable {
             }
             }
         }
-        return stringBuffer.toString()
+        return JR.objectString(stringBuffer)
     }
     
 
@@ -285,7 +289,7 @@ class InputMappingHelpPaintable is HelpPaintable {
                 }
                 jfirst = false
                 if (!((index < size))) break
-            y = ((JR.i32(index + 3)) * _updateMyFontProperties.charHeight)
+            y = JR.i32((JR.i32(index + 3)) * _updateMyFontProperties.charHeight)
             deltaX = 0
             list = _keyMappingArray[index]
             size2 = list.size()
@@ -318,15 +322,10 @@ class InputMappingHelpPaintable is HelpPaintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/game/input/GameKey" for GameKey
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
 import "../../../../../org/allbinary/game/input/Input" for Input
 import "../../../../../org/allbinary/game/input/PlatformInputMappingFactory" for PlatformInputMappingFactory
-import "../../../../../org/allbinary/game/input/mapping/GameInputMapping" for GameInputMapping
-import "../../../../../org/allbinary/game/input/mapping/PersistentInputMapping" for PersistentInputMapping
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/color/BasicColorUtil" for BasicColorUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
@@ -335,6 +334,5 @@ import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonLabels" for CommonLabels
 import "../../../../../org/allbinary/string/CommonSeps" for CommonSeps
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "./UpdateMyFontProperties" for UpdateMyFontProperties
 

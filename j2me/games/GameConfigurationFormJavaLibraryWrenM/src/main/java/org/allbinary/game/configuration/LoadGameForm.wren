@@ -19,20 +19,26 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
 
 class LoadGameForm is CommandForm {
+  javaClassName { "org.allbinary.game.configuration.LoadGameForm" }
+
+  static NULL_COMMAND_FORM { CommandForm.NULL_COMMAND_FORM }
+  static NULL_COMMAND_FORM=(v) { CommandForm.NULL_COMMAND_FORM = v }
   meUtil { _meUtil }
   meUtil=(value) { _meUtil = value }
   areChoices { _areChoices }
   areChoices=(value) { _areChoices = value }
 
-  initFields_LoadGameForm() {
+  initZeroes_LoadGameForm() {
     _meUtil = null
     _areChoices = false
+  }
+  initFields_LoadGameForm() {
         _meUtil = MIDPUtil.getInstance()
-        _areChoices = false
+        
   }
     
-
     construct new(commandListener, title, backgrounBasicColor, foregroundBasicColor) {
+    initZeroes_LoadGameForm()
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor)
         initFields_LoadGameForm()
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
@@ -89,8 +95,8 @@ class LoadGameForm is CommandForm {
                 jfirst = false
                 if (!((index < size))) break
             var anyType = list.objectArray[index]
-            this.logUtil.putF(StringMaker.new().append(ADDING_CHOICE).append(anyType.toString()).toString(), this, METHOD_NAME)
-            choiceGroup.append(anyType.toString(), NullImage.NULL_IMAGE)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append(ADDING_CHOICE).append(JR.objectString(anyType))), this, METHOD_NAME)
+            choiceGroup.append(JR.objectString(anyType), NullImage.NULL_IMAGE)
             }
         }
         return choiceGroup
@@ -120,16 +126,12 @@ class LoadGameForm is CommandForm {
 
 import "../../../../javax/microedition/lcdui/Choice" for Choice
 import "../../../../javax/microedition/lcdui/ChoiceGroup" for ChoiceGroup
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../../javax/microedition/lcdui/Item" for Item
 import "../../../../javax/microedition/lcdui/NullImage" for NullImage
 import "../../../../javax/microedition/lcdui/StringItem" for StringItem
 import "../../../../org/allbinary/MIDPUtil" for MIDPUtil
 import "../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../org/allbinary/game/configuration/persistance/GamePersistanceSingleton" for GamePersistanceSingleton
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "../../../../java/lang/Integer" for Integer
 

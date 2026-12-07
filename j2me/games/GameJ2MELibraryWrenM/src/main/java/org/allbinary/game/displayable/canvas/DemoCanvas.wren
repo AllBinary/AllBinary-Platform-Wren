@@ -19,9 +19,113 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/canvas/RunnableCanvas" for RunnableCanvas
 
 class DemoCanvas is RunnableCanvas {
+  javaClassName { "org.allbinary.game.displayable.canvas.DemoCanvas" }
+
     static id { 0 }
     static BOT_GAME_STATS { "Bot Game Statistics: " }
     static TYPE { 3 }
+  static UP { RunnableCanvas.UP }
+  static UP=(v) { RunnableCanvas.UP = v }
+  static DOWN { RunnableCanvas.DOWN }
+  static DOWN=(v) { RunnableCanvas.DOWN = v }
+  static LEFT { RunnableCanvas.LEFT }
+  static LEFT=(v) { RunnableCanvas.LEFT = v }
+  static RIGHT { RunnableCanvas.RIGHT }
+  static RIGHT=(v) { RunnableCanvas.RIGHT = v }
+  static FIRE { RunnableCanvas.FIRE }
+  static FIRE=(v) { RunnableCanvas.FIRE = v }
+  static GAME_A { RunnableCanvas.GAME_A }
+  static GAME_A=(v) { RunnableCanvas.GAME_A = v }
+  static GAME_B { RunnableCanvas.GAME_B }
+  static GAME_B=(v) { RunnableCanvas.GAME_B = v }
+  static GAME_C { RunnableCanvas.GAME_C }
+  static GAME_C=(v) { RunnableCanvas.GAME_C = v }
+  static GAME_D { RunnableCanvas.GAME_D }
+  static GAME_D=(v) { RunnableCanvas.GAME_D = v }
+  static KEY_NUM0 { RunnableCanvas.KEY_NUM0 }
+  static KEY_NUM0=(v) { RunnableCanvas.KEY_NUM0 = v }
+  static KEY_NUM1 { RunnableCanvas.KEY_NUM1 }
+  static KEY_NUM1=(v) { RunnableCanvas.KEY_NUM1 = v }
+  static KEY_NUM2 { RunnableCanvas.KEY_NUM2 }
+  static KEY_NUM2=(v) { RunnableCanvas.KEY_NUM2 = v }
+  static KEY_NUM3 { RunnableCanvas.KEY_NUM3 }
+  static KEY_NUM3=(v) { RunnableCanvas.KEY_NUM3 = v }
+  static KEY_NUM4 { RunnableCanvas.KEY_NUM4 }
+  static KEY_NUM4=(v) { RunnableCanvas.KEY_NUM4 = v }
+  static KEY_NUM5 { RunnableCanvas.KEY_NUM5 }
+  static KEY_NUM5=(v) { RunnableCanvas.KEY_NUM5 = v }
+  static KEY_NUM6 { RunnableCanvas.KEY_NUM6 }
+  static KEY_NUM6=(v) { RunnableCanvas.KEY_NUM6 = v }
+  static KEY_NUM7 { RunnableCanvas.KEY_NUM7 }
+  static KEY_NUM7=(v) { RunnableCanvas.KEY_NUM7 = v }
+  static KEY_NUM8 { RunnableCanvas.KEY_NUM8 }
+  static KEY_NUM8=(v) { RunnableCanvas.KEY_NUM8 = v }
+  static KEY_NUM9 { RunnableCanvas.KEY_NUM9 }
+  static KEY_NUM9=(v) { RunnableCanvas.KEY_NUM9 = v }
+  static KEY_STAR { RunnableCanvas.KEY_STAR }
+  static KEY_STAR=(v) { RunnableCanvas.KEY_STAR = v }
+  static KEY_POUND { RunnableCanvas.KEY_POUND }
+  static KEY_POUND=(v) { RunnableCanvas.KEY_POUND = v }
+  static TOOLTIP_LIMIT { RunnableCanvas.TOOLTIP_LIMIT }
+  static TOOLTIP_LIMIT=(v) { RunnableCanvas.TOOLTIP_LIMIT = v }
+  static DISPOSED { RunnableCanvas.DISPOSED }
+  static DISPOSED=(v) { RunnableCanvas.DISPOSED = v }
+  static CANVAS { RunnableCanvas.CANVAS }
+  static CANVAS=(v) { RunnableCanvas.CANVAS = v }
+  static KEYED_DATA { RunnableCanvas.KEYED_DATA }
+  static KEYED_DATA=(v) { RunnableCanvas.KEYED_DATA = v }
+  static DISABLED { RunnableCanvas.DISABLED }
+  static DISABLED=(v) { RunnableCanvas.DISABLED = v }
+  static HIDDEN { RunnableCanvas.HIDDEN }
+  static HIDDEN=(v) { RunnableCanvas.HIDDEN = v }
+  static LAYOUT_NEEDED { RunnableCanvas.LAYOUT_NEEDED }
+  static LAYOUT_NEEDED=(v) { RunnableCanvas.LAYOUT_NEEDED = v }
+  static LAYOUT_CHANGED { RunnableCanvas.LAYOUT_CHANGED }
+  static LAYOUT_CHANGED=(v) { RunnableCanvas.LAYOUT_CHANGED = v }
+  static LAYOUT_CHILD { RunnableCanvas.LAYOUT_CHILD }
+  static LAYOUT_CHILD=(v) { RunnableCanvas.LAYOUT_CHILD = v }
+  static THEME_BACKGROUND { RunnableCanvas.THEME_BACKGROUND }
+  static THEME_BACKGROUND=(v) { RunnableCanvas.THEME_BACKGROUND = v }
+  static DRAW_BACKGROUND { RunnableCanvas.DRAW_BACKGROUND }
+  static DRAW_BACKGROUND=(v) { RunnableCanvas.DRAW_BACKGROUND = v }
+  static PARENT_BACKGROUND { RunnableCanvas.PARENT_BACKGROUND }
+  static PARENT_BACKGROUND=(v) { RunnableCanvas.PARENT_BACKGROUND = v }
+  static RELEASED { RunnableCanvas.RELEASED }
+  static RELEASED=(v) { RunnableCanvas.RELEASED = v }
+  static DISPOSE_SENT { RunnableCanvas.DISPOSE_SENT }
+  static DISPOSE_SENT=(v) { RunnableCanvas.DISPOSE_SENT = v }
+  static TRACK_MOUSE { RunnableCanvas.TRACK_MOUSE }
+  static TRACK_MOUSE=(v) { RunnableCanvas.TRACK_MOUSE = v }
+  static FOREIGN_HANDLE { RunnableCanvas.FOREIGN_HANDLE }
+  static FOREIGN_HANDLE=(v) { RunnableCanvas.FOREIGN_HANDLE = v }
+  static DRAG_DETECT { RunnableCanvas.DRAG_DETECT }
+  static DRAG_DETECT=(v) { RunnableCanvas.DRAG_DETECT = v }
+  static MOVE_OCCURRED { RunnableCanvas.MOVE_OCCURRED }
+  static MOVE_OCCURRED=(v) { RunnableCanvas.MOVE_OCCURRED = v }
+  static MOVE_DEFERRED { RunnableCanvas.MOVE_DEFERRED }
+  static MOVE_DEFERRED=(v) { RunnableCanvas.MOVE_DEFERRED = v }
+  static RESIZE_OCCURRED { RunnableCanvas.RESIZE_OCCURRED }
+  static RESIZE_OCCURRED=(v) { RunnableCanvas.RESIZE_OCCURRED = v }
+  static RESIZE_DEFERRED { RunnableCanvas.RESIZE_DEFERRED }
+  static RESIZE_DEFERRED=(v) { RunnableCanvas.RESIZE_DEFERRED = v }
+  static IGNORE_WM_CHANGEUISTATE { RunnableCanvas.IGNORE_WM_CHANGEUISTATE }
+  static IGNORE_WM_CHANGEUISTATE=(v) { RunnableCanvas.IGNORE_WM_CHANGEUISTATE = v }
+  static SKIN_NEEDED { RunnableCanvas.SKIN_NEEDED }
+  static SKIN_NEEDED=(v) { RunnableCanvas.SKIN_NEEDED = v }
+  static DEFAULT_WIDTH { RunnableCanvas.DEFAULT_WIDTH }
+  static DEFAULT_WIDTH=(v) { RunnableCanvas.DEFAULT_WIDTH = v }
+  static DEFAULT_HEIGHT { RunnableCanvas.DEFAULT_HEIGHT }
+  static DEFAULT_HEIGHT=(v) { RunnableCanvas.DEFAULT_HEIGHT = v }
+  static LRE { RunnableCanvas.LRE }
+  static LRE=(v) { RunnableCanvas.LRE = v }
+  static RLE { RunnableCanvas.RLE }
+  static RLE=(v) { RunnableCanvas.RLE = v }
+  static MAJOR { RunnableCanvas.MAJOR }
+  static MAJOR=(v) { RunnableCanvas.MAJOR = v }
+  static MINOR { RunnableCanvas.MINOR }
+  static MINOR=(v) { RunnableCanvas.MINOR = v }
+  static isMouseButtonDown { RunnableCanvas.isMouseButtonDown }
+  static isMouseButtonDown=(v) { RunnableCanvas.isMouseButtonDown = v }
   basicColorFactory { _basicColorFactory }
   basicColorFactory=(value) { _basicColorFactory = value }
   myCommandsFactory { _myCommandsFactory }
@@ -103,7 +207,7 @@ class DemoCanvas is RunnableCanvas {
   baseGameStatistics { _baseGameStatistics }
   baseGameStatistics=(value) { _baseGameStatistics = value }
 
-  initFields_DemoCanvas() {
+  initZeroes_DemoCanvas() {
     _basicColorFactory = null
     _myCommandsFactory = null
     _gameAdStateFactory = null
@@ -144,6 +248,8 @@ class DemoCanvas is RunnableCanvas {
     _lastKeyNotMapped = 0
     _SET_STATE = null
     _baseGameStatistics = null
+  }
+  initFields_DemoCanvas() {
         _basicColorFactory = BasicColorFactory.getInstance()
         _myCommandsFactory = MyCommandsFactory.getInstance()
         _gameAdStateFactory = GameAdStateFactory.getInstance()
@@ -169,7 +275,7 @@ class DemoCanvas is RunnableCanvas {
         _menuInputProcessor = NoMenuInputProcessor.getInstance()
         _menuForm = ScrollSelectionForm.getNullScrollSelectionForm()
         
-        _initialized = false
+        
         
         _defaultPaintableInterface = NullPaintable.getInstance()
         _paintableInterface = NullPaintable.getInstance()
@@ -186,8 +292,8 @@ class DemoCanvas is RunnableCanvas {
         _baseGameStatistics = GameStatisticsFactory.getInstance()
   }
     
-
     construct new(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue) {
+    initZeroes_DemoCanvas()
         super(commandListener, CurrentDisplayableFactory.getInstance().DEFAULT_CHILD_NAME_LIST, true)
         initFields_DemoCanvas()
         _abeClientInformation = abeClientInformation
@@ -217,7 +323,7 @@ class DemoCanvas is RunnableCanvas {
 
     onDisplayChangeEvent(displayChangeEvent) {
         var jerror0 = Fiber.new {
-            this.logUtil.putF(StringMaker.new().append(this.commonLabels.START_LABEL).append(this.displayInfo.toString()).toString(), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            this.logUtil.putF(JR.objectString(StringMaker.new().append(this.commonLabels.START_LABEL).append(JR.objectString(this.displayInfo))), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT)
             var scrollSelectionForm = this.getMenuForm()
             if ((scrollSelectionForm != null)) {
                 var formType = FormTypeFactory.getInstance().getFormType()
@@ -227,7 +333,7 @@ class DemoCanvas is RunnableCanvas {
             _overlayPaintable.init()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         }
     }
@@ -260,7 +366,7 @@ class DemoCanvas is RunnableCanvas {
                 }
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
             }
             commandList.add(gameCommandsFactory.DISPLAY_ABOUT)
             var commandArray = commandList.toArray()
@@ -310,7 +416,7 @@ class DemoCanvas is RunnableCanvas {
         var items = commandTextItemArrayFactory.getInstance(this.getCommandStack(), _basicColorFactory.BLACK, _basicColorFactory.WHITE)
         var formType = FormTypeFactory.getInstance().getFormType()
         var rectangle = _formUtil.createFormRectangle()
-        PreLogUtil.put(StringMaker.new().append(this.commonLabels.START_LABEL).append(this.displayInfo.toString()).toString(), this, "initMenu")
+        PreLogUtil.put(JR.objectString(StringMaker.new().append(this.commonLabels.START_LABEL).append(JR.objectString(this.displayInfo))), this, "initMenu")
         var scrollSelectionForm = CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().EMPTY_STRING, items, rectangle, formType, 15, true, _basicColorFactory.BLACK, _basicColorFactory.WHITE)
         this.setMenuForm(scrollSelectionForm)
         var formType2 = FormTypeFactory.getInstance().getFormType()
@@ -381,12 +487,12 @@ class DemoCanvas is RunnableCanvas {
             } else {
                 if ((_lastKeyNotMapped != keyCode)) {
                     _lastKeyNotMapped = keyCode
-                    this.logUtil.putF(StringMaker.new().append(_gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, _gameInputStrings.ADD_KEY_EVENT)
+                    this.logUtil.putF(JR.objectString(StringMaker.new().append(_gameInputStrings.NO_KEY).appendint(keyCode)), this, _gameInputStrings.ADD_KEY_EVENT)
                 }
             }
         }.try()
         if (jerror2 != null) {
-            var e = jerror2
+            var e = JR.caught(jerror2)
             this.logUtil.put("Key Event Error", this, _gameInputStrings.ADD_KEY_EVENT, e)
         }
     }
@@ -399,11 +505,11 @@ class DemoCanvas is RunnableCanvas {
                 var gameKeyEvent = _gameKeyEventFactory.getInstanceForInput(this, gameKey)
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             } else {
-                this.logUtil.putF(StringMaker.new().append(_gameInputStrings.NO_KEY).appendint(keyCode).toString(), this, _gameInputStrings.REMOVE_KEY_EVENT)
+                this.logUtil.putF(JR.objectString(StringMaker.new().append(_gameInputStrings.NO_KEY).appendint(keyCode)), this, _gameInputStrings.REMOVE_KEY_EVENT)
             }
         }.try()
         if (jerror3 != null) {
-            var e = jerror3
+            var e = JR.caught(jerror3)
             this.logUtil.put("Key Event Error", this, _gameInputStrings.REMOVE_KEY_EVENT, e)
         }
     }
@@ -435,7 +541,7 @@ class DemoCanvas is RunnableCanvas {
     
 
     isGameOver() {
-        this.logUtil.putF(StringMaker.new().append(this.commonStrings.NOT_IMPLEMENTED).append(" since not a game").toString(), this, "isGameOver")
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(this.commonStrings.NOT_IMPLEMENTED).append(" since not a game")), this, "isGameOver")
         return false
     }
     
@@ -505,7 +611,7 @@ class DemoCanvas is RunnableCanvas {
     
 
     updateDemoState() {
-        PreLogUtil.put(SmallIntegerSingletonFactory.getInstance().createInstance(_state).toString(), this, _SET_STATE)
+        PreLogUtil.put(JR.objectString(SmallIntegerSingletonFactory.getInstance().createInstance(_state)), this, _SET_STATE)
         this.getBasicGameDemoPaintable().setState(_state)
         if ((_state == 0)) {
             _highScoresPaintable = NullPaintable.getInstance()
@@ -553,7 +659,7 @@ class DemoCanvas is RunnableCanvas {
 
     start() {
         var gameCanvas = _gameCanvas
-        PreLogUtil.put(StringMaker.new().append("Game Thread in DemoCanvas: ").append(this.stringUtil.toString(gameCanvas)).toString(), this, this.commonStrings.START)
+        PreLogUtil.put(JR.objectString(StringMaker.new().append("Game Thread in DemoCanvas: ").append(this.stringUtil.toString(gameCanvas))), this, this.commonStrings.START)
         _canvasThread = _threadFactoryUtil.getInstanceGameCanvasRunnable(gameCanvas)
         _gameCanvas.setThread(_canvasThread)
         _threadFactoryUtil.start(_canvasThread)
@@ -696,7 +802,7 @@ class DemoCanvas is RunnableCanvas {
             }
         }.try()
         if (jerror4 != null) {
-            var e = jerror4
+            var e = JR.caught(jerror4)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
         }
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN)
@@ -725,7 +831,7 @@ class DemoCanvas is RunnableCanvas {
             }
         }.try()
         if (jerror5 != null) {
-            var e = jerror5
+            var e = JR.caught(jerror5)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.SET_RUNNING, e)
         }
     }
@@ -734,7 +840,7 @@ class DemoCanvas is RunnableCanvas {
     end() {
         var progressCanvas = ProgressCanvasFactory.getInstance()
         var features = Features.getInstance()
-        _baseGameStatistics.add(StringMaker.new().append(DemoCanvas.BOT_GAME_STATS).append(_baseGameStatistics.toString()).append(CommonSeps.getInstance().NEW_LINE).toString())
+        _baseGameStatistics.add(JR.objectString(StringMaker.new().append(DemoCanvas.BOT_GAME_STATS).append(JR.objectString(_baseGameStatistics)).append(CommonSeps.getInstance().NEW_LINE)))
         _baseGameStatistics.init()
         if (features.isFeature(MainFeatureFactory.getInstance().LOAD_ONDEMAND)) {
             progressCanvas.start()
@@ -914,78 +1020,47 @@ class DemoCanvas is RunnableCanvas {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../javax/microedition/lcdui/Item" for Item
 import "../../../../../org/allbinary/J2MEUtil" for J2MEUtil
-import "../../../../../org/allbinary/animation/Animation" for Animation
-import "../../../../../org/allbinary/animation/IndexedAnimationBehavior" for IndexedAnimationBehavior
 import "../../../../../org/allbinary/animation/special/SpecialAnimation" for SpecialAnimation
 import "../../../../../org/allbinary/business/advertisement/GameAdStateFactory" for GameAdStateFactory
-import "../../../../../org/allbinary/canvas/BaseGameStatistics" for BaseGameStatistics
 import "../../../../../org/allbinary/canvas/CustomGameMenuUtil" for CustomGameMenuUtil
 import "../../../../../org/allbinary/canvas/FullScreenUtil" for FullScreenUtil
 import "../../../../../org/allbinary/canvas/GameStatisticsFactory" for GameStatisticsFactory
-import "../../../../../org/allbinary/game/GameAdState" for GameAdState
-import "../../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../../org/allbinary/game/commands/GameCommandsFactory" for GameCommandsFactory
 import "../../../../../org/allbinary/game/configuration/event/ChangedGameFeatureListener" for ChangedGameFeatureListener
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/configuration/feature/GameFeatureFactory" for GameFeatureFactory
 import "../../../../../org/allbinary/game/configuration/feature/InputFeatureFactory" for InputFeatureFactory
 import "../../../../../org/allbinary/game/configuration/feature/MainFeatureFactory" for MainFeatureFactory
-import "../../../../../org/allbinary/game/init/BasicBuildGameInitializerFactory" for BasicBuildGameInitializerFactory
 import "../../../../../org/allbinary/game/init/GameInitializationUtil" for GameInitializationUtil
 import "../../../../../org/allbinary/game/input/GameInputStrings" for GameInputStrings
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
 import "../../../../../org/allbinary/game/input/PlatformInputMappingFactory" for PlatformInputMappingFactory
 import "../../../../../org/allbinary/game/input/event/DownGameKeyEventHandler" for DownGameKeyEventHandler
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
 import "../../../../../org/allbinary/game/input/event/GameKeyEventHandler" for GameKeyEventHandler
 import "../../../../../org/allbinary/game/input/event/UpGameKeyEventHandler" for UpGameKeyEventHandler
-import "../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping" for InputToGameKeyMapping
-import "../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
 import "../../../../../org/allbinary/game/layer/SWTUtil" for SWTUtil
-import "../../../../../org/allbinary/game/midlet/DemoGameMidlet" for DemoGameMidlet
 import "../../../../../org/allbinary/game/score/HighScoreCommands" for HighScoreCommands
-import "../../../../../org/allbinary/game/score/HighScores" for HighScores
-import "../../../../../org/allbinary/game/score/HighScoresFactoryInterface" for HighScoresFactoryInterface
 import "../../../../../org/allbinary/game/score/HighScoresHelper" for HighScoresHelper
-import "../../../../../org/allbinary/game/score/HighScoresHelperBase" for HighScoresHelperBase
 import "../../../../../org/allbinary/game/score/HighScoresPaintable" for HighScoresPaintable
 import "../../../../../org/allbinary/game/score/NullHighScoresSingletonFactory" for NullHighScoresSingletonFactory
-import "../../../../../org/allbinary/game/state/GameState" for GameState
 import "../../../../../org/allbinary/game/state/GameStateFactory" for GameStateFactory
-import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
 import "../../../../../org/allbinary/graphics/ResizableListenerHandler" for ResizableListenerHandler
-import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/displayable/command/MyCommandsFactory" for MyCommandsFactory
-import "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent" for DisplayChangeEvent
 import "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventHandler" for DisplayChangeEventHandler
-import "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventListener" for DisplayChangeEventListener
 import "../../../../../org/allbinary/graphics/displayable/screen/FullScreenPaintableFactory" for FullScreenPaintableFactory
 import "../../../../../org/allbinary/graphics/form/CommandCurrentSelectionFormFactory" for CommandCurrentSelectionFormFactory
-import "../../../../../org/allbinary/graphics/form/FormType" for FormType
 import "../../../../../org/allbinary/graphics/form/FormTypeFactory" for FormTypeFactory
 import "../../../../../org/allbinary/graphics/form/ScrollSelectionForm" for ScrollSelectionForm
 import "../../../../../org/allbinary/graphics/form/ScrollSelectionFormNoneFactory" for ScrollSelectionFormNoneFactory
-import "../../../../../org/allbinary/graphics/form/item/CommandTextItemArrayFactory" for CommandTextItemArrayFactory
-import "../../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
 import "../../../../../org/allbinary/graphics/opengles/CurrentDisplayableFactory" for CurrentDisplayableFactory
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil" for OpenGLFeatureUtil
 import "../../../../../org/allbinary/graphics/opengles/OpenGLThreadUtil" for OpenGLThreadUtil
-import "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 import "../../../../../org/allbinary/graphics/paint/NullPaintable" for NullPaintable
-import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
-import "../../../../../org/allbinary/graphics/paint/PaintableInterface" for PaintableInterface
-import "../../../../../org/allbinary/graphics/paint/StatePaintable" for StatePaintable
 import "../../../../../org/allbinary/graphics/paint/StatePaintableFactory" for StatePaintableFactory
 import "../../../../../org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler" for BasicMotionGesturesHandler
 import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
@@ -994,11 +1069,8 @@ import "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" fo
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/logic/system/os/OperatingSystemFactory" for OperatingSystemFactory
-import "../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "../../../../../org/allbinary/logic/system/security/licensing/InApplicationPurchaseFactory" for InApplicationPurchaseFactory
-import "../../../../../org/allbinary/logic/system/security/licensing/LockableFeature" for LockableFeature
 import "../../../../../org/allbinary/logic/system/security/licensing/LockableFeatureFactory" for LockableFeatureFactory
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../../org/allbinary/media/audio/AllBinaryMediaManager" for AllBinaryMediaManager
 import "../../../../../org/allbinary/media/audio/EarlySoundsFactory" for EarlySoundsFactory
@@ -1009,21 +1081,13 @@ import "../../../../../org/allbinary/thread/NullThread" for NullThread
 import "../../../../../org/allbinary/thread/ThreadFactoryUtil" for ThreadFactoryUtil
 import "../../../../../org/allbinary/thread/ThreadUtil" for ThreadUtil
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../../java/lang/Thread" for Thread
-import "./GameCanvasRunnableInterface" for GameCanvasRunnableInterface
-import "./MenuListener" for MenuListener
-import "./DemoPaintableInterface" for DemoPaintableInterface
 import "./FormUtil" for FormUtil
 import "./NullGameCanvas" for NullGameCanvas
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 import "./NoMenuInputProcessor" for NoMenuInputProcessor
-import "./BasicMenuInputProcessor" for BasicMenuInputProcessor
 import "./DemoGameStartupRunnable" for DemoGameStartupRunnable
 import "./NullWaitGameRunnable" for NullWaitGameRunnable
-import "./GameRunnable" for GameRunnable
 import "./GameInputMappingCanvas" for GameInputMappingCanvas
 import "./DemoLimitedCommandTextItemArrayFactory" for DemoLimitedCommandTextItemArrayFactory
 import "./CommandFormInputProcessor" for CommandFormInputProcessor

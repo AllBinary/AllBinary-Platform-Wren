@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BufferedWriterUtil is JObject {
+  javaClassName { "org.allbinary.logic.io.BufferedWriterUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -38,11 +40,13 @@ class BufferedWriterUtil is JObject {
   REMOVING_OLD { _REMOVING_OLD }
   REMOVING_OLD=(value) { _REMOVING_OLD = value }
 
-  initFields_BufferedWriterUtil() {
+  initZeroes_BufferedWriterUtil() {
     _logUtil = null
     _commonStrings = null
     _commonLabels = null
     _REMOVING_OLD = null
+  }
+  initFields_BufferedWriterUtil() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _commonLabels = CommonLabels.getInstance()
@@ -50,6 +54,7 @@ class BufferedWriterUtil is JObject {
   }
 
   construct new() {
+    initZeroes_BufferedWriterUtil()
     super()
     initFields_BufferedWriterUtil()
   }
@@ -61,14 +66,14 @@ class BufferedWriterUtil is JObject {
     
 
     overwrite(jp1, jp2) {
-        if ((jp1 is String) && (jp2 is String)) return this.overwrite_jo1(jp1, jp2)
+        if (((jp1 == null || jp1 is String)) && ((jp2 == null || jp2 is String))) return this.overwrite_jo1(jp1, jp2)
         return this.overwrite_jo2(jp1, jp2)
     }
 
     overwrite_jo1(path, data) {
         var abFile = AbFile.createAbFile(path)
         if (abFile.exists()) {
-            _logUtil.putF(_REMOVING_OLD + path, this, _commonStrings.CREATE)
+            _logUtil.putF(JR.str(_REMOVING_OLD) + JR.str(path), this, _commonStrings.CREATE)
             abFile.delete()
         } else {
             var name = AbPathData.getInstance().removeNameFromPath(path)
@@ -76,10 +81,10 @@ class BufferedWriterUtil is JObject {
             if (abFileDirectory.exists()) {
             } else {
                 var stringBuilder = StringMaker.new()
-                _logUtil.putF(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name).toString(), this, _commonStrings.CREATE)
+                _logUtil.putF(JR.objectString(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name)), this, _commonStrings.CREATE)
                 var result = abFileDirectory.mkdirs()
                 stringBuilder.delete(0, stringBuilder.length())
-                _logUtil.putF(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result).toString(), this, _commonStrings.CREATE)
+                _logUtil.putF(JR.objectString(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result)), this, _commonStrings.CREATE)
             }
         }
         this.write(abFile, data)
@@ -88,7 +93,7 @@ class BufferedWriterUtil is JObject {
 
     overwrite_jo2(abFile, data) {
         if (abFile.exists()) {
-            _logUtil.putF(_REMOVING_OLD + JR.str(abFile.getPath()), this, _commonStrings.CREATE)
+            _logUtil.putF(JR.str(_REMOVING_OLD) + JR.str(abFile.getPath()), this, _commonStrings.CREATE)
             abFile.delete()
         } else {
             var name = AbPathData.getInstance().removeNameFromPath(abFile.getAbsolutePath())
@@ -96,10 +101,10 @@ class BufferedWriterUtil is JObject {
             if (abFileDirectory.exists()) {
             } else {
                 var stringBuilder = StringMaker.new()
-                _logUtil.putF(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name).toString(), this, _commonStrings.CREATE)
+                _logUtil.putF(JR.objectString(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name)), this, _commonStrings.CREATE)
                 var result = abFileDirectory.mkdirs()
                 stringBuilder.delete(0, stringBuilder.length())
-                _logUtil.putF(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result).toString(), this, _commonStrings.CREATE)
+                _logUtil.putF(JR.objectString(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result)), this, _commonStrings.CREATE)
             }
         }
         this.write(abFile, data)
