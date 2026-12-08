@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class GameOptionsFormFactory is JObject {
+  javaClassName { "org.allbinary.game.configuration.GameOptionsFormFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,15 +34,17 @@ class GameOptionsFormFactory is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_GameOptionsFormFactory() {
+  initZeroes_GameOptionsFormFactory() {
     _logUtil = null
+  }
+  initFields_GameOptionsFormFactory() {
         _logUtil = LogUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_GameOptionsFormFactory()
+    initZeroes_GameOptionsFormFactory()
+        super()
+        initFields_GameOptionsFormFactory()
     }
     
 
@@ -51,19 +55,18 @@ class GameOptionsFormFactory is JObject {
 
     init(commandListener, title, backgrounBasicColor, foregroundBasicColor) {
         var jerror0 = Fiber.new {
-            return GameOptionsForm.new(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+            return JR.methodReturn(GameOptionsForm.new(commandListener, title, backgrounBasicColor, foregroundBasicColor))
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
             return CommandForm.getNullCommandForm()
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings

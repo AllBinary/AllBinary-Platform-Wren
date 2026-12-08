@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //J2SEForJ2ME
 class AbFileSystem is JObject {
+  javaClassName { "org.allbinary.logic.io.file.AbFileSystem" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -35,14 +37,17 @@ class AbFileSystem is JObject {
   commonStrings { _commonStrings }
   commonStrings=(value) { _commonStrings = value }
 
-  initFields_AbFileSystem() {
+  initZeroes_AbFileSystem() {
     _logUtil = null
     _commonStrings = null
+  }
+  initFields_AbFileSystem() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
   }
 
   construct new() {
+    initZeroes_AbFileSystem()
     super()
     initFields_AbFileSystem()
   }
@@ -87,16 +92,17 @@ class AbFileSystem is JObject {
             closeable = idFile
             var size = idFile.read(bytes)
             if ((size > 0)) {
-                return JR.fromChars(bytes, 0, size)
+                return JR.methodReturn(JR.fromChars(bytes, 0, size))
             }
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, "readAsString", e)
         }
         if (true) {
             this.close(closeable)
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
         return StringUtil.getInstance().EMPTY_STRING
     }
     
@@ -107,28 +113,27 @@ class AbFileSystem is JObject {
                 var inputStream = (closeable)
                 inputStream.close()
             }
-            return true
+            return JR.methodReturn(true)
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CLOSE, e)
             return false
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
     
 
     static main(args) {
         var isDirectory = AbFileSystem.getInstance().isDirectory("c:")
-        System.print("isDirectory: " + JR.str(isDirectory))
+        System.print(JR.str("isDirectory: " + JR.str(isDirectory)))
     }
 }
 
 import "../../../../../java/io/File" for File
 import "../../../../../java/io/FileInputStream" for FileInputStream
-import "../../../../../java/io/InputStream" for InputStream
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/System" for JSystem
 

@@ -19,22 +19,26 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./GameRunnable" for GameRunnable
 
 class RunnableCanvasSingleThreadStartRunnable is GameRunnable {
+  javaClassName { "org.allbinary.game.displayable.canvas.RunnableCanvasSingleThreadStartRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   runnableCanvas { _runnableCanvas }
   runnableCanvas=(value) { _runnableCanvas = value }
 
-  initFields_RunnableCanvasSingleThreadStartRunnable() {
+  initZeroes_RunnableCanvasSingleThreadStartRunnable() {
     _logUtil = null
     _runnableCanvas = null
+  }
+  initFields_RunnableCanvasSingleThreadStartRunnable() {
         _logUtil = LogUtil.getInstance()
         
   }
     
-
     construct new(demoCanvas) {
-    super()
-    initFields_RunnableCanvasSingleThreadStartRunnable()
+    initZeroes_RunnableCanvasSingleThreadStartRunnable()
+        super()
+        initFields_RunnableCanvasSingleThreadStartRunnable()
         _runnableCanvas = demoCanvas
     }
     
@@ -44,7 +48,7 @@ class RunnableCanvasSingleThreadStartRunnable is GameRunnable {
             _runnableCanvas.run()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
         }
@@ -56,7 +60,6 @@ class RunnableCanvasSingleThreadStartRunnable is GameRunnable {
     }
 }
 
-import "../../../../../org/allbinary/canvas/RunnableCanvas" for RunnableCanvas
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 

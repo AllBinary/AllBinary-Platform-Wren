@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class TouchButtonsMappingPaintable is Paintable {
+  javaClassName { "org.allbinary.input.motion.button.TouchButtonsMappingPaintable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   foregroundColor { _foregroundColor }
@@ -28,22 +30,24 @@ class TouchButtonsMappingPaintable is Paintable {
   touchButtonLocationHelper { _touchButtonLocationHelper }
   touchButtonLocationHelper=(value) { _touchButtonLocationHelper = value }
 
-  initFields_TouchButtonsMappingPaintable() {
+  initZeroes_TouchButtonsMappingPaintable() {
     _logUtil = null
     _foregroundColor = 0
     _paintableTable = null
     _touchButtonLocationHelper = null
+  }
+  initFields_TouchButtonsMappingPaintable() {
         _logUtil = LogUtil.getInstance()
         
         _paintableTable = JR.listOf(0, Fn.new { List.filled(0, null) })
         _touchButtonLocationHelper = TouchButtonLocationHelper.new()
   }
     
-
     construct new(basicColor) {
-    super()
-    initFields_TouchButtonsMappingPaintable()
-        _foregroundColor = basicColor.intValue()
+    initZeroes_TouchButtonsMappingPaintable()
+        super()
+        initFields_TouchButtonsMappingPaintable()
+        _foregroundColor = JR.intValue(basicColor)
         this.init()
     }
     
@@ -53,7 +57,7 @@ class TouchButtonsMappingPaintable is Paintable {
             _paintableTable = this.createPaintableTable()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "updateRectangle", e)
         }
@@ -122,9 +126,7 @@ class TouchButtonsMappingPaintable is Paintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/graphics/CellPositionFactory" for CellPositionFactory
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./TouchButtonLocationHelper" for TouchButtonLocationHelper

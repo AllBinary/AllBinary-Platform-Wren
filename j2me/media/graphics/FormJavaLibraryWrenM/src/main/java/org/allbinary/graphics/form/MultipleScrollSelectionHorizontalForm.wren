@@ -47,7 +47,7 @@ class MultipleScrollSelectionHorizontalForm is ScrollSelectionForm {
   initFields_MultipleScrollSelectionHorizontalForm() {
         _rectPaintable = NullPaintable.getInstance()
         _multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance()
-        _backgroundColor = BasicColorFactory.getInstance().TRANSPARENT_GREY.intValue()
+        _backgroundColor = JR.intValue(BasicColorFactory.getInstance().TRANSPARENT_GREY)
         _myFontProcessor = UpdateMyFontProcessor.new(this)
         _logged = false
         _fontHeight = 0

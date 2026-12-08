@@ -90,7 +90,7 @@ class GameFeatureUtil is JObject {
                 jfirst = false
                 if (!((index < selectedArray_return.count))) break
             var isSelected = selectedArray_return[index]
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append(SELECTED_ARRAY_RETURN)
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)
@@ -131,7 +131,7 @@ class GameFeatureUtil is JObject {
                 jfirst = false
                 if (!((index < selectedArray_return.count))) break
             var isSelected = selectedArray_return[index]
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append(SELECTED_ARRAY_RETURN)
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)
@@ -169,7 +169,7 @@ class GameFeatureUtil is JObject {
                 jfirst = false
                 if (!((index < selectedArray_return.count))) break
             var isSelected = selectedArray_return[index]
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append(SELECTED_ARRAY_RETURN)
             stringBuffer.appendint(index)
             stringBuffer.append(SELECTED_SEP)

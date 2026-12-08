@@ -18,11 +18,16 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ForcedLogUtil is JObject {
+  javaClassName { "org.allbinary.logic.communication.log.ForcedLogUtil" }
 
+
+  initZeroes_ForcedLogUtil() {
+  }
   initFields_ForcedLogUtil() {
   }
 
   construct new() {
+    initZeroes_ForcedLogUtil()
     super()
     initFields_ForcedLogUtil()
   }
@@ -33,7 +38,7 @@ class ForcedLogUtil is JObject {
             Fiber.abort(JR.exception("Exception", message))
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.putOE(CommonStrings.getInstance().EXCEPTION, anyType, "log", e)
         }
     }

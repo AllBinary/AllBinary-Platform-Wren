@@ -164,7 +164,7 @@ class MyRandomFactory is JObject {
             }
         }
         System.print(JR.str(JR.objectString(stringBuilder)))
-        stringBuilder.delete(0, stringBuilder.length())
+        stringBuilder.delete(0, JR.length(stringBuilder))
         var intArray = List.filled(52, 0)
         var intArray2 = List.filled(52, 0)
         var size = intArray.count
@@ -195,7 +195,7 @@ class MyRandomFactory is JObject {
             }
         }
         System.print(JR.str(JR.objectString(stringBuilder)))
-        stringBuilder.delete(0, stringBuilder.length())
+        stringBuilder.delete(0, JR.length(stringBuilder))
         if (true) {
             var index = 0
             var jfirst = true

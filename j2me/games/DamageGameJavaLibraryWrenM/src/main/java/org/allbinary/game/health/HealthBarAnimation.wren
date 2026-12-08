@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/animation/Animation" for Animation
 
 class HealthBarAnimation is Animation {
+  javaClassName { "org.allbinary.game.health.HealthBarAnimation" }
+
   basicColorFactory { _basicColorFactory }
   basicColorFactory=(value) { _basicColorFactory = value }
   x2 { _x2 }
@@ -30,23 +32,25 @@ class HealthBarAnimation is Animation {
   allbinaryLayer { _allbinaryLayer }
   allbinaryLayer=(value) { _allbinaryLayer = value }
 
-  initFields_HealthBarAnimation() {
+  initZeroes_HealthBarAnimation() {
     _basicColorFactory = null
     _x2 = 0
     _thickness = 0
     _location = 0
     _allbinaryLayer = null
+  }
+  initFields_HealthBarAnimation() {
         _basicColorFactory = BasicColorFactory.getInstance()
-        _x2 = 0
-        _thickness = 0
+        
+        
         
         
   }
     
-
     construct new(layerInterface, location) {
-    super()
-    initFields_HealthBarAnimation()
+    initZeroes_HealthBarAnimation()
+        super()
+        initFields_HealthBarAnimation()
         _allbinaryLayer = layerInterface
         _location = location
         var basicHudFactory = BasicHudFactory.getInstance()
@@ -68,16 +72,16 @@ class HealthBarAnimation is Animation {
         var quarter = (JR.shr(_allbinaryLayer.getWidth(), 2))
         if ((_x2 > JR.i32(quarter * 3))) {
             this.basicColor = _basicColorFactory.GREEN
-            this.colorP = this.basicColor.intValue()
+            this.colorP = JR.intValue(this.basicColor)
         } else if ((_x2 > JR.i32(quarter * 2))) {
             this.basicColor = _basicColorFactory.YELLOW
-            this.colorP = this.basicColor.intValue()
+            this.colorP = JR.intValue(this.basicColor)
         } else if ((_x2 > quarter)) {
             this.basicColor = _basicColorFactory.ORANGE
-            this.colorP = this.basicColor.intValue()
+            this.colorP = JR.intValue(this.basicColor)
         } else {
             this.basicColor = _basicColorFactory.RED
-            this.colorP = this.basicColor.intValue()
+            this.colorP = JR.intValue(this.basicColor)
         }
     }
     
@@ -87,7 +91,7 @@ class HealthBarAnimation is Animation {
         if ((_location == basicHudFactory.TOPLEFT)) {
             return (_allbinaryLayer.getViewPosition().getY() - 4)
         } else if ((_location == basicHudFactory.BOTTOMLEFT)) {
-            return (_allbinaryLayer.getViewPosition().getY2() + 4)
+            return JR.i32(_allbinaryLayer.getViewPosition().getY2() + 4)
         }
         return -1
     }
@@ -95,5 +99,4 @@ class HealthBarAnimation is Animation {
 
 import "../../../../org/allbinary/game/graphics/hud/BasicHudFactory" for BasicHudFactory
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 

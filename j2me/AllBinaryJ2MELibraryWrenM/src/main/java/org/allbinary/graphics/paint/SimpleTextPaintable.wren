@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "./Paintable" for Paintable
 
 class SimpleTextPaintable is Paintable {
+  javaClassName { "org.allbinary.graphics.paint.SimpleTextPaintable" }
+
   displayInfoSingleton { _displayInfoSingleton }
   displayInfoSingleton=(value) { _displayInfoSingleton = value }
   updateMyFontProcessor { _updateMyFontProcessor }
@@ -36,7 +38,7 @@ class SimpleTextPaintable is Paintable {
   anchor { _anchor }
   anchor=(value) { _anchor = value }
 
-  initFields_SimpleTextPaintable() {
+  initZeroes_SimpleTextPaintable() {
     _displayInfoSingleton = null
     _updateMyFontProcessor = null
     _myFontProcessor = null
@@ -45,6 +47,8 @@ class SimpleTextPaintable is Paintable {
     _topScoresWidth = 0
     _fontHeight = 0
     _anchor = 0
+  }
+  initFields_SimpleTextPaintable() {
         _displayInfoSingleton = DisplayInfoSingleton.getInstance()
         _updateMyFontProcessor = UpdateMyFontProcessor.new(this)
         _myFontProcessor = _updateMyFontProcessor
@@ -55,10 +59,10 @@ class SimpleTextPaintable is Paintable {
         _anchor = Anchor.TOP_LEFT
   }
     
-
     construct new(text, basicColor) {
-    super()
-    initFields_SimpleTextPaintable()
+    initZeroes_SimpleTextPaintable()
+        super()
+        initFields_SimpleTextPaintable()
         _text = text
         _basicColor = basicColor
     }
@@ -75,7 +79,7 @@ class SimpleTextPaintable is Paintable {
     paint(graphics) {
         _myFontProcessor.process(graphics)
         var width = _displayInfoSingleton.getLast()[_displayInfoSingleton.WIDTH]
-        graphics.setColor(this.getBasicColorP().intValue())
+        graphics.setColor(JR.intValue(this.getBasicColorP()))
         graphics.drawString(_text, JR.i32((JR.shr(width, 1)) - _topScoresWidth), _fontHeight, _anchor)
     }
     
@@ -101,12 +105,8 @@ class SimpleTextPaintable is Paintable {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 

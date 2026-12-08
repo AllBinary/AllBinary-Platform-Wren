@@ -55,7 +55,7 @@ class CamelCaseUtil is JObject {
 
     getAsCamelCase(string, stringBuilder) {
         var stringValidationUtil = StringValidationUtil.getInstance()
-        stringBuilder.delete(0, stringBuilder.length())
+        stringBuilder.delete(0, JR.length(stringBuilder))
         var list = BasicArrayListD.new()
         var tokenizer = Tokenizer.new(_commonSeps.UNDERSCORE)
         tokenizer.getTokensFromString(string, list)

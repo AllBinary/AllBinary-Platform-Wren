@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class VectorMirrorGenerator is JObject {
+  javaClassName { "org.allbinary.animation.VectorMirrorGenerator" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,9 +36,11 @@ class VectorMirrorGenerator is JObject {
   vectorAnimationUtil { _vectorAnimationUtil }
   vectorAnimationUtil=(value) { _vectorAnimationUtil = value }
 
-  initFields_VectorMirrorGenerator() {
+  initZeroes_VectorMirrorGenerator() {
     _logUtil = null
     _vectorAnimationUtil = null
+  }
+  initFields_VectorMirrorGenerator() {
         _logUtil = LogUtil.getInstance()
         _vectorAnimationUtil = VectorAnimationUtil.getInstance()
   }
@@ -46,15 +50,15 @@ class VectorMirrorGenerator is JObject {
         return VectorMirrorGenerator.instance
     }
     
-
     construct new() {
-    super()
-    initFields_VectorMirrorGenerator()
+    initZeroes_VectorMirrorGenerator()
+        super()
+        initFields_VectorMirrorGenerator()
     }
     
 
     getInstance(jp1, jp2) {
-        if ((jp1 is List) && (jp2 is Num)) return this.getInstance_jo1(jp1, jp2)
+        if (((jp1 == null || jp1 is List)) && (jp2 is Num)) return this.getInstance_jo1(jp1, jp2)
         return this.getInstance_jo2(jp1, jp2)
     }
 
@@ -106,14 +110,15 @@ class VectorMirrorGenerator is JObject {
                 }
             }
             var newPoints = _vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList)
-            return newPoints
+            return JR.methodReturn(newPoints)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -130,7 +135,6 @@ import "../../../org/allbinary/graphics/pipeline/BasicGraphicsPipeline" for Basi
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
 import "./VectorAnimationUtil" for VectorAnimationUtil
 

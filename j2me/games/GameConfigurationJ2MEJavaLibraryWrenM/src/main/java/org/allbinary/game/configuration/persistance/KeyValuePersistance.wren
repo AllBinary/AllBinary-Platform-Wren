@@ -58,7 +58,7 @@ class KeyValuePersistance is BasicPersitance {
             var inputStream = null
             while (recordEnum.hasNextElement()) {
                 var id = recordEnum.nextRecordId()
-                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.delete(0, JR.length(stringBuffer))
                 this.logUtil.putF(JR.objectString(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id)), this, this.persistanceStrings.LOAD_ALL)
                 recordAsBytes = _tsUtil.getRecord(recordStore, id)
                 if ((recordAsBytes != null)) {

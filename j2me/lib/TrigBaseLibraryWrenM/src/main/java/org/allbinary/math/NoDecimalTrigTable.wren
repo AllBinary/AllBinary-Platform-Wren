@@ -1305,7 +1305,7 @@ class NoDecimalTrigTable is JObject {
                     if (!((index2 < dy.count))) break
                 angleOfTarget = this.antiTan(dx[index], dy[index2])
                 angle = angleFactory.getAt(JR.i32(angleOfTarget))
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 PreLogUtil.put(JR.objectString(stringMaker.append(CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().EQUALS).appendshort(angle.getValue())), this, METHOD_NAME)
                 }
             }

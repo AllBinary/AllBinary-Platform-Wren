@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class SaveHighScoreRunnable is JObject {
+  javaClassName { "org.allbinary.game.displayable.canvas.SaveHighScoreRunnable" }
+
   progressCanvas { _progressCanvas }
   progressCanvas=(value) { _progressCanvas = value }
   isLast { _isLast }
@@ -25,19 +27,21 @@ class SaveHighScoreRunnable is JObject {
   textBox { _textBox }
   textBox=(value) { _textBox = value }
 
-  initFields_SaveHighScoreRunnable() {
+  initZeroes_SaveHighScoreRunnable() {
     _progressCanvas = null
     _isLast = false
     _textBox = null
+  }
+  initFields_SaveHighScoreRunnable() {
         _progressCanvas = ProgressCanvasFactory.getInstance()
         
         
   }
     
-
     construct new(isLast, textBox) {
-    super()
-    initFields_SaveHighScoreRunnable()
+    initZeroes_SaveHighScoreRunnable()
+        super()
+        initFields_SaveHighScoreRunnable()
         _isLast = isLast
         _textBox = textBox
     }
@@ -53,7 +57,7 @@ class SaveHighScoreRunnable is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, "run", e)
             _progressCanvas.end()
@@ -61,10 +65,7 @@ class SaveHighScoreRunnable is JObject {
     }
 }
 
-import "../../../../../org/allbinary/game/score/displayable/HighScoreTextBox" for HighScoreTextBox
-import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/Runnable" for Runnable
 

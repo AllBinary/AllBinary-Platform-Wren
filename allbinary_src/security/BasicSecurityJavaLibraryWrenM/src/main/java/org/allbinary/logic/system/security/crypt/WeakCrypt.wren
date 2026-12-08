@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class WeakCrypt is JObject {
+  javaClassName { "org.allbinary.logic.system.security.crypt.WeakCrypt" }
+
     static keys {
     if (__keys_set == null) {
       __keys_set = true
@@ -45,22 +47,24 @@ class WeakCrypt is JObject {
   abCrypt { _abCrypt }
   abCrypt=(value) { _abCrypt = value }
 
-  initFields_WeakCrypt() {
+  initZeroes_WeakCrypt() {
     _tsUtil = null
     _abCrypt = null
+  }
+  initFields_WeakCrypt() {
         _tsUtil = TsUtil.getInstance()
         _abCrypt = AbCrypt.new(KeySpecFactory.getInstance().DES)
   }
     
-
     construct new(key) {
-    super()
-    initFields_WeakCrypt()
+    initZeroes_WeakCrypt()
+        super()
+        initFields_WeakCrypt()
         var jerror0 = Fiber.new {
             _abCrypt.init(WeakCrypt.keys[key])
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "SuperCrypt(key)", e)
         }
@@ -70,26 +74,28 @@ class WeakCrypt is JObject {
     encrypt(value) {
         var jerror1 = Fiber.new {
             var crypted = _abCrypt.encrypt(_tsUtil.getByteArray(value))
-            return DatabaseEncoder.encode(crypted)
+            return JR.methodReturn(DatabaseEncoder.encode(crypted))
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
     
 
     decrypt(value) {
         var jerror2 = Fiber.new {
             var decrypted = _abCrypt.decrypt(DatabaseEncoder.decode(value))
-            return decrypted
+            return JR.methodReturn(decrypted)
         }.try()
-        if (jerror2 != null) {
-            var e = jerror2
+        if (jerror2 != null && !JR.isMethodReturn(jerror2)) {
+            var e = JR.caught(jerror2)
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e)
             return StringUtil.getInstance().EMPTY_STRING
         }
+        if (JR.isMethodReturn(jerror2)) return jerror2.value
     }
 }
 

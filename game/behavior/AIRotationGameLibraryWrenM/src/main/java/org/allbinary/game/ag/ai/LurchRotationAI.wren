@@ -19,16 +19,28 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/game/ag/ai/tactical/LurchAI" for LurchAI
 
 class LurchRotationAI is LurchAI {
+  javaClassName { "org.allbinary.game.ag.ai.LurchRotationAI" }
+
+  static AI_VISITOR { LurchAI.AI_VISITOR }
+  static AI_VISITOR=(v) { LurchAI.AI_VISITOR = v }
+  static ID { LurchAI.ID }
+  static ID=(v) { LurchAI.ID = v }
+  static AI_ID { LurchAI.AI_ID }
+  static AI_ID=(v) { LurchAI.AI_ID = v }
+  static instance { LurchAI.instance }
+  static instance=(v) { LurchAI.instance = v }
   rotationAnimationInterface { _rotationAnimationInterface }
   rotationAnimationInterface=(value) { _rotationAnimationInterface = value }
 
-  initFields_LurchRotationAI() {
+  initZeroes_LurchRotationAI() {
     _rotationAnimationInterface = null
+  }
+  initFields_LurchRotationAI() {
         
   }
     
-
     construct new(ownerLayerInterface, gameInput) {
+    initZeroes_LurchRotationAI()
         super(ownerLayerInterface, gameInput)
         initFields_LurchRotationAI()
         var rotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface()
@@ -48,20 +60,14 @@ class LurchRotationAI is LurchAI {
             var rotationAnimationInterface = _rotationAnimationInterface
             var angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
             var rotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface()
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
+            rotationAnimationInterfaceCompositeInterface.setFrame(JR.intValue(angleIncrementInfo.RIGHT_FRAME))
         } else if ((this.currentRelativeAngle == 180)) {
             var rotationAnimationInterface = _rotationAnimationInterface
             var angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
             var rotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface()
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.LEFT_FRAME.intValue())
+            rotationAnimationInterfaceCompositeInterface.setFrame(JR.intValue(angleIncrementInfo.LEFT_FRAME))
         }
     }
 }
 
-import "../../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
-import "../../../../../org/allbinary/animation/RotationAnimationInterface" for RotationAnimationInterface
-import "../../../../../org/allbinary/animation/RotationAnimationInterfaceCompositeInterface" for RotationAnimationInterfaceCompositeInterface
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/math/AngleIncrementInfo" for AngleIncrementInfo
 

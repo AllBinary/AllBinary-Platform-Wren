@@ -19,6 +19,16 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 
 class BasicRandomAI is BasicAI {
+  javaClassName { "org.allbinary.game.ag.ai.tactical.BasicRandomAI" }
+
+  static AI_VISITOR { BasicAI.AI_VISITOR }
+  static AI_VISITOR=(v) { BasicAI.AI_VISITOR = v }
+  static ID { BasicAI.ID }
+  static ID=(v) { BasicAI.ID = v }
+  static AI_ID { BasicAI.AI_ID }
+  static AI_ID=(v) { BasicAI.AI_ID = v }
+  static instance { BasicAI.instance }
+  static instance=(v) { BasicAI.instance = v }
   i_random { _i_random }
   i_random=(value) { _i_random = value }
   inputProbability { _inputProbability }
@@ -30,12 +40,14 @@ class BasicRandomAI is BasicAI {
   myRandomFactory { _myRandomFactory }
   myRandomFactory=(value) { _myRandomFactory = value }
 
-  initFields_BasicRandomAI() {
+  initZeroes_BasicRandomAI() {
     _i_random = 0
     _inputProbability = null
     _visitor = null
     _keyArray = null
     _myRandomFactory = null
+  }
+  initFields_BasicRandomAI() {
         _i_random = 0
         
         
@@ -43,8 +55,8 @@ class BasicRandomAI is BasicAI {
         _myRandomFactory = MyRandomFactory.getInstance()
   }
     
-
     construct new(ownerLayerInterface, gameInput, inputProbability, visitor) {
+    initZeroes_BasicRandomAI()
         super(ownerLayerInterface, gameInput)
         initFields_BasicRandomAI()
         _inputProbability = inputProbability
@@ -57,7 +69,7 @@ class BasicRandomAI is BasicAI {
             _i_random = _myRandomFactory.getAbsoluteNextInt(_inputProbability.getMax())
             var repeat = false
             var repeatLikelyhoodIntegerArray = _inputProbability.getRepeatLikelyhoodIntegerArray()
-            if (((this.getLastKey() != -1) && (repeatLikelyhoodIntegerArray[this.getLastKey()].intValue() >= _i_random))) {
+            if (((this.getLastKey() != -1) && (JR.intValue(repeatLikelyhoodIntegerArray[this.getLastKey()]) >= _i_random))) {
                 repeat = true
             }
             if (!repeat) {
@@ -77,7 +89,7 @@ class BasicRandomAI is BasicAI {
                     var key = _keyArray[index]
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key]
                     if (((likelyhoodIntegerArray.count >= key) && (likelyhoodIntegerKeyArray[0] != null))) {
-                        if (((_i_random >= likelyhoodIntegerKeyArray[0].intValue()) && (_i_random < likelyhoodIntegerKeyArray[1].intValue()))) {
+                        if (((_i_random >= JR.intValue(likelyhoodIntegerKeyArray[0])) && (_i_random < JR.intValue(likelyhoodIntegerKeyArray[1])))) {
                             this.setLastKey(key)
                             break
                         }
@@ -91,12 +103,6 @@ class BasicRandomAI is BasicAI {
 }
 
 import "../../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../../org/allbinary/game/ag/ai/InputProbability" for InputProbability
-import "../../../../../../org/allbinary/game/input/GameInput" for GameInput
 import "../../../../../../org/allbinary/game/rand/MyRandomFactory" for MyRandomFactory
-import "../../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
-import "../../../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 import "../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
-import "../../../../../../java/lang/Integer" for Integer
 

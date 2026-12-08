@@ -85,14 +85,14 @@ class GameConfigurationUtil is JObject {
         var gameConfigurationSingleton = GameConfigurationSingleton.getInstance()
         var gameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
         var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        var value = smallIntegerSingletonFactory.getAt((gauge.getValue() + gameConfiguration.getMinValue().intValue()))
+        var value = smallIntegerSingletonFactory.getAt((gauge.getValue() + JR.intValue(gameConfiguration.getMinValue())))
         var stringBuffer = StringMaker.new()
         stringBuffer.append(_GAUGE_UPDATE)
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(_FROM)
-        stringBuffer.appendint(JR.i32(gameConfiguration.getValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(gameConfiguration.getValue())))
         stringBuffer.append(_TO)
-        stringBuffer.appendint(JR.i32(value.intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(value)))
         _logUtil.putF(JR.objectString(stringBuffer), this, _commonStrings.UPDATE)
         gameConfiguration.setValue(value)
     }
@@ -105,9 +105,9 @@ class GameConfigurationUtil is JObject {
         stringBuffer.append("Gauge Default: ")
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(_TO)
-        stringBuffer.appendint(JR.i32(gameConfiguration.getDefaultValue().intValue()))
+        stringBuffer.appendint(JR.i32(JR.intValue(gameConfiguration.getDefaultValue())))
         _logUtil.putF(JR.objectString(stringBuffer), this, "setDefault")
-        gauge.setValue((gameConfiguration.getDefaultValue().intValue() - gameConfiguration.getMinValue().intValue()))
+        gauge.setValue((JR.intValue(gameConfiguration.getDefaultValue()) - JR.intValue(gameConfiguration.getMinValue())))
         gameConfiguration.setValue(gameConfiguration.getDefaultValue())
     }
     
@@ -137,13 +137,13 @@ class GameConfigurationUtil is JObject {
                     var name = item.getLabel()
                     var nextGameConfiguration = gameConfigurationSingleton.getInstanceByName(name)
                     if ((nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE)) {
-                        gauge.setValue((gameConfigurationCentral.COLLIDE_DAMAGE.getValue().intValue() - gameConfiguration.getMinValue().intValue()))
+                        gauge.setValue((JR.intValue(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) - JR.intValue(gameConfiguration.getMinValue())))
                     } else if ((nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL)) {
-                        gauge.setValue((gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue()))
+                        gauge.setValue((JR.intValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) - JR.intValue(gameConfiguration.getMinValue())))
                     } else if ((nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL)) {
-                        gauge.setValue((gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue()))
+                        gauge.setValue((JR.intValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) - JR.intValue(gameConfiguration.getMinValue())))
                     } else if ((nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL)) {
-                        gauge.setValue((gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue()))
+                        gauge.setValue((JR.intValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()) - JR.intValue(gameConfiguration.getMinValue())))
                     }
                 }
                 }
@@ -155,7 +155,7 @@ class GameConfigurationUtil is JObject {
     updateCompetitionValue() {
         _logUtil.putF(_commonStrings.START, this, "updateCompetitionValue")
         var gameConfigurationCentral = GameConfigurationCentral.getInstance()
-        _COMPETITION_VALUE = (((gameConfigurationCentral.COLLIDE_DAMAGE.getValue().intValue() + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().intValue())
+        _COMPETITION_VALUE = (((JR.intValue(gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) + JR.intValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue())) + JR.intValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue())) + JR.intValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()))
         _COMPETITION_VALUE = (JR.shr(_COMPETITION_VALUE, 2))
     }
     

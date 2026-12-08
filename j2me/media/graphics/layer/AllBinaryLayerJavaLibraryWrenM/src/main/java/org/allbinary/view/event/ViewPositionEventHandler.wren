@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class ViewPositionEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.view.event.ViewPositionEventHandler" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -33,8 +35,10 @@ class ViewPositionEventHandler is BasicEventHandler {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_ViewPositionEventHandler() {
+  initZeroes_ViewPositionEventHandler() {
     _list = null
+  }
+  initFields_ViewPositionEventHandler() {
         _list = BasicArrayListD.new()
   }
     
@@ -43,10 +47,10 @@ class ViewPositionEventHandler is BasicEventHandler {
         return ViewPositionEventHandler.SINGLETON
     }
     
-
     construct new() {
-    super()
-    initFields_ViewPositionEventHandler()
+    initZeroes_ViewPositionEventHandler()
+        super()
+        initFields_ViewPositionEventHandler()
     }
     
 
@@ -84,7 +88,7 @@ return index
                 layerInterface.onChangeEvent(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -99,12 +103,6 @@ return index
     }
 }
 
-import "../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./ViewPositionEvent" for ViewPositionEvent
-import "./ViewPositionEventListenerInterface" for ViewPositionEventListenerInterface
 

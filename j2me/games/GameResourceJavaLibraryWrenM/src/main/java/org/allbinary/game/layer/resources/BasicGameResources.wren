@@ -58,7 +58,7 @@ class BasicGameResources is JObject {
 
     init(ROOT, SIZE) {
         var jerror0 = Fiber.new {
-            var scale = GameConfigurationCentral.getInstance().SCALE.getValue().intValue()
+            var scale = JR.intValue(GameConfigurationCentral.getInstance().SCALE.getValue())
             if (((scale > 1) && (JR.i32(scale - 1) < SIZE.count))) {
                 this.append(ROOT, SIZE[JR.i32(scale - 1)])
             } else {
@@ -76,12 +76,12 @@ class BasicGameResources is JObject {
     append(ROOT, sizeString) {
         var DESTROY = "_destroy"
         var string = this.getString()
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.delete(0, JR.length(BasicGameResources.stringBuffer))
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(sizeString)
         _RESOURCE = JR.objectString(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
+        BasicGameResources.stringBuffer.delete(0, JR.length(BasicGameResources.stringBuffer))
         BasicGameResources.stringBuffer.append(ROOT)
         BasicGameResources.stringBuffer.append(DESTROY)
         BasicGameResources.stringBuffer.append(string)

@@ -19,20 +19,32 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./KeyPressesAI" for KeyPressesAI
 
 class MultiKeyPressesAI is KeyPressesAI {
+  javaClassName { "org.allbinary.game.ag.ai.MultiKeyPressesAI" }
+
+  static AI_VISITOR { KeyPressesAI.AI_VISITOR }
+  static AI_VISITOR=(v) { KeyPressesAI.AI_VISITOR = v }
+  static ID { KeyPressesAI.ID }
+  static ID=(v) { KeyPressesAI.ID = v }
+  static AI_ID { KeyPressesAI.AI_ID }
+  static AI_ID=(v) { KeyPressesAI.AI_ID = v }
+  static instance { KeyPressesAI.instance }
+  static instance=(v) { KeyPressesAI.instance = v }
   toggleTimeHelper { _toggleTimeHelper }
   toggleTimeHelper=(value) { _toggleTimeHelper = value }
   gameTickTimeDelayHelper { _gameTickTimeDelayHelper }
   gameTickTimeDelayHelper=(value) { _gameTickTimeDelayHelper = value }
 
-  initFields_MultiKeyPressesAI() {
+  initZeroes_MultiKeyPressesAI() {
     _toggleTimeHelper = null
     _gameTickTimeDelayHelper = null
+  }
+  initFields_MultiKeyPressesAI() {
         _toggleTimeHelper = TimeDelayHelper.new(600)
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
   }
     
-
     construct new(hashtable, ownerLayerInterface, gameInput) {
+    initZeroes_MultiKeyPressesAI()
         super(hashtable, ownerLayerInterface, gameInput)
         initFields_MultiKeyPressesAI()
         this.update()
@@ -57,7 +69,7 @@ class MultiKeyPressesAI is KeyPressesAI {
                     }
                     jfirst = false
                     if (!((index < size))) break
-                var key = keys[index].intValue()
+                var key = JR.intValue(keys[index])
                 if ((key != -1)) {
                     gameInput.add(this.gameKeyEventFactory.getInstanceForKey(this, key))
                 }
@@ -73,7 +85,7 @@ class MultiKeyPressesAI is KeyPressesAI {
                     }
                     jfirst = false
                     if (!((index < size))) break
-                var key = keys[index].intValue()
+                var key = JR.intValue(keys[index])
                 if ((key != -1)) {
                     gameInput.addForRemoval(this.gameKeyEventFactory.getInstanceForKey(this, key))
                 }
@@ -107,12 +119,6 @@ class MultiKeyPressesAI is KeyPressesAI {
     }
 }
 
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
-import "../../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../java/lang/Integer" for Integer
 

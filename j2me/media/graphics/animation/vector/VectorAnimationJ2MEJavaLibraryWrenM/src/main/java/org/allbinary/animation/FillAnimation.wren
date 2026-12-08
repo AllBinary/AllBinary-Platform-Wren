@@ -5,6 +5,8 @@ import "../../../allbinary_java" for JObject, JException, JR
 import "./IndexedAnimation" for IndexedAnimation
 
 class FillAnimation is IndexedAnimation {
+  javaClassName { "org.allbinary.animation.FillAnimation" }
+
   pixelBuffer { _pixelBuffer }
   pixelBuffer=(value) { _pixelBuffer = value }
   width { _width }
@@ -12,17 +14,19 @@ class FillAnimation is IndexedAnimation {
   height { _height }
   height=(value) { _height = value }
 
-  initFields_FillAnimation() {
+  initZeroes_FillAnimation() {
     _pixelBuffer = null
     _width = 0
     _height = 0
+  }
+  initFields_FillAnimation() {
         
         
         
   }
     
-
     construct new(pixelBuffer, width, height, animationBehavior) {
+    initZeroes_FillAnimation()
         super(animationBehavior)
         initFields_FillAnimation()
         _width = 100
@@ -33,7 +37,7 @@ class FillAnimation is IndexedAnimation {
 
     setBasicColorP(basicColor) {
         var changed = false
-        if (((this.getBasicColorP() == null) || (this.getBasicColorP().intValue() != basicColor.intValue()))) {
+        if (((this.getBasicColorP() == null) || (JR.intValue(this.getBasicColorP()) != JR.intValue(basicColor)))) {
             changed = true
         }
         super.setBasicColorP(basicColor)
@@ -45,7 +49,7 @@ class FillAnimation is IndexedAnimation {
 
     changeBasicColor(basicColor) {
         var changed = false
-        if (((this.getChangeBasicColor() == null) || (this.getChangeBasicColor().intValue() != basicColor.intValue()))) {
+        if (((this.getChangeBasicColor() == null) || (JR.intValue(this.getChangeBasicColor()) != JR.intValue(basicColor)))) {
             changed = true
         }
         super.changeBasicColor(basicColor)
@@ -84,7 +88,4 @@ class FillAnimation is IndexedAnimation {
     }
 }
 
-import "../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../org/allbinary/graphics/color/BasicColor" for BasicColor
-import "./AnimationBehavior" for AnimationBehavior
 

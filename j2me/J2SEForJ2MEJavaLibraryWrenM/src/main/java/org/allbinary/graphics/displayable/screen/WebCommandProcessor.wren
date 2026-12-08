@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class WebCommandProcessor is JObject {
+  javaClassName { "org.allbinary.graphics.displayable.screen.WebCommandProcessor" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,16 +38,19 @@ class WebCommandProcessor is JObject {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_WebCommandProcessor() {
+  initZeroes_WebCommandProcessor() {
     _logUtil = null
     _aboutCommandProcessor = null
     _list = null
+  }
+  initFields_WebCommandProcessor() {
         _logUtil = LogUtil.getInstance()
         _aboutCommandProcessor = AboutCommandProcessor.getInstance()
         _list = BasicArrayListD.new()
   }
 
   construct new() {
+    initZeroes_WebCommandProcessor()
     super()
     initFields_WebCommandProcessor()
   }
@@ -63,7 +68,7 @@ class WebCommandProcessor is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e)
         }
@@ -72,12 +77,8 @@ class WebCommandProcessor is JObject {
 
 import "../../../../../java/awt/Desktop" for Desktop
 import "../../../../../java/net/URI" for URI
-import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "./AboutCommandProcessor" for AboutCommandProcessor
 

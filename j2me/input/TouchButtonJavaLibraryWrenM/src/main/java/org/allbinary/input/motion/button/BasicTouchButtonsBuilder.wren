@@ -19,15 +19,20 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BaseTouchInput" for BaseTouchInput
 
 class BasicTouchButtonsBuilder is BaseTouchInput {
+  javaClassName { "org.allbinary.input.motion.button.BasicTouchButtonsBuilder" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_BasicTouchButtonsBuilder() {
+  initZeroes_BasicTouchButtonsBuilder() {
     _logUtil = null
+  }
+  initFields_BasicTouchButtonsBuilder() {
         _logUtil = LogUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_BasicTouchButtonsBuilder()
     super()
     initFields_BasicTouchButtonsBuilder()
   }
@@ -48,18 +53,18 @@ class BasicTouchButtonsBuilder is BaseTouchInput {
             list.add(LEFT)
             list.add(RIGHT)
             list.add(DOWN)
-            return list
+            return JR.methodReturn(list)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             _logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_LIST, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
 import "./CommonButtons" for CommonButtons

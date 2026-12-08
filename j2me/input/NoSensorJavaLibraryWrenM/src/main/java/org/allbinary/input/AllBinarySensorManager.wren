@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class AllBinarySensorManager is JObject {
+  javaClassName { "org.allbinary.input.AllBinarySensorManager" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -40,12 +42,14 @@ class AllBinarySensorManager is JObject {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_AllBinarySensorManager() {
+  initZeroes_AllBinarySensorManager() {
     _logUtil = null
     _commonStrings = null
     _ORIENTATION_SENSOR_INPUT = null
     _ORIENTATION_TYPE = null
     _list = null
+  }
+  initFields_AllBinarySensorManager() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
@@ -61,16 +65,16 @@ class AllBinarySensorManager is JObject {
         return AllBinarySensorManager.instance
     }
     
-
     construct new() {
-    super()
-    initFields_AllBinarySensorManager()
+    initZeroes_AllBinarySensorManager()
+        super()
+        initFields_AllBinarySensorManager()
         var jerror0 = Fiber.new {
             GyroSensorFactory.init()
             AccelerometerSensorFactory.init()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
         }
     }
@@ -94,6 +98,5 @@ import "../../../org/allbinary/input/gyro/GyroSensorFactory" for GyroSensorFacto
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

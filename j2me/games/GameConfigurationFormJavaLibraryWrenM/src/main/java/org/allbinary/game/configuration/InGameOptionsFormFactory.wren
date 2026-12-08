@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class InGameOptionsFormFactory is JObject {
+  javaClassName { "org.allbinary.game.configuration.InGameOptionsFormFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class InGameOptionsFormFactory is JObject {
   SINGLETON { _SINGLETON }
   SINGLETON=(value) { _SINGLETON = value }
 
-  initFields_InGameOptionsFormFactory() {
+  initZeroes_InGameOptionsFormFactory() {
     _logUtil = null
     _SINGLETON = null
+  }
+  initFields_InGameOptionsFormFactory() {
         _logUtil = LogUtil.getInstance()
         _SINGLETON = CommandForm.getNullCommandForm()
   }
 
   construct new() {
+    initZeroes_InGameOptionsFormFactory()
     super()
     initFields_InGameOptionsFormFactory()
   }
@@ -63,7 +68,7 @@ class InGameOptionsFormFactory is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
         }
@@ -75,10 +80,7 @@ class InGameOptionsFormFactory is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/CommandListener" for CommandListener
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/displayable/screen/CommandForm" for CommandForm
-import "../../../../org/allbinary/init/Init" for Init
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings

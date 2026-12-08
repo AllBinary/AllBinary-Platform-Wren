@@ -70,7 +70,7 @@ class LayerInterfaceFactory is JObject {
         var commonStrings = CommonStrings.getInstance()
         _logUtil.putF(JR.objectString(StringMaker.new().append(_HASHTABLE_LABEL).append(StringUtil.getInstance().toString(hashtable))), this, commonStrings.GET_INSTANCE)
         var typeInteger = hashtable.get(Layer.ID)
-        var layerInterfaceFactoryInterface = _list.objectArray[(typeInteger.intValue() - 1)]
+        var layerInterfaceFactoryInterface = _list.objectArray[(JR.intValue(typeInteger) - 1)]
         return layerInterfaceFactoryInterface.getNextInstance(hashtable, x, y, z)
     }
     

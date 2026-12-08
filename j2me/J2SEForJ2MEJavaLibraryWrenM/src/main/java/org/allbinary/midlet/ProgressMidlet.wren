@@ -20,18 +20,24 @@ import "./AllBinaryMidlet" for AllBinaryMidlet
 
 //J2SEForJ2ME
 class ProgressMidlet is AllBinaryMidlet {
+  javaClassName { "org.allbinary.midlet.ProgressMidlet" }
+
+  static NULL_ALLBINARY_MIDLET { AllBinaryMidlet.NULL_ALLBINARY_MIDLET }
+  static NULL_ALLBINARY_MIDLET=(v) { AllBinaryMidlet.NULL_ALLBINARY_MIDLET = v }
   abeClientInformation { _abeClientInformation }
   abeClientInformation=(value) { _abeClientInformation = value }
 
-  initFields_ProgressMidlet() {
+  initZeroes_ProgressMidlet() {
     _abeClientInformation = null
+  }
+  initFields_ProgressMidlet() {
         
   }
     
-
     construct new(clientInformationFactory) {
-    super()
-    initFields_ProgressMidlet()
+    initZeroes_ProgressMidlet()
+        super()
+        initFields_ProgressMidlet()
         this.preInit()
         _abeClientInformation = clientInformationFactory.getInstance()
     }
@@ -49,25 +55,20 @@ class ProgressMidlet is AllBinaryMidlet {
             primaryThreadPool.runTask(runnable)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e)
             var jerror1 = Fiber.new {
                 processor.process()
             }.try()
             if (jerror1 != null) {
-                var e2 = jerror1
+                var e2 = JR.caught(jerror1)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e)
             }
         }
     }
 }
 
-import "../../../org/allbinary/canvas/Processor" for Processor
-import "../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
-import "../../../org/allbinary/logic/system/security/licensing/ClientInformationFactory" for ClientInformationFactory
 import "../../../org/allbinary/thread/PrimaryThreadPool" for PrimaryThreadPool
-import "../../../org/allbinary/thread/ThreadPool" for ThreadPool
-import "../../../java/lang/Runnable" for Runnable
 import "./MidletExitProcessorFactory" for MidletExitProcessorFactory
 import "./ExitRunnable" for ExitRunnable
 

@@ -125,10 +125,10 @@ class InputMappingHelpPaintable is HelpPaintable {
                 if (!((index < size))) break
             list = _keyMappingArray[index]
             keyMappings = this.get(list)
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             actionString = JR.objectString(stringMaker.append(inputInfo[index]).append(_commonSeps.COLON).append(_commonSeps.SPACE).append(_commonSeps.SPACE))
             updateMyFontProperties.actionStringArray[index] = actionString
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             updateMyFontProperties.keymappingBeginWidthArray[index] = (JR.shr(font.stringWidth(JR.objectString(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings))), 1))
             updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString)
             size2 = list.size()
@@ -209,12 +209,12 @@ class InputMappingHelpPaintable is HelpPaintable {
                 }
             }
             if ((gameKey == selectedGameKey)) {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 _logUtil.putF(JR.objectString(stringMaker.append("Found: selected GameKey: ").append(_stringUtil.toString(selectedGameKey))), this, _commonStrings.UPDATE)
                 actionBasicColor[index] = _selectedBasicColor
                 var indexOfSelectedInput = list.indexOf(selectedInput)
                 if ((indexOfSelectedInput >= 0)) {
-                    stringMaker.delete(0, stringMaker.length())
+                    stringMaker.delete(0, JR.length(stringMaker))
                     _logUtil.putF(JR.objectString(stringMaker.append("Found: selected Input: ").append(_stringUtil.toString(selectedInput))), this, _commonStrings.UPDATE)
                     inputBasicColorArray[index][indexOfSelectedInput] = _selectedBasicColor
                 }
@@ -268,7 +268,7 @@ class InputMappingHelpPaintable is HelpPaintable {
     paint(graphics) {
         this.myFontProcessor.process(graphics)
         var halfWidth = this.displayInfo.getLastHalfWidth()
-        graphics.setColor(this.basicColor.intValue())
+        graphics.setColor(JR.intValue(this.basicColor))
         graphics.drawString(this.title, (halfWidth - this.titleBeginWidth), _updateMyFontProperties.charHeight, this.anchor)
         var inputInfo = this.inputInfo
         var size = inputInfo.count
@@ -294,7 +294,7 @@ class InputMappingHelpPaintable is HelpPaintable {
             list = _keyMappingArray[index]
             size2 = list.size()
             beginWidth = _updateMyFontProperties.keymappingBeginWidthArray[index]
-            graphics.setColor(_actionBasicColor[index].intValue())
+            graphics.setColor(JR.intValue(_actionBasicColor[index]))
             actionString = _updateMyFontProperties.actionStringArray[index]
             graphics.drawString(actionString, JR.i32(JR.i32(halfWidth - beginWidth) + deltaX), y, this.anchor)
             deltaX = JR.i32(deltaX + _updateMyFontProperties.actionStringDeltaXArray[index])
@@ -308,11 +308,11 @@ class InputMappingHelpPaintable is HelpPaintable {
                     jfirst = false
                     if (!((index2 < size2))) break
                 input = list.objectArray[index2]
-                graphics.setColor(_inputBasicColorArray[index][index2].intValue())
+                graphics.setColor(JR.intValue(_inputBasicColorArray[index][index2]))
                 graphics.drawString(input.getName(), JR.i32(JR.i32(halfWidth - beginWidth) + deltaX), y, this.anchor)
                 deltaX = JR.i32(deltaX + _updateMyFontProperties.inputDeltaXArray[index][index2])
                 sep = _updateMyFontProperties.sepArray[index][index2]
-                graphics.setColor(this.basicColor.intValue())
+                graphics.setColor(JR.intValue(this.basicColor))
                 graphics.drawString(sep, JR.i32(JR.i32(halfWidth - beginWidth) + deltaX), y, this.anchor)
                 deltaX = JR.i32(deltaX + _updateMyFontProperties.sepWidthArray[index][index2])
                 }

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class EmulatorCustomRenderer is JObject {
+  javaClassName { "org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -25,16 +27,19 @@ class EmulatorCustomRenderer is JObject {
   renderStrings { _renderStrings }
   renderStrings=(value) { _renderStrings = value }
 
-  initFields_EmulatorCustomRenderer() {
+  initZeroes_EmulatorCustomRenderer() {
     _logUtil = null
     _commonStrings = null
     _renderStrings = null
+  }
+  initFields_EmulatorCustomRenderer() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _renderStrings = RendererStrings.getInstance()
   }
 
   construct new() {
+    initZeroes_EmulatorCustomRenderer()
     super()
     initFields_EmulatorCustomRenderer()
   }
@@ -52,15 +57,13 @@ class EmulatorCustomRenderer is JObject {
                 }
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _renderStrings.ON_SURFACE_CREATED, e)
             }
         }
     }
 }
 
-import "../../../../../javax/microedition/khronos/egl/EGLConfig" for EGLConfig
-import "../../../../../javax/microedition/khronos/opengles/GL10" for GL10
 import "../../../../../org/allbinary/emulator/InitEmulatorFactory" for InitEmulatorFactory
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil

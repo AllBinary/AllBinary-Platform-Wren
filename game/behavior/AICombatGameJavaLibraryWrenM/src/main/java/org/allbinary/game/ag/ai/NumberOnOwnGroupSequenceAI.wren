@@ -19,16 +19,30 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/ag/ai/sequence/SequenceAI" for SequenceAI
 
 class NumberOnOwnGroupSequenceAI is SequenceAI {
+  javaClassName { "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI" }
+
+  static SEQUENCE_AI { SequenceAI.SEQUENCE_AI }
+  static SEQUENCE_AI=(v) { SequenceAI.SEQUENCE_AI = v }
+  static AI_VISITOR { SequenceAI.AI_VISITOR }
+  static AI_VISITOR=(v) { SequenceAI.AI_VISITOR = v }
+  static ID { SequenceAI.ID }
+  static ID=(v) { SequenceAI.ID = v }
+  static AI_ID { SequenceAI.AI_ID }
+  static AI_ID=(v) { SequenceAI.AI_ID = v }
+  static instance { SequenceAI.instance }
+  static instance=(v) { SequenceAI.instance = v }
   numberOnSameTeam { _numberOnSameTeam }
   numberOnSameTeam=(value) { _numberOnSameTeam = value }
 
-  initFields_NumberOnOwnGroupSequenceAI() {
+  initZeroes_NumberOnOwnGroupSequenceAI() {
     _numberOnSameTeam = null
+  }
+  initFields_NumberOnOwnGroupSequenceAI() {
         
   }
     
-
     construct new(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput) {
+    initZeroes_NumberOnOwnGroupSequenceAI()
         super(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
         initFields_NumberOnOwnGroupSequenceAI()
         _numberOnSameTeam = numberOnSameTeam
@@ -40,7 +54,7 @@ class NumberOnOwnGroupSequenceAI is SequenceAI {
         var index = this.getIndex()
         if ((_numberOnSameTeam.count > index)) {
             var size = GroupLayerManagerListener.getInstance().getGroupSizeFromInterface(layerInterface)
-            if ((_numberOnSameTeam[index].intValue() > size)) {
+            if ((JR.intValue(_numberOnSameTeam[index]) > size)) {
                 this.next()
             }
         }
@@ -48,10 +62,5 @@ class NumberOnOwnGroupSequenceAI is SequenceAI {
     }
 }
 
-import "../../../../../org/allbinary/ai/ArtificialIntelligenceInterface" for ArtificialIntelligenceInterface
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
 import "../../../../../org/allbinary/game/layer/identification/GroupLayerManagerListener" for GroupLayerManagerListener
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
-import "../../../../../java/lang/Integer" for Integer
 

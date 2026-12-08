@@ -56,8 +56,8 @@ class GameStatisticsFactory is BaseGameStatistics {
     
 
     add(string) {
-        if ((_stringBuffer.length() > 12000)) {
-            _stringBuffer.delete(0, _stringBuffer.length())
+        if ((JR.length(_stringBuffer) > 12000)) {
+            _stringBuffer.delete(0, JR.length(_stringBuffer))
             _stringBuffer.append("Old Stats Cleared")
         }
         _stringBuffer.append(string)

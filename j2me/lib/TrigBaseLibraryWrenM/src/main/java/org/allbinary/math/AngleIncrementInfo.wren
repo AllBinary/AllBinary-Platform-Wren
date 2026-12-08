@@ -82,19 +82,19 @@ class AngleIncrementInfo is JObject {
 
     getClosestGeneralDirection(angle) {
         var closestDirection = SmallIntegerSingletonFactory.getInstance().getAt(360)
-        if (((_UP_FRAME.intValue() - angle) < (closestDirection.intValue() - angle))) {
+        if (((JR.intValue(_UP_FRAME) - angle) < (JR.intValue(closestDirection) - angle))) {
             closestDirection = _UP_FRAME
         }
-        if (((_DOWN_FRAME.intValue() - angle) < (closestDirection.intValue() - angle))) {
+        if (((JR.intValue(_DOWN_FRAME) - angle) < (JR.intValue(closestDirection) - angle))) {
             closestDirection = _DOWN_FRAME
         }
-        if (((_LEFT_FRAME.intValue() - angle) < (closestDirection.intValue() - angle))) {
+        if (((JR.intValue(_LEFT_FRAME) - angle) < (JR.intValue(closestDirection) - angle))) {
             closestDirection = _LEFT_FRAME
         }
-        if (((_RIGHT_FRAME.intValue() - angle) < (closestDirection.intValue() - angle))) {
+        if (((JR.intValue(_RIGHT_FRAME) - angle) < (JR.intValue(closestDirection) - angle))) {
             closestDirection = _RIGHT_FRAME
         }
-        return closestDirection.intValue()
+        return JR.intValue(closestDirection)
     }
 }
 

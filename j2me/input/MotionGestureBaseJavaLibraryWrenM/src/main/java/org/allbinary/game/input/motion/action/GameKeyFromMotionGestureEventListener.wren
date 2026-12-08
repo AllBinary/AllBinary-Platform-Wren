@@ -19,19 +19,24 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListener" for CompleteMotionGestureInputEventListener
 
 class GameKeyFromMotionGestureEventListener is CompleteMotionGestureInputEventListener {
+  javaClassName { "org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   previousGameKeyEvent { _previousGameKeyEvent }
   previousGameKeyEvent=(value) { _previousGameKeyEvent = value }
 
-  initFields_GameKeyFromMotionGestureEventListener() {
+  initZeroes_GameKeyFromMotionGestureEventListener() {
     _logUtil = null
     _previousGameKeyEvent = null
+  }
+  initFields_GameKeyFromMotionGestureEventListener() {
         _logUtil = LogUtil.getInstance()
         _previousGameKeyEvent = GameKeyEvent.NONE
   }
 
   construct new() {
+    initZeroes_GameKeyFromMotionGestureEventListener()
     super()
     initFields_GameKeyFromMotionGestureEventListener()
   }
@@ -57,21 +62,18 @@ class GameKeyFromMotionGestureEventListener is CompleteMotionGestureInputEventLi
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "onCompleteMotionGestureInputEvent", e)
         }
     }
 }
 
-import "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEvent" for CompleteMotionGestureInputEvent
 import "../../../../../../org/allbinary/game/input/event/DownGameKeyEventHandler" for DownGameKeyEventHandler
 import "../../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../../org/allbinary/game/input/event/UpGameKeyEventHandler" for UpGameKeyEventHandler
 import "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./GameKeyCompleteMotionGestureInputEvent" for GameKeyCompleteMotionGestureInputEvent
 

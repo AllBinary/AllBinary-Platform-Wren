@@ -92,7 +92,7 @@ class GroupFactory is JObject {
             if ((size < nameArray.count)) {
                 name = nameArray[size]
             } else {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 name = JR.objectString(stringMaker.append(TEAM).appendint(size))
             }
             _list.add(Group.new(name, JR.i16((JR.i32(size + 3)))))

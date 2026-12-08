@@ -19,20 +19,32 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 
 class KeyPressesAI is BasicAI {
+  javaClassName { "org.allbinary.game.ag.ai.KeyPressesAI" }
+
+  static AI_VISITOR { BasicAI.AI_VISITOR }
+  static AI_VISITOR=(v) { BasicAI.AI_VISITOR = v }
+  static ID { BasicAI.ID }
+  static ID=(v) { BasicAI.ID = v }
+  static AI_ID { BasicAI.AI_ID }
+  static AI_ID=(v) { BasicAI.AI_ID = v }
+  static instance { BasicAI.instance }
+  static instance=(v) { BasicAI.instance = v }
   on { _on }
   on=(value) { _on = value }
   keys { _keys }
   keys=(value) { _keys = value }
 
-  initFields_KeyPressesAI() {
+  initZeroes_KeyPressesAI() {
     _on = false
     _keys = null
+  }
+  initFields_KeyPressesAI() {
         _on = true
         
   }
     
-
     construct new(hashtable, ownerLayerInterface, gameInput) {
+    initZeroes_KeyPressesAI()
         super(ownerLayerInterface, gameInput)
         initFields_KeyPressesAI()
         _keys = List.filled(hashtable.size(), null)
@@ -64,7 +76,7 @@ class KeyPressesAI is BasicAI {
                     }
                     jfirst = false
                     if (!((index < _keys.count))) break
-                super.processKeyAI(_keys[index].intValue())
+                super.processKeyAI(JR.intValue(_keys[index]))
                 }
             }
         }
@@ -100,10 +112,5 @@ class KeyPressesAI is BasicAI {
     }
 }
 
-import "../../../../../org/allbinary/game/input/GameInput" for GameInput
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
-import "../../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../../../org/allbinary/util/HashtableUtil" for HashtableUtil
-import "../../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../../java/lang/Integer" for Integer
 

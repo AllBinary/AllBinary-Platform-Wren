@@ -18,6 +18,8 @@
 import "../../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class NoGameNotificationHudSingleton is JObject {
+  javaClassName { "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,9 +36,11 @@ class NoGameNotificationHudSingleton is JObject {
   gameNotificationHud { _gameNotificationHud }
   gameNotificationHud=(value) { _gameNotificationHud = value }
 
-  initFields_NoGameNotificationHudSingleton() {
+  initZeroes_NoGameNotificationHudSingleton() {
     _logUtil = null
     _gameNotificationHud = null
+  }
+  initFields_NoGameNotificationHudSingleton() {
         _logUtil = LogUtil.getInstance()
         _gameNotificationHud = GameNotificationHud.NULL_GAME_NOTIFICATION
   }
@@ -46,16 +50,16 @@ class NoGameNotificationHudSingleton is JObject {
         return NoGameNotificationHudSingleton.instance
     }
     
-
     construct new() {
-    super()
-    initFields_NoGameNotificationHudSingleton()
+    initZeroes_NoGameNotificationHudSingleton()
+        super()
+        initFields_NoGameNotificationHudSingleton()
         var jerror0 = Fiber.new {
             var basicHudFactory = BasicHudFactory.getInstance()
             _gameNotificationHud = NoGameGameNotificationHud.new()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
         }

@@ -5,6 +5,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./HighScoresBase" for HighScoresBase
 
 class BasicHighScoresFactory is HighScoresBase {
+  javaClassName { "org.allbinary.game.score.BasicHighScoresFactory" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   abeClientInformation { _abeClientInformation }
@@ -20,7 +22,7 @@ class BasicHighScoresFactory is HighScoresBase {
   FETCH { _FETCH }
   FETCH=(value) { _FETCH = value }
 
-  initFields_BasicHighScoresFactory() {
+  initZeroes_BasicHighScoresFactory() {
     _logUtil = null
     _abeClientInformation = null
     _highScoresArray = null
@@ -28,6 +30,8 @@ class BasicHighScoresFactory is HighScoresBase {
     _SCORES = null
     _PERSONAL_HIGH_SCORES = null
     _FETCH = null
+  }
+  initFields_BasicHighScoresFactory() {
         _logUtil = LogUtil.getInstance()
         
         _highScoresArray = List.filled(1, null)
@@ -37,10 +41,10 @@ class BasicHighScoresFactory is HighScoresBase {
         _FETCH = "fetchHighScores"
   }
     
-
     construct new(abeClientInformation, softwareInformation) {
-    super()
-    initFields_BasicHighScoresFactory()
+    initZeroes_BasicHighScoresFactory()
+        super()
+        initFields_BasicHighScoresFactory()
         _abeClientInformation = abeClientInformation
     }
     
@@ -57,7 +61,7 @@ class BasicHighScoresFactory is HighScoresBase {
             highScoresResultsListener.setHighScoresArray(_highScoresArray)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(this.commonStrings.EXCEPTION, this, _FETCH, e)
         }
     }
@@ -76,14 +80,9 @@ class BasicHighScoresFactory is HighScoresBase {
     }
 }
 
-import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../org/allbinary/logic/system/SoftwareInformation" for SoftwareInformation
-import "../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" for AbeClientInformationInterface
 import "./HighScores" for HighScores
-import "./HighScoresResultsListener" for HighScoresResultsListener
 import "./RecordStoreHighScores" for RecordStoreHighScores
 import "./ScoreComparator" for ScoreComparator
 import "./HighScoresHelper2" for HighScoresHelper2
-import "./HighScoresHelperBaseInterface" for HighScoresHelperBaseInterface
 

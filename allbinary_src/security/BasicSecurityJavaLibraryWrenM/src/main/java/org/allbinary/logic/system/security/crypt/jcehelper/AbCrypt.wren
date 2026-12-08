@@ -18,6 +18,8 @@
 import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class AbCrypt is JObject {
+  javaClassName { "org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt" }
+
   tsUtil { _tsUtil }
   tsUtil=(value) { _tsUtil = value }
   secretComposite { _secretComposite }
@@ -25,19 +27,21 @@ class AbCrypt is JObject {
   algorithm { _algorithm }
   algorithm=(value) { _algorithm = value }
 
-  initFields_AbCrypt() {
+  initZeroes_AbCrypt() {
     _tsUtil = null
     _secretComposite = null
     _algorithm = null
+  }
+  initFields_AbCrypt() {
         _tsUtil = TsUtil.getInstance()
         _secretComposite = BaseSecretComposite.NULL_SECRET_COMPOSITE
         
   }
     
-
     construct new(algorithm) {
-    super()
-    initFields_AbCrypt()
+    initZeroes_AbCrypt()
+        super()
+        initFields_AbCrypt()
         _algorithm = algorithm
     }
     
@@ -49,7 +53,7 @@ class AbCrypt is JObject {
                 Security.addProvider(BouncyCastleProvider.new())
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
             }
             var key = _tsUtil.getByteArray(keyAsString)
@@ -60,7 +64,7 @@ class AbCrypt is JObject {
             _secretComposite = SecretComposite.new(secretKey, cipher, key)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             PreLogUtil.putOE("init Failed", this, commonStrings.INIT, e)
         }
     }
@@ -68,35 +72,34 @@ class AbCrypt is JObject {
 
     encrypt(array) {
         var jerror2 = Fiber.new {
-            return _secretComposite.encrypt(array)
+            return JR.methodReturn(_secretComposite.encrypt(array))
         }.try()
-        if (jerror2 != null) {
-            var e = jerror2
+        if (jerror2 != null && !JR.isMethodReturn(jerror2)) {
+            var e = JR.caught(jerror2)
             PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         }
+        if (JR.isMethodReturn(jerror2)) return jerror2.value
     }
     
 
     decrypt(array) {
         var jerror3 = Fiber.new {
-            return _secretComposite.decrypt(array)
+            return JR.methodReturn(_secretComposite.decrypt(array))
         }.try()
-        if (jerror3 != null) {
-            var e = jerror3
+        if (jerror3 != null && !JR.isMethodReturn(jerror3)) {
+            var e = JR.caught(jerror3)
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e)
             return NullUtil.getInstance().NULL_BYTE_ARRAY
         }
+        if (JR.isMethodReturn(jerror3)) return jerror3.value
     }
 }
 
 import "../../../../../../../java/security/Security" for Security
-import "../../../../../../../java/security/spec/KeySpec" for KeySpec
 import "../../../../../../../javax/crypto/Cipher" for Cipher
-import "../../../../../../../javax/crypto/SecretKey" for SecretKey
 import "../../../../../../../javax/crypto/SecretKeyFactory" for SecretKeyFactory
 import "../../../../../../../org/allbinary/TsUtil" for TsUtil
-import "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface" for CryptInterface
 import "../../../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../../../org/allbinary/string/CommonStrings" for CommonStrings

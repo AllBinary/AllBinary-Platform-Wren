@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./GameRunnable" for GameRunnable
 
 class GameCanvasRunnable is GameRunnable {
+  javaClassName { "org.allbinary.game.displayable.canvas.GameCanvasRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   gameTickDisplayInfoSingleton { _gameTickDisplayInfoSingleton }
@@ -28,21 +30,23 @@ class GameCanvasRunnable is GameRunnable {
   gameTickTimeDelayHelper { _gameTickTimeDelayHelper }
   gameTickTimeDelayHelper=(value) { _gameTickTimeDelayHelper = value }
 
-  initFields_GameCanvasRunnable() {
+  initZeroes_GameCanvasRunnable() {
     _logUtil = null
     _gameTickDisplayInfoSingleton = null
     _allBinaryGameCanvas = null
     _gameTickTimeDelayHelper = null
+  }
+  initFields_GameCanvasRunnable() {
         _logUtil = LogUtil.getInstance()
         _gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()
         
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
   }
     
-
     construct new(allBinaryGameCanvas) {
-    super()
-    initFields_GameCanvasRunnable()
+    initZeroes_GameCanvasRunnable()
+        super()
+        initFields_GameCanvasRunnable()
         _allBinaryGameCanvas = allBinaryGameCanvas
     }
     
@@ -54,7 +58,7 @@ class GameCanvasRunnable is GameRunnable {
             _allBinaryGameCanvas.processGame()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
         }
@@ -69,7 +73,5 @@ class GameCanvasRunnable is GameRunnable {
 import "../../../../../org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton" for GameTickDisplayInfoSingleton
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

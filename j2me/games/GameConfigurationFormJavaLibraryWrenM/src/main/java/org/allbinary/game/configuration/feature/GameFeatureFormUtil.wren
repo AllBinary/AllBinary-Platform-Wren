@@ -75,7 +75,7 @@ class GameFeatureFormUtil is JObject {
                 jfirst = false
                 if (!((index < size))) break
             var gameFeature = list.objectArray[index]
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             _logUtil.putF(JR.objectString(stringMaker.append(name).append(ADD_CHOICE).append(JR.objectString(gameFeature))), this, GET_CHOICE_GROUP)
             choiceGroup.append(JR.objectString(gameFeature), NullImage.NULL_IMAGE)
             if (features.isFeature(gameFeature)) {
@@ -104,7 +104,7 @@ class GameFeatureFormUtil is JObject {
                 jfirst = false
                 if (!((index < size))) break
             name = objectArray[index]
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             _logUtil.putF(JR.objectString(stringMaker.append(ADDING_CHOICE_GROUP).append(name)), this, ADD_CHOICE_GROUP)
             _meUtil.appendItem(form, this.getChoiceGroup(hashtable, name, option))
             }

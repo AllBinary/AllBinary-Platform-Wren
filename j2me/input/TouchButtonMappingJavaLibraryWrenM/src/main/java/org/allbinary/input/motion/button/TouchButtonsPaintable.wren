@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class TouchButtonsPaintable is Paintable {
+  javaClassName { "org.allbinary.input.motion.button.TouchButtonsPaintable" }
+
   foregroundBasicColor { _foregroundBasicColor }
   foregroundBasicColor=(value) { _foregroundBasicColor = value }
   foregroundColor { _foregroundColor }
@@ -28,23 +30,25 @@ class TouchButtonsPaintable is Paintable {
   touchButtonFactory { _touchButtonFactory }
   touchButtonFactory=(value) { _touchButtonFactory = value }
 
-  initFields_TouchButtonsPaintable() {
+  initZeroes_TouchButtonsPaintable() {
     _foregroundBasicColor = null
     _foregroundColor = 0
     _basicSetColorUtil = null
     _touchButtonFactory = null
+  }
+  initFields_TouchButtonsPaintable() {
         
         
         _basicSetColorUtil = BasicColorSetUtil.getInstance()
         _touchButtonFactory = TouchButtonFactory.getInstance()
   }
     
-
     construct new(basicColor) {
-    super()
-    initFields_TouchButtonsPaintable()
+    initZeroes_TouchButtonsPaintable()
+        super()
+        initFields_TouchButtonsPaintable()
         _foregroundBasicColor = basicColor
-        _foregroundColor = basicColor.intValue()
+        _foregroundColor = JR.intValue(basicColor)
     }
     
 
@@ -81,10 +85,6 @@ return index
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorSetUtil" for BasicColorSetUtil
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "./TouchButtonFactory" for TouchButtonFactory
-import "./TouchButton" for TouchButton
 

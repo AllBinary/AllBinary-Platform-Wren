@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class VectorRotationGenerator is JObject {
+  javaClassName { "org.allbinary.animation.VectorRotationGenerator" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,10 +38,12 @@ class VectorRotationGenerator is JObject {
   angleFactory { _angleFactory }
   angleFactory=(value) { _angleFactory = value }
 
-  initFields_VectorRotationGenerator() {
+  initZeroes_VectorRotationGenerator() {
     _logUtil = null
     _vectorAnimationUtil = null
     _angleFactory = null
+  }
+  initFields_VectorRotationGenerator() {
         _logUtil = LogUtil.getInstance()
         _vectorAnimationUtil = VectorAnimationUtil.getInstance()
         _angleFactory = AngleFactory.getInstance()
@@ -50,10 +54,10 @@ class VectorRotationGenerator is JObject {
         return VectorRotationGenerator.instance
     }
     
-
     construct new() {
-    super()
-    initFields_VectorRotationGenerator()
+    initZeroes_VectorRotationGenerator()
+        super()
+        initFields_VectorRotationGenerator()
     }
     
 
@@ -88,14 +92,15 @@ class VectorRotationGenerator is JObject {
                 index = JR.i32(index + angleIncrement)
             }
             var newPoints = _vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size())
-            return newPoints
+            return JR.methodReturn(newPoints)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -113,11 +118,8 @@ import "../../../org/allbinary/graphics/PointFactory" for PointFactory
 import "../../../org/allbinary/graphics/pipeline/BasicGraphicsPipeline" for BasicGraphicsPipeline
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../org/allbinary/math/Angle" for Angle
 import "../../../org/allbinary/math/AngleFactory" for AngleFactory
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
-import "../../../org/allbinary/vector/VectorInfo" for VectorInfo
 import "./VectorAnimationUtil" for VectorAnimationUtil
 

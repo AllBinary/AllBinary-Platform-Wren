@@ -19,6 +19,14 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception, Runt
 
 //BasicPlayer
 class PlayerComposite is JObject {
+  javaClassName { "org.allbinary.media.audio.PlayerComposite" }
+
+  static UNREALIZED { Player.UNREALIZED }
+  static REALIZED { Player.REALIZED }
+  static PREFETCHED { Player.PREFETCHED }
+  static STARTED { Player.STARTED }
+  static CLOSED { Player.CLOSED }
+  static TIME_UNKNOWN { Player.TIME_UNKNOWN }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -30,12 +38,14 @@ class PlayerComposite is JObject {
   gameTickTimeDelayHelper { _gameTickTimeDelayHelper }
   gameTickTimeDelayHelper=(value) { _gameTickTimeDelayHelper = value }
 
-  initFields_PlayerComposite() {
+  initZeroes_PlayerComposite() {
     _logUtil = null
     _commonStrings = null
     _player = null
     _timeElapsedHelper = null
     _gameTickTimeDelayHelper = null
+  }
+  initFields_PlayerComposite() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
@@ -43,10 +53,10 @@ class PlayerComposite is JObject {
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
   }
     
-
     construct new(player, repeatTime) {
-    super()
-    initFields_PlayerComposite()
+    initZeroes_PlayerComposite()
+        super()
+        initFields_PlayerComposite()
         _player = player
         _timeElapsedHelper.delay = repeatTime
     }
@@ -92,7 +102,7 @@ class PlayerComposite is JObject {
             _player.prefetch()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, "prefetch", e)
         }
     }
@@ -103,7 +113,7 @@ class PlayerComposite is JObject {
             _player.realize()
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             _logUtil.put(_commonStrings.EXCEPTION, this, "realize", e)
         }
     }
@@ -121,13 +131,14 @@ class PlayerComposite is JObject {
 
     setMediaTime(now) {
         var jerror2 = Fiber.new {
-            return _player.setMediaTime(now)
+            return JR.methodReturn(_player.setMediaTime(now))
         }.try()
-        if (jerror2 != null) {
-            var e = jerror2
+        if (jerror2 != null && !JR.isMethodReturn(jerror2)) {
+            var e = JR.caught(jerror2)
             _logUtil.put(_commonStrings.EXCEPTION, this, "setMediaTime", e)
             return -1
         }
+        if (JR.isMethodReturn(jerror2)) return jerror2.value
     }
     
 
@@ -138,7 +149,7 @@ class PlayerComposite is JObject {
             }
         }.try()
         if (jerror3 != null) {
-            var e = jerror3
+            var e = JR.caught(jerror3)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.START_METHOD_NAME, e)
         }
     }
@@ -149,7 +160,7 @@ class PlayerComposite is JObject {
             _player.stop()
         }.try()
         if (jerror4 != null) {
-            var e = jerror4
+            var e = JR.caught(jerror4)
             _logUtil.put(_commonStrings.EXCEPTION, this, "stop", e)
         }
     }
@@ -176,14 +187,9 @@ class PlayerComposite is JObject {
     }
 }
 
-import "../../../../javax/microedition/media/Control" for Control
-import "../../../../javax/microedition/media/Controllable" for Controllable
 import "../../../../javax/microedition/media/Player" for Player
-import "../../../../javax/microedition/media/PlayerListener" for PlayerListener
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
 import "../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "./Controllable2" for Controllable2
 

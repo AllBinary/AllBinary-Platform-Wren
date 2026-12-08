@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class LayerManagerEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.layer.event.LayerManagerEventHandler" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -37,10 +39,12 @@ class LayerManagerEventHandler is BasicEventHandler {
   DELETE { _DELETE }
   DELETE=(value) { _DELETE = value }
 
-  initFields_LayerManagerEventHandler() {
+  initZeroes_LayerManagerEventHandler() {
     _list = null
     _CREATE = null
     _DELETE = null
+  }
+  initFields_LayerManagerEventHandler() {
         _list = BasicArrayListD.new()
         _CREATE = "Create"
         _DELETE = "Delete"
@@ -51,10 +55,10 @@ class LayerManagerEventHandler is BasicEventHandler {
         return LayerManagerEventHandler.instance
     }
     
-
     construct new() {
-    super()
-    initFields_LayerManagerEventHandler()
+    initZeroes_LayerManagerEventHandler()
+        super()
+        initFields_LayerManagerEventHandler()
     }
     
 
@@ -92,7 +96,7 @@ return index
                 layerManagerEventListener.onCreateLayerManagerEvent(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -116,7 +120,7 @@ return index
                 layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -132,7 +136,7 @@ return index
                 layerManagerEventListenerInterface.onDeleteLayerManagerEvent(eventObject)
             }.try()
             if (jerror2 != null) {
-                var e = jerror2
+                var e = JR.caught(jerror2)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             listenerIndex = JR.i32(listenerIndex + 1)
@@ -146,12 +150,6 @@ return index
     }
 }
 
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./LayerManagerEventListener" for LayerManagerEventListener
-import "./LayerManagerEvent" for LayerManagerEvent
-import "./LayerManagerEventListenerInterface" for LayerManagerEventListenerInterface
 

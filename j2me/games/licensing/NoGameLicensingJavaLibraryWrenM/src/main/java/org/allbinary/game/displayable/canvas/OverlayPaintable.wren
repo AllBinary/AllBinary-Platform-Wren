@@ -19,18 +19,22 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 
 class OverlayPaintable is InitUpdatePaintable {
+  javaClassName { "org.allbinary.game.displayable.canvas.OverlayPaintable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_OverlayPaintable() {
+  initZeroes_OverlayPaintable() {
     _logUtil = null
+  }
+  initFields_OverlayPaintable() {
         _logUtil = LogUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_OverlayPaintable()
+    initZeroes_OverlayPaintable()
+        super()
+        initFields_OverlayPaintable()
     }
     
 
@@ -38,7 +42,7 @@ class OverlayPaintable is InitUpdatePaintable {
         var jerror0 = Fiber.new {
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.UPDATE, e)
         }
@@ -49,7 +53,6 @@ class OverlayPaintable is InitUpdatePaintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class SmallBasicColorCacheFactory is JObject {
+  javaClassName { "org.allbinary.graphics.color.SmallBasicColorCacheFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -38,11 +40,13 @@ class SmallBasicColorCacheFactory is JObject {
   colorIndex { _colorIndex }
   colorIndex=(value) { _colorIndex = value }
 
-  initFields_SmallBasicColorCacheFactory() {
+  initZeroes_SmallBasicColorCacheFactory() {
     _SIZE = 0
     _INDEX_TO_COLOR = null
     _BASIC_COLOR_ARRAY = null
     _colorIndex = 0
+  }
+  initFields_SmallBasicColorCacheFactory() {
         _SIZE = 255
         _INDEX_TO_COLOR = List.filled(_SIZE, 0)
         _BASIC_COLOR_ARRAY = List.filled(_SIZE, null)
@@ -54,16 +58,16 @@ class SmallBasicColorCacheFactory is JObject {
         return SmallBasicColorCacheFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_SmallBasicColorCacheFactory()
+    initZeroes_SmallBasicColorCacheFactory()
+        super()
+        initFields_SmallBasicColorCacheFactory()
     }
     
 
     add(basicDefaultColor) {
         _BASIC_COLOR_ARRAY[_colorIndex] = basicDefaultColor
-        _INDEX_TO_COLOR[_colorIndex] = basicDefaultColor.intValue()
+        _INDEX_TO_COLOR[_colorIndex] = JR.intValue(basicDefaultColor)
         _colorIndex = JR.i32(_colorIndex + 1)
     }
     
@@ -92,6 +96,5 @@ class SmallBasicColorCacheFactory is JObject {
 }
 
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
-import "./BasicColor" for BasicColor
 import "./BasicColorFactory" for BasicColorFactory
 

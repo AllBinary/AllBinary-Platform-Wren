@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CreateGameRunnable is JObject {
+  javaClassName { "org.allbinary.game.midlet.CreateGameRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -29,12 +31,14 @@ class CreateGameRunnable is JObject {
   startGameMidletEvent { _startGameMidletEvent }
   startGameMidletEvent=(value) { _startGameMidletEvent = value }
 
-  initFields_CreateGameRunnable() {
+  initZeroes_CreateGameRunnable() {
     _logUtil = null
     _commonStrings = null
     _demoGameMidlet = null
     _hashtable = null
     _startGameMidletEvent = null
+  }
+  initFields_CreateGameRunnable() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
@@ -42,10 +46,10 @@ class CreateGameRunnable is JObject {
         
   }
     
-
     construct new(demoGameMidlet, hashtable) {
-    super()
-    initFields_CreateGameRunnable()
+    initZeroes_CreateGameRunnable()
+        super()
+        initFields_CreateGameRunnable()
         _demoGameMidlet = demoGameMidlet
         _hashtable = hashtable
         _startGameMidletEvent = DemoGameMidletEvent.new(this, DemoGameMidletStateFactory.getInstance().START_GAME)
@@ -65,20 +69,16 @@ class CreateGameRunnable is JObject {
             _logUtil.putF(_commonStrings.END_RUNNABLE, this, _commonStrings.RUN)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.RUN, e)
         }
     }
 }
 
-import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvas" for ProgressCanvas
 import "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" for ProgressCanvasFactory
 import "../../../../org/allbinary/graphics/displayable/command/MyCommandsFactory" for MyCommandsFactory
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../java/lang/Runnable" for Runnable
-import "./DemoGameMidlet" for DemoGameMidlet
 import "./DemoGameMidletEvent" for DemoGameMidletEvent
 import "./DemoGameMidletStateFactory" for DemoGameMidletStateFactory
 import "./DemoGameMidletEventHandler" for DemoGameMidletEventHandler

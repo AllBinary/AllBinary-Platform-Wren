@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../org/allbinary/android/input/motion/AnalogLocationInputProcessor" for AnalogLocationInputProcessor
 
 class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
+  javaClassName { "org.allbinary.input.DirectionalAnalogLocationInputProcessor" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   inputProcessorArray { _inputProcessorArray }
@@ -38,7 +40,7 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
   rightTriggerGameKeyEvent { _rightTriggerGameKeyEvent }
   rightTriggerGameKeyEvent=(value) { _rightTriggerGameKeyEvent = value }
 
-  initFields_DirectionalAnalogLocationInputProcessor() {
+  initZeroes_DirectionalAnalogLocationInputProcessor() {
     _logUtil = null
     _inputProcessorArray = null
     _gameKeyFactory = null
@@ -48,6 +50,8 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
     _downGameKeyEvent = null
     _leftTriggerGameKeyEvent = null
     _rightTriggerGameKeyEvent = null
+  }
+  initFields_DirectionalAnalogLocationInputProcessor() {
         _logUtil = LogUtil.getInstance()
         
         _gameKeyFactory = GameKeyFactory.getInstance()
@@ -59,10 +63,10 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
         _rightTriggerGameKeyEvent = GameKeyEvent.NONE
   }
     
-
     construct new(inputProcessorArray) {
-    super()
-    initFields_DirectionalAnalogLocationInputProcessor()
+    initZeroes_DirectionalAnalogLocationInputProcessor()
+        super()
+        initFields_DirectionalAnalogLocationInputProcessor()
         _inputProcessorArray = inputProcessorArray
         var jerror0 = Fiber.new {
             _leftGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(this, _gameKeyFactory.LEFT)
@@ -73,7 +77,7 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
             _rightTriggerGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(this, _gameKeyFactory.KEY_NUM5)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
         }
@@ -106,7 +110,7 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put("Unable to process analog input", this, commonStrings.PROCESS, e)
         }
@@ -118,14 +122,9 @@ class DirectionalAnalogLocationInputProcessor is AnalogLocationInputProcessor {
     }
 }
 
-import "../../../org/allbinary/game/input/GameInputProcessor" for GameInputProcessor
-import "../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
-import "../../../org/allbinary/game/input/analog/AnalogLocationInput" for AnalogLocationInput
 import "../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
-import "../../../org/allbinary/graphics/CustomGPoint" for CustomGPoint
-import "../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
 

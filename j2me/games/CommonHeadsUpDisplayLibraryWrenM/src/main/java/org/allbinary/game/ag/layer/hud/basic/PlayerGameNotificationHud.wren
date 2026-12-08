@@ -126,7 +126,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
     
 
     add(string, seconds, basicColor, permanent) {
-        if (permanent.booleanValue()) {
+        if (JR.booleanValue(permanent)) {
             if ((_lastString != string)) {
                 _lastString = string
                 this.logUtil.putF(JR.objectString(StringMaker.new().append(_PERMANENT_GAME_NOTIFICATION).append(string)), this, this.commonStrings.ADD)
@@ -169,7 +169,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
         _point.setX(this.getX())
         _point.setY(this.getY())
         var time = _gameNotification.timeList.removeAt(0)
-        var iTime = JR.i32(time.intValue() * 1000)
+        var iTime = JR.i32(JR.intValue(time) * 1000)
         if ((iTime == 0)) {
             iTime = 500
         }
@@ -191,7 +191,7 @@ class PlayerGameNotificationHud is GameNotificationHud {
         _point.setX(this.getX())
         _point.setY(this.getY())
         var time = _permanentGameNotification.timeList.objectArray[index]
-        _timeDelayHelper.delay = JR.i32(time.intValue() * 1000)
+        _timeDelayHelper.delay = JR.i32(JR.intValue(time) * 1000)
         this.setBasicColorP(_permanentGameNotification.colorList.objectArray[index])
         _circularIndexUtil.next()
     }

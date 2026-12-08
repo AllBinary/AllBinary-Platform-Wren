@@ -19,17 +19,21 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./RotationAnimation" for RotationAnimation
 
 class VectorBaseRotationAnimation is RotationAnimation {
+  javaClassName { "org.allbinary.animation.VectorBaseRotationAnimation" }
+
   currentPoints { _currentPoints }
   currentPoints=(value) { _currentPoints = value }
 
-  initFields_VectorBaseRotationAnimation() {
+  initZeroes_VectorBaseRotationAnimation() {
     _currentPoints = null
+  }
+  initFields_VectorBaseRotationAnimation() {
         _currentPoints = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
   }
     
-
     construct new(angleInfo, currentPoints, basicColor, animationBehavior) {
-        super(angleInfo, CircularIndexUtil.createInstance((360 / angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
+    initZeroes_VectorBaseRotationAnimation()
+        super(angleInfo, CircularIndexUtil.createInstance(JR.idiv(360, JR.i32(angleInfo.getAngleIncrementInfo().getAngleIncrement()))), animationBehavior)
         initFields_VectorBaseRotationAnimation()
         this.setPoints(currentPoints)
         this.setBasicColorP(basicColor)
@@ -101,7 +105,7 @@ return index
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "paintVectors", e)
         }
     }
@@ -128,12 +132,7 @@ return index
     }
 }
 
-import "../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../org/allbinary/logic/math/PrimitiveIntUtil" for PrimitiveIntUtil
-import "../../../org/allbinary/math/AngleInfo" for AngleInfo
 import "../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
-import "./VectorAnimationInterface" for VectorAnimationInterface
-import "./AnimationBehavior" for AnimationBehavior
 

@@ -94,7 +94,7 @@ class HighScoreNamePersistanceSingleton is JObject {
                 jfirst = false
                 if (!((index < size))) break
             var integer = _nameBasicArrayList.objectArray[index]
-            this.delete(abeClientInformation, gameInfo, integer.intValue())
+            this.delete(abeClientInformation, gameInfo, JR.intValue(integer))
             }
         }
         this.clear()

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./GameRunnable" for GameRunnable
 
 class DemoGameRunnable is GameRunnable {
+  javaClassName { "org.allbinary.game.displayable.canvas.DemoGameRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   demoCanvas { _demoCanvas }
@@ -26,19 +28,21 @@ class DemoGameRunnable is GameRunnable {
   gameTickTimeDelayHelper { _gameTickTimeDelayHelper }
   gameTickTimeDelayHelper=(value) { _gameTickTimeDelayHelper = value }
 
-  initFields_DemoGameRunnable() {
+  initZeroes_DemoGameRunnable() {
     _logUtil = null
     _demoCanvas = null
     _gameTickTimeDelayHelper = null
+  }
+  initFields_DemoGameRunnable() {
         _logUtil = LogUtil.getInstance()
         
         _gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
   }
     
-
     construct new(demoCanvas) {
-    super()
-    initFields_DemoGameRunnable()
+    initZeroes_DemoGameRunnable()
+        super()
+        initFields_DemoGameRunnable()
         _demoCanvas = demoCanvas
     }
     
@@ -49,7 +53,7 @@ class DemoGameRunnable is GameRunnable {
             _demoCanvas.processGame()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
         }
@@ -63,7 +67,5 @@ class DemoGameRunnable is GameRunnable {
 
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../org/allbinary/time/GameTickTimeDelayHelper" for GameTickTimeDelayHelper
 import "../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory" for GameTickTimeDelayHelperFactory
-import "./DemoCanvas" for DemoCanvas
 

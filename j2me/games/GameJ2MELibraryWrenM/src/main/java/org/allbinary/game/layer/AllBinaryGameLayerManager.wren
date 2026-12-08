@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "../../../../org/allbinary/layer/AllBinaryLayerManager" for AllBinaryLayerManager
 
 class AllBinaryGameLayerManager is AllBinaryLayerManager {
+  javaClassName { "org.allbinary.game.layer.AllBinaryGameLayerManager" }
+
     static NULL_ALLBINARY_LAYER_MANAGER {
     if (__NULL_ALLBINARY_LAYER_MANAGER_set == null) {
       __NULL_ALLBINARY_LAYER_MANAGER_set = true
@@ -50,11 +52,13 @@ class AllBinaryGameLayerManager is AllBinaryLayerManager {
   playerGameInputCompositeInterface { _playerGameInputCompositeInterface }
   playerGameInputCompositeInterface=(value) { _playerGameInputCompositeInterface = value }
 
-  initFields_AllBinaryGameLayerManager() {
+  initZeroes_AllBinaryGameLayerManager() {
     _backgroundBasicColor = null
     _foregroundBasicColor = null
     _gameInfo = null
     _playerGameInputCompositeInterface = null
+  }
+  initFields_AllBinaryGameLayerManager() {
         
         
         
@@ -69,15 +73,15 @@ class AllBinaryGameLayerManager is AllBinaryLayerManager {
         return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
     }
     
-
     construct new(backgroundBasicColor, foregroundBasicColor, gameInfo) {
-    super()
-    initFields_AllBinaryGameLayerManager()
+    initZeroes_AllBinaryGameLayerManager()
+        super()
+        initFields_AllBinaryGameLayerManager()
         _backgroundBasicColor = backgroundBasicColor
         _foregroundBasicColor = foregroundBasicColor
         var itemColorFactory = ItemColorFactory.getInstance()
-        itemColorFactory.INVERT_PAINT = _backgroundBasicColor.intValue()
-        itemColorFactory.PAINT = _foregroundBasicColor.intValue()
+        itemColorFactory.INVERT_PAINT = JR.intValue(_backgroundBasicColor)
+        itemColorFactory.PAINT = JR.intValue(_foregroundBasicColor)
         _gameInfo = gameInfo
     }
     
@@ -98,7 +102,7 @@ class AllBinaryGameLayerManager is AllBinaryLayerManager {
 
     setBackgroundBasicColor(backgroundBasicColor) {
         _backgroundBasicColor = backgroundBasicColor
-        ItemColorFactory.getInstance().INVERT_PAINT = _backgroundBasicColor.intValue()
+        ItemColorFactory.getInstance().INVERT_PAINT = JR.intValue(_backgroundBasicColor)
     }
     
 
@@ -109,7 +113,7 @@ class AllBinaryGameLayerManager is AllBinaryLayerManager {
 
     setForegroundBasicColor(foregroundBasicColor) {
         _foregroundBasicColor = foregroundBasicColor
-        ItemColorFactory.getInstance().PAINT = _foregroundBasicColor.intValue()
+        ItemColorFactory.getInstance().PAINT = JR.intValue(_foregroundBasicColor)
     }
     
 
@@ -154,13 +158,8 @@ class AllBinaryGameLayerManager is AllBinaryLayerManager {
 
 import "../../../../org/allbinary/game/GameInfo" for GameInfo
 import "../../../../org/allbinary/game/input/NullPlayerGameInputComposite" for NullPlayerGameInputComposite
-import "../../../../org/allbinary/game/input/PlayerGameInputCompositeInterface" for PlayerGameInputCompositeInterface
 import "../../../../org/allbinary/graphics/ItemColorFactory" for ItemColorFactory
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../org/allbinary/layer/LayerProcessor" for LayerProcessor
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "../../../../java/lang/Integer" for Integer
 

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class ArtificialIntelligenceInterfaceFactoryInterfaceFactory is JObject {
+  javaClassName { "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -32,12 +34,15 @@ class ArtificialIntelligenceInterfaceFactoryInterfaceFactory is JObject {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_ArtificialIntelligenceInterfaceFactoryIn54aceFactory() {
+  initZeroes_ArtificialIntelligenceInterfaceFactoryIn54aceFactory() {
     _list = null
+  }
+  initFields_ArtificialIntelligenceInterfaceFactoryIn54aceFactory() {
         _list = BasicArrayListUtil.getInstance().getImmutableInstance()
   }
 
   construct new() {
+    initZeroes_ArtificialIntelligenceInterfaceFactoryIn54aceFactory()
     super()
     initFields_ArtificialIntelligenceInterfaceFactoryIn54aceFactory()
   }
@@ -55,7 +60,7 @@ class ArtificialIntelligenceInterfaceFactoryInterfaceFactory is JObject {
 
     getInstanceFromCollection(hashtable) {
         var typeInteger = hashtable.get(BasicAI.ID)
-        var type = typeInteger.intValue()
+        var type = JR.intValue(typeInteger)
         var artificialIntelligenceInterfaceFactoryInterface = _list.objectArray[JR.i32(type - 1)]
         return artificialIntelligenceInterfaceFactoryInterface
     }
@@ -66,11 +71,7 @@ class ArtificialIntelligenceInterfaceFactoryInterfaceFactory is JObject {
     }
 }
 
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../org/allbinary/util/BasicArrayListUtil" for BasicArrayListUtil
-import "../../../../java/lang/Integer" for Integer
 import "./BasicAI" for BasicAI
-import "./ArtificialIntelligenceInterfaceFactoryInterface" for ArtificialIntelligenceInterfaceFactoryInterface
 

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ImageModifierUtil is JObject {
+  javaClassName { "org.allbinary.media.image.ImageModifierUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,16 +38,19 @@ class ImageModifierUtil is JObject {
   features { _features }
   features=(value) { _features = value }
 
-  initFields_ImageModifierUtil() {
+  initZeroes_ImageModifierUtil() {
     _logUtil = null
     _imageCopyUtil = null
     _features = null
+  }
+  initFields_ImageModifierUtil() {
         _logUtil = LogUtil.getInstance()
         _imageCopyUtil = ImageCopyUtil.getInstance()
         _features = Features.getInstance()
   }
 
   construct new() {
+    initZeroes_ImageModifierUtil()
     super()
     initFields_ImageModifierUtil()
   }
@@ -98,10 +103,10 @@ class ImageModifierUtil is JObject {
                         }
                         jfirst = false
                         if (!((index2 < height))) break
-                    index3 = (((index2 * imageData.bytesPerLine)) + (JR.i32(index * 4)))
-                    rx = JR.shl(((imageData.data[index3] & 0xFF)), 16)
-                    gx = JR.shl(((imageData.data[JR.i32(index3 + 1)] & 0xFF)), 8)
-                    bx = ((imageData.data[JR.i32(index3 + 2)] & 0xFF))
+                    index3 = JR.i32((JR.i32(index2 * imageData.bytesPerLine)) + (JR.i32(index * 4)))
+                    rx = JR.shl((JR.and(imageData.data[index3], 0xFF)), 16)
+                    gx = JR.shl((JR.and(imageData.data[JR.i32(index3 + 1)], 0xFF)), 8)
+                    bx = (JR.and(imageData.data[JR.i32(index3 + 2)], 0xFF))
                     if ((((rx != 0) || (gx != 0)) || (bx != 0))) {
                         imageData.data[index3] = JR.i8(r)
                         imageData.data[JR.i32(index3 + 1)] = JR.i8(g)
@@ -153,9 +158,9 @@ class ImageModifierUtil is JObject {
                     }
                     jfirst = false
                     if (!((index < size))) break
-                rx = JR.shl(((imageData.data[index] & 0xFF)), 16)
-                gx = JR.shl(((imageData.data[JR.i32(index + 1)] & 0xFF)), 8)
-                bx = ((imageData.data[JR.i32(index + 2)] & 0xFF))
+                rx = JR.shl((JR.and(imageData.data[index], 0xFF)), 16)
+                gx = JR.shl((JR.and(imageData.data[JR.i32(index + 1)], 0xFF)), 8)
+                bx = (JR.and(imageData.data[JR.i32(index + 2)], 0xFF))
                 rx = JR.i32(JR.d2i((rx * r)))
                 gx = JR.i32(JR.d2i((gx * g)))
                 bx = JR.i32(JR.d2i((bx * b)))
@@ -214,14 +219,15 @@ class ImageModifierUtil is JObject {
                 newImageArray[index] = image
                 }
             }
-            return newImageArray
+            return JR.methodReturn(newImageArray)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -233,18 +239,13 @@ class ImageModifierUtil is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Image" for Image
 import "../../../../org/allbinary/game/configuration/feature/Features" for Features
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
 import "../../../../org/allbinary/image/opengles/ModifierOpenGLESImageProcessor" for ModifierOpenGLESImageProcessor
 import "../../../../org/allbinary/image/opengles/OpenGLESImage" for OpenGLESImage
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
-import "../../../../org/eclipse/swt/graphics/ImageData" for ImageData
-import "../../../../org/microemu/device/swt/SwtImmutableImage" for SwtImmutableImage
-import "../../../../org/microemu/device/swt/SwtMutableImage" for SwtMutableImage
 import "./ImageCopyUtil" for ImageCopyUtil
 import "./SwtOpenGLESImageBridge" for SwtOpenGLESImageBridge
 

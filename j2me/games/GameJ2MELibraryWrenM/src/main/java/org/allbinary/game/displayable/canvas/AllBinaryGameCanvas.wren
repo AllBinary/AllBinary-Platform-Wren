@@ -1157,7 +1157,7 @@ class AllBinaryGameCanvas is RunnableCanvas {
         var hashtable = this.getLoadStateHashtable()
         if (((hashtable != null) && (hashtable.size() > 0))) {
             var levelAsString = hashtable.get(GameInfo.LEVEL_NAME)
-            var level = JR.str(levelAsString).intValue()
+            var level = JR.intValue(JR.str(levelAsString))
             var gameInfo = _gameLayerManager.getGameInfo()
             gameInfo.setCurrentLevel(level)
         }

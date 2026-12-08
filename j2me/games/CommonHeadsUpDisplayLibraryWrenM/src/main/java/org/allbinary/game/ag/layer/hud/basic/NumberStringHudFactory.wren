@@ -18,6 +18,8 @@
 import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class NumberStringHudFactory is JObject {
+  javaClassName { "org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class NumberStringHudFactory is JObject {
   NULL_NUMBER_STRING_HUD { _NULL_NUMBER_STRING_HUD }
   NULL_NUMBER_STRING_HUD=(value) { _NULL_NUMBER_STRING_HUD = value }
 
-  initFields_NumberStringHudFactory() {
+  initZeroes_NumberStringHudFactory() {
     _NULL_NUMBER_STRING_HUD = null
+  }
+  initFields_NumberStringHudFactory() {
         _NULL_NUMBER_STRING_HUD = this.createHud()
   }
 
   construct new() {
+    initZeroes_NumberStringHudFactory()
     super()
     initFields_NumberStringHudFactory()
   }
@@ -53,15 +58,16 @@ class NumberStringHudFactory is JObject {
 
     createHud() {
         var jerror0 = Fiber.new {
-            return NumberStringHud.new(StringUtil.getInstance().EMPTY_STRING, 9, BasicHudFactory.getInstance().ABSOLUTE, 1, 0, BasicColorFactory.getInstance().NULL_COLOR)
+            return JR.methodReturn(NumberStringHud.new(StringUtil.getInstance().EMPTY_STRING, 9, BasicHudFactory.getInstance().ABSOLUTE, 1, 0, BasicColorFactory.getInstance().NULL_COLOR))
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var logUtil = LogUtil.getInstance()
             var commonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
             Fiber.abort(JR.exception("RuntimeException", ""))
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 

@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class HighScoresPaintable is Paintable {
+  javaClassName { "org.allbinary.game.score.HighScoresPaintable" }
+
   displayInfoSingleton { _displayInfoSingleton }
   displayInfoSingleton=(value) { _displayInfoSingleton = value }
   myFontProcessor { _myFontProcessor }
@@ -32,25 +34,27 @@ class HighScoresPaintable is Paintable {
   charHeight { _charHeight }
   charHeight=(value) { _charHeight = value }
 
-  initFields_HighScoresPaintable() {
+  initZeroes_HighScoresPaintable() {
     _displayInfoSingleton = null
     _myFontProcessor = null
     _basicColor = null
     _highScores = null
     _anchor = 0
     _charHeight = 0
+  }
+  initFields_HighScoresPaintable() {
         _displayInfoSingleton = DisplayInfoSingleton.getInstance()
         _myFontProcessor = UpdateMyFontProcessor.new(this)
         _basicColor = BasicColorFactory.getInstance().WHITE
         _highScores = NullHighScoresSingletonFactory.getInstance()
         _anchor = Anchor.TOP_LEFT
-        _charHeight = 0
+        
   }
     
-
     construct new() {
-    super()
-    initFields_HighScoresPaintable()
+    initZeroes_HighScoresPaintable()
+        super()
+        initFields_HighScoresPaintable()
     }
     
 
@@ -71,7 +75,7 @@ class HighScoresPaintable is Paintable {
         _myFontProcessor.process(graphics)
         var width = _displayInfoSingleton.getLastWidth()
         var height = _displayInfoSingleton.getLastHeight()
-        graphics.setColor(this.getBasicColorP().intValue())
+        graphics.setColor(JR.intValue(this.getBasicColorP()))
         var heading = _highScores.getHeading()
         var topScoresWidth = (JR.shr(graphics.getFont().stringWidth(heading), 1))
         var charHeight = _charHeight
@@ -120,20 +124,10 @@ class HighScoresPaintable is Paintable {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../org/allbinary/graphics/color/ColorChangeEvent" for ColorChangeEvent
-import "../../../../org/allbinary/graphics/color/ColorChangeListener" for ColorChangeListener
 import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "./NullHighScoresSingletonFactory" for NullHighScoresSingletonFactory
-import "./HighScores" for HighScores
-import "./HighScore" for HighScore
 

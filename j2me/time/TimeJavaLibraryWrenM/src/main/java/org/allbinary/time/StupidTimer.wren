@@ -37,7 +37,7 @@ class StupidTimer is JObject {
 
     visitBool(visitorInterface) {
         var result = visitorInterface.visit(_nullUtil.NULL_OBJECT)
-        var result2 = result.booleanValue()
+        var result2 = JR.booleanValue(result)
         return result2
     }
     

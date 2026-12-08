@@ -83,7 +83,7 @@ class BufferedWriterUtil is JObject {
                 var stringBuilder = StringMaker.new()
                 _logUtil.putF(JR.objectString(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name)), this, _commonStrings.CREATE)
                 var result = abFileDirectory.mkdirs()
-                stringBuilder.delete(0, stringBuilder.length())
+                stringBuilder.delete(0, JR.length(stringBuilder))
                 _logUtil.putF(JR.objectString(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result)), this, _commonStrings.CREATE)
             }
         }
@@ -103,7 +103,7 @@ class BufferedWriterUtil is JObject {
                 var stringBuilder = StringMaker.new()
                 _logUtil.putF(JR.objectString(stringBuilder.append(_commonStrings.CREATE).append(_commonLabels.COLON_SEP).append(name)), this, _commonStrings.CREATE)
                 var result = abFileDirectory.mkdirs()
-                stringBuilder.delete(0, stringBuilder.length())
+                stringBuilder.delete(0, JR.length(stringBuilder))
                 _logUtil.putF(JR.objectString(stringBuilder.append(_commonLabels.RESULT_).appendboolean(result)), this, _commonStrings.CREATE)
             }
         }

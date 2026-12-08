@@ -18,6 +18,8 @@
 import "../../../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class KeySpecFactory is JObject {
+  javaClassName { "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -36,10 +38,12 @@ class KeySpecFactory is JObject {
   BLOWFISH { _BLOWFISH }
   BLOWFISH=(value) { _BLOWFISH = value }
 
-  initFields_KeySpecFactory() {
+  initZeroes_KeySpecFactory() {
     _DES = null
     _DESEDE = null
     _BLOWFISH = null
+  }
+  initFields_KeySpecFactory() {
         _DES = "DES"
         _DESEDE = "DESede"
         _BLOWFISH = "Blowfish"
@@ -50,10 +54,10 @@ class KeySpecFactory is JObject {
         return KeySpecFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_KeySpecFactory()
+    initZeroes_KeySpecFactory()
+        super()
+        initFields_KeySpecFactory()
     }
     
 
@@ -61,23 +65,23 @@ class KeySpecFactory is JObject {
         var jerror0 = Fiber.new {
             var tsUtil = TsUtil.getInstance()
             if ((tsUtil.compareTo(algorithm, _DES) == 0)) {
-                return DESKeySpec.new(keyData)
+                return JR.methodReturn(DESKeySpec.new(keyData))
             } else if ((tsUtil.compareTo(algorithm, _DESEDE) == 0)) {
-                return DESedeKeySpec.new(keyData)
+                return JR.methodReturn(DESedeKeySpec.new(keyData))
             } else {
                 Fiber.abort(JR.exception("RuntimeException", ""))
             }
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             Fiber.abort(JR.exception("RuntimeException", ""))
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
-import "../../../../../../../java/security/spec/KeySpec" for KeySpec
 import "../../../../../../../javax/crypto/spec/DESKeySpec" for DESKeySpec
 import "../../../../../../../javax/crypto/spec/DESedeKeySpec" for DESedeKeySpec
 import "../../../../../../../org/allbinary/TsUtil" for TsUtil

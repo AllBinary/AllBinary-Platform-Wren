@@ -19,20 +19,24 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./CommandFormInputProcessor" for CommandFormInputProcessor
 
 class ImmediateCommandFormInputProcessor is CommandFormInputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.ImmediateCommandFormInputProcessor" }
+
   timeHelper { _timeHelper }
   timeHelper=(value) { _timeHelper = value }
   gameCommandCanvas { _gameCommandCanvas }
   gameCommandCanvas=(value) { _gameCommandCanvas = value }
 
-  initFields_ImmediateCommandFormInputProcessor() {
+  initZeroes_ImmediateCommandFormInputProcessor() {
     _timeHelper = null
     _gameCommandCanvas = null
+  }
+  initFields_ImmediateCommandFormInputProcessor() {
         _timeHelper = TimeDelayHelper.new(25)
         
   }
     
-
     construct new(gameKeyEventList, playerInputId, gameCommandCanvas, form) {
+    initZeroes_ImmediateCommandFormInputProcessor()
         super(gameKeyEventList, playerInputId, gameCommandCanvas, form)
         initFields_ImmediateCommandFormInputProcessor()
         _gameCommandCanvas = gameCommandCanvas
@@ -48,7 +52,7 @@ class ImmediateCommandFormInputProcessor is CommandFormInputProcessor {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_PRESS_GAME_KEY, e)
         }
     }
@@ -63,7 +67,7 @@ class ImmediateCommandFormInputProcessor is CommandFormInputProcessor {
             }
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_DOWN_GAME_KEY, e)
         }
     }
@@ -78,7 +82,7 @@ class ImmediateCommandFormInputProcessor is CommandFormInputProcessor {
             }
         }.try()
         if (jerror2 != null) {
-            var e = jerror2
+            var e = JR.caught(jerror2)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_UP_GAME_KEY, e)
         }
     }
@@ -93,16 +97,11 @@ class ImmediateCommandFormInputProcessor is CommandFormInputProcessor {
             }
         }.try()
         if (jerror3 != null) {
-            var e = jerror3
+            var e = JR.caught(jerror3)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "onMotionGestureEvent", e)
         }
     }
 }
 
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
-import "../../../../../org/allbinary/graphics/form/ScrollSelectionForm" for ScrollSelectionForm
-import "../../../../../org/allbinary/input/motion/gesture/observer/MotionGestureEvent" for MotionGestureEvent
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "./GameCommandCanvas" for GameCommandCanvas
 

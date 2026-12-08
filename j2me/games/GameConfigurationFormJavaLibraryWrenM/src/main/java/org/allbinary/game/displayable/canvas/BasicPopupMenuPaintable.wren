@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class BasicPopupMenuPaintable is Paintable {
+  javaClassName { "org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable" }
+
     static NAME { "MENU" }
   basicSetColorUtil { _basicSetColorUtil }
   basicSetColorUtil=(value) { _basicSetColorUtil = value }
@@ -41,7 +43,7 @@ class BasicPopupMenuPaintable is Paintable {
   animationInterface { _animationInterface }
   animationInterface=(value) { _animationInterface = value }
 
-  initFields_BasicPopupMenuPaintable() {
+  initZeroes_BasicPopupMenuPaintable() {
     _basicSetColorUtil = null
     _drawStringUtil = null
     _label = null
@@ -52,22 +54,24 @@ class BasicPopupMenuPaintable is Paintable {
     _heightOffset = 0
     _offset = 0
     _animationInterface = null
+  }
+  initFields_BasicPopupMenuPaintable() {
         _basicSetColorUtil = BasicColorSetUtil.getInstance()
         _drawStringUtil = DrawVerticalStringUtil.getInstance()
         
         
         _myFontProcessor = UpdateMyFontProcessor.new(this)
         
-        _BORDER = 0
-        _heightOffset = 0
-        _offset = 0
-        _animationInterface = null
+        
+        
+        
+        
   }
     
-
     construct new(rectangle, backgroundBasicColor, foregroundBasicColor) {
-    super()
-    initFields_BasicPopupMenuPaintable()
+    initZeroes_BasicPopupMenuPaintable()
+        super()
+        initFields_BasicPopupMenuPaintable()
         _foregroundBasicColor = foregroundBasicColor
         _label = BasicPopupMenuPaintable.NAME
         _rectangle = rectangle
@@ -87,20 +91,20 @@ class BasicPopupMenuPaintable is Paintable {
         _drawStringUtil.updateMeasurement(graphics, _label)
         var BORDER = 0
         if ((J2MEUtil.isHTML() || isOpenGL)) {
-            BORDER = (MyFontProcessor.defaultCharWidth(font) / 2)
+            BORDER = JR.idiv(MyFontProcessor.defaultCharWidth(font), 2)
         } else if (((AndroidUtil.isAndroid() || J2MEUtil.isJ2SE()) || SWTUtil.isSWT)) {
             BORDER = MyFontProcessor.defaultCharWidth(font)
         } else {
-            BORDER = (MyFontProcessor.defaultCharWidth(font) * 2)
+            BORDER = JR.i32(MyFontProcessor.defaultCharWidth(font) * 2)
         }
         _BORDER = BORDER
-        _heightOffset = (_rectangle.getHeight() - ((font.getHeight() * BasicPopupMenuPaintable.NAME.length())))
+        _heightOffset = JR.i32(_rectangle.getHeight() - (JR.i32(font.getHeight() * JR.length(BasicPopupMenuPaintable.NAME))))
         if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
-            _heightOffset = JR.i32(_heightOffset - (font.getHeight() + 2))
+            _heightOffset = JR.i32(_heightOffset - JR.i32(font.getHeight() + 2))
             if (AndroidUtil.isAndroid()) {
                 _heightOffset = font.getHeight()
             } else {
-                _heightOffset = JR.i32(_heightOffset - (font.getHeight() + 2))
+                _heightOffset = JR.i32(_heightOffset - JR.i32(font.getHeight() + 2))
             }
         }
         _offset = JR.i32((JR.shr(_heightOffset, 1)) + ((SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0)))
@@ -135,23 +139,16 @@ class BasicPopupMenuPaintable is Paintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/AndroidUtil" for AndroidUtil
 import "../../../../../org/allbinary/J2MEUtil" for J2MEUtil
-import "../../../../../org/allbinary/animation/Animation" for Animation
 import "../../../../../org/allbinary/animation/NullAnimationFactory" for NullAnimationFactory
 import "../../../../../org/allbinary/animation/vector/RectangleFilledAnimation" for RectangleFilledAnimation
 import "../../../../../org/allbinary/game/configuration/feature/Features" for Features
 import "../../../../../org/allbinary/game/layer/SWTUtil" for SWTUtil
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/color/BasicColorSetUtil" for BasicColorSetUtil
 import "../../../../../org/allbinary/graphics/draw/DrawVerticalStringUtil" for DrawVerticalStringUtil
 import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil" for OpenGLFeatureUtil

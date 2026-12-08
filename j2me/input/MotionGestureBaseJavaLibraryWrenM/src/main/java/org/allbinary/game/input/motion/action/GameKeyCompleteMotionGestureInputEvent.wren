@@ -19,6 +19,10 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEvent" for CompleteMotionGestureInputEvent
 
 class GameKeyCompleteMotionGestureInputEvent is CompleteMotionGestureInputEvent {
+  javaClassName { "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent" }
+
+  static NULL_EVENT { CompleteMotionGestureInputEvent.NULL_EVENT }
+  static NULL_EVENT=(v) { CompleteMotionGestureInputEvent.NULL_EVENT = v }
   gameKeyEventFactory { _gameKeyEventFactory }
   gameKeyEventFactory=(value) { _gameKeyEventFactory = value }
   SOURCE_ID { _SOURCE_ID }
@@ -30,12 +34,14 @@ class GameKeyCompleteMotionGestureInputEvent is CompleteMotionGestureInputEvent 
   inputToGameKeyMapping { _inputToGameKeyMapping }
   inputToGameKeyMapping=(value) { _inputToGameKeyMapping = value }
 
-  initFields_GameKeyCompleteMotionGestureInputEvent() {
+  initZeroes_GameKeyCompleteMotionGestureInputEvent() {
     _gameKeyEventFactory = null
     _SOURCE_ID = 0
     _gameKey = null
     _gameKeyEvent = null
     _inputToGameKeyMapping = null
+  }
+  initFields_GameKeyCompleteMotionGestureInputEvent() {
         _gameKeyEventFactory = GameKeyEventFactory.getInstance()
         _SOURCE_ID = _gameKeyEventFactory.MOTION_GESTURE_SOURCE_ID
         _gameKey = GameKey.NULL_GAME_KEY
@@ -43,8 +49,8 @@ class GameKeyCompleteMotionGestureInputEvent is CompleteMotionGestureInputEvent 
         
   }
     
-
     construct new(name, motionGestureInput, inputToGameKeyMapping) {
+    initZeroes_GameKeyCompleteMotionGestureInputEvent()
         super(name, motionGestureInput)
         initFields_GameKeyCompleteMotionGestureInputEvent()
         _inputToGameKeyMapping = inputToGameKeyMapping
@@ -64,7 +70,7 @@ class GameKeyCompleteMotionGestureInputEvent is CompleteMotionGestureInputEvent 
             this.setGameKeyEvent(_gameKeyEventFactory.getInstanceForInput(this, this.getGameKey()))
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.UPDATE, e)
         }
@@ -92,11 +98,8 @@ class GameKeyCompleteMotionGestureInputEvent is CompleteMotionGestureInputEvent 
 }
 
 import "../../../../../../org/allbinary/game/input/GameKey" for GameKey
-import "../../../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
-import "../../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping" for InputToGameKeyMapping
-import "../../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./GameKeyCompleteMotionGestureInputEventFactory" for GameKeyCompleteMotionGestureInputEventFactory
 

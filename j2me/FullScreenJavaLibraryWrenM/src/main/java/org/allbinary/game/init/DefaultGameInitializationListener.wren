@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class DefaultGameInitializationListener is JObject {
+  javaClassName { "org.allbinary.game.init.DefaultGameInitializationListener" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   swtJOGLProcessor { _swtJOGLProcessor }
@@ -25,19 +27,21 @@ class DefaultGameInitializationListener is JObject {
   firstTime { _firstTime }
   firstTime=(value) { _firstTime = value }
 
-  initFields_DefaultGameInitializationListener() {
+  initZeroes_DefaultGameInitializationListener() {
     _logUtil = null
     _swtJOGLProcessor = null
     _firstTime = false
+  }
+  initFields_DefaultGameInitializationListener() {
         _logUtil = LogUtil.getInstance()
         _swtJOGLProcessor = SWTJOGLProcessor.getInstance()
         _firstTime = true
   }
     
-
     construct new() {
-    super()
-    initFields_DefaultGameInitializationListener()
+    initZeroes_DefaultGameInitializationListener()
+        super()
+        initFields_DefaultGameInitializationListener()
         var gameInitializedEventHandler = GameInitializedEventHandler.getInstance()
         gameInitializedEventHandler.removeAllListeners()
         gameInitializedEventHandler.addListenerInterface(this)
@@ -66,7 +70,7 @@ class DefaultGameInitializationListener is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(commonStrings.EXCEPTION, this, ON_GAME_INITIALIZED, e)
         }
     }
@@ -75,12 +79,9 @@ class DefaultGameInitializationListener is JObject {
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../org/allbinary/game/configuration/event/GameInitializedEvent" for GameInitializedEvent
 import "../../../../org/allbinary/game/configuration/event/GameInitializedEventHandler" for GameInitializedEventHandler
-import "../../../../org/allbinary/game/configuration/event/GameInitializedListenerInterface" for GameInitializedListenerInterface
 import "../../../../org/allbinary/game/resource/FeatureResourceInitializationUtil" for FeatureResourceInitializationUtil
 import "../../../../org/allbinary/graphics/threed/SWTJOGLProcessor" for SWTJOGLProcessor
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../java/lang/Thread" for Thread
 

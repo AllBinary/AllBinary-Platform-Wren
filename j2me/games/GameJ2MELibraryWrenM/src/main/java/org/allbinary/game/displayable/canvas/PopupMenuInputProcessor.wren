@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./BasicMenuInputProcessor" for BasicMenuInputProcessor
 
 class PopupMenuInputProcessor is BasicMenuInputProcessor {
+  javaClassName { "org.allbinary.game.displayable.canvas.PopupMenuInputProcessor" }
+
   rectangleCollisionUtil { _rectangleCollisionUtil }
   rectangleCollisionUtil=(value) { _rectangleCollisionUtil = value }
   CLICK_DELAY { _CLICK_DELAY }
@@ -28,19 +30,21 @@ class PopupMenuInputProcessor is BasicMenuInputProcessor {
   rectangle { _rectangle }
   rectangle=(value) { _rectangle = value }
 
-  initFields_PopupMenuInputProcessor() {
+  initZeroes_PopupMenuInputProcessor() {
     _rectangleCollisionUtil = null
     _CLICK_DELAY = 0
     _clickTimeHelper = null
     _rectangle = null
+  }
+  initFields_PopupMenuInputProcessor() {
         _rectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         _CLICK_DELAY = 120
         _clickTimeHelper = TimeDelayHelper.new(_CLICK_DELAY)
         
   }
     
-
     construct new(gameKeyEventList, playerInputId, gameCanvas, rectangle) {
+    initZeroes_PopupMenuInputProcessor()
         super(gameKeyEventList, playerInputId, gameCanvas)
         initFields_PopupMenuInputProcessor()
         _rectangle = rectangle
@@ -89,16 +93,17 @@ class PopupMenuInputProcessor is BasicMenuInputProcessor {
             }
             this.clear()
             if (((size > 0) || (motionInputsIndex >= 0))) {
-                return 1
+                return JR.methodReturn(1)
             } else {
-                return -1
+                return JR.methodReturn(-1)
             }
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, GameInputStrings.getInstance().PROCESS_INPUT, e)
             return -1
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -123,7 +128,7 @@ class PopupMenuInputProcessor is BasicMenuInputProcessor {
         if ((motionGestureInput == touchMotionGestureFactory.RELEASED)) {
             var point = motionGestureEvent.getCurrentPoint()
             var rectPoint = _rectangle.getPoint()
-            if (_rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), (_rectangle.getMaxX() + 20), _rectangle.getMaxY(), point.getX(), point.getY())) {
+            if (_rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), JR.i32(_rectangle.getMaxX() + 20), _rectangle.getMaxY(), point.getX(), point.getY())) {
                 if (_clickTimeHelper.isTimeTNT()) {
                     var gameCanvas = this.getCanvas()
                     gameCanvas.toggleMenu()
@@ -135,15 +140,7 @@ class PopupMenuInputProcessor is BasicMenuInputProcessor {
 
 import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
 import "../../../../../org/allbinary/game/input/GameInputStrings" for GameInputStrings
-import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
-import "../../../../../org/allbinary/graphics/Rectangle" for Rectangle
-import "../../../../../org/allbinary/graphics/displayable/MyCanvas" for MyCanvas
-import "../../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
-import "../../../../../org/allbinary/input/motion/gesture/observer/MotionGestureEvent" for MotionGestureEvent
 import "../../../../../org/allbinary/math/RectangleCollisionUtil" for RectangleCollisionUtil
 import "../../../../../org/allbinary/time/TimeDelayHelper" for TimeDelayHelper
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

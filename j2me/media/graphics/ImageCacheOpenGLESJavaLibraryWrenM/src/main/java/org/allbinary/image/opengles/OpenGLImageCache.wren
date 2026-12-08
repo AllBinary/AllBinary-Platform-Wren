@@ -20,6 +20,10 @@ import "../../../../org/allbinary/image/ImageCache" for ImageCache
 
 //ImageCacheOpenGLESJavaLibrary
 class OpenGLImageCache is ImageCache {
+  javaClassName { "org.allbinary.image.opengles.OpenGLImageCache" }
+
+  static NULL_IMAGE_CACHE { ImageCache.NULL_IMAGE_CACHE }
+  static NULL_IMAGE_CACHE=(v) { ImageCache.NULL_IMAGE_CACHE = v }
   imageCache { _imageCache }
   imageCache=(value) { _imageCache = value }
   preResourceImageUtil { _preResourceImageUtil }
@@ -33,13 +37,15 @@ class OpenGLImageCache is ImageCache {
   renderer { _renderer }
   renderer=(value) { _renderer = value }
 
-  initFields_OpenGLImageCache() {
+  initZeroes_OpenGLImageCache() {
     _imageCache = null
     _preResourceImageUtil = null
     _gl = null
     _lock = null
     _list = null
     _renderer = null
+  }
+  initFields_OpenGLImageCache() {
         _imageCache = ImageCacheFactory.getInstance()
         _preResourceImageUtil = PreResourceImageUtil.getInstance()
         _gl = NullGL10.NULL_GL10
@@ -48,10 +54,10 @@ class OpenGLImageCache is ImageCache {
         _renderer = AllBinaryRendererBase3.new()
   }
     
-
     construct new() {
-    super()
-    initFields_OpenGLImageCache()
+    initZeroes_OpenGLImageCache()
+        super()
+        initFields_OpenGLImageCache()
     }
     
 
@@ -131,19 +137,15 @@ class OpenGLImageCache is ImageCache {
             _renderer.add(image)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
         }
     }
 }
 
-import "../../../../java/io/InputStream" for InputStream
-import "../../../../javax/microedition/khronos/opengles/GL10" for GL10
-import "../../../../javax/microedition/lcdui/Image" for Image
 import "../../../../javax/microedition/lcdui/NullImage" for NullImage
 import "../../../../org/allbinary/device/NullGL10" for NullGL10
 import "../../../../org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3" for AllBinaryRendererBase3
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../org/allbinary/image/ImageCacheFactory" for ImageCacheFactory
 import "../../../../org/allbinary/image/PreResourceImageUtil" for PreResourceImageUtil

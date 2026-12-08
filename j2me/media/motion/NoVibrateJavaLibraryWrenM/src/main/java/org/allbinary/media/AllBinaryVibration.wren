@@ -19,6 +19,8 @@ import "../../../allbinary_java" for JObject, JException, JR
 import "./AllBinaryVibrationME" for AllBinaryVibrationME
 
 class AllBinaryVibration is AllBinaryVibrationME {
+  javaClassName { "org.allbinary.media.AllBinaryVibration" }
+
     static VIBRATION {
     if (__VIBRATION_set == null) {
       __VIBRATION_set = true
@@ -31,13 +33,15 @@ class AllBinaryVibration is AllBinaryVibrationME {
     __VIBRATION = value
   }
 
+  initZeroes_AllBinaryVibration() {
+  }
   initFields_AllBinaryVibration() {
   }
     
-
     construct new() {
-    super()
-    initFields_AllBinaryVibration()
+    initZeroes_AllBinaryVibration()
+        super()
+        initFields_AllBinaryVibration()
     }
     
 
@@ -47,7 +51,7 @@ class AllBinaryVibration is AllBinaryVibrationME {
     
 
     static init() {
-        if ((GameConfigurationCentral.getInstance().VIBRATION.getValue().intValue() == 0)) {
+        if ((JR.intValue(GameConfigurationCentral.getInstance().VIBRATION.getValue()) == 0)) {
             AllBinaryVibration.VIBRATION = AllBinaryNoVibration.NO_VIBRATION
         } else {
             AllBinaryVibration.VIBRATION = AllBinaryVibration.new()

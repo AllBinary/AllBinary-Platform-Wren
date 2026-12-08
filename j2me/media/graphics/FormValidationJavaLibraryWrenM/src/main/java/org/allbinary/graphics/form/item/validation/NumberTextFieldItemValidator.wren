@@ -100,25 +100,25 @@ class NumberTextFieldItemValidator is ValidatorBase {
         if (((textLength > 0) && (textLength < _maxChars))) {
             var jerror1 = Fiber.new {
                 var number = smallIntegerSingletonFactory.createInstance(Num.fromString(_textFieldItem.getString()))
-                if ((number.intValue() > _min)) {
-                    stringMaker.delete(0, stringMaker.length())
+                if ((JR.intValue(number) > _min)) {
+                    stringMaker.delete(0, JR.length(stringMaker))
                     list.add(JR.objectString(stringMaker.append(name).append(" is to small")))
-                } else if ((number.intValue() > _max)) {
-                    stringMaker.delete(0, stringMaker.length())
+                } else if ((JR.intValue(number) > _max)) {
+                    stringMaker.delete(0, JR.length(stringMaker))
                     list.add(JR.objectString(stringMaker.append(name).append(" is to large")))
                 }
             }.try()
             if (jerror1 != null) {
                 var e = JR.caught(jerror1)
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 list.add(JR.objectString(stringMaker.append(name).append(" is not a number")))
             }
         } else {
             if ((textLength < 1)) {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 list.add(JR.objectString(stringMaker.append(name).append(" is to short")))
             } else if ((textLength > _maxChars)) {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 list.add(JR.objectString(stringMaker.append(name).append(" is to long")))
             }
         }

@@ -79,7 +79,7 @@ class BasicPersitance is JObject {
                 jfirst = false
                 if (!((index < size))) break
             var integer = _idList.objectArray[index]
-            this.delete(abeClientInformation, integer.intValue())
+            this.delete(abeClientInformation, JR.intValue(integer))
             }
         }
         this.clear()

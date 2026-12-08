@@ -103,7 +103,7 @@ class StartIntermissionPaintable is InitUpdatePaintable {
         _stringArray = stringArray
         _lastWidth = List.filled(_stringArray.count, 0)
         this.setBasicColorP(basicColor)
-        _color = basicColor.intValue()
+        _color = JR.intValue(basicColor)
         _fontSize = font.getSize()
         _font = font
     }

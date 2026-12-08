@@ -110,7 +110,7 @@ class FeaturedResourceFactory is JObject {
         stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.IMAGE_GRAPHICS))
         _logUtil.putF(JR.objectString(stringBuffer), this, _commonStrings.INIT)
         if (features.isFeature(graphicsFeatureFactory.IMAGE_GRAPHICS)) {
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append(_IMAGE_GRAPHICS_ARRAY)
             stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS))
             stringBuffer.append(_IMAGE_GRAPHICS_ROTATION)

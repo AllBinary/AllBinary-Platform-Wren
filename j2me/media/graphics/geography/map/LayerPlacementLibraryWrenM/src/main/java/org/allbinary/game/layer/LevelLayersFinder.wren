@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class LevelLayersFinder is JObject {
+  javaClassName { "org.allbinary.game.layer.LevelLayersFinder" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class LevelLayersFinder is JObject {
   enumerationUtil { _enumerationUtil }
   enumerationUtil=(value) { _enumerationUtil = value }
 
-  initFields_LevelLayersFinder() {
+  initZeroes_LevelLayersFinder() {
     _enumerationUtil = null
+  }
+  initFields_LevelLayersFinder() {
         _enumerationUtil = EnumerationUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_LevelLayersFinder()
     super()
     initFields_LevelLayersFinder()
   }
@@ -58,7 +63,7 @@ class LevelLayersFinder is JObject {
         while (_enumerationUtil.hasMoreElements(enumeration)) {
             layerHashtableCanBeNull = hashtable.get(_enumerationUtil.nextElement(enumeration))
             integerCanBeNull = layerHashtableCanBeNull.get(Layer.ID)
-            cachedIntegerCanBeNull = smallIntegerSingletonFactory.getAt(integerCanBeNull.intValue())
+            cachedIntegerCanBeNull = smallIntegerSingletonFactory.getAt(JR.intValue(integerCanBeNull))
             if (!list.contains(cachedIntegerCanBeNull)) {
                 list.add(cachedIntegerCanBeNull)
             }
@@ -67,12 +72,8 @@ class LevelLayersFinder is JObject {
     }
 }
 
-import "../../../../java/util/Enumeration" for Enumeration
 import "../../../../org/allbinary/layer/Layer" for Layer
 import "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../../org/allbinary/util/EnumerationUtil" for EnumerationUtil
-import "../../../../java/lang/Integer" for Integer
 

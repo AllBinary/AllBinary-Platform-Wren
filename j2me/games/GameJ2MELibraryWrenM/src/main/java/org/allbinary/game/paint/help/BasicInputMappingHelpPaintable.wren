@@ -65,7 +65,7 @@ class BasicInputMappingHelpPaintable is HelpPaintable {
             gameInputMapping = _gameInputMappingArray[index]
             gameKey = gameInputMapping.getGameKey()
             list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             keyInfo[index] = JR.objectString(stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(this.get(list)))
             }
         }

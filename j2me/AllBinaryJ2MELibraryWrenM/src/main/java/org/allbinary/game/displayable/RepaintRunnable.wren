@@ -19,18 +19,22 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/thread/ARunnable" for ARunnable
 
 class RepaintRunnable is ARunnable {
+  javaClassName { "org.allbinary.game.displayable.RepaintRunnable" }
+
   canvas { _canvas }
   canvas=(value) { _canvas = value }
 
-  initFields_RepaintRunnable() {
+  initZeroes_RepaintRunnable() {
     _canvas = null
+  }
+  initFields_RepaintRunnable() {
         
   }
     
-
     construct new(canvas) {
-    super()
-    initFields_RepaintRunnable()
+    initZeroes_RepaintRunnable()
+        super()
+        initFields_RepaintRunnable()
         _canvas = canvas
     }
     
@@ -41,7 +45,7 @@ class RepaintRunnable is ARunnable {
             DisplayInfoSingleton.getInstance().process()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             var logUtil = LogUtil.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
@@ -49,7 +53,6 @@ class RepaintRunnable is ARunnable {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Canvas" for Canvas
 import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings

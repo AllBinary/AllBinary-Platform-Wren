@@ -350,7 +350,7 @@ class ProgressCanvas is RunnableCanvas {
 
     paint2(graphics) {
         _myFontProcessor.process(graphics)
-        graphics.setColor(_backgroundBasicColor.intValue())
+        graphics.setColor(JR.intValue(_backgroundBasicColor))
         graphics.fillRect(0, 0, this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight())
         _gauge.paintXY(graphics, 0, 0)
         _hasPainted = true

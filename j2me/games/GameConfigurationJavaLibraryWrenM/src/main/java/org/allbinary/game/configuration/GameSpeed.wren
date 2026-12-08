@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class GameSpeed is JObject {
+  javaClassName { "org.allbinary.game.configuration.GameSpeed" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -30,10 +32,13 @@ class GameSpeed is JObject {
     __instance = value
   }
 
+  initZeroes_GameSpeed() {
+  }
   initFields_GameSpeed() {
   }
 
   construct new() {
+    initZeroes_GameSpeed()
     super()
     initFields_GameSpeed()
   }
@@ -41,13 +46,13 @@ class GameSpeed is JObject {
 
     getSpeed() {
         var speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
-        return (((speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue()) + 1))
+        return (((JR.intValue(speedGameConfiguration.getMaxValue()) - JR.intValue(speedGameConfiguration.getValue())) + 1))
     }
     
 
     getDelay() {
         var speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
-        return (19 * ((speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue())))
+        return (19 * ((JR.intValue(speedGameConfiguration.getMaxValue()) - JR.intValue(speedGameConfiguration.getValue()))))
     }
     
 
@@ -57,5 +62,4 @@ class GameSpeed is JObject {
 }
 
 import "./GameConfigurationCentral" for GameConfigurationCentral
-import "./GameConfiguration" for GameConfiguration
 

@@ -19,6 +19,10 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 
 class CompleteMotionGestureInputEvent is AllBinaryEventObject {
+  javaClassName { "org.allbinary.game.input.CompleteMotionGestureInputEvent" }
+
+  static NULL_EVENT { AllBinaryEventObject.NULL_EVENT }
+  static NULL_EVENT=(v) { AllBinaryEventObject.NULL_EVENT = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   name { _name }
@@ -26,17 +30,19 @@ class CompleteMotionGestureInputEvent is AllBinaryEventObject {
   motionGestureInput { _motionGestureInput }
   motionGestureInput=(value) { _motionGestureInput = value }
 
-  initFields_CompleteMotionGestureInputEvent() {
+  initZeroes_CompleteMotionGestureInputEvent() {
     _logUtil = null
     _name = null
     _motionGestureInput = null
+  }
+  initFields_CompleteMotionGestureInputEvent() {
         _logUtil = LogUtil.getInstance()
         _name = StringUtil.getInstance().EMPTY_STRING
         _motionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION
   }
     
-
     construct new(name, motionGestureInput) {
+    initZeroes_CompleteMotionGestureInputEvent()
         super(motionGestureInput)
         initFields_CompleteMotionGestureInputEvent()
         this.setName(name)
@@ -44,7 +50,7 @@ class CompleteMotionGestureInputEvent is AllBinaryEventObject {
             this.setMotionGestureInput(motionGestureInput)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "InputToGameKeyEventAction", e)
         }
@@ -71,10 +77,8 @@ class CompleteMotionGestureInputEvent is AllBinaryEventObject {
     }
 }
 
-import "../../../../org/allbinary/input/motion/gesture/MotionGestureInput" for MotionGestureInput
 import "../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./CompleteMotionGestureInputInterface" for CompleteMotionGestureInputInterface
 

@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ExitRunnable is JObject {
+  javaClassName { "org.allbinary.midlet.ExitRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -29,12 +31,14 @@ class ExitRunnable is JObject {
   isProgress { _isProgress }
   isProgress=(value) { _isProgress = value }
 
-  initFields_ExitRunnable() {
+  initZeroes_ExitRunnable() {
     _logUtil = null
     _commonStrings = null
     _midlet = null
     _processor = null
     _isProgress = false
+  }
+  initFields_ExitRunnable() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         
@@ -42,10 +46,10 @@ class ExitRunnable is JObject {
         
   }
     
-
     construct new(midlet, processor, isProgress) {
-    super()
-    initFields_ExitRunnable()
+    initZeroes_ExitRunnable()
+        super()
+        initFields_ExitRunnable()
         _midlet = midlet
         _isProgress = isProgress
         _processor = processor
@@ -62,13 +66,13 @@ class ExitRunnable is JObject {
             _processor.process()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.RUN, e)
             var jerror1 = Fiber.new {
                 _processor.process()
             }.try()
             if (jerror1 != null) {
-                var e2 = jerror1
+                var e2 = JR.caught(jerror1)
                 _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.RUN, e)
             }
         }
@@ -76,9 +80,6 @@ class ExitRunnable is JObject {
 }
 
 import "../../../javax/microedition/lcdui/NullCanvas" for NullCanvas
-import "../../../org/allbinary/canvas/Processor" for Processor
 import "../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../java/lang/Runnable" for Runnable
-import "./AllBinaryMidlet" for AllBinaryMidlet
 

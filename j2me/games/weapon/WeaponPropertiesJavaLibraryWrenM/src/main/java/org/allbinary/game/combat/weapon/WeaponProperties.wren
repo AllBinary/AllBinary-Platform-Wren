@@ -140,13 +140,13 @@ var jold = index
 index = JR.i32(jold + 1)
 return jold
 }.call()] = JR.objectString(stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage()))
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         stringArray[Fn.new {
 var jold = index
 index = JR.i32(jold + 1)
 return jold
 }.call()] = JR.objectString(stringBuffer.append(WeaponProperties.RANGE).appendint(this.getRange()))
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         stringArray[Fn.new {
 var jold = index
 index = JR.i32(jold + 1)

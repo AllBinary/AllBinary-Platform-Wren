@@ -129,7 +129,7 @@ class GameDifficultyOptions is CommandForm {
 
     getSelectedText() {
         var choiceGroup = this.get(0)
-        var value = JR.str(choiceGroup.getString(choiceGroup.getSelectedIndex())).intValue()
+        var value = JR.intValue(JR.str(choiceGroup.getString(choiceGroup.getSelectedIndex())))
         return value
     }
 }

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class BasicHud_1 is JObject {
+  javaClassName { "org.allbinary.game.graphics.hud.BasicHud_1" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   commonStrings { _commonStrings }
@@ -55,7 +57,7 @@ class BasicHud_1 is JObject {
   offsetY { _offsetY }
   offsetY=(value) { _offsetY = value }
 
-  initFields_BasicHud_1() {
+  initZeroes_BasicHud_1() {
     _logUtil = null
     _commonStrings = null
     _canvasStrings = null
@@ -74,6 +76,8 @@ class BasicHud_1 is JObject {
     _updateMaxWidth = 0
     _updateMaxHeight = 0
     _offsetY = 0
+  }
+  initFields_BasicHud_1() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _canvasStrings = CanvasStrings.getInstance()
@@ -81,29 +85,29 @@ class BasicHud_1 is JObject {
         _displayInfo = DisplayInfoSingleton.getInstance()
         _updateMyFontProcessor = UpdateMyFontProcessor.new(this)
         _myFontProcessor = _updateMyFontProcessor
-        _location = 0
-        _direction = 0
-        _bufferZone = 0
+        
+        
+        
         _hudGraphicsPosition = HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
-        _x = 0
-        _y = 0
+        
+        
         _basicColor = BasicColorFactory.getInstance().BLACK
         
-        _updateMaxWidth = 0
-        _updateMaxHeight = 0
-        _offsetY = 0
+        
+        
+        
   }
     
-
     construct new(location, direction, bufferZone, basicColor) {
-    super()
-    initFields_BasicHud_1()
+    initZeroes_BasicHud_1()
+        super()
+        initFields_BasicHud_1()
         this.setLocation(location)
         this.setDirection(direction)
         this.setBufferZone(bufferZone)
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
         this.setBasicColorP(basicColor)
-        _color = basicColor.intValue()
+        _color = JR.intValue(basicColor)
     }
     
 
@@ -114,7 +118,7 @@ class BasicHud_1 is JObject {
             this.setY(_hudGraphicsPosition.getPoint().getY())
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, _canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         }
@@ -140,11 +144,11 @@ class BasicHud_1 is JObject {
         if ((basicHudFactory.BOTTOMLEFT == this.getLocation())) {
             x = JR.i32(_bufferZone + 2)
             y = JR.i32(JR.i32(height - maxHeight) - _bufferZone)
-            anchor = (Graphics.BOTTOM & Graphics.LEFT)
+            anchor = JR.and(Graphics.BOTTOM, Graphics.LEFT)
         } else if ((basicHudFactory.BOTTOMRIGHT == this.getLocation())) {
             x = JR.i32(width - maxWidth)
             y = JR.i32(JR.i32(height - maxHeight) - _bufferZone)
-            anchor = (Graphics.BOTTOM & Graphics.RIGHT)
+            anchor = JR.and(Graphics.BOTTOM, Graphics.RIGHT)
         } else if ((basicHudFactory.TOPLEFT == this.getLocation())) {
             x = JR.i32(_bufferZone + 2)
             y = JR.i32(_bufferZone + 5)
@@ -152,15 +156,15 @@ class BasicHud_1 is JObject {
         } else if ((basicHudFactory.TOPRIGHT == this.getLocation())) {
             x = JR.i32(width - maxWidth)
             y = JR.i32(_bufferZone + 5)
-            anchor = (Graphics.TOP & Graphics.RIGHT)
+            anchor = JR.and(Graphics.TOP, Graphics.RIGHT)
         } else if ((basicHudFactory.TOPCENTER == this.getLocation())) {
             x = (JR.idiv((JR.i32(width - maxWidth)), 2))
             y = JR.i32(_bufferZone + 5)
-            anchor = (Graphics.TOP & Graphics.HCENTER)
+            anchor = JR.and(Graphics.TOP, Graphics.HCENTER)
         } else if ((basicHudFactory.BOTTOMCENTER == this.getLocation())) {
             x = (JR.idiv((JR.i32(width - maxWidth)), 2))
             y = JR.i32(JR.i32(height - maxHeight) - _bufferZone)
-            anchor = (Graphics.BOTTOM & Graphics.HCENTER)
+            anchor = JR.and(Graphics.BOTTOM, Graphics.HCENTER)
         } else if ((basicHudFactory.ABSOLUTE == this.getLocation())) {
             x = maxHeight
             y = maxWidth
@@ -297,20 +301,15 @@ class BasicHud_1 is JObject {
 
 import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../../../org/allbinary/graphics/PointFactory" for PointFactory
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/color/BasicColorSetUtil" for BasicColorSetUtil
 import "../../../../../org/allbinary/graphics/displayable/CanvasStrings" for CanvasStrings
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
-import "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent" for DisplayChangeEvent
 import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 import "../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./HudGraphicsPosition" for HudGraphicsPosition

@@ -111,7 +111,7 @@ class GameOptionsForm is CommandForm {
                 jfirst = false
                 if (!((index < size))) break
             gameConfiguration = list.objectArray[index]
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             this.logUtil.putF(JR.objectString(stringMaker.append(NAME).append(JR.objectString(gameConfiguration))), this, METHOD_NAME)
             gauge = GameConfigurationGauge.new(gameConfiguration)
             gauge.setDefaultCommand(GAUGE_CHANGE)
@@ -154,7 +154,7 @@ class GameOptionsForm is CommandForm {
         GameConfigurationUtil.getInstance().updateCompetitionValue()
         var hashtable = StdUtil.getInstance().createHashtable()
         var SCALE = GameConfigurationCentral.getInstance().SCALE
-        hashtable.put(SCALE.getName(), JR.str(SCALE.getValue().intValue()))
+        hashtable.put(SCALE.getName(), JR.str(JR.intValue(SCALE.getValue())))
         var keyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()
         keyValuePersistance.clear()
         keyValuePersistance.loadAll(abeClientInformation)
@@ -172,7 +172,7 @@ class GameOptionsForm is CommandForm {
                 jfirst = false
                 if (!((index < size2))) break
             integer = list.objectArray[index]
-            keyValuePersistance.delete(abeClientInformation, integer.intValue())
+            keyValuePersistance.delete(abeClientInformation, JR.intValue(integer))
             }
         }
     }

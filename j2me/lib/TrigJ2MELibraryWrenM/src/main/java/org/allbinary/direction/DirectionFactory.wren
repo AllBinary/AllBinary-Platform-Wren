@@ -105,11 +105,11 @@ class DirectionFactory is JObject {
         var stringBuffer = StringMaker.new()
         var commonSeps = CommonSeps.getInstance()
         _UP_LEFT = Direction.new("UP LEFT", JR.objectString(stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName())), 4, 0)
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         _UP_RIGHT = Direction.new("UP RIGHT", JR.objectString(stringBuffer.append(_UP.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName())), 5, 0)
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         _DOWN_LEFT = Direction.new("DOWN LEFT", JR.objectString(stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_LEFT.getOtherName())), 6, 0)
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         _DOWN_RIGHT = Direction.new("DOWN RIGHT", JR.objectString(stringBuffer.append(_DOWN.getOtherName()).append(commonSeps.SPACE).append(_RIGHT.getOtherName())), 7, 0)
     }
 }

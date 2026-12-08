@@ -19,12 +19,16 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "./ABTextItem" for ABTextItem
 
 class SelectableTextItem is ABTextItem {
+  javaClassName { "org.allbinary.graphics.form.item.SelectableTextItem" }
 
+
+  initZeroes_SelectableTextItem() {
+  }
   initFields_SelectableTextItem() {
   }
     
-
     construct new(label, layout, altText, backgroundBasicColor, foregroundBasicColor) {
+    initZeroes_SelectableTextItem()
         super(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
     }
     
@@ -38,13 +42,10 @@ class SelectableTextItem is ABTextItem {
         this.myFontProcessor.process(graphics)
         var stringComponent = this.getLabelStringComponent()
         if ((stringComponent != null)) {
-            graphics.setColor(stringComponent.getForegroundBasicColor().intValue())
+            graphics.setColor(JR.intValue(stringComponent.getForegroundBasicColor()))
         }
         graphics.drawString(this.getLabel(), JR.i32(x + 2), y, 0)
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
-import "./ABStringComponent" for ABStringComponent
 

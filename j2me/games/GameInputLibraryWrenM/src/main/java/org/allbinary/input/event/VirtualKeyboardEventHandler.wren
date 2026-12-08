@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class VirtualKeyboardEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.input.event.VirtualKeyboardEventHandler" }
+
     static gameKeyEventHandler {
     if (__gameKeyEventHandler_set == null) {
       __gameKeyEventHandler_set = true
@@ -35,17 +37,19 @@ class VirtualKeyboardEventHandler is BasicEventHandler {
   HIDE_EVENT { _HIDE_EVENT }
   HIDE_EVENT=(value) { _HIDE_EVENT = value }
 
-  initFields_VirtualKeyboardEventHandler() {
+  initZeroes_VirtualKeyboardEventHandler() {
     _SHOW_EVENT = null
     _HIDE_EVENT = null
+  }
+  initFields_VirtualKeyboardEventHandler() {
         _SHOW_EVENT = VirtualKeyboardEvent.new(BooleanFactory.getInstance().TRUE)
         _HIDE_EVENT = VirtualKeyboardEvent.new(BooleanFactory.getInstance().FALSE)
   }
     
-
     construct new() {
-    super()
-    initFields_VirtualKeyboardEventHandler()
+    initZeroes_VirtualKeyboardEventHandler()
+        super()
+        initFields_VirtualKeyboardEventHandler()
     }
     
 
@@ -66,7 +70,7 @@ class VirtualKeyboardEventHandler is BasicEventHandler {
             this.fireEvent(_SHOW_EVENT)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "open", e)
         }
     }
@@ -78,16 +82,13 @@ class VirtualKeyboardEventHandler is BasicEventHandler {
             this.fireEvent(_HIDE_EVENT)
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e)
         }
     }
 }
 
 import "../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../java/lang/Thread" for Thread
 import "./VirtualKeyboardEvent" for VirtualKeyboardEvent
-import "./VirtualKeyboardEventListenerInterface" for VirtualKeyboardEventListenerInterface
 

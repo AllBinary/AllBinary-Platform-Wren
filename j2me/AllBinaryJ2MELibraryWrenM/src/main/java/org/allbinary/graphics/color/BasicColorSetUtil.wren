@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class BasicColorSetUtil is JObject {
+  javaClassName { "org.allbinary.graphics.color.BasicColorSetUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -30,6 +32,8 @@ class BasicColorSetUtil is JObject {
     __instance = value
   }
 
+  initZeroes_BasicColorSetUtil() {
+  }
   initFields_BasicColorSetUtil() {
   }
     
@@ -38,15 +42,15 @@ class BasicColorSetUtil is JObject {
         return BasicColorSetUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_BasicColorSetUtil()
+    initZeroes_BasicColorSetUtil()
+        super()
+        initFields_BasicColorSetUtil()
     }
     
 
     setBasicColorP(graphics, basicColor) {
-        graphics.setColor(basicColor.intValue())
+        graphics.setColor(JR.intValue(basicColor))
     }
     
 
@@ -55,6 +59,4 @@ class BasicColorSetUtil is JObject {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "./BasicColor" for BasicColor
 

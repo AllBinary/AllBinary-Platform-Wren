@@ -59,7 +59,7 @@ class HighScoreRunnable is ARunnable {
                 while (!highScoresCanvas.hasPainted) {
                 }
             }
-            stringMaker.delete(0, stringMaker.length())
+            stringMaker.delete(0, JR.length(stringMaker))
             logUtil.putF(JR.objectString(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), this, commonStrings.RUN)
             highScoresCanvas.executeUpdate()
         }.try()

@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class CompleteMotionGestureInputToGameMotionGestureInput is JObject {
+  javaClassName { "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,12 +34,15 @@ class CompleteMotionGestureInputToGameMotionGestureInput is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_CompleteMotionGestureInputToGameMotionGestureInput() {
+  initZeroes_CompleteMotionGestureInputToGameMotionGestureInput() {
     _logUtil = null
+  }
+  initFields_CompleteMotionGestureInputToGameMotionGestureInput() {
         _logUtil = LogUtil.getInstance()
   }
 
   construct new() {
+    initZeroes_CompleteMotionGestureInputToGameMotionGestureInput()
     super()
     initFields_CompleteMotionGestureInputToGameMotionGestureInput()
   }
@@ -83,14 +88,13 @@ class CompleteMotionGestureInputToGameMotionGestureInput is JObject {
             motionGestureConfiguration.addMotionGestureAction(list, ReleaseTouchInputToGameKeyEventAction.getInstance())
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
         }
     }
 }
 
 import "../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
-import "../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration" for MotionGestureConfiguration
 import "../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory" for MotionGestureConfigurationFactory
 import "../../../../org/allbinary/input/motion/touch/action/DiagonalDownLeftTouchInputToGameKeyEventAction" for DiagonalDownLeftTouchInputToGameKeyEventAction
 import "../../../../org/allbinary/input/motion/touch/action/DiagonalDownRightTouchInputToGameKeyEventAction" for DiagonalDownRightTouchInputToGameKeyEventAction
@@ -104,6 +108,5 @@ import "../../../../org/allbinary/input/motion/touch/action/UpTouchInputToGameKe
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 

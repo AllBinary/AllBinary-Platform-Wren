@@ -19,14 +19,18 @@ import "../../../allbinary_java" for JObject, JException, JR, Exception
 import "./IndexedAnimation" for IndexedAnimation
 
 class VectorAnimation is IndexedAnimation {
+  javaClassName { "org.allbinary.animation.VectorAnimation" }
+
   currentPoints { _currentPoints }
   currentPoints=(value) { _currentPoints = value }
   circularIndexUtil { _circularIndexUtil }
   circularIndexUtil=(value) { _circularIndexUtil = value }
 
-  initFields_VectorAnimation() {
+  initZeroes_VectorAnimation() {
     _currentPoints = null
     _circularIndexUtil = null
+  }
+  initFields_VectorAnimation() {
         _currentPoints = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
         _circularIndexUtil = CircularIndexUtil.createInstance(0)
   }
@@ -51,8 +55,8 @@ class VectorAnimation is IndexedAnimation {
         return VectorAnimation.new(currentPoints, basicColor, animationBehavior)
     }
     
-
     construct new(currentPoints, basicColor, animationBehavior) {
+    initZeroes_VectorAnimation()
         super(animationBehavior)
         initFields_VectorAnimation()
         this.setPoints(currentPoints)
@@ -62,7 +66,7 @@ class VectorAnimation is IndexedAnimation {
 
     setBasicColorP(basicColor) {
         var changed = false
-        if (((this.getBasicColorP() == null) || (this.getBasicColorP().intValue() != basicColor.intValue()))) {
+        if (((this.getBasicColorP() == null) || (JR.intValue(this.getBasicColorP()) != JR.intValue(basicColor)))) {
             changed = true
         }
         super.setBasicColorP(basicColor)
@@ -74,7 +78,7 @@ class VectorAnimation is IndexedAnimation {
 
     changeBasicColor(basicColor) {
         var changed = false
-        if (((this.getChangeBasicColor() == null) || (this.getChangeBasicColor().intValue() != basicColor.intValue()))) {
+        if (((this.getChangeBasicColor() == null) || (JR.intValue(this.getChangeBasicColor()) != JR.intValue(basicColor)))) {
             changed = true
         }
         super.changeBasicColor(basicColor)
@@ -162,7 +166,7 @@ return index
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "paintVectors", e)
         }
     }
@@ -200,11 +204,7 @@ return index
     }
 }
 
-import "../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../org/allbinary/logic/math/PrimitiveIntUtil" for PrimitiveIntUtil
 import "../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
-import "./VectorAnimationInterface" for VectorAnimationInterface
-import "./AnimationBehavior" for AnimationBehavior
 

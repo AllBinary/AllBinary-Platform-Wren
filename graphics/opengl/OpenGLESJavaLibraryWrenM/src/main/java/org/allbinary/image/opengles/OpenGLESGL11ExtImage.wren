@@ -20,6 +20,14 @@ import "./OpenGLESImage" for OpenGLESImage
 
 //Many devices don't support this even though it is supposed to
 class OpenGLESGL11ExtImage is OpenGLESImage {
+  javaClassName { "org.allbinary.image.opengles.OpenGLESGL11ExtImage" }
+
+  static NULL_OPENGL_IMAGE { OpenGLESImage.NULL_OPENGL_IMAGE }
+  static NULL_OPENGL_IMAGE=(v) { OpenGLESImage.NULL_OPENGL_IMAGE = v }
+  static texture2dList { OpenGLESImage.texture2dList }
+  static texture2dList=(v) { OpenGLESImage.texture2dList = v }
+  static TYPE { OpenGLESImage.TYPE }
+  static TYPE=(v) { OpenGLESImage.TYPE = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   a { _a }
@@ -27,17 +35,19 @@ class OpenGLESGL11ExtImage is OpenGLESImage {
   rectangle { _rectangle }
   rectangle=(value) { _rectangle = value }
 
-  initFields_OpenGLESGL11ExtImage() {
+  initZeroes_OpenGLESGL11ExtImage() {
     _logUtil = null
     _a = 0
     _rectangle = null
+  }
+  initFields_OpenGLESGL11ExtImage() {
         _logUtil = LogUtil.getInstance()
-        _a = 0
+        
         
   }
     
-
     construct new(image, bitmapFactory, textureFactory) {
+    initZeroes_OpenGLESGL11ExtImage()
         super(image, bitmapFactory, textureFactory)
         initFields_OpenGLESGL11ExtImage()
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
@@ -48,10 +58,10 @@ class OpenGLESGL11ExtImage is OpenGLESImage {
     onDisplayChangeEvent(displayChangeEvent) {
         var jerror0 = Fiber.new {
             _logUtil.putF(this.commonStrings.START, this, "onResize")
-            _a = (DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight())
+            _a = JR.i32(DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight())
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(this.commonStrings.EXCEPTION, this, "onResize", e)
         }
     }
@@ -78,15 +88,9 @@ class OpenGLESGL11ExtImage is OpenGLESImage {
     }
 }
 
-import "../../../../javax/microedition/khronos/opengles/GL" for GL
 import "../../../../javax/microedition/khronos/opengles/GL10" for GL10
-import "../../../../javax/microedition/khronos/opengles/GL11" for GL11
 import "../../../../javax/microedition/khronos/opengles/GL11Ext" for GL11Ext
-import "../../../../javax/microedition/lcdui/Image" for Image
 import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
-import "../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent" for DisplayChangeEvent
 import "../../../../org/allbinary/graphics/opengles/OpenGLLogUtil" for OpenGLLogUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
-import "../../../../org/allbinary/platform/graphics/PlatformBitmapBaseFactory" for PlatformBitmapBaseFactory
-import "../../../../org/allbinary/platform/opengles/PlatformTextureBaseFactory" for PlatformTextureBaseFactory
 

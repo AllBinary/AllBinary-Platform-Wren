@@ -18,11 +18,16 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class FileWrapperUtil is JObject {
+  javaClassName { "org.allbinary.logic.io.file.FileWrapperUtil" }
 
+
+  initZeroes_FileWrapperUtil() {
+  }
   initFields_FileWrapperUtil() {
   }
 
   construct new() {
+    initZeroes_FileWrapperUtil()
     super()
     initFields_FileWrapperUtil()
   }
@@ -43,25 +48,27 @@ class FileWrapperUtil is JObject {
                 abFileArray[index] = AbFile.new(files[index])
                 }
             }
-            return abFileArray
+            return JR.methodReturn(abFileArray)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             PreLogUtil.putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e)
             return List.filled(0, null)
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
     static wrapFile(file) {
         var jerror1 = Fiber.new {
-            return AbFile.new(file)
+            return JR.methodReturn(AbFile.new(file))
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             PreLogUtil.putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
             return AbFile.NULL_FILE
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
 }
 

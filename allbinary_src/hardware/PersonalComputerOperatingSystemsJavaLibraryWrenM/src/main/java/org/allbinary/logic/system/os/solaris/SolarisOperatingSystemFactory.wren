@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class SolarisOperatingSystemFactory is JObject {
+  javaClassName { "org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,8 +34,10 @@ class SolarisOperatingSystemFactory is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_SolarisOperatingSystemFactory() {
+  initZeroes_SolarisOperatingSystemFactory() {
     _logUtil = null
+  }
+  initFields_SolarisOperatingSystemFactory() {
         _logUtil = LogUtil.getInstance()
   }
     
@@ -42,10 +46,10 @@ class SolarisOperatingSystemFactory is JObject {
         return SolarisOperatingSystemFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_SolarisOperatingSystemFactory()
+    initZeroes_SolarisOperatingSystemFactory()
+        super()
+        initFields_SolarisOperatingSystemFactory()
     }
     
 
@@ -60,26 +64,26 @@ class SolarisOperatingSystemFactory is JObject {
                 if (operatingSystems.isUnknownSpecificOSAllowed()) {
                     operatingSystemInterface = SolarisOS.new()
                 } else {
-                    Fiber.abort(JR.exception("Exception", "Specific Solaris OS Not Supported: " + osName))
+                    Fiber.abort(JR.exception("Exception", "Specific Solaris OS Not Supported: " + JR.str(osName)))
                 }
             }
-            return operatingSystemInterface
+            return JR.methodReturn(operatingSystemInterface)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 var commonStrings = CommonStrings.getInstance()
                 _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
             return NoOperatingSystem.NO_OPERATING_SYSTEM
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" for LogConfigTypeFactory
 import "../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes" for LogConfigTypes
-import "../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem" for GenericOperatingSystem
 import "../../../../../../org/allbinary/logic/system/os/NoOperatingSystem" for NoOperatingSystem
 import "../../../../../../org/allbinary/logic/system/os/OperatingSystems" for OperatingSystems
 import "../../../../../../org/allbinary/logic/system/os/SystemProperties" for SystemProperties

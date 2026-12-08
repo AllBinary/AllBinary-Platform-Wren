@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class StreamUtil is JObject {
+  javaClassName { "org.allbinary.logic.io.StreamUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,8 +34,10 @@ class StreamUtil is JObject {
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_StreamUtil() {
+  initZeroes_StreamUtil() {
     _logUtil = null
+  }
+  initFields_StreamUtil() {
         _logUtil = LogUtil.getInstance()
   }
     
@@ -42,10 +46,10 @@ class StreamUtil is JObject {
         return StreamUtil.instance
     }
     
-
     construct new() {
-    super()
-    initFields_StreamUtil()
+    initZeroes_StreamUtil()
+        super()
+        initFields_StreamUtil()
     }
     
 
@@ -67,15 +71,16 @@ class StreamUtil is JObject {
         var outputStream = outputStream2
         var jerror0 = Fiber.new {
             this.get(inputStream, outputStream, byteArray)
-            return outputStream.toByteArray()
+            return JR.methodReturn(outputStream.toByteArray())
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
         if (true) {
             this.close(outputStream)
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -84,21 +89,18 @@ class StreamUtil is JObject {
             if ((closeable != null)) {
                 closeable.close()
             }
-            return true
+            return JR.methodReturn(true)
         }.try()
-        if (jerror1 != null) {
-            var e = jerror1
+        if (jerror1 != null && !JR.isMethodReturn(jerror1)) {
+            var e = JR.caught(jerror1)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CLOSE, e)
             return false
         }
+        if (JR.isMethodReturn(jerror1)) return jerror1.value
     }
 }
 
-import "../../../../java/io/ByteArrayOutputStream" for ByteArrayOutputStream
-import "../../../../java/io/Closeable" for Closeable
-import "../../../../java/io/InputStream" for InputStream
-import "../../../../java/io/OutputStream" for OutputStream
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 

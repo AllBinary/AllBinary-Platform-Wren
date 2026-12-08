@@ -19,16 +19,20 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 //J2SEMediaMIDPMinimalJavaLibrary
 class AllBinaryMediaManager is JObject {
+  javaClassName { "org.allbinary.media.audio.AllBinaryMediaManager" }
+
     static THIS { "AllBinaryMediaManagerPC" }
     static CREATE_PLAYER { "createPlayer" }
 
+  initZeroes_AllBinaryMediaManager() {
+  }
   initFields_AllBinaryMediaManager() {
   }
     
-
     construct new() {
-    super()
-    initFields_AllBinaryMediaManager()
+    initZeroes_AllBinaryMediaManager()
+        super()
+        initFields_AllBinaryMediaManager()
     }
     
 
@@ -69,15 +73,16 @@ class AllBinaryMediaManager is JObject {
             var jerror0 = Fiber.new {
                 var inputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
                 var bufferedInputStream = BufferedInputStream.new(inputStream)
-                return PCClipWavPlayer.new(bufferedInputStream)
+                return JR.methodReturn(PCClipWavPlayer.new(bufferedInputStream))
             }.try()
-            if (jerror0 != null) {
-                var e = jerror0
+            if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+                var e = JR.caught(jerror0)
                 var logUtil = LogUtil.getInstance()
                 var commonString = CommonStrings.getInstance()
                 logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)
                 return NoPlayer.NO_PLAYER
             }
+            if (JR.isMethodReturn(jerror0)) return jerror0.value
         } else {
             return NoPlayer.NO_PLAYER
         }
@@ -101,11 +106,8 @@ class AllBinaryMediaManager is JObject {
 
 import "../../../../java/io/BufferedInputStream" for BufferedInputStream
 import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
-import "../../../../java/io/IOException" for IOException
-import "../../../../java/io/InputStream" for InputStream
 import "../../../../javax/microedition/media/Manager" for Manager
 import "../../../../javax/microedition/media/MediaException" for MediaException
-import "../../../../javax/microedition/media/Player" for Player
 import "../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../org/allbinary/audio/AudioContentTypeDataFactory" for AudioContentTypeDataFactory
 import "../../../../org/allbinary/data/resource/ResourceUtil" for ResourceUtil
@@ -116,7 +118,6 @@ import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "./Sounds" for Sounds
-import "./SoundsFactoryInterface" for SoundsFactoryInterface
 import "./NoPlayer" for NoPlayer
 import "./PCClipWavPlayer" for PCClipWavPlayer
 

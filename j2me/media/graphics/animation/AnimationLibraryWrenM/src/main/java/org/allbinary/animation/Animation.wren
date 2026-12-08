@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class Animation is JObject {
+  javaClassName { "org.allbinary.animation.Animation" }
+
   basicSetColorUtil { _basicSetColorUtil }
   basicSetColorUtil=(value) { _basicSetColorUtil = value }
   basicColor { _basicColor }
@@ -31,25 +33,27 @@ class Animation is JObject {
   alphaP { _alphaP }
   alphaP=(value) { _alphaP = value }
 
-  initFields_Animation() {
+  initZeroes_Animation() {
     _basicSetColorUtil = null
     _basicColor = null
     _colorP = 0
     _changeBasicColorP = null
     _changeColorP = 0
     _alphaP = 0
+  }
+  initFields_Animation() {
         _basicSetColorUtil = BasicColorSetUtil.getInstance()
         _basicColor = BasicColorFactory.getInstance().WHITE
-        _colorP = 0
+        
         _changeBasicColorP = BasicColorFactory.getInstance().NULL_COLOR
-        _changeColorP = 0
-        _alphaP = 0
+        
+        
   }
     
-
     construct new() {
-    super()
-    initFields_Animation()
+    initZeroes_Animation()
+        super()
+        initFields_Animation()
     }
     
 
@@ -83,7 +87,7 @@ class Animation is JObject {
 
     setBasicColorP(basicColor) {
         _basicColor = basicColor
-        _colorP = _basicColor.intValue()
+        _colorP = JR.intValue(_basicColor)
     }
     
 
@@ -98,7 +102,7 @@ class Animation is JObject {
 
     changeBasicColor(basicColor) {
         _changeBasicColorP = basicColor
-        _changeColorP = _changeBasicColorP.intValue()
+        _changeColorP = JR.intValue(_changeBasicColorP)
     }
     
 
@@ -142,11 +146,6 @@ class Animation is JObject {
     }
 }
 
-import "../../../javax/microedition/khronos/opengles/GL" for GL
-import "../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../org/allbinary/graphics/color/BasicColorSetUtil" for BasicColorSetUtil
-import "../../../org/allbinary/image/opengles/OpenGLSurfaceChangedInterface" for OpenGLSurfaceChangedInterface
-import "./AnimationInterface" for AnimationInterface
 

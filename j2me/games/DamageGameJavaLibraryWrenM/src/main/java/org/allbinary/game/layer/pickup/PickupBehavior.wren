@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PickupBehavior is JObject {
+  javaClassName { "org.allbinary.game.layer.pickup.PickupBehavior" }
+
     static NULL_PICKUP_BEHAVIOR {
     if (__NULL_PICKUP_BEHAVIOR_set == null) {
       __NULL_PICKUP_BEHAVIOR_set = true
@@ -36,10 +38,12 @@ class PickupBehavior is JObject {
   ownerLayerInterface { _ownerLayerInterface }
   ownerLayerInterface=(value) { _ownerLayerInterface = value }
 
-  initFields_PickupBehavior() {
+  initZeroes_PickupBehavior() {
     _logUtil = null
     _countedIndex = 0
     _ownerLayerInterface = null
+  }
+  initFields_PickupBehavior() {
         _logUtil = LogUtil.getInstance()
         
         
@@ -53,10 +57,10 @@ class PickupBehavior is JObject {
         return PickupBehavior.NULL_PICKUP_BEHAVIOR
     }
     
-
     construct new(ownerLayerInterface, countedIndex) {
-    super()
-    initFields_PickupBehavior()
+    initZeroes_PickupBehavior()
+        super()
+        initFields_PickupBehavior()
         _ownerLayerInterface = ownerLayerInterface
         _countedIndex = countedIndex
     }
@@ -70,7 +74,7 @@ class PickupBehavior is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "doPickup", e)
         }
@@ -95,7 +99,7 @@ class PickupBehavior is JObject {
             pickupLayerInterface.setPickedUp()
         }.try()
         if (jerror1 != null) {
-            var e = jerror1
+            var e = JR.caught(jerror1)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "doPickup", e)
         }
@@ -103,7 +107,7 @@ class PickupBehavior is JObject {
     
 
     add(countedPickedUpLayerInterfaceFactoryInterface) {
-        var partIndex = (countedPickedUpLayerInterfaceFactoryInterface.getId() + _countedIndex)
+        var partIndex = JR.i32(countedPickedUpLayerInterfaceFactoryInterface.getId() + _countedIndex)
         this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
     }
     
@@ -111,7 +115,7 @@ class PickupBehavior is JObject {
     addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex) {
         var collidableDestroyableDamageableLayer = _ownerLayerInterface
         var countedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray()[partIndex]
-        countedLayerInterfaceFactory.setTotal((countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal()))
+        countedLayerInterfaceFactory.setTotal(JR.i32(countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal()))
     }
     
 
@@ -188,21 +192,11 @@ return index2
     }
 }
 
-import "../../../../../org/allbinary/game/health/HealthInterfaceCompositeInterface" for HealthInterfaceCompositeInterface
 import "../../../../../org/allbinary/game/layer/CollidableCompositeLayer" for CollidableCompositeLayer
-import "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
 import "../../../../../org/allbinary/game/part/CountedLayerInterfaceFactoryPart" for CountedLayerInterfaceFactoryPart
-import "../../../../../org/allbinary/game/part/PartInterface" for PartInterface
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./PickupBehaviorInterface" for PickupBehaviorInterface
-import "./PickupProcessorInterface" for PickupProcessorInterface
-import "./PickedUpLayerInterfaceFactoryInterface" for PickedUpLayerInterfaceFactoryInterface
-import "./PickedUpLayerType" for PickedUpLayerType
 import "./PickedUpLayerTypeFactory" for PickedUpLayerTypeFactory
-import "./CountedPickedUpLayerInterfaceFactoryInterface" for CountedPickedUpLayerInterfaceFactoryInterface
-import "./PickedUpLayerInterface" for PickedUpLayerInterface
-import "./CountedPickedUpLayerInterfaceFactory" for CountedPickedUpLayerInterfaceFactory
 

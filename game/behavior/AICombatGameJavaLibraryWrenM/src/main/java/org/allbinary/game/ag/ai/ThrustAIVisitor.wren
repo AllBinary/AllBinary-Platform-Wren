@@ -19,22 +19,28 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 
 class ThrustAIVisitor is Visitor {
+  javaClassName { "org.allbinary.game.ag.ai.ThrustAIVisitor" }
+
+  static instance { Visitor.instance }
+  static instance=(v) { Visitor.instance = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   TRUE { _TRUE }
   TRUE=(value) { _TRUE = value }
 
-  initFields_ThrustAIVisitor() {
+  initZeroes_ThrustAIVisitor() {
     _logUtil = null
     _TRUE = null
+  }
+  initFields_ThrustAIVisitor() {
         _logUtil = LogUtil.getInstance()
         _TRUE = BooleanFactory.getInstance().TRUE
   }
     
-
     construct new() {
-    super()
-    initFields_ThrustAIVisitor()
+    initZeroes_ThrustAIVisitor()
+        super()
+        initFields_ThrustAIVisitor()
     }
     
 
@@ -44,7 +50,7 @@ class ThrustAIVisitor is Visitor {
             basicAI.processKeyAI(Canvas.UP)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
         }
@@ -53,9 +59,7 @@ class ThrustAIVisitor is Visitor {
 }
 
 import "../../../../../javax/microedition/lcdui/Canvas" for Canvas
-import "../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/Boolean" for Boolean
 

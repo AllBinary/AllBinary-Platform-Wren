@@ -19,6 +19,8 @@ import "../../allbinary_java" for JObject, JException, JR, InterruptedException
 
 //J2SE
 class TsUtil is JObject {
+  javaClassName { "org.allbinary.TsUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -31,10 +33,13 @@ class TsUtil is JObject {
     __instance = value
   }
 
+  initZeroes_TsUtil() {
+  }
   initFields_TsUtil() {
   }
 
   construct new() {
+    initZeroes_TsUtil()
     super()
     initFields_TsUtil()
   }
@@ -56,7 +61,7 @@ class TsUtil is JObject {
     
 
     hashCode(anyType) {
-        return anyType.hashCode()
+        return JR.hashCode(anyType)
     }
     
 
@@ -88,12 +93,12 @@ class TsUtil is JObject {
     
 
     equalsNotstring(anyType, object2) {
-        return anyType.equals(object2)
+        return JR.objectEquals(anyType, object2)
     }
     
 
     getClassClassLoader(anyType) {
-        return JR.className(anyType).getClassLoader()
+        return JR.systemLoader
     }
     
 
@@ -126,15 +131,9 @@ class TsUtil is JObject {
     }
 }
 
-import "../../javax/microedition/lcdui/Displayable" for Displayable
 import "../../javax/microedition/lcdui/Form" for Form
-import "../../javax/microedition/rms/InvalidRecordIDException" for InvalidRecordIDException
-import "../../javax/microedition/rms/RecordStore" for RecordStore
-import "../../javax/microedition/rms/RecordStoreException" for RecordStoreException
-import "../../javax/microedition/rms/RecordStoreNotOpenException" for RecordStoreNotOpenException
 import "../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../java/lang/System" for JSystem
 import "../../java/lang/Float" for Float
 import "../../java/lang/Double" for Double
-import "../../java/lang/ClassLoader" for ClassLoader
 

@@ -19,6 +19,24 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./ScrollSelectionForm" for ScrollSelectionForm
 
 class ScrollCurrentSelectionForm is ScrollSelectionForm {
+  javaClassName { "org.allbinary.graphics.form.ScrollCurrentSelectionForm" }
+
+  static NULL_SCROLL_SELECTION_FORM { ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM }
+  static NULL_SCROLL_SELECTION_FORM=(v) { ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM = v }
+  static NULL_SCROLL_SELECTION_HORIZONTAL_FORM { ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM }
+  static NULL_SCROLL_SELECTION_HORIZONTAL_FORM=(v) { ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM = v }
+  static INSIDE_FORM { ScrollSelectionForm.INSIDE_FORM }
+  static INSIDE_FORM=(v) { ScrollSelectionForm.INSIDE_FORM = v }
+  static IS_IN_FORM { ScrollSelectionForm.IS_IN_FORM }
+  static IS_IN_FORM=(v) { ScrollSelectionForm.IS_IN_FORM = v }
+  static GET_SELECTED_INDEX { ScrollSelectionForm.GET_SELECTED_INDEX }
+  static GET_SELECTED_INDEX=(v) { ScrollSelectionForm.GET_SELECTED_INDEX = v }
+  static NULL_PAINTABLE_FORM { ScrollSelectionForm.NULL_PAINTABLE_FORM }
+  static NULL_PAINTABLE_FORM=(v) { ScrollSelectionForm.NULL_PAINTABLE_FORM = v }
+  static NULL_SCREEN { ScrollSelectionForm.NULL_SCREEN }
+  static NULL_SCREEN=(v) { ScrollSelectionForm.NULL_SCREEN = v }
+  static SET_SELECTED_INDEX { ScrollSelectionForm.SET_SELECTED_INDEX }
+  static SET_SELECTED_INDEX=(v) { ScrollSelectionForm.SET_SELECTED_INDEX = v }
   moveForSmallScreen { _moveForSmallScreen }
   moveForSmallScreen=(value) { _moveForSmallScreen = value }
   updateMyFontProcessor { _updateMyFontProcessor }
@@ -36,7 +54,7 @@ class ScrollCurrentSelectionForm is ScrollSelectionForm {
   maxWidth { _maxWidth }
   maxWidth=(value) { _maxWidth = value }
 
-  initFields_ScrollCurrentSelectionForm() {
+  initZeroes_ScrollCurrentSelectionForm() {
     _moveForSmallScreen = false
     _updateMyFontProcessor = null
     _myFontProcessor = null
@@ -45,18 +63,20 @@ class ScrollCurrentSelectionForm is ScrollSelectionForm {
     _dx = 0
     _dy = 0
     _maxWidth = 0
+  }
+  initFields_ScrollCurrentSelectionForm() {
         
         _updateMyFontProcessor = UpdateMyFontProcessor.new(this)
         _myFontProcessor = _updateMyFontProcessor
         _processor = Processor.getInstance()
         _preItemIndexDx = ItemIndexDx.getInstance()
-        _dx = 0
-        _dy = 0
+        
+        
         _maxWidth = 0
   }
     
-
     construct new(title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor) {
+    initZeroes_ScrollCurrentSelectionForm()
         super(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
         initFields_ScrollCurrentSelectionForm()
         _moveForSmallScreen = moveForSmallScreen
@@ -142,9 +162,9 @@ class ScrollCurrentSelectionForm is ScrollSelectionForm {
             totalHeight = JR.i32(totalHeight + (item2.getMinimumHeight() + this.border))
             }
         }
-        _dx = ((((this.rectangle.getWidth() - _maxWidth)) / 2))
+        _dx = (JR.idiv((JR.i32(this.rectangle.getWidth() - _maxWidth)), 2))
         if ((this.size() > 0)) {
-            _dy = (this.y + ((((this.rectangle.getHeight() - totalHeight)) / 2)))
+            _dy = (this.y + (JR.idiv((JR.i32(this.rectangle.getHeight() - totalHeight)), 2)))
             if (_moveForSmallScreen) {
                 var maxTitleHeight = 175
                 if ((_dy < maxTitleHeight)) {
@@ -173,7 +193,7 @@ class ScrollCurrentSelectionForm is ScrollSelectionForm {
     
 
     getDiffX(item) {
-        return (JR.shr(((_maxWidth - item.getMinimumWidth())), 1))
+        return (JR.shr((JR.i32(_maxWidth - item.getMinimumWidth())), 1))
     }
     
 
@@ -226,22 +246,16 @@ class ScrollCurrentSelectionForm is ScrollSelectionForm {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.canvasStrings.PAINT, e)
         }
     }
 }
 
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/canvas/Processor" for Processor
-import "../../../../org/allbinary/graphics/Rectangle" for Rectangle
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
-import "../../../../org/allbinary/graphics/form/item/ABCustomItem" for ABCustomItem
 import "./ItemIndexDx" for ItemIndexDx
-import "./ItemPaintableFactory" for ItemPaintableFactory
 import "./FormTypeFactory" for FormTypeFactory
 import "./VerticalFormProcessor" for VerticalFormProcessor
 import "./VerticalItemIndexDx" for VerticalItemIndexDx
@@ -249,5 +263,4 @@ import "./HorizontalFormProcessor" for HorizontalFormProcessor
 import "./HorizontalItemIndexDx" for HorizontalItemIndexDx
 import "./TempHorizontalFormProcessor" for TempHorizontalFormProcessor
 import "./TempHorizontalItemIndexDx" for TempHorizontalItemIndexDx
-import "./FormType" for FormType
 

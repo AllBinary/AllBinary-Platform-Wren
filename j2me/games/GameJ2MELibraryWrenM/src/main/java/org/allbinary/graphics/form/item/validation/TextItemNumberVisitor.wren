@@ -19,18 +19,24 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 
 class TextItemNumberVisitor is Visitor {
+  javaClassName { "org.allbinary.graphics.form.item.validation.TextItemNumberVisitor" }
+
+  static instance { Visitor.instance }
+  static instance=(v) { Visitor.instance = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
 
-  initFields_TextItemNumberVisitor() {
+  initZeroes_TextItemNumberVisitor() {
     _logUtil = null
+  }
+  initFields_TextItemNumberVisitor() {
         _logUtil = LogUtil.getInstance()
   }
     
-
     construct new() {
-    super()
-    initFields_TextItemNumberVisitor()
+    initZeroes_TextItemNumberVisitor()
+        super()
+        initFields_TextItemNumberVisitor()
     }
     
 
@@ -45,7 +51,7 @@ class TextItemNumberVisitor is Visitor {
                     TextNotificationUtil.getInstance().fireError("Numbers Only")
                 }.try()
                 if (jerror0 != null) {
-                    var e = jerror0
+                    var e = JR.caught(jerror0)
                     var commonStrings = CommonStrings.getInstance()
                     _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
                 }

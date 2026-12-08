@@ -67,7 +67,7 @@ class Globals is JObject {
         _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
         var stringValidationUtil = StringValidationUtil.getInstance()
         if (stringValidationUtil.isEmpty(pathString)) {
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append("No Path Provided. Using Process Path: ")
             stringBuffer.append(pathString)
             stringBuffer.append(CommonSeps.getInstance().SPACE)
@@ -76,7 +76,7 @@ class Globals is JObject {
             stringBuffer.append(URLGLOBALS.getWebappPath())
             _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)
         }
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         stringBuffer.append("Webapp Path Set To: ")
         stringBuffer.append(URLGLOBALS.getWebappPath())
         _logUtil.putF(JR.objectString(stringBuffer), this, commonStrings.INIT)

@@ -19,22 +19,26 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./GameRunnable" for GameRunnable
 
 class GameCanvasPauseRunnable is GameRunnable {
+  javaClassName { "org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   allBinaryGameCanvas { _allBinaryGameCanvas }
   allBinaryGameCanvas=(value) { _allBinaryGameCanvas = value }
 
-  initFields_GameCanvasPauseRunnable() {
+  initZeroes_GameCanvasPauseRunnable() {
     _logUtil = null
     _allBinaryGameCanvas = null
+  }
+  initFields_GameCanvasPauseRunnable() {
         _logUtil = LogUtil.getInstance()
         
   }
     
-
     construct new(allBinaryGameCanvas) {
-    super()
-    initFields_GameCanvasPauseRunnable()
+    initZeroes_GameCanvasPauseRunnable()
+        super()
+        initFields_GameCanvasPauseRunnable()
         _allBinaryGameCanvas = allBinaryGameCanvas
     }
     
@@ -52,7 +56,7 @@ class GameCanvasPauseRunnable is GameRunnable {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
         }
@@ -63,5 +67,4 @@ import "../../../../../org/allbinary/game/configuration/feature/Features" for Fe
 import "../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory" for OpenGLFeatureFactory
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/input/Input" for Input
 
 class TouchButtonInput is Input {
+  javaClassName { "org.allbinary.input.motion.button.TouchButtonInput" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   gameKeyEventFactory { _gameKeyEventFactory }
@@ -28,19 +30,21 @@ class TouchButtonInput is Input {
   gameKeyEvent { _gameKeyEvent }
   gameKeyEvent=(value) { _gameKeyEvent = value }
 
-  initFields_TouchButtonInput() {
+  initZeroes_TouchButtonInput() {
     _logUtil = null
     _gameKeyEventFactory = null
     _TOUCH_BUTTON_SOURCE_ID = 0
     _gameKeyEvent = null
+  }
+  initFields_TouchButtonInput() {
         _logUtil = LogUtil.getInstance()
         _gameKeyEventFactory = GameKeyEventFactory.getInstance()
         _TOUCH_BUTTON_SOURCE_ID = _gameKeyEventFactory.TOUCH_BUTTON_SOURCE_ID
         _gameKeyEvent = GameKeyEvent.NONE
   }
     
-
     construct new(id, name) {
+    initZeroes_TouchButtonInput()
         super(id, name)
         initFields_TouchButtonInput()
         var inputFactory = InputFactory.getInstance()
@@ -54,7 +58,7 @@ class TouchButtonInput is Input {
             _gameKeyEvent = _gameKeyEventFactory.getInstanceForInput(this, gameKey)
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.UPDATE, e)
         }
@@ -71,12 +75,9 @@ class TouchButtonInput is Input {
     }
 }
 
-import "../../../../../org/allbinary/game/input/GameKey" for GameKey
-import "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface" for GameKeyEventSourceInterface
 import "../../../../../org/allbinary/game/input/InputFactory" for InputFactory
 import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventFactory" for GameKeyEventFactory
-import "../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping" for InputToGameKeyMapping
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 

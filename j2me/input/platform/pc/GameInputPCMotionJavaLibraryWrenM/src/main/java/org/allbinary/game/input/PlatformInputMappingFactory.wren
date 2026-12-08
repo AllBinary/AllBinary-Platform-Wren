@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PlatformInputMappingFactory is JObject {
+  javaClassName { "org.allbinary.game.input.PlatformInputMappingFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class PlatformInputMappingFactory is JObject {
   inputToGameKeyMapping { _inputToGameKeyMapping }
   inputToGameKeyMapping=(value) { _inputToGameKeyMapping = value }
 
-  initFields_PlatformInputMappingFactory() {
+  initZeroes_PlatformInputMappingFactory() {
     _logUtil = null
     _inputToGameKeyMapping = null
+  }
+  initFields_PlatformInputMappingFactory() {
         _logUtil = LogUtil.getInstance()
         _inputToGameKeyMapping = PersistentInputMapping.getNullInstance()
   }
 
   construct new() {
+    initZeroes_PlatformInputMappingFactory()
     super()
     initFields_PlatformInputMappingFactory()
   }
@@ -59,7 +64,7 @@ class PlatformInputMappingFactory is JObject {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
         }

@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception, RuntimeException
 
 class Life is JObject {
+  javaClassName { "org.allbinary.game.ag.life.Life" }
+
     static NO_LIFE {
     if (__NO_LIFE_set == null) {
       __NO_LIFE_set = true
@@ -36,10 +38,12 @@ class Life is JObject {
   maxlives { _maxlives }
   maxlives=(value) { _maxlives = value }
 
-  initFields_Life() {
+  initZeroes_Life() {
     _lives = 0
     _startLives = 0
     _maxlives = 0
+  }
+  initFields_Life() {
         
         
         
@@ -48,18 +52,19 @@ class Life is JObject {
 
     static createLife() {
         var jerror0 = Fiber.new {
-            return Life.new(JR.i16(0), JR.i16(0))
+            return JR.methodReturn(Life.new(JR.i16(0), JR.i16(0)))
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             Fiber.abort(JR.exception("RuntimeException", ""))
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
-
     construct new(lives, maxlives) {
-    super()
-    initFields_Life()
+    initZeroes_Life()
+        super()
+        initFields_Life()
         _maxlives = maxlives
         if ((lives > _maxlives)) {
             Fiber.abort(JR.exception("Exception", "To Many Lives"))
@@ -139,5 +144,4 @@ class Life is JObject {
     }
 }
 
-import "./LifeInterface" for LifeInterface
 

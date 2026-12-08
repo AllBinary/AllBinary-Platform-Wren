@@ -82,14 +82,14 @@ class InputMapping is JObject {
         if (list.contains(mappedToInput)) {
             list.remove(mappedToInput)
             _mappedList.remove(mappedToInput)
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append("Removed: ")
             stringBuffer.append(stringUtil.toString(input))
             stringBuffer.append(" == ")
             stringBuffer.append(stringUtil.toString(mappedToInput))
             _logUtil.putF(JR.objectString(stringBuffer), this, "InputMapping::remove")
         } else {
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             stringBuffer.append("Not Deleted: ")
             stringBuffer.append(stringUtil.toString(input))
             stringBuffer.append(" == ")

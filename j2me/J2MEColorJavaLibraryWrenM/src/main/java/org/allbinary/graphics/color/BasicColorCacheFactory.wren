@@ -18,6 +18,8 @@
 import "../../../../allbinary_java" for JObject, JException, JR
 
 class BasicColorCacheFactory is JObject {
+  javaClassName { "org.allbinary.graphics.color.BasicColorCacheFactory" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -32,8 +34,10 @@ class BasicColorCacheFactory is JObject {
   hashtable { _hashtable }
   hashtable=(value) { _hashtable = value }
 
-  initFields_BasicColorCacheFactory() {
+  initZeroes_BasicColorCacheFactory() {
     _hashtable = null
+  }
+  initFields_BasicColorCacheFactory() {
         _hashtable = StdUtil.getInstance().createHashtable()
   }
     
@@ -42,22 +46,22 @@ class BasicColorCacheFactory is JObject {
         return BasicColorCacheFactory.instance
     }
     
-
     construct new() {
-    super()
-    initFields_BasicColorCacheFactory()
+    initZeroes_BasicColorCacheFactory()
+        super()
+        initFields_BasicColorCacheFactory()
     }
     
 
     add(basicDefaultColor) {
-        _hashtable.put(basicDefaultColor.intValue(), basicDefaultColor)
+        _hashtable.put(JR.intValue(basicDefaultColor), basicDefaultColor)
     }
     
 
     getAndOrCreate(integer) {
         var basicColor = _hashtable.get(integer)
         if ((basicColor == null)) {
-            basicColor = BasicColorFactory.getInstance().createInstance(integer.intValue())
+            basicColor = BasicColorFactory.getInstance().createInstance(JR.intValue(integer))
             _hashtable.put(integer, basicColor)
         }
         return basicColor
@@ -65,8 +69,5 @@ class BasicColorCacheFactory is JObject {
 }
 
 import "../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../org/allbinary/util/ABHashtable" for ABHashtable
-import "../../../../java/lang/Integer" for Integer
-import "./BasicColor" for BasicColor
 import "./BasicColorFactory" for BasicColorFactory
 

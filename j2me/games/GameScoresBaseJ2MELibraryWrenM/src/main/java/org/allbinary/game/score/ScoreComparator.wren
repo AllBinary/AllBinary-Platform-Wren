@@ -18,22 +18,29 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class ScoreComparator is JObject {
+  javaClassName { "org.allbinary.game.score.ScoreComparator" }
+
+  static EQUIVALENT { RecordComparator.EQUIVALENT }
+  static FOLLOWS { RecordComparator.FOLLOWS }
+  static PRECEDES { RecordComparator.PRECEDES }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   isHighestBest { _isHighestBest }
   isHighestBest=(value) { _isHighestBest = value }
 
-  initFields_ScoreComparator() {
+  initZeroes_ScoreComparator() {
     _logUtil = null
     _isHighestBest = false
+  }
+  initFields_ScoreComparator() {
         _logUtil = LogUtil.getInstance()
         
   }
     
-
     construct new(isHighestBest) {
-    super()
-    initFields_ScoreComparator()
+    initZeroes_ScoreComparator()
+        super()
+        initFields_ScoreComparator()
         _isHighestBest = isHighestBest
     }
     
@@ -57,7 +64,7 @@ class ScoreComparator is JObject {
             scoreTwo = inputStreamTwo.readLong()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, "compare", e)
         }
@@ -93,8 +100,6 @@ class ScoreComparator is JObject {
 
 import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
 import "../../../../java/io/DataInputStream" for DataInputStream
-import "../../../../java/io/EOFException" for EOFException
-import "../../../../java/io/IOException" for IOException
 import "../../../../javax/microedition/rms/RecordComparator" for RecordComparator
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings

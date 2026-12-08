@@ -18,6 +18,8 @@
 import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class PartnerIdentifierFileUtil is JObject {
+  javaClassName { "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -34,14 +36,17 @@ class PartnerIdentifierFileUtil is JObject {
   FILE_NAME { _FILE_NAME }
   FILE_NAME=(value) { _FILE_NAME = value }
 
-  initFields_PartnerIdentifierFileUtil() {
+  initZeroes_PartnerIdentifierFileUtil() {
     _logUtil = null
     _FILE_NAME = null
+  }
+  initFields_PartnerIdentifierFileUtil() {
         _logUtil = LogUtil.getInstance()
         _FILE_NAME = "partner.txt"
   }
 
   construct new() {
+    initZeroes_PartnerIdentifierFileUtil()
     super()
     initFields_PartnerIdentifierFileUtil()
   }
@@ -64,18 +69,18 @@ class PartnerIdentifierFileUtil is JObject {
                 partnerString = JR.fromChars(chars, 0, size)
             }
             inputStreamReader.close()
-            return partnerString
+            return JR.methodReturn(partnerString)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET, e)
             return StringUtil.getInstance().NULL_STRING
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
-import "../../../../../../java/io/InputStream" for InputStream
 import "../../../../../../java/io/InputStreamReader" for InputStreamReader
 import "../../../../../../org/allbinary/data/resource/ResourceUtil" for ResourceUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil

@@ -165,7 +165,7 @@ class AbFile is JObject {
     
 
     length() {
-        return _file.length()
+        return JR.length(_file)
     }
     
 
@@ -295,7 +295,7 @@ class AbFile is JObject {
     
 
     hashCode() {
-        return _file.hashCode()
+        return JR.hashCode(_file)
     }
     
 

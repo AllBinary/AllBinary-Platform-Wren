@@ -19,22 +19,28 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/visitor/Visitor" for Visitor
 
 class LastKeyAIVisitor is Visitor {
+  javaClassName { "org.allbinary.game.ag.ai.LastKeyAIVisitor" }
+
+  static instance { Visitor.instance }
+  static instance=(v) { Visitor.instance = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   TRUE { _TRUE }
   TRUE=(value) { _TRUE = value }
 
-  initFields_LastKeyAIVisitor() {
+  initZeroes_LastKeyAIVisitor() {
     _logUtil = null
     _TRUE = null
+  }
+  initFields_LastKeyAIVisitor() {
         _logUtil = LogUtil.getInstance()
         _TRUE = BooleanFactory.getInstance().TRUE
   }
     
-
     construct new() {
-    super()
-    initFields_LastKeyAIVisitor()
+    initZeroes_LastKeyAIVisitor()
+        super()
+        initFields_LastKeyAIVisitor()
     }
     
 
@@ -47,7 +53,7 @@ class LastKeyAIVisitor is Visitor {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
         }
@@ -55,9 +61,7 @@ class LastKeyAIVisitor is Visitor {
     }
 }
 
-import "../../../../../org/allbinary/game/ai/BasicAI" for BasicAI
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/java/bool/BooleanFactory" for BooleanFactory
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/Boolean" for Boolean
 

@@ -96,7 +96,7 @@ class GameGraphicsResourceUtil is JObject {
     getStringForFeature(graphicsFeature) {
         var stringBuffer = StringMaker.new()
         var graphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
-        stringBuffer.delete(0, stringBuffer.length())
+        stringBuffer.delete(0, JR.length(stringBuffer))
         var features = Features.getInstance()
         if (features.isFeature(graphicsFeatureFactory.VECTOR_GRAPHICS)) {
         } else if (features.isFeature(graphicsFeatureFactory.IMAGE_GRAPHICS)) {

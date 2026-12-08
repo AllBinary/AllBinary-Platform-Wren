@@ -258,7 +258,7 @@ class DisplayInfoSingleton is JObject {
         _logUtil.putF(JR.objectString(stringMaker.append(CommonLabels.getInstance().START_LABEL).append(reason)), this, _SET_LAST_SIZE_METHOD_NAME)
         var aFullWidth = aLastWidth
         var aFullHeight = aLastHeight
-        stringMaker.delete(0, stringMaker.length())
+        stringMaker.delete(0, JR.length(stringMaker))
         _logUtil.putF(JR.objectString(stringMaker.append(_FULL_WIDTH).appendint(aFullWidth).append(_FULL_HEIGHT).appendint(aFullHeight).append(JR.objectString(this))), this, _SET_LAST_SIZE_METHOD_NAME)
         var operatingSystemInterface = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
         if (operatingSystemInterface.isOverScan()) {
@@ -270,7 +270,7 @@ class DisplayInfoSingleton is JObject {
                 if ((aLastHeight > _scaleLargestTo)) {
                     _displayRatio = (_scaleLargestTo / aLastHeight)
                     _ratio = (aLastHeight / _scaleLargestTo)
-                    stringMaker.delete(0, stringMaker.length())
+                    stringMaker.delete(0, JR.length(stringMaker))
                     _logUtil.putF(JR.objectString(stringMaker.append(_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(_displayRatio)), this, _SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = JR.i32(JR.d2i(((aLastWidth * _displayRatio))))
                     aLastHeight = JR.i32(JR.d2i(((aLastHeight * _displayRatio))))
@@ -283,7 +283,7 @@ class DisplayInfoSingleton is JObject {
                 if ((aLastWidth > _scaleLargestTo)) {
                     _displayRatio = (_scaleLargestTo / aLastWidth)
                     _ratio = (aLastWidth / _scaleLargestTo)
-                    stringMaker.delete(0, stringMaker.length())
+                    stringMaker.delete(0, JR.length(stringMaker))
                     _logUtil.putF(JR.objectString(stringMaker.append(_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(_displayRatio)), this, _SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = JR.i32(JR.d2i(((aLastWidth * _displayRatio))))
                     aLastHeight = JR.i32(JR.d2i(((aLastHeight * _displayRatio))))
@@ -294,7 +294,7 @@ class DisplayInfoSingleton is JObject {
                 }
             }
         }
-        stringMaker.delete(0, stringMaker.length())
+        stringMaker.delete(0, JR.length(stringMaker))
         _logUtil.putF(JR.objectString(stringMaker.append(_LAST_WIDTH).appendint(aLastWidth).append(_LAST_HEIGHT).appendint(aLastHeight)), this, _SET_LAST_SIZE_METHOD_NAME)
         _xOffset = JR.i32(aFullWidth - aLastWidth)
         _yOffset = JR.i32(aFullHeight - aLastHeight)
@@ -328,7 +328,7 @@ class DisplayInfoSingleton is JObject {
     add(reason) {
         var stringMaker = StringMaker.new()
         _logUtil.putF(JR.objectString(stringMaker.append(_REASON).append(reason)), this, _FIRE_METHOD_NAME)
-        stringMaker.delete(0, stringMaker.length())
+        stringMaker.delete(0, JR.length(stringMaker))
         _logUtil.putF(this.toStringAppend(stringMaker), this, _FIRE_METHOD_NAME)
         _list.add(reason)
     }
@@ -374,7 +374,7 @@ class DisplayInfoSingleton is JObject {
             var features = Features.getInstance()
             var openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
             if (((!features.isDefault(openGLFeatureFactory.OPENGL) || (_last[_WIDTH] != aLastWidth)) || (_last[_HEIGHT] != aLastHeight))) {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 _logUtil.putF(JR.objectString(stringMaker.append(_UPDATE_FROM_ORIENTATION_CHANGE)), this, _commonStrings.UPDATE)
                 var operatingSystemInterface = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
                 if (operatingSystemInterface.isOverScan()) {
@@ -386,7 +386,7 @@ class DisplayInfoSingleton is JObject {
                         if ((aLastHeight > _scaleLargestTo)) {
                             _displayRatio = (_scaleLargestTo / aLastHeight)
                             _ratio = (aLastHeight / _scaleLargestTo)
-                            stringMaker.delete(0, stringMaker.length())
+                            stringMaker.delete(0, JR.length(stringMaker))
                             _logUtil.putF(JR.objectString(stringMaker.append(_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(_displayRatio)), this, _commonStrings.UPDATE)
                             aLastWidth = JR.i32(JR.d2i(((aLastWidth * _displayRatio))))
                             aLastHeight = JR.i32(JR.d2i(((aLastHeight * _displayRatio))))
@@ -399,7 +399,7 @@ class DisplayInfoSingleton is JObject {
                         if ((aLastWidth > _scaleLargestTo)) {
                             _displayRatio = (_scaleLargestTo / aLastWidth)
                             _ratio = (aLastWidth / _scaleLargestTo)
-                            stringMaker.delete(0, stringMaker.length())
+                            stringMaker.delete(0, JR.length(stringMaker))
                             _logUtil.putF(JR.objectString(stringMaker.append(_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(_displayRatio)), this, _commonStrings.UPDATE)
                             aLastWidth = JR.i32(JR.d2i(((aLastWidth * _displayRatio))))
                             aLastHeight = JR.i32(JR.d2i(((aLastHeight * _displayRatio))))
@@ -410,7 +410,7 @@ class DisplayInfoSingleton is JObject {
                         }
                     }
                 }
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 _logUtil.putF(JR.objectString(stringMaker.append(_UPDATE_FROM_ORIENTATION_CHANGE).append(_LAST_WIDTH).appendint(aLastWidth).append(_LAST_HEIGHT).appendint(aLastHeight)), this, _commonStrings.UPDATE)
                 _xOffset = JR.i32(aFullWidth - aLastWidth)
                 _yOffset = JR.i32(aFullHeight - aLastHeight)

@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR, Exception
 
 class VectorExplosionGenerator is JObject {
+  javaClassName { "org.allbinary.animation.VectorExplosionGenerator" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -38,11 +40,13 @@ class VectorExplosionGenerator is JObject {
   randomRotationFactory { _randomRotationFactory }
   randomRotationFactory=(value) { _randomRotationFactory = value }
 
-  initFields_VectorExplosionGenerator() {
+  initZeroes_VectorExplosionGenerator() {
     _RANDOM = null
     _ROTATION = null
     _vectorAnimationUtil = null
     _randomRotationFactory = null
+  }
+  initFields_VectorExplosionGenerator() {
         _RANDOM = VectorExplosionType.new()
         _ROTATION = VectorExplosionType.new()
         _vectorAnimationUtil = VectorAnimationUtil.getInstance()
@@ -54,10 +58,10 @@ class VectorExplosionGenerator is JObject {
         return VectorExplosionGenerator.instance
     }
     
-
     construct new() {
-    super()
-    initFields_VectorExplosionGenerator()
+    initZeroes_VectorExplosionGenerator()
+        super()
+        initFields_VectorExplosionGenerator()
     }
     
 
@@ -107,12 +111,13 @@ class VectorExplosionGenerator is JObject {
             if (!startFrame) {
                 pointsBasicArrayList.removeAt(0)
             }
-            return pointsBasicArrayList
+            return JR.methodReturn(pointsBasicArrayList)
         }.try()
-        if (jerror0 != null) {
-            var e = jerror0
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var e = JR.caught(jerror0)
             Fiber.abort(e)
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
     
 
@@ -179,11 +184,9 @@ class VectorExplosionGenerator is JObject {
     }
 }
 
-import "../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../org/allbinary/graphics/PointFactory" for PointFactory
 import "../../../org/allbinary/graphics/pipeline/RandomRotationFactory" for RandomRotationFactory
 import "../../../org/allbinary/graphics/pipeline/RandomTranslation" for RandomTranslation
-import "../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
 import "../../../org/allbinary/util/BasicArrayListS" for BasicArrayListS
 import "./VectorExplosionType" for VectorExplosionType

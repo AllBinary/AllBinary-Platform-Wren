@@ -19,6 +19,8 @@ import "../../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class DestroyedEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.game.combat.destroy.event.DestroyedEventHandler" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -33,8 +35,10 @@ class DestroyedEventHandler is BasicEventHandler {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_DestroyedEventHandler() {
+  initZeroes_DestroyedEventHandler() {
     _list = null
+  }
+  initFields_DestroyedEventHandler() {
         _list = BasicArrayListD.new()
   }
     
@@ -43,10 +47,10 @@ class DestroyedEventHandler is BasicEventHandler {
         return DestroyedEventHandler.instance
     }
     
-
     construct new() {
-    super()
-    initFields_DestroyedEventHandler()
+    initZeroes_DestroyedEventHandler()
+        super()
+        initFields_DestroyedEventHandler()
     }
     
 
@@ -84,7 +88,7 @@ return index
                 collidableDestroyableDamageableLayer.onDestroyed(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -99,12 +103,6 @@ return index
     }
 }
 
-import "../../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
-import "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./DestroyedEvent" for DestroyedEvent
-import "./DestroyedEventListenerInterface" for DestroyedEventListenerInterface
 

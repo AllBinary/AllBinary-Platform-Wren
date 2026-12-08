@@ -116,7 +116,7 @@ class LoadGameForm is CommandForm {
     getSelectedText() {
         if (_areChoices) {
             var choiceGroup = this.get(0)
-            var value = JR.str(choiceGroup.getString(choiceGroup.getSelectedIndex())).intValue()
+            var value = JR.intValue(JR.str(choiceGroup.getString(choiceGroup.getSelectedIndex())))
             return value
         } else {
             return -1

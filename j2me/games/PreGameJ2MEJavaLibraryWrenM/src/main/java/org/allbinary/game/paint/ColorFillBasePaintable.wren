@@ -19,29 +19,33 @@ import "../../../../allbinary_java" for JObject, JException, JR
 import "../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class ColorFillBasePaintable is Paintable {
+  javaClassName { "org.allbinary.game.paint.ColorFillBasePaintable" }
+
   basicColor { _basicColor }
   basicColor=(value) { _basicColor = value }
   colorP { _colorP }
   colorP=(value) { _colorP = value }
 
-  initFields_ColorFillBasePaintable() {
+  initZeroes_ColorFillBasePaintable() {
     _basicColor = null
     _colorP = 0
+  }
+  initFields_ColorFillBasePaintable() {
         _basicColor = BasicColorFactory.getInstance().WHITE
-        _colorP = 0
+        
   }
     
-
     construct new(basicColor) {
-    super()
-    initFields_ColorFillBasePaintable()
+    initZeroes_ColorFillBasePaintable()
+        super()
+        initFields_ColorFillBasePaintable()
         this.setBasicColorP(basicColor)
     }
     
 
     setBasicColorP(basicColor) {
         _basicColor = basicColor
-        this.setColor(this.getBasicColorP().intValue())
+        this.setColor(JR.intValue(this.getBasicColorP()))
     }
     
 
@@ -64,8 +68,5 @@ class ColorFillBasePaintable is Paintable {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../org/allbinary/graphics/color/ColorCompositeInterface" for ColorCompositeInterface
 

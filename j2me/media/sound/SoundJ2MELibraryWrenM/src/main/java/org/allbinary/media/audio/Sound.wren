@@ -18,22 +18,26 @@
 import "../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class Sound is JObject {
+  javaClassName { "org.allbinary.media.audio.Sound" }
+
   resource { _resource }
   resource=(value) { _resource = value }
   player { _player }
   player=(value) { _player = value }
 
-  initFields_Sound() {
+  initZeroes_Sound() {
     _resource = null
     _player = null
+  }
+  initFields_Sound() {
         
         _player = NoPlayer.NO_PLAYER
   }
     
-
     construct new(resource) {
-    super()
-    initFields_Sound()
+    initZeroes_Sound()
+        super()
+        initFields_Sound()
         _resource = resource
     }
     
@@ -67,17 +71,14 @@ class Sound is JObject {
             _player.start()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             PreLogUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN)
         }
     }
 }
 
-import "../../../../javax/microedition/media/Player" for Player
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../java/lang/Runnable" for Runnable
-import "./SoundInterface" for SoundInterface
 import "./NoPlayer" for NoPlayer
 

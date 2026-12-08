@@ -58,7 +58,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
     getRectangleXY(resource, x, y) {
         var pointFactory = PointFactory.getInstance()
         var list = this.getList()
-        var scale = GameConfigurationCentral.getInstance().SCALE.getValue().intValue()
+        var scale = JR.intValue(GameConfigurationCentral.getInstance().SCALE.getValue())
         var size = this.getList().size()
         if (true) {
             var index = 0
@@ -182,7 +182,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory is FeaturedResourceFacto
                 }
             }
             var result = JR.objectString(stringBuffer)
-            stringBuffer.delete(0, stringBuffer.length())
+            stringBuffer.delete(0, JR.length(stringBuffer))
             Fiber.abort(JR.exception("Exception", JR.objectString(stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(result))))
         }
     }

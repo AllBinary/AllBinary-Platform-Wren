@@ -357,13 +357,13 @@ class RunnableCanvas is MyCanvas {
         if (this.isPaused()) {
             var stringMaker = StringMaker.new()
             if ((this.isRunning() && !this.isSingleThread())) {
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker.delete(0, JR.length(stringMaker))
                 var currentTimeMillis = _systemWrapper.currentTimeMillis()
                 this.logUtil.putF(JR.objectString(stringMaker.append(_START_PAUSE).appendlong(currentTimeMillis).append(_PAUSE_SLEEP).appendlong(_pauseWait)), this, _PROCESS_LOOP_SLEEP)
                 while (((this.isPaused() && this.isRunning()) && !this.isSingleThread())) {
                     this.processSleep()
                     if (!this.isPausable()) {
-                        stringMaker.delete(0, stringMaker.length())
+                        stringMaker.delete(0, JR.length(stringMaker))
                         this.logUtil.putF(JR.objectString(stringMaker.append(_END_PAUSE).appendlong(currentTimeMillis)), this, _PROCESS_LOOP_SLEEP)
                         return
                     }

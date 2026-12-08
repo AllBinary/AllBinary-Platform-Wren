@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../javax/microedition/lcdui/Form" for Form
 
 class CommandForm is Form {
+  javaClassName { "org.allbinary.graphics.displayable.screen.CommandForm" }
+
     static NULL_COMMAND_FORM {
     if (__NULL_COMMAND_FORM_set == null) {
       __NULL_COMMAND_FORM_set = true
@@ -39,11 +41,13 @@ class CommandForm is Form {
   commandStack { _commandStack }
   commandStack=(value) { _commandStack = value }
 
-  initFields_CommandForm() {
+  initZeroes_CommandForm() {
     _logUtil = null
     _commonStrings = null
     _repaintProcessor = null
     _commandStack = null
+  }
+  initFields_CommandForm() {
         _logUtil = LogUtil.getInstance()
         _commonStrings = CommonStrings.getInstance()
         _repaintProcessor = ScreenRepaintProcessorFactory.getInstance().create(this)
@@ -58,8 +62,8 @@ class CommandForm is Form {
         return CommandForm.NULL_COMMAND_FORM
     }
     
-
     construct new(commandListener, formTitle, backgrounBasicColor, foregroundBasicColor) {
+    initZeroes_CommandForm()
         super(formTitle)
         initFields_CommandForm()
         _commandStack = StdUtil.getInstance().createStack()
@@ -67,7 +71,7 @@ class CommandForm is Form {
             _repaintProcessor.process()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(_commonStrings.EXCEPTION, this, _commonStrings.CONSTRUCTOR, e)
         }
     }
@@ -120,19 +124,12 @@ class CommandForm is Form {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Command" for Command
-import "../../../../../javax/microedition/lcdui/CommandListener" for CommandListener
 import "../../../../../javax/microedition/lcdui/NullCommandListener" for NullCommandListener
-import "../../../../../org/allbinary/canvas/Processor" for Processor
-import "../../../../../org/allbinary/game/displayable/canvas/MenuListener" for MenuListener
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
-import "../../../../../org/allbinary/graphics/displayable/command/MyCommandInterface" for MyCommandInterface
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../../org/allbinary/logic/StdUtil" for StdUtil
-import "../../../../../org/allbinary/util/ABStack" for ABStack
 import "./ScreenRepaintProcessorFactory" for ScreenRepaintProcessorFactory
 

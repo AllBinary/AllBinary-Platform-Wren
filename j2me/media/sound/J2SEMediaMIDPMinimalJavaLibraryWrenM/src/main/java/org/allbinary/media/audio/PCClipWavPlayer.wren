@@ -19,6 +19,10 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception, Runt
 import "./BasicPlayer" for BasicPlayer
 
 class PCClipWavPlayer is BasicPlayer {
+  javaClassName { "org.allbinary.media.audio.PCClipWavPlayer" }
+
+  static CONTROL_TYPE { BasicPlayer.CONTROL_TYPE }
+  static CONTROL_TYPE=(v) { BasicPlayer.CONTROL_TYPE = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   audioInputStream { _audioInputStream }
@@ -26,19 +30,21 @@ class PCClipWavPlayer is BasicPlayer {
   clip { _clip }
   clip=(value) { _clip = value }
 
-  initFields_PCClipWavPlayer() {
+  initZeroes_PCClipWavPlayer() {
     _logUtil = null
     _audioInputStream = null
     _clip = null
+  }
+  initFields_PCClipWavPlayer() {
         _logUtil = LogUtil.getInstance()
         
         
   }
     
-
     construct new(inputStream) {
-    super()
-    initFields_PCClipWavPlayer()
+    initZeroes_PCClipWavPlayer()
+        super()
+        initFields_PCClipWavPlayer()
         var audioInputStream = AudioInputStream.new(ByteArrayInputStream.new(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
         var clip = NullClip.new()
         var jerror0 = Fiber.new {
@@ -50,7 +56,7 @@ class PCClipWavPlayer is BasicPlayer {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             _logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
         }
         _audioInputStream = audioInputStream
@@ -138,12 +144,12 @@ class PCClipWavPlayer is BasicPlayer {
     
 
     getDuration() {
-        return (_clip.getMicrosecondLength() / 1000)
+        return JR.idiv(_clip.getMicrosecondLength(), 1000)
     }
     
 
     update(event) {
-        if (event.getType().equals(LineEvent.Type.STOP)) {
+        if (JR.objectEquals(event.getType(), LineEvent.Type.STOP)) {
             var size = this.listenersList.size()
             if (true) {
                 var index = 0
@@ -164,37 +170,36 @@ class PCClipWavPlayer is BasicPlayer {
 
 import "../../../../org/allbinary/thread/ARunnable" for ARunnable
 import "../../../../java/io/ByteArrayInputStream" for ByteArrayInputStream
-import "../../../../java/io/InputStream" for InputStream
-import "../../../../javax/microedition/media/Control" for Control
-import "../../../../javax/microedition/media/MediaException" for MediaException
 import "../../../../javax/microedition/media/PlayerListener" for PlayerListener
 import "../../../../javax/sound/sampled/AudioInputStream" for AudioInputStream
 import "../../../../javax/sound/sampled/AudioSystem" for AudioSystem
 import "../../../../javax/sound/sampled/Clip" for Clip
 import "../../../../javax/sound/sampled/FloatControl" for FloatControl
 import "../../../../javax/sound/sampled/LineEvent" for LineEvent
-import "../../../../javax/sound/sampled/LineListener" for LineListener
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/logic/communication/log/PreLogUtil" for PreLogUtil
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/thread/MusicThreadPool" for MusicThreadPool
-import "../../../../java/lang/Math" for Math
 import "./NullAudioFormat" for NullAudioFormat
 import "./NullClip" for NullClip
 import "./NullControl" for NullControl
 
 class PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 is ARunnable {
+  javaClassName { "org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_close_1" }
+
   jouter { _jouter }
   jouter=(value) { _jouter = value }
 
-  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1() {
+  initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1() {
     _jouter = null
+  }
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1() {
             
   }
         
-
         construct new(jouter) {
+    initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1()
             super()
             initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1()
             _jouter = jouter
@@ -206,23 +211,27 @@ class PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 is ARunnable {
                 _jouter.close2()
             }.try()
             if (jerror1 != null) {
-                var e = jerror1
+                var e = JR.caught(jerror1)
                 PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
             }
         }
 }
 
 class PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 is ARunnable {
+  javaClassName { "org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_start_1" }
+
   jouter { _jouter }
   jouter=(value) { _jouter = value }
 
-  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1() {
+  initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1() {
     _jouter = null
+  }
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1() {
             
   }
         
-
         construct new(jouter) {
+    initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1()
             super()
             initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1()
             _jouter = jouter
@@ -234,23 +243,27 @@ class PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 is ARunnable {
                 _jouter.start2()
             }.try()
             if (jerror2 != null) {
-                var e = jerror2
+                var e = JR.caught(jerror2)
                 PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
             }
         }
 }
 
 class PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 is ARunnable {
+  javaClassName { "org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1" }
+
   jouter { _jouter }
   jouter=(value) { _jouter = value }
 
-  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1() {
+  initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1() {
     _jouter = null
+  }
+  initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1() {
             
   }
         
-
         construct new(jouter) {
+    initZeroes_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1()
             super()
             initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1()
             _jouter = jouter
@@ -262,7 +275,7 @@ class PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 is ARunnable {
                 _jouter.stop2()
             }.try()
             if (jerror3 != null) {
-                var e = jerror3
+                var e = JR.caught(jerror3)
                 PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
             }
         }

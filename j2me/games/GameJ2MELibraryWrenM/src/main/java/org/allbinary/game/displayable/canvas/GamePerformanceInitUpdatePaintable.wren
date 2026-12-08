@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable" for InitUpdatePaintable
 
 class GamePerformanceInitUpdatePaintable is InitUpdatePaintable {
+  javaClassName { "org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable" }
+
   halfHeight { _halfHeight }
   halfHeight=(value) { _halfHeight = value }
   yArray { _yArray }
@@ -32,22 +34,25 @@ class GamePerformanceInitUpdatePaintable is InitUpdatePaintable {
   RED { _RED }
   RED=(value) { _RED = value }
 
-  initFields_GamePerformanceInitUpdatePaintable() {
+  initZeroes_GamePerformanceInitUpdatePaintable() {
     _halfHeight = 0
     _yArray = null
     _myFontProcessor = null
     _baseRefreshHelperCharArray = null
     _defaultStringWidth = 0
     _RED = 0
+  }
+  initFields_GamePerformanceInitUpdatePaintable() {
         _halfHeight = DisplayInfoSingleton.getInstance().getLastHalfHeight()
         _yArray = [JR.i32(_halfHeight + 30), JR.i32(_halfHeight + 30), JR.i32(JR.i32(_halfHeight + 30) + 15), JR.i32(JR.i32(_halfHeight + 30) + 15), JR.i32(JR.i32(_halfHeight + 30) + 30), JR.i32(JR.i32(_halfHeight + 30) + 30), JR.i32(JR.i32(_halfHeight + 30) + 45), JR.i32(JR.i32(_halfHeight + 30) + 45)]
         _myFontProcessor = UpdateMyFontProcessor.new(this)
         _baseRefreshHelperCharArray = JR.listOf(0, Fn.new { List.filled(0, 0) })
-        _defaultStringWidth = 0
-        _RED = BasicColorFactory.getInstance().RED.intValue()
+        
+        _RED = JR.intValue(BasicColorFactory.getInstance().RED)
   }
 
   construct new() {
+    initZeroes_GamePerformanceInitUpdatePaintable()
     super()
     initFields_GamePerformanceInitUpdatePaintable()
   }
@@ -97,12 +102,9 @@ class GamePerformanceInitUpdatePaintable is InitUpdatePaintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/canvas/GameStatisticsFactory" for GameStatisticsFactory
 import "../../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 

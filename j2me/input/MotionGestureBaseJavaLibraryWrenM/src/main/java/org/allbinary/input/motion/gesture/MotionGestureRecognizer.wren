@@ -18,6 +18,8 @@
 import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 
 class MotionGestureRecognizer is JObject {
+  javaClassName { "org.allbinary.input.motion.gesture.MotionGestureRecognizer" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   j2seMath { _j2seMath }
@@ -39,7 +41,7 @@ class MotionGestureRecognizer is JObject {
   motionEventCircularPool { _motionEventCircularPool }
   motionEventCircularPool=(value) { _motionEventCircularPool = value }
 
-  initFields_MotionGestureRecognizer() {
+  initZeroes_MotionGestureRecognizer() {
     _logUtil = null
     _j2seMath = null
     _origin = null
@@ -50,6 +52,8 @@ class MotionGestureRecognizer is JObject {
     _movedMotionGesturesHandler = null
     _scrolledMotionGesturesHandler = null
     _motionEventCircularPool = null
+  }
+  initFields_MotionGestureRecognizer() {
         _logUtil = LogUtil.getInstance()
         _j2seMath = J2SEMath.getInstance()
         _origin = PointFactory.getInstance().ZERO_ZERO
@@ -62,10 +66,10 @@ class MotionGestureRecognizer is JObject {
         
   }
     
-
     construct new(id) {
-    super()
-    initFields_MotionGestureRecognizer()
+    initZeroes_MotionGestureRecognizer()
+        super()
+        initFields_MotionGestureRecognizer()
         _motionEventCircularPool = MotionEventCircularPool.createPool(id)
         var motionGesturesHandler = BasicEventHandler.new()
         var movedMotionGesturesHandler = motionGesturesHandler
@@ -76,7 +80,7 @@ class MotionGestureRecognizer is JObject {
             scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler.getInstance()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
         }
@@ -127,7 +131,7 @@ class MotionGestureRecognizer is JObject {
         var diagonalToleranceHigher = 12.0
         var diagonalToleranceLower = 12.0
         if (conf.isDiagonalMotionGestureAllowed()) {
-            diagonalToleranceHigher = ((90 - conf.getDiagonalTolerance()))
+            diagonalToleranceHigher = (JR.i32(90 - conf.getDiagonalTolerance()))
             diagonalToleranceLower = conf.getDiagonalTolerance()
         }
         if ((absGradient > ((diagonalToleranceHigher).toRadians).tan)) {
@@ -199,21 +203,16 @@ class MotionGestureRecognizer is JObject {
     }
 }
 
-import "../../../../../org/allbinary/graphics/GPoint" for GPoint
 import "../../../../../org/allbinary/graphics/Line" for Line
 import "../../../../../org/allbinary/graphics/PointFactory" for PointFactory
-import "../../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration" for MotionGestureConfiguration
 import "../../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory" for MotionGestureConfigurationFactory
 import "../../../../../org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler" for BasicMotionGesturesHandler
 import "../../../../../org/allbinary/input/motion/gesture/observer/MotionEventCircularPool" for MotionEventCircularPool
-import "../../../../../org/allbinary/input/motion/gesture/observer/MotionGestureEvent" for MotionGestureEvent
 import "../../../../../org/allbinary/input/motion/gesture/observer/MovedMotionGesturesHandler" for MovedMotionGesturesHandler
 import "../../../../../org/allbinary/input/motion/gesture/observer/ScrolledMotionGesturesHandler" for ScrolledMotionGesturesHandler
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/math/J2SEMath" for J2SEMath
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
-import "../../../../../java/lang/Math" for Math
 import "./TouchMotionGestureFactory" for TouchMotionGestureFactory
-import "./MotionGestureInput" for MotionGestureInput
 

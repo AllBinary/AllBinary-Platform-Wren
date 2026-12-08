@@ -18,6 +18,8 @@
 import "../../../allbinary_java" for JObject, JException, JR
 
 class TimeUtil is JObject {
+  javaClassName { "org.allbinary.time.TimeUtil" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -41,10 +43,13 @@ class TimeUtil is JObject {
     __calendar = value
   }
 
+  initZeroes_TimeUtil() {
+  }
   initFields_TimeUtil() {
   }
 
   construct new() {
+    initZeroes_TimeUtil()
     super()
     initFields_TimeUtil()
   }
@@ -56,32 +61,32 @@ class TimeUtil is JObject {
     
 
     setCalendar(calendar, yearString, monthString, dayString, hourString) {
-        var year = yearString.intValue()
-        var month = monthString.intValue()
-        var day = dayString.intValue()
-        var hour = hourString.intValue()
+        var year = JR.intValue(yearString)
+        var month = JR.intValue(monthString)
+        var day = JR.intValue(dayString)
+        var hour = JR.intValue(hourString)
         calendar.set(year, month, day, hour, 0)
     }
     
 
     setCalendarWithTime(calendar, yearString, monthString, dayString, hourString, minuteString, secondString) {
-        var year = yearString.intValue()
-        var month = monthString.intValue()
-        var day = dayString.intValue()
-        var hour = hourString.intValue()
-        var minute = minuteString.intValue()
-        var second = secondString.intValue()
+        var year = JR.intValue(yearString)
+        var month = JR.intValue(monthString)
+        var day = JR.intValue(dayString)
+        var hour = JR.intValue(hourString)
+        var minute = JR.intValue(minuteString)
+        var second = JR.intValue(secondString)
         calendar.set(year, month, day, hour, minute, second)
     }
     
 
     setExpirationCalendar(calendar, yearsString, monthsString, daysString, hoursString, minutesString, secondsString) {
-        var year = (calendar.get(Calendar.YEAR) + yearsString.intValue())
-        var month = (calendar.get(Calendar.MONTH) + monthsString.intValue())
-        var day = (calendar.get(Calendar.DAY_OF_MONTH) + daysString.intValue())
-        var hour = (calendar.get(Calendar.HOUR) + hoursString.intValue())
-        var minute = (calendar.get(Calendar.MINUTE) + minutesString.intValue())
-        var second = (calendar.get(Calendar.SECOND) + secondsString.intValue())
+        var year = (calendar.get(Calendar.YEAR) + JR.intValue(yearsString))
+        var month = (calendar.get(Calendar.MONTH) + JR.intValue(monthsString))
+        var day = (calendar.get(Calendar.DAY_OF_MONTH) + JR.intValue(daysString))
+        var hour = (calendar.get(Calendar.HOUR) + JR.intValue(hoursString))
+        var minute = (calendar.get(Calendar.MINUTE) + JR.intValue(minutesString))
+        var second = (calendar.get(Calendar.SECOND) + JR.intValue(secondsString))
         calendar.set(year, month, day, hour, minute, second)
     }
     
@@ -95,5 +100,4 @@ class TimeUtil is JObject {
 }
 
 import "../../../java/util/Calendar" for Calendar
-import "../../../java/lang/Integer" for Integer
 

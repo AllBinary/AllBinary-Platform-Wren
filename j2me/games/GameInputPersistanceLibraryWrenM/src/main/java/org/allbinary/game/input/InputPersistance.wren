@@ -63,7 +63,7 @@ class InputPersistance is BasicPersitance {
             var inputStream = null
             while (recordEnum.hasNextElement()) {
                 var id = recordEnum.nextRecordId()
-                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.delete(0, JR.length(stringBuffer))
                 this.logUtil.putF(JR.objectString(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id)), this, this.persistanceStrings.LOAD_ALL)
                 recordAsBytes = _tsUtil.getRecord(recordStore, id)
                 if ((recordAsBytes != null)) {
@@ -81,7 +81,7 @@ class InputPersistance is BasicPersitance {
                         gameActionInput = gameKeyFactory.getGameKey(JR.i32(gameActionInputId))
                         input = inputFactory.getInstanceById(JR.i32(inputId))
                         if (((input == inputFactory.NO_INPUT) || (gameActionInput == null))) {
-                            stringBuffer.delete(0, stringBuffer.length())
+                            stringBuffer.delete(0, JR.length(stringBuffer))
                             if ((input == inputFactory.NO_INPUT)) {
                                 stringBuffer.append(this.persistanceStrings.ERROR_LOADING_ID)
                                 stringBuffer.appendlong(inputId)
@@ -90,7 +90,7 @@ class InputPersistance is BasicPersitance {
                                 PreLogUtil.put(JR.objectString(stringBuffer), this, this.persistanceStrings.LOAD_ALL)
                             }
                             if ((gameActionInput == null)) {
-                                stringBuffer.delete(0, stringBuffer.length())
+                                stringBuffer.delete(0, JR.length(stringBuffer))
                                 stringBuffer.append(this.persistanceStrings.ERROR_LOADING)
                                 stringBuffer.appendlong(gameActionInputId)
                                 stringBuffer.append(this.persistanceStrings.ID)

@@ -215,8 +215,8 @@ class GameCommandCanvas is MyCanvas {
         _repaintBehavior = RepaintBehavior.getInstance()
         _foregroundBasicColor = foregroundBasicColor
         _backgroundBasicColor = backgroundBasicColor
-        _foregroundColor = _foregroundBasicColor.intValue()
-        _backgroundColor = _backgroundBasicColor.intValue()
+        _foregroundColor = JR.intValue(_foregroundBasicColor)
+        _backgroundColor = JR.intValue(_backgroundBasicColor)
         this.initCommands(cmdListener)
         if ((cmdListener != NullCommandListener.NULL_COMMAND_LISTENER)) {
             var jerror0 = Fiber.new {

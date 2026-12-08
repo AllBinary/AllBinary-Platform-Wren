@@ -19,6 +19,10 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "./DamageFloaters" for DamageFloaters
 
 class AnimationDamageFloaters is DamageFloaters {
+  javaClassName { "org.allbinary.game.combat.damage.AnimationDamageFloaters" }
+
+  static SINGLETON { DamageFloaters.SINGLETON }
+  static SINGLETON=(v) { DamageFloaters.SINGLETON = v }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   layerInterface { _layerInterface }
@@ -32,13 +36,15 @@ class AnimationDamageFloaters is DamageFloaters {
   dy { _dy }
   dy=(value) { _dy = value }
 
-  initFields_AnimationDamageFloaters() {
+  initZeroes_AnimationDamageFloaters() {
     _logUtil = null
     _layerInterface = null
     _animationInterfaceArray = null
     _circularIndexUtil = null
     _dx = 0
     _dy = 0
+  }
+  initFields_AnimationDamageFloaters() {
         _logUtil = LogUtil.getInstance()
         
         
@@ -47,10 +53,10 @@ class AnimationDamageFloaters is DamageFloaters {
         
   }
     
-
     construct new(layerInterface, animationInterfaceArray, dx, dy) {
-    super()
-    initFields_AnimationDamageFloaters()
+    initZeroes_AnimationDamageFloaters()
+        super()
+        initFields_AnimationDamageFloaters()
         _animationInterfaceArray = animationInterfaceArray
         if (true) {
             var index = JR.i32(_animationInterfaceArray.count - 1)
@@ -93,8 +99,8 @@ class AnimationDamageFloaters is DamageFloaters {
                     jfirst = false
                     if (!((index < _animationInterfaceArray.count))) break
                 var animationInterface = _animationInterfaceArray[index]
-                if ((animationInterface.getFrame() < (animationInterface.getAnimationSize() - 1))) {
-                    var delta = (animationInterface.getFrame() * 20)
+                if ((animationInterface.getFrame() < JR.i32(animationInterface.getAnimationSize() - 1))) {
+                    var delta = JR.i32(animationInterface.getFrame() * 20)
                     animationInterface.paintXY(graphics, JR.i32(x + _dx), JR.i32(JR.i32(y - delta) + _dy))
                     animationInterface.nextFrame()
                 }
@@ -102,7 +108,7 @@ class AnimationDamageFloaters is DamageFloaters {
             }
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             var commonStrings = CommonStrings.getInstance()
             var canvasStrings = CanvasStrings.getInstance()
             _logUtil.put(commonStrings.EXCEPTION, this, canvasStrings.PAINT, e)
@@ -110,12 +116,8 @@ class AnimationDamageFloaters is DamageFloaters {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
-import "../../../../../org/allbinary/animation/IndexedAnimation" for IndexedAnimation
 import "../../../../../org/allbinary/graphics/displayable/CanvasStrings" for CanvasStrings
-import "../../../../../org/allbinary/layer/AllBinaryLayer" for AllBinaryLayer
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../../org/allbinary/util/CircularIndexUtil" for CircularIndexUtil
-import "../../../../../org/allbinary/view/ViewPositionBase" for ViewPositionBase
 

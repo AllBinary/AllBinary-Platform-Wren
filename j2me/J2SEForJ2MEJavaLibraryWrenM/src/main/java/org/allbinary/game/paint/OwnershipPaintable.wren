@@ -20,6 +20,8 @@ import "../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 //J2SEForJ2ME
 class OwnershipPaintable is Paintable {
+  javaClassName { "org.allbinary.game.paint.OwnershipPaintable" }
+
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   displayInfo { _displayInfo }
@@ -39,7 +41,7 @@ class OwnershipPaintable is Paintable {
   beginWidth { _beginWidth }
   beginWidth=(value) { _beginWidth = value }
 
-  initFields_OwnershipPaintable() {
+  initZeroes_OwnershipPaintable() {
     _logUtil = null
     _displayInfo = null
     _myFontProcessor = null
@@ -49,15 +51,17 @@ class OwnershipPaintable is Paintable {
     _anchor = 0
     _COPYRIGHT_Y = 0
     _beginWidth = 0
+  }
+  initFields_OwnershipPaintable() {
         _logUtil = LogUtil.getInstance()
         _displayInfo = DisplayInfoSingleton.getInstance()
         _myFontProcessor = UpdateMyFontProcessor.new(this)
         _COPYRIGHT = "AllBinary Copyright (c) 2011"
         _basicColor = BasicColorFactory.getInstance().WHITE
-        _color = _basicColor.intValue()
+        _color = JR.intValue(_basicColor)
         _anchor = Anchor.TOP_LEFT
-        _COPYRIGHT_Y = 0
-        _beginWidth = 0
+        
+        
   }
     
 
@@ -65,16 +69,16 @@ class OwnershipPaintable is Paintable {
         return OwnershipPaintable.new()
     }
     
-
     construct new() {
-    super()
-    initFields_OwnershipPaintable()
+    initZeroes_OwnershipPaintable()
+        super()
+        initFields_OwnershipPaintable()
     }
     
 
     updateMeasurement(graphics) {
         var font = graphics.getFont()
-        _COPYRIGHT_Y = (2 * font.getHeight())
+        _COPYRIGHT_Y = JR.i32(2 * font.getHeight())
         _beginWidth = (JR.shr(font.stringWidth(_COPYRIGHT), 1))
         _myFontProcessor = MyFontProcessor.getInstance()
     }
@@ -82,7 +86,7 @@ class OwnershipPaintable is Paintable {
 
     setBasicColorP(basicColor) {
         _basicColor = basicColor
-        _color = basicColor.intValue()
+        _color = JR.intValue(basicColor)
     }
     
 
@@ -100,14 +104,10 @@ class OwnershipPaintable is Paintable {
     }
 }
 
-import "../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../org/allbinary/graphics/color/BasicColorFactory" for BasicColorFactory
 import "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 

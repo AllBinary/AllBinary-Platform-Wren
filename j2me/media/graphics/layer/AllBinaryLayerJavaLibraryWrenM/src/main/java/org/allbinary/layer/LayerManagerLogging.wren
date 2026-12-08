@@ -102,23 +102,23 @@ class LayerManagerLogging is LayerManagerLoggingBase {
     
 
     append(layerInterface) {
-        _stringBuilder.delete(0, _stringBuilder.length())
+        _stringBuilder.delete(0, JR.length(_stringBuilder))
         _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_APPEND_).append(layerInterface.getName())), this, _APPEND)
     }
     
 
     appendAt(layerInterface, index) {
-        _stringBuilder.delete(0, _stringBuilder.length())
+        _stringBuilder.delete(0, JR.length(_stringBuilder))
         _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_APPEND_).append(layerInterface.getName()).append(_u_AT_).appendint(index)), this, _APPEND)
     }
     
 
     remove(layerInterface) {
         if ((layerInterface == null)) {
-            _stringBuilder.delete(0, _stringBuilder.length())
+            _stringBuilder.delete(0, JR.length(_stringBuilder))
             _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), this, _REMOVE)
         } else {
-            _stringBuilder.delete(0, _stringBuilder.length())
+            _stringBuilder.delete(0, JR.length(_stringBuilder))
             _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_ATTEMPT_REMOVE_).append(layerInterface.getName())), this, _REMOVE)
         }
     }
@@ -126,15 +126,15 @@ class LayerManagerLogging is LayerManagerLoggingBase {
 
     removeResult(layerManager, layerInterface, result) {
         if ((layerInterface == null)) {
-            _stringBuilder.delete(0, _stringBuilder.length())
+            _stringBuilder.delete(0, JR.length(_stringBuilder))
             _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), this, _REMOVE)
         } else if (result) {
             if (LayerManagerLogging.removeFailed) {
-                _stringBuilder.delete(0, _stringBuilder.length())
+                _stringBuilder.delete(0, JR.length(_stringBuilder))
                 _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_REMOVE_).append(layerInterface.getName())), this, _REMOVE)
             }
         } else {
-            _stringBuilder.delete(0, _stringBuilder.length())
+            _stringBuilder.delete(0, JR.length(_stringBuilder))
             _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_DID_NOT_REMOVE).append(layerInterface.getName())), this, _REMOVE)
             LayerManagerLogging.removeFailed = true
         }
@@ -142,7 +142,7 @@ class LayerManagerLogging is LayerManagerLoggingBase {
     
 
     log(layerManager) {
-        _stringBuilder.delete(0, _stringBuilder.length())
+        _stringBuilder.delete(0, JR.length(_stringBuilder))
         var size = layerManager.getSize()
         var commonSeps = CommonSeps.getInstance()
         _stringBuilder.append(Integer.toHexString(TsUtil.getInstance().hashCode(layerManager))).append(commonSeps.COLON_SEP)
@@ -166,7 +166,7 @@ class LayerManagerLogging is LayerManagerLoggingBase {
     
 
     clear() {
-        _stringBuilder.delete(0, _stringBuilder.length())
+        _stringBuilder.delete(0, JR.length(_stringBuilder))
         _logUtil.putF(JR.objectString(_stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(_CLEAR)), this, _CLEAR)
     }
 }

@@ -19,6 +19,8 @@ import "../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class CompleteMotionGestureInputEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.game.input.CompleteMotionGestureInputEventHandler" }
+
     static SINGLETON {
     if (__SINGLETON_set == null) {
       __SINGLETON_set = true
@@ -33,8 +35,10 @@ class CompleteMotionGestureInputEventHandler is BasicEventHandler {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_CompleteMotionGestureInputEventHandler() {
+  initZeroes_CompleteMotionGestureInputEventHandler() {
     _list = null
+  }
+  initFields_CompleteMotionGestureInputEventHandler() {
         _list = BasicArrayListD.new()
   }
     
@@ -43,10 +47,10 @@ class CompleteMotionGestureInputEventHandler is BasicEventHandler {
         return CompleteMotionGestureInputEventHandler.SINGLETON
     }
     
-
     construct new() {
-    super()
-    initFields_CompleteMotionGestureInputEventHandler()
+    initZeroes_CompleteMotionGestureInputEventHandler()
+        super()
+        initFields_CompleteMotionGestureInputEventHandler()
     }
     
 
@@ -84,7 +88,7 @@ return index
                 completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -99,12 +103,6 @@ return index
     }
 }
 
-import "../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./CompleteMotionGestureInputEventListener" for CompleteMotionGestureInputEventListener
-import "./CompleteMotionGestureInputEvent" for CompleteMotionGestureInputEvent
-import "./CompleteMotionGestureInputEventListenerInterface" for CompleteMotionGestureInputEventListenerInterface
 

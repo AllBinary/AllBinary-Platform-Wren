@@ -73,7 +73,7 @@ class Sounds is JObject {
             if ((soundInterface != null)) {
                 indexInteger = smallIntegerSingletonFactory.getAt(i)
                 indexString = JR.objectString(indexInteger)
-                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.delete(0, JR.length(stringBuffer))
                 stringBuffer.append(commonLabels.INDEX_LABEL)
                 stringBuffer.append(indexString)
                 stringBuffer.append(_soundStrings.SOUND)

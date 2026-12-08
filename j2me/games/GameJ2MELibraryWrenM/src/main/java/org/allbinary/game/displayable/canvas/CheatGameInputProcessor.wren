@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/game/input/PlayerGameInput" for PlayerGameInput
 
 class CheatGameInputProcessor is PlayerGameInput {
+  javaClassName { "org.allbinary.game.displayable.canvas.CheatGameInputProcessor" }
+
     static inputProcessor {
     if (__inputProcessor_set == null) {
       __inputProcessor_set = true
@@ -37,17 +39,19 @@ class CheatGameInputProcessor is PlayerGameInput {
   gameKeyFactory { _gameKeyFactory }
   gameKeyFactory=(value) { _gameKeyFactory = value }
 
-  initFields_CheatGameInputProcessor() {
+  initZeroes_CheatGameInputProcessor() {
     _PROCESS_GAME = null
     _gameCanvas = null
     _gameKeyFactory = null
+  }
+  initFields_CheatGameInputProcessor() {
         _PROCESS_GAME = "processGame"
         
         _gameKeyFactory = GameKeyFactory.getInstance()
   }
     
-
     construct new(gameCanvas) {
+    initZeroes_CheatGameInputProcessor()
         super(BasicArrayListD.new(), BasicArrayListD.new(), -1)
         initFields_CheatGameInputProcessor()
         _gameCanvas = gameCanvas
@@ -101,7 +105,7 @@ class CheatGameInputProcessor is PlayerGameInput {
             list.clear()
         }.try()
         if (jerror0 != null) {
-            var e = jerror0
+            var e = JR.caught(jerror0)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e)
         }
     }
@@ -110,10 +114,6 @@ class CheatGameInputProcessor is PlayerGameInput {
 import "../../../../../org/allbinary/game/input/GameKeyFactory" for GameKeyFactory
 import "../../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../../org/allbinary/game/input/event/GameKeyEventUtil" for GameKeyEventUtil
-import "../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager" for AllBinaryGameLayerManager
 import "../../../../../org/allbinary/game/layer/special/SpecialGameInputFactory" for SpecialGameInputFactory
-import "../../../../../org/allbinary/game/layer/special/SpecialGameInputInterface" for SpecialGameInputInterface
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./AllBinaryGameCanvas" for AllBinaryGameCanvas
 

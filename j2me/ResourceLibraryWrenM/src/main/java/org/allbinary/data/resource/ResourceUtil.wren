@@ -92,7 +92,7 @@ class ResourceUtil is JObject {
         var commonSeps = CommonSeps.getInstance()
         var index = JR.indexOf(resource, commonSeps.COLON)
         var resourcePath = JR.substring(resource, JR.i32(index + startIndex))
-        var inputStream = JR.className(resource).getResourceAsStream(resourcePath)
+        var inputStream = JR.systemLoader.getResourceAsStream(JR.resourceName(JR.className(resource), resourcePath))
         if ((inputStream != null)) {
             return inputStream
         }

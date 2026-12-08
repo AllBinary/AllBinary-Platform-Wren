@@ -265,7 +265,7 @@ class ScrollSelectionForm is PaintableForm {
             height = item.getMinimumHeight()
             diffX = _formTypeItemIndexDx.getDx(index, item, dx, dy)
             if (_rectangleCollisionUtil.isInside(diffX, JR.i32(dy - _halfBorder), JR.i32(JR.i32(diffX + width) + _border), JR.i32(JR.i32(JR.i32(dy + height) + _halfBorder) + 1), point.getX(), point.getY())) {
-                stringBuffer.delete(0, stringBuffer.length())
+                stringBuffer.delete(0, JR.length(stringBuffer))
                 stringBuffer.append(commonLabels.ITEM_LABEL)
                 stringBuffer.append(item.getLabel())
                 stringBuffer.append(CommonSeps.getInstance().SPACE)
@@ -341,7 +341,7 @@ class ScrollSelectionForm is PaintableForm {
         item.paintXY(graphics, x, y)
         var width = item.getMinimumWidth()
         var height = item.getMinimumHeight()
-        graphics.setColor(this.getButtonBasicColor().intValue())
+        graphics.setColor(JR.intValue(this.getButtonBasicColor()))
         var adjustedBorder = 3
         graphics.drawRect(JR.i32(JR.i32(x - _halfBorder) - adjustedBorder), JR.i32(JR.i32(y - _halfBorder) - adjustedBorder), JR.i32(JR.i32(width + _border) + _adjustedExtraBorder), JR.i32(JR.i32(height + _border) + _adjustedExtraBorder))
         return _scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
@@ -349,7 +349,7 @@ class ScrollSelectionForm is PaintableForm {
     
 
     paintUnselectedItem(graphics, index, item, x, y) {
-        graphics.setColor(this.getButtonBasicColor().intValue())
+        graphics.setColor(JR.intValue(this.getButtonBasicColor()))
         item.paintUnselected(graphics, x, y)
         return _scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
     }

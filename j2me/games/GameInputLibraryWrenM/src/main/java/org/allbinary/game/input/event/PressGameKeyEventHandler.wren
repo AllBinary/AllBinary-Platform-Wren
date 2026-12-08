@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR, Exception
 import "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler" for BasicEventHandler
 
 class PressGameKeyEventHandler is BasicEventHandler {
+  javaClassName { "org.allbinary.game.input.event.PressGameKeyEventHandler" }
+
     static instance {
     if (__instance_set == null) {
       __instance_set = true
@@ -33,8 +35,10 @@ class PressGameKeyEventHandler is BasicEventHandler {
   list { _list }
   list=(value) { _list = value }
 
-  initFields_PressGameKeyEventHandler() {
+  initZeroes_PressGameKeyEventHandler() {
     _list = null
+  }
+  initFields_PressGameKeyEventHandler() {
         _list = BasicArrayListD.new()
   }
     
@@ -43,10 +47,10 @@ class PressGameKeyEventHandler is BasicEventHandler {
         return PressGameKeyEventHandler.instance
     }
     
-
     construct new() {
-    super()
-    initFields_PressGameKeyEventHandler()
+    initZeroes_PressGameKeyEventHandler()
+        super()
+        initFields_PressGameKeyEventHandler()
     }
     
 
@@ -84,7 +88,7 @@ return index
                 playerGameInput.onPressGameKeyEvent(eventObject)
             }.try()
             if (jerror0 != null) {
-                var e = jerror0
+                var e = JR.caught(jerror0)
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
             }
             }
@@ -99,12 +103,6 @@ return index
     }
 }
 
-import "../../../../../org/allbinary/game/input/PlayerGameInput" for PlayerGameInput
-import "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject" for AllBinaryEventObject
-import "../../../../../org/allbinary/logic/util/event/EventListenerInterface" for EventListenerInterface
 import "../../../../../org/allbinary/logic/util/event/EventStrings" for EventStrings
-import "../../../../../org/allbinary/util/BasicArrayList" for BasicArrayList
 import "../../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
-import "./GameKeyEvent" for GameKeyEvent
-import "./PressGameKeyEventListenerInterface" for PressGameKeyEventListenerInterface
 

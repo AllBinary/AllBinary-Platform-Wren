@@ -19,6 +19,8 @@ import "../../../../../allbinary_java" for JObject, JException, JR
 import "../../../../../org/allbinary/graphics/paint/Paintable" for Paintable
 
 class HelpPaintable is Paintable {
+  javaClassName { "org.allbinary.game.paint.help.HelpPaintable" }
+
   displayInfo { _displayInfo }
   displayInfo=(value) { _displayInfo = value }
   updateMyFontProcessor { _updateMyFontProcessor }
@@ -40,7 +42,7 @@ class HelpPaintable is Paintable {
   charHeight { _charHeight }
   charHeight=(value) { _charHeight = value }
 
-  initFields_HelpPaintable() {
+  initZeroes_HelpPaintable() {
     _displayInfo = null
     _updateMyFontProcessor = null
     _myFontProcessor = null
@@ -51,6 +53,8 @@ class HelpPaintable is Paintable {
     _titleBeginWidth = 0
     _beginWidthArray = null
     _charHeight = 0
+  }
+  initFields_HelpPaintable() {
         _displayInfo = DisplayInfoSingleton.getInstance()
         _updateMyFontProcessor = UpdateMyFontProcessor.new(this)
         _myFontProcessor = _updateMyFontProcessor
@@ -58,15 +62,15 @@ class HelpPaintable is Paintable {
         
         _inputInfo = StringUtil.getInstance().getArrayInstance()
         
-        _titleBeginWidth = 0
+        
         _beginWidthArray = NullUtil.getInstance().NULL_INT_ARRAY
-        _charHeight = 0
+        
   }
     
-
     construct new(title, backgroundBasicColor, basicColor) {
-    super()
-    initFields_HelpPaintable()
+    initZeroes_HelpPaintable()
+        super()
+        initFields_HelpPaintable()
         _title = title
         _basicColor = basicColor
     }
@@ -103,7 +107,7 @@ class HelpPaintable is Paintable {
     paint(graphics) {
         _myFontProcessor.process(graphics)
         var halfWidth = _displayInfo.getLastHalfWidth()
-        graphics.setColor(_basicColor.intValue())
+        graphics.setColor(JR.intValue(_basicColor))
         graphics.drawString(_title, JR.i32(halfWidth - _titleBeginWidth), _charHeight, _anchor)
         var size = _inputInfo.count
         if (true) {
@@ -121,13 +125,9 @@ class HelpPaintable is Paintable {
     }
 }
 
-import "../../../../../javax/microedition/lcdui/Font" for Font
-import "../../../../../javax/microedition/lcdui/Graphics" for Graphics
 import "../../../../../org/allbinary/graphics/Anchor" for Anchor
-import "../../../../../org/allbinary/graphics/color/BasicColor" for BasicColor
 import "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" for DisplayInfoSingleton
 import "../../../../../org/allbinary/graphics/font/MyFontProcessor" for MyFontProcessor
-import "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface" for UpdateMyFontInterface
 import "../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" for UpdateMyFontProcessor
 import "../../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
